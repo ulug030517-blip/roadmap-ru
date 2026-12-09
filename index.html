@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roadmap Dictionary</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -372,6 +373,93 @@ p.hint.center{text-align:center;margin:28px 0}
 .hwbar p{margin:0}
 .done .task-state{text-align:center}
 #pf-group-wrap{display:block}
+.dlg-msg.pf-err{color:var(--danger);font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--danger) 12%,transparent)}
+.field input.bad,.field select.bad{border-color:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 22%,transparent)}
+
+/* ===== v2 design ===== */
+:root{--radius:18px;--bar-h:64px}
+body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var(--lapis) 13%,transparent),transparent 70%) no-repeat,var(--paper)}
+.wrap{padding:14px 14px calc(var(--bar-h) + 34px + env(safe-area-inset-bottom,0px))}
+
+/* header: brand card */
+.masthead{position:relative;padding:16px 16px 16px;margin-bottom:4px;border-radius:22px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#E8590C 0%,#C9410B 48%,#9A2A1B 100%);box-shadow:0 10px 26px rgba(201,65,11,.28)}
+.masthead::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.10)}
+.masthead .title{font-size:clamp(24px,6.4vw,34px);color:#fff}
+.masthead .sub{color:rgba(255,255,255,.85);font-size:14px;margin-top:4px}
+.masthead .total{position:relative;z-index:1;color:rgba(255,255,255,.85);background:rgba(255,255,255,.16);padding:8px 12px;border-radius:14px;text-align:center}
+.masthead .total b{color:#fff;font-size:22px}
+.logo{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+
+/* bottom navigation */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:0;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  border:0;border-top:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -6px 24px rgba(21,33,59,.08);overflow:visible}
+.tab{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:14px;font-size:12px;font-weight:600;max-width:190px;margin:0 auto}
+.tab-ic{position:relative;display:grid;place-items:center;width:56px;height:30px;border-radius:999px;transition:background .2s ease}
+.tab[aria-pressed="true"]{background:transparent;color:var(--lapis)}
+.tab[aria-pressed="true"] .tab-ic{background:color-mix(in srgb,var(--lapis) 15%,transparent)}
+.tab .badge{position:absolute;top:-4px;right:4px;margin:0;min-width:18px;line-height:16px;font-size:11px;padding:1px 5px;box-shadow:0 0 0 2px var(--surface)}
+@media (min-width:760px){.tabs{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:560px;border:1px solid var(--line);border-radius:22px;padding:6px}}
+
+/* search */
+.searchbar{padding:12px 14px 6px;margin:0 -14px;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.search input{border-radius:16px;border-color:var(--line);box-shadow:var(--shadow);font-size:17px}
+
+/* filters card */
+#filters{margin-top:10px;padding:12px 12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.fl-label{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fl-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.fl-link{border:0;background:none;padding:0;margin:0 0 8px;color:var(--lapis);font-weight:700;font-size:13px;cursor:pointer}
+.fl-hint{font-size:12px;color:var(--muted);margin-bottom:8px}
+.route{margin:0 -12px;padding:0 12px 2px;overflow-x:auto;scrollbar-width:none}
+.lv-row{display:flex;gap:8px;width:max-content}
+.lvcard{--c:var(--ink);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:74px;padding:9px 12px 9px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;overflow:hidden;transition:transform .12s ease}
+.lvcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.lvcard b{font-size:18px;line-height:1.1}
+.lvcard small{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.lvcard:active{transform:scale(.97)}
+.lvcard[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent)}
+.lvcard[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+.lv-all::before{display:none}
+.lv-all{padding-left:12px}
+.lvcard.lv-all[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.lvcard.lv-all[aria-pressed="true"] small{color:var(--paper);opacity:.8}
+#units{display:block;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.unit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;aspect-ratio:1/1.02;padding:4px 2px;border:1.5px solid var(--line);border-radius:14px;
+  background:color-mix(in srgb,var(--c) 7%,var(--surface));color:var(--ink);cursor:pointer;transition:transform .12s ease}
+.unit small{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);line-height:1}
+.unit b{font-size:22px;line-height:1.15;color:var(--c)}
+.unit i{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1}
+.unit:active{transform:scale(.95)}
+.unit[aria-pressed="true"]{background:var(--c);border-color:var(--c);box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent)}
+.unit[aria-pressed="true"] b,.unit[aria-pressed="true"] small,.unit[aria-pressed="true"] i{color:#fff}
+@media (min-width:620px){.unit-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+#lessons{display:block;margin-top:12px}
+.les-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+.les-row .chip{flex:none}
+#units:not([hidden])+#lessons:not([hidden]){margin-top:12px}
+
+/* word cards */
+.entries{display:grid;gap:10px;margin-top:6px}
+.entry{padding:14px 14px 14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.entry::before{top:0;bottom:0;width:5px;border-radius:0}
+.uz{color:var(--lapis)}
+.say{width:38px;height:38px;border:0;background:color-mix(in srgb,var(--lapis) 12%,transparent)}
+.resbar{margin:14px 2px 6px}
+
+/* tasks, quiz, cards */
+.hello{border-radius:var(--radius);box-shadow:var(--shadow)}
+.task{border-radius:20px}
+.opt{border-radius:16px;box-shadow:0 1px 2px rgba(21,33,59,.05)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.qz-card,.fc-face{border-radius:24px}
+.btn-primary{box-shadow:0 6px 16px color-mix(in srgb,var(--lapis) 30%,transparent)}
+.toast{bottom:calc(var(--bar-h) + 20px + env(safe-area-inset-bottom,0px))}
+.foot{margin-top:28px}
+@media (max-width:480px){.masthead{padding:14px}.logo{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -3493,18 +3581,50 @@ function results() {
 }
 const setItems = () => W.filter(inSet);
 
-/* ---------- speech ---------- */
-const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+/* ---------- speech: American English ---------- */
+const hasTTS = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+const canSpeak = hasTTS || typeof Audio !== "undefined";
+const GOOD_US = /(google us english|samantha|natural|neural|enhanced|premium|aria|jenny|guy|ava|allison|alex|nicky|evan)/i;
+let usVoice = null, basicUs = null, voicesSeen = false, netAudio = null, netFailed = false;
+function pickVoice() {
+  if (!hasTTS) return;
+  const vs = speechSynthesis.getVoices() || [];
+  if (vs.length) voicesSeen = true;
+  const us = vs.filter(v => /^en[-_]US$/i.test(v.lang));
+  usVoice = us.filter(v => GOOD_US.test(v.name))[0] || null;      // natural-sounding American voice
+  basicUs = us[0] || null;                                      // any American voice (may sound robotic)
+}
+if (hasTTS) { pickVoice(); try { speechSynthesis.addEventListener("voiceschanged", pickVoice); } catch (e) { speechSynthesis.onvoiceschanged = pickVoice; } }
+function ttsSay(text, voice) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.9;
+  if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+function netSay(text, onFail) {
+  try {
+    if (netAudio) { netAudio.pause(); netAudio = null; }
+    const a = new Audio("https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-US&ttsspeed=0.9&q=" + encodeURIComponent(text.slice(0, 190)));
+    netAudio = a;
+    a.onerror = () => { netFailed = true; if (onFail) onFail(); };
+    const p = a.play();
+    if (p && p.catch) p.catch(err => { if (err && err.name !== "AbortError") { netFailed = true; if (onFail) onFail(); } });
+  } catch (e) { if (onFail) onFail(); }
+}
 function speak(text) {
   if (!canSpeak || !text) return;
+  text = String(text);
+  const us = text.match(/\(US\)\s*([^\/(]+)/);   // say the American form: "lift/(US) elevator" -> "elevator"
+  text = us ? us[1] : text.replace(/\((US|UK|short form)\)\s*/gi, "");
+  text = text.replace(/[()]/g, "").replace(/\s*\/\s*/g, " or ").replace(/\.\.\.|\betc\b/g, " ");   // "tea/coffee" -> "tea or coffee"
+  text = text.replace(/\b(sth|smth)\b/g, "something").replace(/\b(sb|smb)\b/g, "somebody").replace(/[()\u2026]/g, " ").replace(/\s+/g, " ").trim();
+  const local = () => { if (!hasTTS) return; pickVoice(); const en = basicUs || (speechSynthesis.getVoices() || []).filter(v => /^en/i.test(v.lang))[0]; if (en) ttsSay(text, en); };
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-GB"; u.rate = 0.88;
-    const vs = speechSynthesis.getVoices() || [];
-    const v = vs.filter(x => /^en[-_]GB/i.test(x.lang))[0] || vs.filter(x => /^en/i.test(x.lang))[0];
-    if (v) u.voice = v;
-    speechSynthesis.speak(u);
+    if (hasTTS && !usVoice) pickVoice();
+    if (usVoice) ttsSay(text, usVoice);       // 1) natural American voice on the device
+    else if (!netFailed) netSay(text, local);  // 2) American audio from the internet
+    else local();                              // 3) any English voice on the device
   } catch (e) {}
 }
 
@@ -3546,7 +3666,7 @@ function renderTabs() {
     if (b.dataset.tab === "tasks") {
       b.hidden = !API;
       const open = HW.list.filter(t => !taskDone(t)).length;
-      b.innerHTML = "Задания" + (open ? ' <span class="badge">' + open + '</span>' : "");
+      b.innerHTML = tabInner("tasks", "Задания", open);
     }
   });
 }
@@ -3556,33 +3676,39 @@ function lessonsOf(lv, un) {
   const l = {}; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un && it.e[3]) l[it.e[3]] = 1; });
   return Object.keys(l).sort((a, b) => (a.length - b.length) || (a < b ? -1 : 1));
 }
+function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un) n++; }); return n; }
 function renderFilters() {
   const show = S.tab !== "tasks";
   $("#filters").hidden = !show;
   if (!show) return;
   const route = $("#route"), keep = route.scrollLeft, counts = levelCounts();
-  let h = '<div class="route-inner"><button type="button" class="allpill" data-act="lv" data-lv="" aria-pressed="' + (!S.lv) + '">Все<small>' + nf(W.length) + '</small></button><div class="line" role="group" aria-label="Уровни">';
+  let h = '<p class="fl-label">Уровень</p><div class="lv-row" role="group" aria-label="Уровни">' +
+    '<button type="button" class="lvcard lv-all" data-act="lv" data-lv="" aria-pressed="' + (!S.lv) + '"><b>Все</b><small>' + nf(W.length) + '</small></button>';
   LEVELS.forEach(l => {
     const n = counts[l.k] || 0;
-    h += '<button type="button" class="stop' + (n ? " has" : "") + '" style="--c:var(' + l.c + ')" data-act="lv" data-lv="' + esc(l.k) + '" aria-pressed="' + (S.lv === l.k) + '" aria-label="' + esc(l.n) + ', ' + words(n) + '"><span class="dot"></span><span class="lvname">' + esc(l.n) + '</span><small>' + (n || "") + '</small></button>';
+    h += '<button type="button" class="lvcard" style="--c:var(' + l.c + ')" data-act="lv" data-lv="' + esc(l.k) + '" aria-pressed="' + (S.lv === l.k) + '" aria-label="' + esc(l.n) + ', ' + words(n) + '"><b>' + esc(l.n) + '</b><small>' + n + ' ' + plural(n, "слово", "слова", "слов") + '</small></button>';
   });
-  route.innerHTML = h + '</div></div>';
+  route.innerHTML = h + '</div>';
   route.scrollLeft = keep;
-  const un = $("#units"), les = $("#lessons");
+  const un = $("#units"), les = $("#lessons"), l = LV[S.lv];
   let uh = "";
   if (S.lv) {
     const us = unitsOf(S.lv);
-    if (us.length) uh = '<button type="button" class="chip" data-act="un" data-un="0" aria-pressed="' + (!S.un) + '">Все юниты</button>' +
-      us.map(u => '<button type="button" class="chip" data-act="un" data-un="' + u + '" aria-pressed="' + (S.un === u) + '">Unit ' + u + '</button>').join("");
+    if (us.length) uh = '<div class="fl-head"><p class="fl-label">Юниты · ' + esc(l ? l.n : S.lv) + '</p>' +
+      (S.un ? '<button type="button" class="fl-link" data-act="un" data-un="0">Показать все</button>' : '<span class="fl-hint">все юниты</span>') + '</div>' +
+      '<div class="unit-grid" style="--c:var(' + (l ? l.c : "--lapis") + ')">' +
+      us.map(u => '<button type="button" class="unit" data-act="un" data-un="' + u + '" aria-pressed="' + (S.un === u) + '" aria-label="Unit ' + u + '"><small>Unit</small><b>' + u + '</b><i>' + unitCount(S.lv, u) + '</i></button>').join("") + '</div>';
   }
   un.innerHTML = uh; un.hidden = !uh;
   let lh = "";
   if (S.lv && S.un) {
     const ls = lessonsOf(S.lv, S.un);
-    if (ls.length > 1) lh = '<button type="button" class="chip" data-act="les" data-les="" aria-pressed="' + (!S.les) + '">Весь юнит</button>' +
-      ls.map(x => '<button type="button" class="chip" data-act="les" data-les="' + esc(x) + '" aria-pressed="' + (S.les === x) + '">' + esc(x) + '</button>').join("");
+    if (ls.length > 1) lh = '<p class="fl-label">Уроки</p><div class="les-row"><button type="button" class="chip" data-act="les" data-les="" aria-pressed="' + (!S.les) + '">Весь юнит</button>' +
+      ls.map(x => '<button type="button" class="chip" data-act="les" data-les="' + esc(x) + '" aria-pressed="' + (S.les === x) + '">' + esc(x) + '</button>').join("") + '</div>';
   }
   les.innerHTML = lh; les.hidden = !lh;
+  const sel = route.querySelector('[aria-pressed="true"]');
+  if (sel && sel.scrollIntoView && !keep) { try { sel.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
 }
 
 /* ---------- render: dictionary ---------- */
@@ -3672,24 +3798,66 @@ function renderFlash() {
 
 /* ---------- render: quiz ---------- */
 const qzPool = () => setItems().filter(it => it.e[7]);
+function lev(a, b) {
+  if (a === b) return 0;
+  if (!a.length || !b.length) return Math.max(a.length, b.length);
+  let prev = new Array(b.length + 1), cur = new Array(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[b.length];
+}
+const toks = s => String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").split(/[^a-zа-яё'-]+/i).filter(t => t.length > 2);
+const posBase = p => String(p || "").split(/[ ,/]/)[0];
+/* how alike two strings look: shared start/end, edit distance, shared words */
+function lookAlike(a, b) {
+  if (!a || !b) return 0;
+  let s = 0, p = 0;
+  while (p < a.length && p < b.length && a[p] === b[p]) p++;
+  s += Math.min(p, 4) * 1.2;
+  let q = 0;
+  while (q < a.length && q < b.length && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+  s += Math.min(q, 4) * 0.9;
+  const d = lev(a, b) / Math.max(a.length, b.length);
+  s += (1 - d) * 6;
+  const ta = a.split(" "), tb = b.split(" ");
+  if (ta.length > 1 || tb.length > 1) { ta.forEach(t => { if (t.length > 1 && tb.indexOf(t) >= 0) s += 2.5; }); if (ta.length === tb.length) s += 1; }
+  s -= Math.abs(a.length - b.length) * 0.15;
+  return s;
+}
 function qzOpts(it) {
   const dir = S.qz.dir, key = x => (dir === "en" ? norm(x.e[7]) : x.h);
   const used = {}; used[key(it)] = 1;
+  const myLv = (LV[it.e[1]] || ALL_LEVELS[0]).i, myPos = posBase(it.e[5]);
+  const myMean = {}; toks(it.e[7]).forEach(t => { myMean[t] = 1; });
+  const myKey = key(it), myEn = it.h;
   const cands = [];
   W.forEach(x => {
     if (x === it || !x.e[7]) return;
     const k = key(x); if (!k || used[k]) return;
-    let rank = 3;
-    if (x.e[1] === it.e[1] && x.e[5] === it.e[5]) rank = 0;
-    else if (x.e[1] === it.e[1]) rank = 1;
-    else if (x.e[5] === it.e[5]) rank = 2;
-    cands.push([rank, Math.random(), x, k]);
+    const lv = (LV[x.e[1]] || ALL_LEVELS[0]).i;
+    if (lv > myLv + 1) return;                         // no words from far-higher levels
+    if (x.h === myEn) return;                          // same English word, other meaning
+    if (toks(x.e[7]).some(t => myMean[t])) return;     // shares a meaning: could also be right
+    let s = 0;
+    if (posBase(x.e[5]) === myPos) s += 4;             // same part of speech
+    if (x.e[1] === it.e[1]) { s += 2; if (x.e[2] === it.e[2]) { s += 3; if (x.e[3] === it.e[3]) s += 2.5; } }
+    s += lookAlike(myKey, k);                          // looks like the right answer
+    if (dir === "en") s += lookAlike(myEn, x.h) * 0.6; // English words look alike too
+    cands.push([s + Math.random() * 2.5, x, k]);
   });
-  cands.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const picks = [];
+  cands.sort((a, b) => b[0] - a[0]);
+  const top = shuffle(cands.slice(0, 7)), picks = [];             // 3 of the 7 most confusable
+  for (let i = 0; i < top.length && picks.length < 3; i++) {
+    const k = top[i][2]; if (used[k]) continue;
+    used[k] = 1; picks.push(top[i][1].e[0]);
+  }
   for (let i = 0; i < cands.length && picks.length < 3; i++) {
-    const k = cands[i][3]; if (used[k]) continue;
-    used[k] = 1; picks.push(cands[i][2].e[0]);
+    const k = cands[i][2]; if (used[k]) continue;
+    used[k] = 1; picks.push(cands[i][1].e[0]);
   }
   return shuffle(picks.concat([it.e[0]]));
 }
@@ -3824,16 +3992,20 @@ function openProfile(force) {
     gw.innerHTML = '<input id="pf-group" maxlength="40" autocomplete="off" placeholder="например: A1 — вечер">';
     $("#pf-group").value = P.group || "";
   }
-  $("#pf-msg").textContent = "";
+  $("#pf-msg").textContent = ""; $("#pf-msg").className = "dlg-msg";
   $("#pf-cancel").hidden = !!force;
   d.dataset.force = force ? "1" : "";
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   setTimeout(() => { (P.name ? $("#pf-group") : $("#pf-name")).focus(); }, 40);
 }
+function profErr(sel, text) {
+  const m = $("#pf-msg"); m.textContent = "⚠ " + text; m.className = "dlg-msg pf-err";
+  const f = $(sel); if (f) { f.classList.add("bad"); f.focus(); f.addEventListener("input", () => f.classList.remove("bad"), { once: true }); f.addEventListener("change", () => f.classList.remove("bad"), { once: true }); }
+}
 function saveProfile() {
   const name = str($("#pf-name").value, 60), group = str($("#pf-group").value, 40);
-  if (name.split(" ").filter(Boolean).length < 2) { $("#pf-msg").textContent = "Напишите имя и фамилию."; $("#pf-name").focus(); return; }
-  if (!group) { $("#pf-msg").textContent = "Выберите свою группу."; $("#pf-group").focus(); return; }
+  if (name.split(" ").filter(Boolean).length < 2) { profErr("#pf-name", "Напишите имя И фамилию через пробел, например: Анна Иванова"); $("#pf-name").focus(); return; }
+  if (!group) { profErr("#pf-group", "Выберите свою группу из списка"); $("#pf-group").focus(); return; }
   const changed = name !== P.name || group !== P.group;
   P.name = name; P.group = group; P.ok = true;
   lsSet(K_PROF, P);
@@ -3848,7 +4020,14 @@ function saveProfile() {
 function closeDlg(sel) { const d = $(sel); if (d.close) d.close(); else d.removeAttribute("open"); }
 
 /* ---------- shell ---------- */
-const tabBtn = (t, label) => '<button type="button" class="tab" data-act="tab" data-tab="' + t + '" aria-pressed="' + (t === S.tab) + '"' + (t === "tasks" && !API ? " hidden" : "") + '>' + label + '</button>';
+const TAB_ICON = {
+  tasks: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 12.5l2 2 4-4"/></svg>',
+  dict: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19M9 7.5h6"/></svg>',
+  flash: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="15" rx="2.5"/><path d="M5 7v11a3 3 0 0 0 3 3h8"/></svg>',
+  quiz: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><path d="M12 17.5h.01"/></svg>'
+};
+const tabInner = (t, label, badge) => '<span class="tab-ic">' + TAB_ICON[t] + (badge ? '<span class="badge">' + badge + '</span>' : "") + '</span><span class="tab-tx">' + label + '</span>';
+const tabBtn = (t, label) => '<button type="button" class="tab" data-act="tab" data-tab="' + t + '" aria-pressed="' + (t === S.tab) + '"' + (t === "tasks" && !API ? " hidden" : "") + '>' + tabInner(t, label) + '</button>';
 function mountShell() {
   const app = document.getElementById("app");
   app.innerHTML =
@@ -3865,7 +4044,7 @@ function mountShell() {
     '<div class="toast" id="toast" role="status" hidden></div>' +
     '<dialog id="dlg-prof" aria-labelledby="pf-title"><div class="dlg-body"><h2 class="dlg-title" id="pf-title">Давайте познакомимся</h2>' +
     '<p class="hint">Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.</p><div class="grid2">' +
-    '<label class="field span2">Имя и фамилия<input id="pf-name" maxlength="60" autocomplete="name"></label>' +
+    '<label class="field span2">Имя и фамилия<input id="pf-name" maxlength="60" autocomplete="name" placeholder="Имя Фамилия"></label>' +
     '<label class="field span2">Группа<span id="pf-group-wrap"></span></label></div>' +
     '<p class="dlg-msg" id="pf-msg" role="status"></p></div>' +
     '<div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" id="pf-cancel" data-act="pf-cancel">Отмена</button>' +
@@ -3909,7 +4088,7 @@ document.addEventListener("click", ev => {
   const a = b.dataset.act;
   if (a === "tab") setTab(b.dataset.tab);
   else if (a === "lv") { S.lv = b.dataset.lv; S.un = 0; S.les = ""; resetSets(); }
-  else if (a === "un") { S.un = parseInt(b.dataset.un, 10) || 0; S.les = ""; resetSets(); }
+  else if (a === "un") { const nu = parseInt(b.dataset.un, 10) || 0; S.un = nu === S.un ? 0 : nu; S.les = ""; resetSets(); }
   else if (a === "les") { S.les = b.dataset.les || ""; resetSets(); }
   else if (a === "sort") { S.sort = b.dataset.v; savePrefs(); renderDict(); }
   else if (a === "more") { S.shown += PAGE; renderDict(); }
