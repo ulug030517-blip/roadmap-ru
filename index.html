@@ -469,6 +469,29 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .dlg-lang{display:flex;width:max-content;margin:0 0 14px auto;background:var(--line)}
 .dlg-lang button{color:var(--muted)}
 .dlg-lang button[aria-pressed="true"]{background:var(--surface);color:var(--lapis)}
+/* five tabs: keep labels on one line on phones */
+.tab{min-width:0}
+.tab>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:400px){.tab{font-size:11px;padding:6px 1px}.tab-ic{width:46px}}
+/* rating */
+.rk-head{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius,18px);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.rk-head h2{margin:0 0 4px;font-size:22px}
+.rk-head p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.rk-list{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
+.rk-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.rk-pos{flex:0 0 34px;text-align:center;font-weight:800;font-size:17px;color:var(--muted)}
+.rk-top .rk-pos{font-size:26px}
+.rk-1{background:linear-gradient(90deg,color-mix(in srgb,#F5B301 22%,var(--surface)),var(--surface));border-color:color-mix(in srgb,#F5B301 50%,var(--line))}
+.rk-2{background:linear-gradient(90deg,color-mix(in srgb,#9AA6B8 22%,var(--surface)),var(--surface))}
+.rk-3{background:linear-gradient(90deg,color-mix(in srgb,#CD7F32 20%,var(--surface)),var(--surface))}
+.rk-name{flex:1;min-width:0;display:flex;flex-direction:column}
+.rk-name b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-name i{font-style:normal;color:var(--lapis);font-weight:600}
+.rk-name small,.rk-score small{color:var(--muted);font-size:12px}
+.rk-score{display:flex;flex-direction:column;align-items:flex-end}
+.rk-score b{font-size:18px;color:var(--lapis)}
+.rk-row.is-me{outline:2px solid var(--lapis);outline-offset:-1px}
+.rk-sep{text-align:center;color:var(--muted);margin:2px 0 8px;letter-spacing:4px}
 </style>
 </head>
 <body>
@@ -3370,6 +3393,13 @@ const I18N = {
     "— выберите группу —": "— guruhni tanlang —", "✓ Выполнено": "✓ Bajarildi",
     "✓ Задание выполнено — учитель увидит результат.": "✓ Topshiriq bajarildi — o'qituvchi natijani ko'radi.",
     "Язык": "Til",
+    "Напишите своё имя": "Ismingizni yozing", "Ваше имя": "Ismingiz", "Имя": "Ism",
+    "Рейтинг": "Reyting", "Эта неделя": "Shu hafta", "Всё время": "Barcha vaqt",
+    "Очки — это правильные ответы в тестах. Чем больше тренируетесь, тем выше место!": "Ochkolar — testlardagi to'g'ri javoblar. Qancha ko'p mashq qilsangiz, o'rningiz shuncha yuqori!",
+    "Загружаем рейтинг…": "Reyting yuklanmoqda…", "Не удалось загрузить рейтинг. Проверьте интернет и попробуйте ещё раз.": "Reytingni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "Пока здесь пусто": "Hozircha bo'sh", "На этой неделе ещё никто не прошёл тест. Станьте первым!": "Bu hafta hali hech kim test topshirmadi. Birinchi bo'ling!",
+    "Пройдите тест — и вы появитесь в рейтинге.": "Test topshiring — va reytingda paydo bo'lasiz.", "вы": "siz", "очков": "ochko",
+    "Вас пока нет в рейтинге — пройдите тест, чтобы получить очки!": "Siz hali reytingda yo'qsiz — ochko olish uchun test topshiring!",
     "Roadmap — серия учебников издательства Pearson. Список слов составлен по этим учебникам; переводы, толкования и примеры подготовлены преподавателями.": "Roadmap — Pearson nashriyotining darsliklar turkumi. So'zlar ro'yxati shu darsliklar asosida tuzilgan; tarjimalar, izohlar va misollar o'qituvchilar tomonidan tayyorlangan."
   },
   kaa: {
@@ -3416,6 +3446,13 @@ const I18N = {
     "— выберите группу —": "— topardı tańlań —", "✓ Выполнено": "✓ Orınlandı",
     "✓ Задание выполнено — учитель увидит результат.": "✓ Tapsırma orınlandı — muǵallim nátiyjeni kóredi.",
     "Язык": "Til",
+    "Напишите своё имя": "Atıńızdı jazıń", "Ваше имя": "Atıńız", "Имя": "Atı",
+    "Рейтинг": "Reyting", "Эта неделя": "Usı hápte", "Всё время": "Barlıq waqıt",
+    "Очки — это правильные ответы в тестах. Чем больше тренируетесь, тем выше место!": "Ochkolar — testlerdegi durıs juwaplar. Qansha kóp shınıqsańız, ornıńız sonsha joqarı!",
+    "Загружаем рейтинг…": "Reyting júklenbekte…", "Не удалось загрузить рейтинг. Проверьте интернет и попробуйте ещё раз.": "Reytingti júklew múmkin bolmadı. Internetti tekserip, qayta urınıp kóriń.",
+    "Пока здесь пусто": "Házirshe bos", "На этой неделе ещё никто не прошёл тест. Станьте первым!": "Bul háptede ele hesh kim test tapsırmadı. Birinshi bolıń!",
+    "Пройдите тест — и вы появитесь в рейтинге.": "Test tapsırıń — hám reytingte payda bolasız.", "вы": "siz", "очков": "ochko",
+    "Вас пока нет в рейтинге — пройдите тест, чтобы получить очки!": "Siz ele reytingte joqsız — ochko alıw ushın test tapsırıń!",
     "Roadmap — серия учебников издательства Pearson. Список слов составлен по этим учебникам; переводы, толкования и примеры подготовлены преподавателями.": "Roadmap — Pearson baspasınıń sabaqlıqlar seriyası. Sózler dizimi usı sabaqlıqlar tiykarında dúzilgen; awdarmalar, túsindirmeler hám mısallar muǵallimler tárepinen tayarlanǵan."
   }
 };
@@ -3516,9 +3553,10 @@ let P = lsGet(K_PROF, {});
   const uid = u ? "tg" + u.id : (P.uid && /^web-/.test(P.uid) ? P.uid : "web-" + rid(10));
   if (P.uid !== uid) P = { uid: uid, name: "", group: "" };
   if (!P.name && u) P.name = str([u.first_name, u.last_name].filter(Boolean).join(" "), 60);
+  if (u && P.name) P.ok = true;              // in Telegram: use the Telegram name, no sign-up form
   lsSet(K_PROF, P);
 })();
-const needProfile = () => !!API && (!P.name || !P.group || !P.ok);
+const needProfile = () => !!API && (!P.name || !P.ok);
 
 /* ---------- server ---------- */
 const CONF = { groups: [], loaded: false };
@@ -3533,7 +3571,7 @@ async function apiPost(obj) {
 }
 function auth() {
   const u = tgUser();
-  return { initData: inTG ? TG.initData : "", uid: P.uid, name: P.name, group: P.group, tg: u && u.username ? "@" + u.username : "" };
+  return { initData: inTG ? TG.initData : "", uid: P.uid, name: P.name, lang: LANG, tg: u && u.username ? "@" + u.username : "" };
 }
 let Q = lsGet(K_QUEUE, []);
 if (!Array.isArray(Q)) Q = [];
@@ -3582,8 +3620,9 @@ async function loadTasks() {
   HW.loading = true; HW.err = "";
   if (S.tab === "tasks") renderTasks();
   try {
-    const res = await apiGet({ action: "tasks", uid: P.uid, group: P.group });
+    const res = await apiGet({ action: "tasks", uid: P.uid });
     if (!res || !res.ok) throw new Error((res && res.error) || "bad");
+    if (typeof res.group === "string" && res.group !== P.group) { P.group = str(res.group, 40); lsSet(K_PROF, P); }   // the teacher sets the group in the sheet
     HW.list = Array.isArray(res.tasks) ? res.tasks : [];
     HW.list.forEach(t => { if (t.done && !DONE[t.id]) DONE[t.id] = { pct: t.best, at: t.doneAt || "" }; });
     lsSet(K_DONE, DONE);
@@ -3791,6 +3830,7 @@ function renderHead() {
 function renderTabs() {
   document.querySelectorAll("#tabs .tab").forEach(b => {
     b.setAttribute("aria-pressed", String(b.dataset.tab === S.tab));
+    if (b.dataset.tab === "rank") b.hidden = !API;
     if (b.dataset.tab === "tasks") {
       b.hidden = !API;
       const open = HW.list.filter(t => !taskDone(t)).length;
@@ -3806,7 +3846,7 @@ function lessonsOf(lv, un) {
 }
 function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un) n++; }); return n; }
 function renderFilters() {
-  const show = S.tab !== "tasks";
+  const show = S.tab === "dict" || S.tab === "flash" || S.tab === "quiz";
   $("#filters").hidden = !show;
   if (!show) return;
   const route = $("#route"), keep = route.scrollLeft, counts = levelCounts();
@@ -4100,11 +4140,54 @@ function toast(msg, ms) {
   toastT = setTimeout(() => { t.hidden = true; }, ms || 4000);
 }
 function renderView() {
-  ["tasks", "dict", "flash", "quiz"].forEach(v => { $("#v-" + v).hidden = v !== S.tab; });
+  ["tasks", "dict", "flash", "quiz", "rank"].forEach(v => { $("#v-" + v).hidden = v !== S.tab; });
+  if (S.tab === "rank") { renderRank(); return; }
   if (S.tab === "tasks") renderTasks();
   else if (S.tab === "dict") renderDict();
   else if (S.tab === "flash") renderFlash();
   else renderQuiz();
+}
+
+/* ---------- rating (leaderboard) ---------- */
+const RK = { period: "week", loading: false, err: "", data: null, at: 0 };
+async function loadRating(force) {
+  if (!API || RK.loading) return;
+  if (!force && RK.data && Date.now() - RK.at < 60000) { renderRank(); return; }
+  RK.loading = true; RK.err = "";
+  if (S.tab === "rank") renderRank();
+  try {
+    const res = await apiGet({ action: "rating", uid: P.uid });
+    if (!res || !res.ok) throw new Error("bad");
+    RK.data = res; RK.at = Date.now();
+  } catch (e) { RK.err = L("Не удалось загрузить рейтинг. Проверьте интернет и попробуйте ещё раз."); }
+  RK.loading = false;
+  if (S.tab === "rank") renderRank();
+}
+function renderRank() {
+  const el = $("#v-rank");
+  if (!API) { el.innerHTML = ""; return; }
+  let h = '<div class="rk-head"><h2>' + L("Рейтинг") + '</h2><p>' + L("Очки — это правильные ответы в тестах. Чем больше тренируетесь, тем выше место!") + '</p>' +
+    seg("rk-period", [["week", L("Эта неделя")], ["all", L("Всё время")]], RK.period) + '</div>';
+  if (RK.loading && !RK.data) { el.innerHTML = h + '<p class="hint center">' + L("Загружаем рейтинг…") + '</p>'; return; }
+  if (RK.err && !RK.data) { el.innerHTML = h + emptyBlock(L("Нет связи"), RK.err, '<button type="button" class="btn btn-primary" data-act="rk-reload">' + L("Повторить") + '</button>'); return; }
+  const d = (RK.data && RK.data[RK.period]) || { top: [], me: null };
+  const top = Array.isArray(d.top) ? d.top : [];
+  if (!top.length) {
+    el.innerHTML = h + emptyBlock(L("Пока здесь пусто"), RK.period === "week" ? L("На этой неделе ещё никто не прошёл тест. Станьте первым!") : L("Пройдите тест — и вы появитесь в рейтинге."),
+      '<button type="button" class="btn btn-primary" data-act="tab" data-tab="quiz">' + L("Начать тест") + '</button>');
+    return;
+  }
+  const medal = ["🥇", "🥈", "🥉"];
+  const row = (r, me) => '<li class="rk-row' + (me ? " is-me" : "") + (r.rank <= 3 ? " rk-top rk-" + r.rank : "") + '">' +
+    '<span class="rk-pos">' + (r.rank <= 3 ? medal[r.rank - 1] : r.rank) + '</span>' +
+    '<span class="rk-name"><b>' + esc(r.name || L("Ученик")) + (me ? ' <i>(' + L("вы") + ')</i>' : "") + '</b>' + (r.group ? '<small>' + esc(r.group) + '</small>' : "") + '</span>' +
+    '<span class="rk-score"><b>' + nf(r.score) + '</b><small>' + L("очков") + '</small></span></li>';
+  const meId = d.me && d.me.rank;
+  h += '<ol class="rk-list">' + top.map(r => row(r, meId && r.rank === meId && r.me)).join("") + '</ol>';
+  if (d.me && !top.some(r => r.me)) h += '<p class="rk-sep">· · ·</p><ol class="rk-list">' + row(d.me, true) + '</ol>';
+  else if (!d.me) h += '<p class="hint center">' + L("Вас пока нет в рейтинге — пройдите тест, чтобы получить очки!") + '</p>';
+  h += '<div class="btnrow center"><button type="button" class="btn btn-ghost btn-small" data-act="rk-reload">' + L("Обновить") + '</button></div>';
+  el.innerHTML = h;
 }
 function renderAll() { renderHead(); renderTabs(); renderFilters(); renderView(); renderFoot(); }
 
@@ -4112,30 +4195,21 @@ function renderAll() { renderHead(); renderTabs(); renderFilters(); renderView()
 function openProfile(force) {
   const d = $("#dlg-prof");
   $("#pf-name").value = P.name || "";
-  const gw = $("#pf-group-wrap");
-  if (CONF.groups.length) {
-    gw.innerHTML = ('<select id="pf-group"><option value="">' + L("— выберите группу —") + '</option>') +
-      CONF.groups.map(g => '<option value="' + esc(g) + '"' + (g === P.group ? " selected" : "") + '>' + esc(g) + '</option>').join("") + '</select>';
-  } else {
-    gw.innerHTML = ('<input id="pf-group" maxlength="40" autocomplete="off" placeholder="' + L("например: A1 — вечер") + '">');
-    $("#pf-group").value = P.group || "";
-  }
   $("#pf-msg").textContent = ""; $("#pf-msg").className = "dlg-msg";
   $("#pf-cancel").hidden = !!force;
   d.dataset.force = force ? "1" : "";
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
-  setTimeout(() => { (P.name ? $("#pf-group") : $("#pf-name")).focus(); }, 40);
+  setTimeout(() => { $("#pf-name").focus(); }, 40);
 }
 function profErr(sel, text) {
   const m = $("#pf-msg"); m.textContent = "⚠ " + text; m.className = "dlg-msg pf-err";
   const f = $(sel); if (f) { f.classList.add("bad"); f.focus(); f.addEventListener("input", () => f.classList.remove("bad"), { once: true }); f.addEventListener("change", () => f.classList.remove("bad"), { once: true }); }
 }
 function saveProfile() {
-  const name = str($("#pf-name").value, 60), group = str($("#pf-group").value, 40);
-  if (name.split(" ").filter(Boolean).length < 2) { profErr("#pf-name", L("Напишите имя И фамилию через пробел, например: Анна Иванова")); $("#pf-name").focus(); return; }
-  if (!group) { profErr("#pf-group", L("Выберите свою группу из списка")); $("#pf-group").focus(); return; }
-  const changed = name !== P.name || group !== P.group;
-  P.name = name; P.group = group; P.ok = true;
+  const name = str($("#pf-name").value, 60);
+  if (name.length < 2) { profErr("#pf-name", L("Напишите своё имя")); $("#pf-name").focus(); return; }
+  const changed = name !== P.name;
+  P.name = name; P.ok = true;
   lsSet(K_PROF, P);
   closeDlg("#dlg-prof");
   if (changed) { HW.loaded = false; HW.list = []; }
@@ -4152,28 +4226,28 @@ const TAB_ICON = {
   tasks: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 12.5l2 2 4-4"/></svg>',
   dict: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19M9 7.5h6"/></svg>',
   flash: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="15" rx="2.5"/><path d="M5 7v11a3 3 0 0 0 3 3h8"/></svg>',
-  quiz: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><path d="M12 17.5h.01"/></svg>'
+  quiz: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><path d="M12 17.5h.01"/></svg>',
+  rank: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>',
 };
 const tabInner = (t, label, badge) => '<span class="tab-ic">' + TAB_ICON[t] + (badge ? '<span class="badge">' + badge + '</span>' : "") + '</span><span class="tab-tx">' + label + '</span>';
-const tabBtn = (t, label) => '<button type="button" class="tab" data-act="tab" data-tab="' + t + '" aria-pressed="' + (t === S.tab) + '"' + (t === "tasks" && !API ? " hidden" : "") + '>' + tabInner(t, label) + '</button>';
+const tabBtn = (t, label) => '<button type="button" class="tab" data-act="tab" data-tab="' + t + '" aria-pressed="' + (t === S.tab) + '"' + ((t === "tasks" || t === "rank") && !API ? " hidden" : "") + '>' + tabInner(t, label) + '</button>';
 function mountShell() {
   const app = document.getElementById("app");
   app.innerHTML =
     '<header class="masthead"><div class="brandrow"><img class="logo" id="h-logo" alt="" hidden><div class="brand"><h1 class="title" id="h-title"></h1><p class="sub" id="h-sub"></p></div></div><div class="mh-right"><p class="total" id="h-total"></p>' + langSw() + '</div></header>' +
-    ('<nav class="tabs" id="tabs" aria-label="' + L("Разделы") + '">') + tabBtn("tasks", L("Задания")) + tabBtn("dict", L("Словарь")) + tabBtn("flash", L("Карточки")) + tabBtn("quiz", L("Тест")) + '</nav>' +
+    ('<nav class="tabs" id="tabs" aria-label="' + L("Разделы") + '">') + tabBtn("tasks", L("Задания")) + tabBtn("dict", L("Словарь")) + tabBtn("flash", L("Карточки")) + tabBtn("quiz", L("Тест")) + tabBtn("rank", L("Рейтинг")) + '</nav>' +
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
     ('<button type="button" class="clear" id="q-clear" aria-label="' + L("Очистить поиск") + '" hidden>') + ICON.x + '</button></div></div>' +
     ('<div id="filters"><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
-    '<main><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section></main>' +
+    '<main><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section></main>' +
     '<footer class="foot" id="foot"></footer>';
   const extra = document.createElement("div");
   extra.innerHTML =
     '<div class="toast" id="toast" role="status" hidden></div>' +
     ('<dialog id="dlg-prof" aria-labelledby="pf-title"><div class="dlg-body">' + langSw("dlg-lang") + '<h2 class="dlg-title" id="pf-title">' + L("Давайте познакомимся") + '</h2>') +
     ('<p class="hint">' + L("Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.") + '</p><div class="grid2">') +
-    ('<label class="field span2">' + L("Имя и фамилия") + '<input id="pf-name" maxlength="60" autocomplete="name" placeholder="' + L("Имя Фамилия") + '"></label>') +
-    ('<label class="field span2">' + L("Группа") + '<span id="pf-group-wrap"></span></label></div>') +
+    ('<label class="field span2">' + L("Ваше имя") + '<input id="pf-name" maxlength="60" autocomplete="name" placeholder="' + L("Имя") + '"></label></div>') +
     '<p class="dlg-msg" id="pf-msg" role="status"></p></div>' +
     ('<div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" id="pf-cancel" data-act="pf-cancel">' + L("Отмена") + '</button>') +
     ('<button type="button" class="btn btn-primary" data-act="pf-save">' + L("Сохранить") + '</button></div></dialog>');
@@ -4186,6 +4260,7 @@ function setTab(t) {
   $("#searchbar").hidden = t !== "dict";
   renderFilters(); renderView();
   if (t === "tasks" && !HW.loading) loadTasks();
+  if (t === "rank") loadRating();
 }
 function keepTop() {
   const f = $("#filters"), sb = $("#searchbar");
@@ -4245,6 +4320,8 @@ document.addEventListener("click", ev => {
   }
   else if (a === "hw-start") startTask(b.dataset.id);
   else if (a === "hw-reload") { HW.loaded = false; loadTasks(); }
+  else if (a === "rk-reload") loadRating(true);
+  else if (a === "rk-period") { RK.period = b.dataset.v === "all" ? "all" : "week"; renderRank(); }
   else if (a === "hw-exit") { S.hw = null; S.qz = null; S.fc = null; setTab("tasks"); }
   else if (a === "prof") openProfile(false);
   else if (a === "pf-save") saveProfile();
@@ -4290,6 +4367,11 @@ function applyTheme() {
   if (!inTG) return;
   try { document.documentElement.dataset.theme = TG.colorScheme === "dark" ? "dark" : "light"; } catch (e) {}
 }
+/* Telegram: let the teacher's bot send reminder messages (asked once) */
+function askWrite() {
+  if (!inTG || !TG.requestWriteAccess || lsGet("rmr-wa-v1", "")) return;
+  try { if (TG.isVersionAtLeast && !TG.isVersionAtLeast("6.9")) return; TG.requestWriteAccess(ok => lsSet("rmr-wa-v1", ok ? "yes" : "no")); } catch (e) {}
+}
 async function boot() {
   if (TG) { try { TG.ready(); TG.expand(); } catch (e) {} }
   applyTheme();
@@ -4300,11 +4382,7 @@ async function boot() {
   $("#searchbar").hidden = S.tab !== "dict";
   renderAll();
   if (!API) return;
-  try {
-    const res = await apiGet({ action: "config" });
-    if (res && res.ok && Array.isArray(res.groups)) CONF.groups = res.groups.map(g => str(g, 40)).filter(Boolean);
-  } catch (e) {}
-  CONF.loaded = true;
+  askWrite();
   if (needProfile()) openProfile(true);
   else { dailyOpen(); flush(); loadTasks(); }
 }
