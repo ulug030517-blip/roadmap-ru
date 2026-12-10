@@ -3534,13 +3534,12 @@ W.forEach(it => { byId[it.e[0]] = it; });
 LEVELS = ALL_LEVELS.filter(l => W.some(it => it.e[1] === l.k));
 
 /* ---------- state ---------- */
-const S = { tab: API ? "tasks" : "dict", q: "", lv: "", un: 0, les: "", sort: "book", shown: PAGE, fcDir: "en", qzDir: "en", qzLen: 10, fc: null, qz: null, hw: null };
+const S = { tab: API ? "tasks" : "dict", q: "", lv: "", un: 0, les: "", sort: "book", shown: PAGE, fcDir: "en", qzDir: "en", qzLen: 0, fc: null, qz: null, hw: null };
 function loadPrefs() {
   const p = lsGet(K_PREFS, {});
   if (p.sort === "az" || p.sort === "book") S.sort = p.sort;
   if (p.fcDir === "ru" || p.fcDir === "en") S.fcDir = p.fcDir;
   if (p.qzDir === "ru" || p.qzDir === "en") S.qzDir = p.qzDir;
-  if (p.qzLen === 0 || p.qzLen === 10 || p.qzLen === 20) S.qzLen = p.qzLen;
   if (p.lv && LV[p.lv]) { S.lv = p.lv; if (p.un) S.un = parseInt(p.un, 10) || 0; if (p.les) S.les = str(p.les, 12); }
 }
 function savePrefs() { lsSet(K_PREFS, { sort: S.sort, fcDir: S.fcDir, qzDir: S.qzDir, qzLen: S.qzLen, lv: S.lv, un: S.un, les: S.les }); }
@@ -4059,7 +4058,7 @@ function renderQuiz() {
     if (!pool.length) { el.innerHTML = emptyBlock(L("В этом наборе нет слов с переводом"), L("Выберите другой уровень или юнит.")); return; }
     el.innerHTML = ('<div class="done"><h2>' + L("Проверьте себя") + '</h2><p>' + L("В выбранном наборе") + ' ') + words(pool.length) + (L(". К каждому вопросу — 4 варианта ответа.") + '</p>') +
       ('<div class="setup"><div class="setup-row"><span class="seg-label">' + L("В вопросе:") + '</span>') + seg("qzdir", [["en", "English"], ["ru", L("Русский")]], S.qzDir) + '</div>' +
-      ('<div class="setup-row"><span class="seg-label">' + L("Вопросов:") + '</span>') + seg("qzlen", [["10", "10"], ["20", "20"], ["0", L("Все")]], S.qzLen) + '</div></div>' +
+      '</div>' +
       ('<button type="button" class="btn btn-primary" data-act="qz-start">' + L("Начать тест") + '</button></div>');
     return;
   }
