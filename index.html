@@ -492,6 +492,17 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .rk-score b{font-size:18px;color:var(--lapis)}
 .rk-row.is-me{outline:2px solid var(--lapis);outline-offset:-1px}
 .rk-sep{text-align:center;color:var(--muted);margin:2px 0 8px;letter-spacing:4px}
+/* streak + daily goal (header) */
+button.total{font:inherit;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:74px;-webkit-tap-highlight-color:transparent}
+.masthead button.total b{display:flex;align-items:center;gap:3px;font-size:24px;line-height:1;margin:0}
+.masthead .total .fl{font-size:20px;transition:filter .3s,opacity .3s}
+.masthead .total.cold .fl{filter:grayscale(1);opacity:.55}
+.masthead .total .gbar{display:block;width:58px;height:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.masthead .total .gbar span{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s ease}
+.masthead .total.goal-done .gbar span{background:#FFD43B}
+.masthead .total .gtx{font-size:11px;font-weight:700;color:rgba(255,255,255,.9);line-height:1}
+.masthead button.total:active{transform:scale(.96)}
+canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
 </style>
 </head>
 <body>
@@ -3393,6 +3404,9 @@ const I18N = {
     "— выберите группу —": "— guruhni tanlang —", "✓ Выполнено": "✓ Bajarildi",
     "✓ Задание выполнено — учитель увидит результат.": "✓ Topshiriq bajarildi — o'qituvchi natijani ko'radi.",
     "Язык": "Til",
+    "день": "kun", "дня": "kun", "дней": "kun", "подряд": "ketma-ket", "Так держать!": "Shunday davom eting!",
+    "Дневная цель выполнена! 🎉": "Kunlik maqsad bajarildi! 🎉", "Серия и цель на сегодня": "Seriya va bugungi maqsad",
+    "Начните серию сегодня!": "Bugun seriyani boshlang!", "Цель на сегодня:": "Bugungi maqsad:", "правильных ответов": "to'g'ri javob",
     "Напишите своё имя": "Ismingizni yozing", "Ваше имя": "Ismingiz", "Имя": "Ism",
     "Рейтинг": "Reyting", "Эта неделя": "Shu hafta", "Всё время": "Barcha vaqt",
     "Очки — это правильные ответы в тестах. Чем больше тренируетесь, тем выше место!": "Ochkolar — testlardagi to'g'ri javoblar. Qancha ko'p mashq qilsangiz, o'rningiz shuncha yuqori!",
@@ -3446,6 +3460,9 @@ const I18N = {
     "— выберите группу —": "— topardı tańlań —", "✓ Выполнено": "✓ Orınlandı",
     "✓ Задание выполнено — учитель увидит результат.": "✓ Tapsırma orınlandı — muǵallim nátiyjeni kóredi.",
     "Язык": "Til",
+    "день": "kún", "дня": "kún", "дней": "kún", "подряд": "izbe-iz", "Так держать!": "Usılay dawam etiń!",
+    "Дневная цель выполнена! 🎉": "Kúnlik maqset orınlandı! 🎉", "Серия и цель на сегодня": "Seriya hám búgingi maqset",
+    "Начните серию сегодня!": "Búgin seriyanı baslań!", "Цель на сегодня:": "Búgingi maqset:", "правильных ответов": "durıs juwap",
     "Напишите своё имя": "Atıńızdı jazıń", "Ваше имя": "Atıńız", "Имя": "Atı",
     "Рейтинг": "Reyting", "Эта неделя": "Usı hápte", "Всё время": "Barlıq waqıt",
     "Очки — это правильные ответы в тестах. Чем больше тренируетесь, тем выше место!": "Ochkolar — testlerdegi durıs juwaplar. Qansha kóp shınıqsańız, ornıńız sonsha joqarı!",
@@ -3570,7 +3587,7 @@ async function apiPost(obj) {
 }
 function auth() {
   const u = tgUser();
-  return { initData: inTG ? TG.initData : "", uid: P.uid, name: P.name, lang: LANG, tg: u && u.username ? "@" + u.username : "" };
+  return { initData: inTG ? TG.initData : "", uid: P.uid, name: P.name, lang: LANG, streak: streakInfo().n, sday: streakInfo().last, tg: u && u.username ? "@" + u.username : "" };
 }
 let Q = lsGet(K_QUEUE, []);
 if (!Array.isArray(Q)) Q = [];
@@ -3604,6 +3621,85 @@ function dailyOpen() {
   if (lsGet(K_OPEN, "") === day + "|" + P.uid) return;
   lsSet(K_OPEN, day + "|" + P.uid);
   logEvent({ type: "open" });
+}
+
+
+/* ---------- streak, daily goal, celebrations ---------- */
+const K_DAYS = "rmr-days-v1", GOAL = 20;
+let DAYS = lsGet(K_DAYS, {});
+if (!DAYS || typeof DAYS !== "object" || Array.isArray(DAYS)) DAYS = {};
+function dkey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function dayBefore(k) { const p = k.split("-"); return dkey(new Date(+p[0], +p[1] - 1, +p[2] - 1)); }
+const todayPts = () => DAYS[dkey()] || 0;
+function streakInfo() {
+  let d = dkey(), n = 0;
+  const today = (DAYS[d] || 0) > 0;
+  if (!today) d = dayBefore(d);
+  while ((DAYS[d] || 0) > 0) { n++; d = dayBefore(d); }
+  let last = ""; Object.keys(DAYS).forEach(k => { if (DAYS[k] > 0 && k > last) last = k; });
+  return { n: n, today: today, last: last };
+}
+const daysWord = n => plural(n, L("день"), L("дня"), L("дней")) + " " + L("подряд");
+function addPoints(n) {
+  const k = dkey(), before = DAYS[k] || 0;
+  DAYS[k] = before + n;
+  const keys = Object.keys(DAYS).sort();
+  if (keys.length > 90) keys.slice(0, keys.length - 90).forEach(x => { delete DAYS[x]; });
+  lsSet(K_DAYS, DAYS);
+  const st = streakInfo();
+  if (before < GOAL && DAYS[k] >= GOAL) {
+    confetti(true); haptic("success");
+    toast(L("Дневная цель выполнена! 🎉") + " 🔥 " + st.n + " " + daysWord(st.n), 4500);
+  } else if (before === 0 && st.n >= 2) {
+    toast("🔥 " + st.n + " " + daysWord(st.n) + "! " + L("Так держать!"), 3500);
+  }
+  renderStreak();
+}
+function renderStreak() {
+  const el = $("#h-total"); if (!el) return;
+  const st = streakInfo(), p = Math.min(todayPts(), GOAL);
+  el.classList.toggle("cold", !st.today);
+  el.classList.toggle("goal-done", p >= GOAL);
+  el.setAttribute("aria-label", L("Серия и цель на сегодня"));
+  el.innerHTML = '<b><span class="fl" aria-hidden="true">🔥</span>' + st.n + '</b>' +
+    '<span class="gbar"><span style="width:' + Math.round(p * 100 / GOAL) + '%"></span></span>' +
+    '<span class="gtx">' + (p >= GOAL ? "✓ " : "") + p + "/" + GOAL + '</span>';
+}
+function streakToast() {
+  const st = streakInfo(), p = todayPts();
+  toast((st.n ? "🔥 " + st.n + " " + daysWord(st.n) + ". " : L("Начните серию сегодня!") + " ") +
+    L("Цель на сегодня:") + " " + Math.min(p, GOAL) + " / " + GOAL + " " + L("правильных ответов"), 5000);
+}
+function haptic(kind) {
+  try {
+    if (!inTG || !TG.HapticFeedback) return;
+    if (kind === "light") TG.HapticFeedback.impactOccurred("light");
+    else TG.HapticFeedback.notificationOccurred(kind);
+  } catch (e) {}
+}
+function confetti(big) {
+  try { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+  const c = document.createElement("canvas"), dpr = window.devicePixelRatio || 1;
+  c.className = "confetti"; c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  document.body.appendChild(c);
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  const cols = ["#E8590C", "#F5B301", "#2F9E44", "#1C7ED6", "#D6336C", "#7048E8"];
+  const P = [], N = big ? 150 : 80;
+  for (let i = 0; i < N; i++) {
+    P.push({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .35, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4,
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length] });
+  }
+  const t0 = performance.now();
+  (function frame(t) {
+    const life = (t - t0) / 2600;
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    P.forEach(p => {
+      p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      g.save(); g.globalAlpha = Math.max(0, 1 - life * life); g.translate(p.x, p.y); g.rotate(p.r);
+      g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore();
+    });
+    if (life < 1) requestAnimationFrame(frame); else c.remove();
+  })(t0);
 }
 
 /* ---------- homework ---------- */
@@ -3823,7 +3919,7 @@ function renderHead() {
   if (SET.logo) { lg.src = SET.logo; lg.alt = L("Логотип"); lg.hidden = false; } else lg.hidden = true;
   $("#h-title").textContent = SET.title || L("Словарь");
   const sub = $("#h-sub"); sub.textContent = SET.sub || ""; sub.hidden = !SET.sub;
-  $("#h-total").innerHTML = '<b>' + nf(W.length) + '</b> ' + plural(W.length, L("слово"), L("слова"), L("слов"));
+  renderStreak();
   document.title = SET.title || L("Словарь");
 }
 function renderTabs() {
@@ -3922,7 +4018,7 @@ function fcFinished() {
   logEvent({ type: "cards", level: S.lv, unit: S.un || "", lesson: S.les, dir: S.fcDir === "en" ? "EN→" + LG.code : LG.code + "→EN",
     total: fc.total, correct: fc.total - hard.length, pct: fc.total ? Math.round((fc.total - hard.length) * 100 / fc.total) : 0,
     seconds: Math.round((Date.now() - fc.t0) / 1000), hw: S.hw ? S.hw.id : "", wrong: hard, review: fc.custom ? 1 : 0 });
-  if (hwOk) { toast(L("Задание выполнено! Учитель увидит результат."), 5000); renderTabs(); }
+  if (hwOk) { confetti(false); haptic("success"); toast(L("Задание выполнено! Учитель увидит результат."), 5000); renderTabs(); }
 }
 function renderFlash() {
   const el = $("#v-flash");
@@ -4064,6 +4160,7 @@ function renderQuiz() {
   }
   if (qz.phase === "done") {
     const fin = qzFinished();
+    if (fin && (fin.pct === 100 || fin.hwOk)) { confetti(fin.pct === 100); haptic("success"); }
     const ans = qz.qs.filter(q => q.pick >= 0), tot = qz.qs.length, pct = tot ? Math.round(qz.score * 100 / tot) : 0;
     const missed = ans.filter(q => q.opts && q.opts[q.pick] !== q.id).map(q => byId[q.id]).filter(Boolean);
     const grade = pct >= 90 ? L("Отличный результат!") : pct >= 70 ? L("Хороший результат!") : pct >= 50 ? L("Неплохо") : L("Давайте ещё потренируемся");
@@ -4113,7 +4210,7 @@ function qzPick(i) {
   const qz = S.qz; if (!qz || qz.phase !== "run") return;
   const q = qz.qs[qz.i]; if (!q || q.pick >= 0) return;
   q.pick = i;
-  if (q.opts[i] === q.id) qz.score++;
+  if (q.opts[i] === q.id) { qz.score++; addPoints(1); }
   try { if (inTG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred(q.opts[i] === q.id ? "success" : "error"); } catch (e) {}
   renderQuiz();
 }
@@ -4233,7 +4330,7 @@ const tabBtn = (t, label) => '<button type="button" class="tab" data-act="tab" d
 function mountShell() {
   const app = document.getElementById("app");
   app.innerHTML =
-    '<header class="masthead"><div class="brandrow"><img class="logo" id="h-logo" alt="" hidden><div class="brand"><h1 class="title" id="h-title"></h1><p class="sub" id="h-sub"></p></div></div><div class="mh-right"><p class="total" id="h-total"></p>' + langSw() + '</div></header>' +
+    '<header class="masthead"><div class="brandrow"><img class="logo" id="h-logo" alt="" hidden><div class="brand"><h1 class="title" id="h-title"></h1><p class="sub" id="h-sub"></p></div></div><div class="mh-right"><button type="button" class="total" id="h-total" data-act="streak"></button>' + langSw() + '</div></header>' +
     ('<nav class="tabs" id="tabs" aria-label="' + L("Разделы") + '">') + tabBtn("tasks", L("Задания")) + tabBtn("dict", L("Словарь")) + tabBtn("flash", L("Карточки")) + tabBtn("quiz", L("Тест")) + tabBtn("rank", L("Рейтинг")) + '</nav>' +
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
@@ -4274,7 +4371,7 @@ function resetSets() {
 }
 
 /* ---------- events ---------- */
-function fcKnow() { const fc = S.fc; if (fc && fc.deck.length) { fc.deck.shift(); fc.known++; fc.flipped = false; renderFlash(); } }
+function fcKnow() { const fc = S.fc; if (fc && fc.deck.length) { fc.deck.shift(); fc.known++; fc.flipped = false; haptic("light"); addPoints(1); renderFlash(); } }
 function fcAgain() {
   const fc = S.fc;
   if (fc && fc.deck.length) {
@@ -4319,6 +4416,7 @@ document.addEventListener("click", ev => {
   }
   else if (a === "hw-start") startTask(b.dataset.id);
   else if (a === "hw-reload") { HW.loaded = false; loadTasks(); }
+  else if (a === "streak") streakToast();
   else if (a === "rk-reload") loadRating(true);
   else if (a === "rk-period") { RK.period = b.dataset.v === "all" ? "all" : "week"; renderRank(); }
   else if (a === "hw-exit") { S.hw = null; S.qz = null; S.fc = null; setTab("tasks"); }
