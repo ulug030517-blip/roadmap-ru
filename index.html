@@ -735,6 +735,79 @@ canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:n
 @keyframes awspark{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-42px) scale(.2)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-84px) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.aw::before,.aw-rays,.aw-icon,.aw-spark{animation:none}.aw-spark{display:none}}
 @media (prefers-reduced-motion:reduce){.xppop,.pop,.cel{animation:none}.xpbar i{transition:none}}
+/* ---- motion layer (fx* in the script): answers, combos, growing bars, unlocks, shines ----
+   html.calm = the student chose "Меньше" in Оформление: every animation ends at once (loading bar and speed timer keep working) */
+html.calm *,html.calm *::before,html.calm *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}
+html.calm .pbar.indet span{animation-duration:1.2s!important;animation-iteration-count:infinite!important}
+html.calm .vz-timebar span{transition-duration:.2s!important}
+[data-fxw]{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+[data-fxh]{transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.fx-burst{position:fixed;z-index:66;width:0;height:0;pointer-events:none}
+.fx-burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--turq);opacity:0;animation:fxspark .75s cubic-bezier(.15,.7,.3,1) var(--d) both}
+.fx-burst i.st{background:#FFD43B;border-radius:2px}
+.fx-combo{position:fixed;left:50%;top:calc(124px + env(safe-area-inset-top,0px));z-index:61;transform:translateX(-50%);padding:8px 18px;border-radius:99px;background:linear-gradient(135deg,#FF922B,#E8590C);color:#fff;font-weight:800;font-size:18px;white-space:nowrap;box-shadow:0 8px 24px rgba(232,89,12,.4);pointer-events:none;animation:fxcombo 1.6s cubic-bezier(.2,1.3,.4,1) forwards}
+.fx-combo.hot{background:linear-gradient(135deg,#F03E3E,#AE3EC9);box-shadow:0 8px 28px rgba(174,62,201,.45)}
+@media (prefers-reduced-motion:no-preference){
+  /* answers */
+  .opt.correct,.vz-in.ok,.vz-slots.ok,.gz-fill.ok,.gz-in.ok,.gz-line.ok{animation:fxok .6s cubic-bezier(.2,1.4,.4,1)}
+  .opt.correct .optk{animation:fxtick .5s cubic-bezier(.2,1.6,.4,1)}
+  .opt.wrong,.vz-in.bad,.vz-slots.bad,.gz-fill.bad,.gz-in.bad,.gz-line.bad,.gz-tok.bad{animation:bshake .4s}
+  .fb,.gz-fb{animation:fxup .35s ease-out both}
+  .fc-stage.fx-next .fc{animation:fxcard .4s cubic-bezier(.2,.9,.3,1)}
+  /* result screens: the score pops and counts up, the text follows */
+  .done .score-big{animation:celpop .7s cubic-bezier(.2,1.4,.4,1) both}
+  .done .score-big~h2{animation:fxup .45s .25s ease-out both}
+  .done .vz-xp{animation:fxxp .8s .5s ease-out both}
+  /* progress: flame, daily goal, missions, XP bar light */
+  .masthead .total:not(.cold) .fl{display:inline-block;transform-origin:50% 90%;animation:fxflame 1.8s ease-in-out infinite}
+  .fx-just[data-fxs="goal"]{animation:fxpulse .7s ease-out 2}
+  .mis li.fx-just{animation:fxdone .7s cubic-bezier(.2,1.3,.4,1)}
+  .mis li.fx-just .mi-ic{animation:fxtick .6s .1s cubic-bezier(.2,1.6,.4,1) both}
+  .mis li.fx-just .mi-xp{animation:fxxp 1s .2s ease-out both}
+  .xpbar i{position:relative;overflow:hidden}
+  .xpbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:fxbarshine 3.4s ease-in-out 1s infinite}
+  /* profile: level badge shine, metal shimmer on earned badges (faster for higher metals, a glow on diamond) */
+  .lvb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:fxshine 4.5s ease-in-out infinite;pointer-events:none}
+  .lvb.fx-just{animation:fxlvup 1s cubic-bezier(.2,1.4,.4,1)}
+  .ach:not(.locked){position:relative;overflow:hidden}
+  .ach:not(.locked)::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-130%);animation:fxshine 5.2s ease-in-out infinite;pointer-events:none}
+  .ach.t2:not(.locked)::after{animation-duration:4.6s}
+  .ach.t3:not(.locked)::after{animation-duration:3.8s}
+  .ach.t4:not(.locked)::after{animation-duration:3.1s}
+  .ach.t4:not(.locked):not(.pop){animation:fxdiaglow 2.4s ease-in-out infinite}
+  .achs .achb:nth-child(4n+2) .ach::after{animation-delay:.9s}
+  .achs .achb:nth-child(4n+3) .ach::after{animation-delay:1.8s}
+  .achs .achb:nth-child(4n+4) .ach::after{animation-delay:2.7s}
+  .achb.fx-just .ach{animation:fxunlock 1s cubic-bezier(.2,1.4,.4,1)}
+  .me-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);transform:translateX(-100%);animation:fxshine 7s ease-in-out 1.5s infinite;pointer-events:none}
+  /* profile opening: cards rise one after another, the activity squares and badges pop in */
+  .fx-in>section,.fx-in>.btnrow{animation:fxup .5s cubic-bezier(.2,.8,.3,1) both}
+  .fx-in>section:nth-of-type(2){animation-delay:.07s}.fx-in>section:nth-of-type(3){animation-delay:.14s}.fx-in>section:nth-of-type(4){animation-delay:.21s}
+  .fx-in>section:nth-of-type(5){animation-delay:.28s}.fx-in>section:nth-of-type(n+6){animation-delay:.35s}
+  .fx-in .heat i{animation:fxpop .35s ease-out both}
+  .fx-in .heat i:nth-child(14n+2),.fx-in .heat i:nth-child(14n+3){animation-delay:.32s}.fx-in .heat i:nth-child(14n+4),.fx-in .heat i:nth-child(14n+5){animation-delay:.38s}
+  .fx-in .heat i:nth-child(14n+6),.fx-in .heat i:nth-child(14n+7){animation-delay:.44s}.fx-in .heat i:nth-child(14n+8),.fx-in .heat i:nth-child(14n+9){animation-delay:.5s}
+  .fx-in .heat i:nth-child(14n+10),.fx-in .heat i:nth-child(14n+11){animation-delay:.56s}.fx-in .heat i:nth-child(14n+12),.fx-in .heat i:nth-child(14n+13){animation-delay:.62s}
+  .fx-in .heat i:nth-child(14n){animation-delay:.68s}.fx-in .heat i:nth-child(14n+1){animation-delay:.26s}
+  .fx-in .achs .achb{animation:fxpop .45s cubic-bezier(.2,1.4,.4,1) .3s both}
+  .fx-in .achs .achb:nth-child(2){animation-delay:.36s}.fx-in .achs .achb:nth-child(3){animation-delay:.42s}.fx-in .achs .achb:nth-child(4){animation-delay:.48s}.fx-in .achs .achb:nth-child(n+5){animation-delay:.54s}
+}
+@keyframes fxspark{0%{opacity:1;transform:translate(0,0) scale(.4)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@keyframes fxcombo{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}15%{opacity:1;transform:translate(-50%,0) scale(1.12)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px) scale(.96)}}
+@keyframes fxok{0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--turq) 55%,transparent)}35%{transform:scale(1.04)}100%{transform:scale(1);box-shadow:0 0 0 14px transparent}}
+@keyframes fxtick{0%{transform:scale(.3) rotate(-30deg)}100%{transform:none}}
+@keyframes fxup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fxpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes fxcard{from{opacity:0;transform:translateX(44px) rotate(3deg)}to{opacity:1;transform:none}}
+@keyframes fxxp{0%{opacity:0;transform:translateY(10px) scale(.6)}50%{opacity:1;transform:translateY(-4px) scale(1.2)}100%{opacity:1;transform:none}}
+@keyframes fxflame{0%,100%{transform:scale(1) rotate(-3deg)}30%{transform:scale(1.12,1.06) rotate(3deg)}60%{transform:scale(.96,1.08) rotate(-2deg)}}
+@keyframes fxpulse{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}}
+@keyframes fxdone{0%{transform:scale(.96);background:color-mix(in srgb,var(--turq) 35%,var(--surface))}50%{transform:scale(1.02)}100%{transform:none}}
+@keyframes fxbarshine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes fxshine{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes fxlvup{0%{transform:scale(.6) rotate(-20deg);filter:brightness(1.8)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:none;filter:none}}
+@keyframes fxdiaglow{0%,100%{box-shadow:0 3px 10px color-mix(in srgb,var(--r2) 35%,transparent)}50%{box-shadow:0 0 16px 3px color-mix(in srgb,var(--r1) 95%,transparent)}}
+@keyframes fxunlock{0%{transform:scale(.4);filter:brightness(2.2) saturate(0)}50%{transform:scale(1.25);filter:brightness(1.6)}100%{transform:none;filter:none}}
 @media (max-width:380px){.mh-stats small{font-size:9.5px}.lw b{font-size:24px}.achs{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}}
 /* ---- phase 2: review queue + Unit Boss ---- */
 .rv{display:flex;align-items:center;gap:12px}
@@ -4892,6 +4965,8 @@ const I18N = {
     "Алмаз": "Olmos",
     "Награда недели!": "Hafta mukofoti!", "{n} место за неделю": "Haftada {n}-o'rin", "Медаль останется в вашем профиле навсегда.": "Medal profilingizda abadiy qoladi.",
     "Новый титул!": "Yangi unvon!", "У вас больше всех недельных побед!": "Haftalik g'alabalaringiz hammadan ko'p!", "Вы в тройке лучших за всё время!": "Siz barcha vaqt reytingida eng yaxshi uchtalikdasiz!",
+    "{n} подряд!": "Ketma-ket {n} ta!", "Анимации": "Animatsiyalar", "Включены": "Yoqilgan", "Меньше": "Kamroq",
+    "«Меньше» — для медленных телефонов или если анимации отвлекают.": "«Kamroq» — sekin telefonlar uchun yoki animatsiyalar chalg'itsa.",
     "Мои награды": "Mening mukofotlarim",
     "золото": "oltin",
     "серебро": "kumush",
@@ -4972,6 +5047,8 @@ const I18N = {
     "Алмаз": "Almaz",
     "Награда недели!": "Hápte sıylıǵı!", "{n} место за неделю": "Háptede {n}-orın", "Медаль останется в вашем профиле навсегда.": "Medal profilińizde máńgi qaladı.",
     "Новый титул!": "Jańa ataq!", "У вас больше всех недельных побед!": "Háptelik jeńislerińiz hámmeden kóp!", "Вы в тройке лучших за всё время!": "Siz barlıq waqıt reytingindegi eń jaqsı úshlikke kirdińiz!",
+    "{n} подряд!": "Izbe-iz {n}!", "Анимации": "Animaciyalar", "Включены": "Qosılǵan", "Меньше": "Azıraq",
+    "«Меньше» — для медленных телефонов или если анимации отвлекают.": "«Azıraq» — áste isleytuǵın telefonlar ushın yamasa animaciyalar itibardı bólse.",
     "Мои награды": "Meniń sıylıqlarım",
     "золото": "altın",
     "серебро": "gúmis",
@@ -5556,8 +5633,8 @@ function renderStreak() {
   el.classList.toggle("cold", !st.today);
   el.classList.toggle("goal-done", p >= GOAL);
   el.setAttribute("aria-label", L("Серия и цель на сегодня"));
-  el.innerHTML = '<b><span class="fl" aria-hidden="true">🔥</span>' + st.n + '</b>' +
-    '<span class="gbar"><span style="width:' + Math.round(p * 100 / GOAL) + '%"></span></span>' +
+  el.innerHTML = '<b data-fxs="goal" data-v="' + (p >= GOAL ? 1 : 0) + '"><span class="fl" aria-hidden="true">🔥</span>' + st.n + '</b>' +
+    '<span class="gbar"><span data-fxw="hdr.goal" style="width:' + Math.round(p * 100 / GOAL) + '%"></span></span>' +
     '<span class="gtx">' + (p >= GOAL ? "✓ " : "") + p + "/" + GOAL + '</span>';
 }
 function streakToast() {
@@ -5573,7 +5650,7 @@ function haptic(kind) {
   } catch (e) {}
 }
 function confetti(big) {
-  try { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+  if (!motionOK()) return;
   const c = document.createElement("canvas"), dpr = window.devicePixelRatio || 1;
   c.className = "confetti"; c.width = innerWidth * dpr; c.height = innerHeight * dpr;
   document.body.appendChild(c);
@@ -5596,6 +5673,114 @@ function confetti(big) {
     if (life < 1) requestAnimationFrame(frame); else c.remove();
   })(t0);
 }
+
+/* ---------- motion: answer effects, combos, growing bars, counting numbers, unlock flashes ----------
+   Off when the student picks "Меньше" in Оформление (html.calm) or the phone asks for reduced motion.
+   Markup hooks (picked up by an observer after every render):
+     data-fxw="key" / data-fxh="key"  a bar grows (width / height) from its last value, or from 0 on a new visit
+     data-fxn="key" data-v="123"      a number counts up the same way
+     data-fxs="key" data-v="1"        a state: when it goes up (mission done, badge unlocked, new level) → class fx-just
+   Keys start with the tab ("me.", "tasks."): opening a tab plays them again; "hdr." keys are never reset. */
+const K_MOTION = "rmr-motion-v1";
+let CALM = lsGet(K_MOTION, "") === "calm";
+document.documentElement.classList.toggle("calm", CALM);
+function motionOK() {
+  if (CALM) return false;
+  try { return !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return true; }
+}
+function setCalm(on) { CALM = !!on; lsSet(K_MOTION, CALM ? "calm" : ""); document.documentElement.classList.toggle("calm", CALM); }
+const FXV = {}, FXS = {}, FX = { combo: 0 };
+const fk = name => S.tab + "." + name;
+function fxReset(tab) { Object.keys(FXV).forEach(k => { if (k.indexOf(tab + ".") === 0) delete FXV[k]; }); }
+function fxCount(el, from, to) {
+  const t0 = performance.now(), dur = Math.min(1100, 500 + Math.abs(to - from) * 8);
+  (function f(t) {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = nf(Math.round(from + (to - from) * e));
+    if (k < 1 && el.isConnected) requestAnimationFrame(f);
+  })(t0);
+}
+function fxScan() {
+  const go = motionOK();
+  document.querySelectorAll("[data-fxw]:not([data-fxd]),[data-fxh]:not([data-fxd])").forEach(el => {
+    el.dataset.fxd = 1;
+    const p = el.dataset.fxw ? "width" : "height", key = el.dataset.fxw || el.dataset.fxh, to = parseFloat(el.style[p]) || 0, from = FXV[key];
+    FXV[key] = to;
+    if (!go || from === to) return;
+    const fin = el.style[p];
+    el.style.transition = "none"; el.style[p] = (from || 0) + "%";
+    void el.offsetWidth;
+    el.style.transition = ""; el.style[p] = fin;
+  });
+  document.querySelectorAll("[data-fxn]:not([data-fxd])").forEach(el => {
+    el.dataset.fxd = 1;
+    const key = el.dataset.fxn, to = +el.dataset.v || 0, from = FXV[key] == null ? 0 : FXV[key];
+    FXV[key] = to;
+    if (go && from !== to) { el.textContent = nf(from); fxCount(el, from, to); }
+  });
+  document.querySelectorAll("[data-fxs]:not([data-fxd])").forEach(el => {
+    el.dataset.fxd = 1;
+    const key = el.dataset.fxs, v = +el.dataset.v || 0, was = FXS[key];
+    FXS[key] = v;
+    if (go && was != null && v > was) { el.classList.add("fx-just"); if (el.dataset.fxb) setTimeout(() => fxBurst(el), 120); }
+  });
+  document.querySelectorAll(".score-big:not([data-fxd])").forEach(el => {
+    el.dataset.fxd = 1;
+    const m = /^(\D*)(\d+)(.*)$/.exec(el.textContent);
+    if (!go || !m || !+m[2]) return;
+    const num = document.createElement("span"); el.textContent = m[1]; el.appendChild(num); el.appendChild(document.createTextNode(m[3]));
+    fxCount(num, 0, +m[2]);
+  });
+}
+/** a tab's cards rise in one after another, once per visit */
+function fxEnter(el, key) {
+  if (!el || FXV[key] || !motionOK()) return;
+  FXV[key] = 1;
+  el.classList.add("fx-in");
+  setTimeout(() => el.classList.remove("fx-in"), 1600);
+}
+/** sparks fly out of an element (a right answer, an unlocked badge) */
+function fxBurst(el) {
+  if (!el || !el.isConnected || !motionOK()) return;
+  const r = el.getBoundingClientRect(); if (!r.width) return;
+  const box = document.createElement("div");
+  box.className = "fx-burst"; box.style.left = (r.left + r.width / 2) + "px"; box.style.top = (r.top + r.height / 2) + "px";
+  let s = "";
+  for (let i = 0; i < 12; i++) {
+    const a = i * 30 + Math.random() * 20, d = 40 + Math.random() * 34 + Math.min(60, r.width / 4);
+    s += '<i style="--dx:' + Math.round(Math.cos(a * Math.PI / 180) * d) + 'px;--dy:' + Math.round(Math.sin(a * Math.PI / 180) * d * .7) + 'px;--d:' + (Math.random() * .08).toFixed(2) + 's"' + (i % 3 ? "" : ' class="st"') + '></i>';
+  }
+  box.innerHTML = s;
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 900);
+}
+/** after every graded answer: sparks on the right one, a chip for 3, 5, 10… right answers in a row */
+function fxAnswer(ok, root) {
+  FX.combo = ok ? FX.combo + 1 : 0;
+  if (!ok || !motionOK()) return;
+  const n = FX.combo;
+  requestAnimationFrame(() => {
+    const el = root && root.querySelector(".opt.correct,.vz-in.ok,.vz-slots.ok,.gz-fill.ok,.gz-line.ok,.gz-in.ok,.gz-fb.ok,.fb.ok");
+    fxBurst(el);
+    if (n === 3 || n === 5 || n % 10 === 0) {
+      const old = $(".fx-combo"); if (old) old.remove();
+      const c = document.createElement("div");
+      c.className = "fx-combo" + (n >= 10 ? " hot" : ""); c.setAttribute("aria-hidden", "true");
+      c.textContent = (n >= 10 ? "🔥🔥 " : "🔥 ") + L("{n} подряд!").replace("{n}", n);
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 1700);
+    }
+  });
+}
+/** the flashcard turns over with the 3D flip instead of jumping */
+function fcFlip() {
+  const was = S.fc.flipped;
+  S.fc.flipped = !was; renderFlash();
+  const c = $(".fc"); if (!c || !motionOK()) return;
+  c.classList.toggle("flipped", was); void c.offsetWidth; c.classList.toggle("flipped", !was);
+}
+function fxCardIn() { const c = $(".fc-stage"); if (c && motionOK()) c.classList.add("fx-next"); }
+try { new MutationObserver(fxScan).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 
 /* ---------- homework ---------- */
 const HW = { loading: false, loaded: false, err: "", list: [] };
@@ -6125,6 +6310,7 @@ function qzPick(i) {
   if (q.opts[i] === q.id) { qz.score++; addPoints(1); }
   try { if (inTG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred(q.opts[i] === q.id ? "success" : "error"); } catch (e) {}
   renderQuiz();
+  fxAnswer(q.opts[i] === q.id, $("#v-quiz"));
 }
 function qzNext() {
   const qz = S.qz; if (!qz) return;
@@ -6624,6 +6810,7 @@ function gzGrade(q) {
   haptic(ok ? "success" : "error");
   try { if (inTG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred(ok ? "success" : "error"); } catch (e) {}
   if (!ok && !q.retry && !s.retried[q.id]) { s.retried[q.id] = 1; s.items.push(gzMake(q.it, true)); }   // a missed question comes back once at the end
+  fxAnswer(ok, $("#v-gram"));        // effects run after the caller's render
 }
 function gzChoose(i) {
   const q = gzCur(); if (!q || q.done) return;
@@ -6949,9 +7136,9 @@ const GM = { data: null, loading: false, at: 0, err: "", timer: 0, back: "tasks"
 const xpForLevel = l => l <= 1 ? 0 : Math.round(30 * Math.pow(l - 1, 1.9) / 10) * 10;
 const TIERS = [["Newcomer", "#A0673A"], ["Explorer", "#2F8A6E"], ["Navigator", "#2B6CB0"], ["Pathfinder", "#6B46C1"], ["Trailblazer", "#C2410C"], ["Legend", "#B7791F"]];
 const tierOf = lv => TIERS[Math.min(TIERS.length - 1, Math.floor((Math.max(1, lv) - 1) / 5))];
-function lvBadge(lv, cls) {
+function lvBadge(lv, cls, fx) {
   const t = tierOf(lv);
-  return '<span class="lvb' + (cls ? " " + cls : "") + '" style="--tc:' + t[1] + '" title="' + esc(L("Игровой уровень") + " " + lv + " · " + t[0]) + '"><b>' + lv + '</b></span>';
+  return '<span class="lvb' + (cls ? " " + cls : "") + '"' + (fx ? ' data-fxs="' + fx + '" data-v="' + lv + '"' : "") + ' style="--tc:' + t[1] + '" title="' + esc(L("Игровой уровень") + " " + lv + " · " + t[0]) + '"><b>' + lv + '</b></span>';
 }
 /* achievements: id → [category, tier 1–4 (bronze, silver, gold, diamond), icon, English name]; the server has the conditions (ACH in Code.gs) */
 const ACH_UI = {
@@ -7023,8 +7210,8 @@ function avatarHtml(name, cls) {
 }
 function xpBar(d, big) {
   const top = d.lvTo || d.xp, span = Math.max(1, top - d.lvFrom), pct = d.lvTo ? Math.max(3, Math.min(100, Math.round((d.xp - d.lvFrom) * 100 / span))) : 100;
-  return '<div class="xpbar' + (big ? " big" : "") + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
-    '<p class="xpline"><b>' + nf(d.xp) + ' XP</b><span>' + (d.lvTo ? L("ещё {n} XP до уровня {l}").replace("{n}", nf(d.lvTo - d.xp)).replace("{l}", d.level + 1) : L("Максимальный уровень!")) + '</span></p>';
+  return '<div class="xpbar' + (big ? " big" : "") + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i data-fxw="' + fk("xpbar" + (big ? "b" : "")) + '" style="width:' + pct + '%"></i></div>' +
+    '<p class="xpline"><b><span data-fxn="' + fk("xp" + (big ? "b" : "")) + '" data-v="' + d.xp + '">' + nf(d.xp) + '</span> XP</b><span>' + (d.lvTo ? L("ещё {n} XP до уровня {l}").replace("{n}", nf(d.lvTo - d.xp)).replace("{l}", d.level + 1) : L("Максимальный уровень!")) + '</span></p>';
 }
 
 /* ---- loading and celebrating ---- */
@@ -7119,7 +7306,7 @@ function meCard() {
   const d = GM.data, name = P.name || L("Ученик");
   let h = '<button type="button" class="mecard" data-act="me" aria-label="' + L("Мой профиль") + '">' + avatarHtml(name) +
     '<span class="mc-main"><span class="mc-name"><b>' + esc(name) + '</b>' + (P.group ? '<small>' + esc(P.group) + '</small>' : "") + '</span>';
-  if (d) h += '<span class="mc-lv">' + lvBadge(d.level, "sm") + '<span><b>' + esc(tierOf(d.level)[0]) + '</b> · ' + L("уровень") + ' ' + d.level + '</span></span>' + xpBar(d);
+  if (d) h += '<span class="mc-lv">' + lvBadge(d.level, "sm", "lv.card") + '<span><b>' + esc(tierOf(d.level)[0]) + '</b> · ' + L("уровень") + ' ' + d.level + '</span></span>' + xpBar(d);
   else h += '<span class="mc-lv muted">' + (GM.loading ? L("Загружаем прогресс…") : L("Нажмите, чтобы открыть профиль")) + '</span>';
   return h + '</span><span class="chev" aria-hidden="true">›</span></button>';
 }
@@ -7130,8 +7317,8 @@ function missionsCard() {
   let h = '<section class="gcard mis"><div class="gc-head"><h3>' + L("Миссии дня") + '</h3><span class="gc-tag' + (done === 3 ? " ok" : "") + '">' + done + '/3</span></div><ul>';
   d.missions.forEach(m => {
     const ui = MIS_UI[m.id] || ["•", m.id, ""], pct = Math.round(Math.min(m.have, m.need) * 100 / m.need);
-    h += '<li class="' + (m.done ? "done" : "") + '"><span class="mi-ic" aria-hidden="true">' + (m.done ? "✓" : ui[0]) + '</span><span class="mi-tx"><span>' + esc(L(ui[1]).replace("{n}", m.need)) + '</span>' +
-      (m.need > 1 && !m.done ? '<span class="mi-bar"><i style="width:' + pct + '%"></i></span><small>' + m.have + ' / ' + m.need + '</small>' : "") + '</span>' +
+    h += '<li class="' + (m.done ? "done" : "") + '" data-fxs="mis.' + m.id + '" data-v="' + (m.done ? 1 : 0) + '" data-fxb="1"><span class="mi-ic" aria-hidden="true">' + (m.done ? "✓" : ui[0]) + '</span><span class="mi-tx"><span>' + esc(L(ui[1]).replace("{n}", m.need)) + '</span>' +
+      (m.need > 1 && !m.done ? '<span class="mi-bar"><i data-fxw="' + fk("mis." + m.id) + '" style="width:' + pct + '%"></i></span><small>' + m.have + ' / ' + m.need + '</small>' : "") + '</span>' +
       (m.done ? '<span class="mi-xp ok">+' + m.xp + '</span>' : '<button type="button" class="btn btn-small mi-go" data-act="mis-go" data-v="' + ui[2] + '">+' + m.xp + ' XP</button>') + '</li>';
   });
   h += '</ul><p class="gc-foot">' + (d.allDone ? '🎉 ' + L("Все миссии выполнены! Бонус +{n} XP получен.").replace("{n}", d.allBonus) : L("Выполните все три — получите бонус +{n} XP.").replace("{n}", d.allBonus)) + ' ' + L("Новые миссии — каждый день.") + '</p></section>';
@@ -7234,6 +7421,7 @@ function bossPick(i) {
   if (ok) { b.score++; addPoints(1); } else b.hearts--;
   haptic(ok ? "success" : "error");
   renderBoss(!ok);
+  fxAnswer(ok, $("#v-quiz"));
 }
 function bossNext() {
   const b = S.boss; if (!b) return;
@@ -7327,7 +7515,7 @@ function renderLvl() {
   const b = $("#h-lvl"); if (!b) return;
   const d = GM.data;
   b.hidden = !d;
-  if (d) { b.innerHTML = lvBadge(d.level, "sm"); b.setAttribute("aria-label", L("Мой профиль") + ": " + L("уровень") + " " + d.level + ", " + d.xp + " XP"); }
+  if (d) { b.innerHTML = lvBadge(d.level, "sm", "lv.hdr"); b.setAttribute("aria-label", L("Мой профиль") + ": " + L("уровень") + " " + d.level + ", " + d.xp + " XP"); }
 }
 function achIcon(id, got, cls) {
   const a = ACH_UI[id];
@@ -7348,11 +7536,11 @@ function renderMe() {
   const t = tierOf(d.level), r = d.rank || {}, st = d.streak || {};
   // hero: identity + game progress
   h += '<section class="me-hero" style="--tc:' + t[1] + '">' + avatarHtml(name, "lg") + '<div class="mh-id"><h2>' + esc(name) + '</h2>' + (d.group || P.group ? '<p>' + esc(d.group || P.group) + '</p>' : "") + '</div>' +
-    '<div class="mh-lv">' + lvBadge(d.level, "lg") + '<div><p class="mh-tier">' + esc(t[0]) + '</p><p class="mh-lvl">' + L("Игровой уровень") + ' ' + d.level + ' / ' + (d.maxLevel || 30) + '</p></div></div>' + xpBar(d, true) +
+    '<div class="mh-lv">' + lvBadge(d.level, "lg", "lv.hero") + '<div><p class="mh-tier">' + esc(t[0]) + '</p><p class="mh-lvl">' + L("Игровой уровень") + ' ' + d.level + ' / ' + (d.maxLevel || 30) + '</p></div></div>' + xpBar(d, true) +
     '<div class="mh-stats">' +
-    '<div><b>🔥 ' + (st.now || 0) + '</b><small>' + L("серия, дней") + '</small></div>' +
+    '<div><b>🔥 <span data-fxn="' + fk("streak") + '" data-v="' + (st.now || 0) + '">' + (st.now || 0) + '</span></b><small>' + L("серия, дней") + '</small></div>' +
     '<div><b>' + (r.week ? "#" + r.week : "—") + '</b><small>' + L("место за неделю") + '</small></div>' +
-    '<div><b>' + nf(d.week || 0) + '</b><small>' + L("XP за неделю") + '</small></div>' +
+    '<div><b data-fxn="' + fk("week") + '" data-v="' + (d.week || 0) + '">' + nf(d.week || 0) + '</b><small>' + L("XP за неделю") + '</small></div>' +
     '<div><b>' + (r.all ? "#" + r.all : "—") + '</b><small>' + L("за всё время") + '</small></div></div></section>';
   h += reviewCard() + missionsCard() + bossCard();
   // this week
@@ -7360,15 +7548,15 @@ function renderMe() {
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Последние 7 дней") + '</h3><span class="gc-tag">' + L("сегодня") + ' +' + ((d.today && d.today.xp) || 0) + ' XP</span></div><div class="wk">' +
     (d.last7 || []).map((x, i) => {
       const dt = new Date(x[0] + "T12:00:00"), wd = L(WEEKDAYS[(dt.getDay() + 6) % 7]);
-      return '<div class="wk-d' + (i === 6 ? " now" : "") + '"><span class="wk-v">' + (x[1] || "") + '</span><span class="wk-b"><i style="height:' + Math.round(x[1] * 100 / max) + '%"></i></span><small>' + wd + '</small></div>';
+      return '<div class="wk-d' + (i === 6 ? " now" : "") + '"><span class="wk-v">' + (x[1] || "") + '</span><span class="wk-b"><i data-fxh="' + fk("wk" + i) + '" style="height:' + Math.round(x[1] * 100 / max) + '%"></i></span><small>' + wd + '</small></div>';
     }).join("") + '</div>' +
     '<p class="gc-sub">' + L("Активность за 4 недели") + '</p><div class="heat" aria-label="' + L("Активность за 4 недели") + '">' + (d.act28 || []).map(a => '<i class="' + (a ? "on" : "") + '"></i>').join("") + '</div>' +
     '<p class="gc-foot">' + L("Дней с занятиями за 4 недели:") + ' <b>' + (d.act28 || []).filter(Boolean).length + '</b> / 28</p></section>';
   // achievements
   const got = d.ach || {}, ids = Object.keys(ACH_UI), n = ids.filter(id => got[id]).length, m = d.metrics || {};
   const prog = id => { const rule = ACH_RULE[id]; return Math.min(rule[1], m[rule[0]] || 0) / rule[1]; };
-  const achBtn = id => '<button type="button" class="achb' + (got[id] ? "" : " off") + '" data-act="ach" data-id="' + id + '">' + achIcon(id, !!got[id]) + '<span lang="en">' + esc(ACH_UI[id][3]) + '</span>' +
-    (got[id] ? "" : '<span class="mi-bar"><i style="width:' + Math.round(prog(id) * 100) + '%"></i></span>') + '</button>';
+  const achBtn = id => '<button type="button" class="achb' + (got[id] ? "" : " off") + '" data-act="ach" data-id="' + id + '" data-fxs="ach.' + id + '" data-v="' + (got[id] ? 1 : 0) + '" data-fxb="1">' + achIcon(id, !!got[id]) + '<span lang="en">' + esc(ACH_UI[id][3]) + '</span>' +
+    (got[id] ? "" : '<span class="mi-bar"><i data-fxw="' + fk("ach." + id) + '" style="width:' + Math.round(prog(id) * 100) + '%"></i></span>') + '</button>';
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Достижения") + '</h3><span class="gc-tag">' + n + ' / ' + ids.length + '</span></div>';
   const mine = ids.filter(id => got[id]).sort((a, b) => String(got[b]).localeCompare(String(got[a])));
   h += mine.length ? '<div class="achs">' + mine.map(achBtn).join("") + '</div>' : '<p class="gc-note">' + L("Пока нет достижений. Первые — совсем рядом!") + '</p>';
@@ -7377,7 +7565,7 @@ function renderMe() {
   if (next.length) {
     h += '<p class="gc-sub">' + L("Ближайшие цели") + '</p><ul class="nexta">' + next.map(id => {
       const rule = ACH_RULE[id], have = Math.min(rule[1], m[rule[0]] || 0);
-      return '<li><button type="button" data-act="ach" data-id="' + id + '">' + achIcon(id, false, "sm") + '<span class="na-t"><b lang="en">' + esc(ACH_UI[id][3]) + '</b><span class="mi-bar"><i style="width:' + Math.max(3, Math.round(prog(id) * 100)) + '%"></i></span><small>' + nf(have) + ' / ' + nf(rule[1]) + (rule[2] ? ' · +' + rule[2] + ' XP' : "") + '</small></span></button></li>';
+      return '<li><button type="button" data-act="ach" data-id="' + id + '">' + achIcon(id, false, "sm") + '<span class="na-t"><b lang="en">' + esc(ACH_UI[id][3]) + '</b><span class="mi-bar"><i data-fxw="' + fk("na." + id) + '" style="width:' + Math.max(3, Math.round(prog(id) * 100)) + '%"></i></span><small>' + nf(have) + ' / ' + nf(rule[1]) + (rule[2] ? ' · +' + rule[2] + ' XP' : "") + '</small></span></button></li>';
     }).join("") + '</ul>';
   }
   h += '<details class="allach"><summary>' + L("Все достижения") + ' (' + ids.length + ')</summary>';
@@ -7387,22 +7575,22 @@ function renderMe() {
   const s = d.stats || {}, wm = (d.words && d.words.m) || [], wl = (d.words && d.words.l) || [];
   const acc = a => a && a[1] ? Math.round(a[2] * 100 / a[1]) : null;
   h += '<section class="gcard learn"><div class="gc-head"><h3>' + L("Ваш английский") + '</h3></div><p class="gc-note">' + L("Это ваши настоящие знания, а не игровые очки.") + '</p>' +
-    '<div class="lw"><div><b>' + nf(wm.length) + '</b><small>' + L("слов выучено") + '</small></div><div><b>' + nf(wl.length) + '</b><small>' + L("слов в процессе") + '</small></div><div><b>' + ((s.units || []).length) + '</b><small>' + L("юнитов сдано") + '</small></div></div>' +
+    '<div class="lw"><div><b data-fxn="' + fk("wm") + '" data-v="' + wm.length + '">' + nf(wm.length) + '</b><small>' + L("слов выучено") + '</small></div><div><b data-fxn="' + fk("wl") + '" data-v="' + wl.length + '">' + nf(wl.length) + '</b><small>' + L("слов в процессе") + '</small></div><div><b>' + ((s.units || []).length) + '</b><small>' + L("юнитов сдано") + '</small></div></div>' +
     '<p class="gc-sub">' + L("Курс по уровням (выучено слов)") + '</p>';
   const ml = {}; wm.forEach(id => { const it = byId[id]; if (it) ml[it.e[1]] = (ml[it.e[1]] || 0) + 1; });
   const cnt = levelCounts();
   h += '<div class="crs">' + LEVELS.map(l => {
     const have = ml[l.k] || 0, tot = cnt[l.k] || 1, pct = Math.round(have * 100 / tot);
-    return '<div class="crs-r"><span class="crs-l" style="--c:var(' + l.c + ')">' + esc(l.n) + '</span><span class="crs-b"><i style="width:' + Math.max(have ? 2 : 0, pct) + '%;background:var(' + l.c + ')"></i></span><small>' + have + ' / ' + tot + '</small></div>';
+    return '<div class="crs-r"><span class="crs-l" style="--c:var(' + l.c + ')">' + esc(l.n) + '</span><span class="crs-b"><i data-fxw="' + fk("crs." + l.k) + '" style="width:' + Math.max(have ? 2 : 0, pct) + '%;background:var(' + l.c + ')"></i></span><small>' + have + ' / ' + tot + '</small></div>';
   }).join("") + '</div>';
   const tile = (title, a, extra) => '<div class="sk"><p>' + title + '</p><b>' + (acc(a) == null ? "—" : acc(a) + "%") + '</b><small>' + (a && a[0] ? L("точность") + " · " + a[0] + " " + extra : L("ещё не начато")) + '</small></div>';
   h += '<p class="gc-sub">' + L("Точность") + '</p><div class="sks">' + tile(L("Тесты слов"), s.quiz, L("тестов")) + tile(L("Грамматика"), s.gram, L("упражн.")) + tile(L("Функции"), s.func, L("упражн.")) + '</div></section>';
   // personal bests
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Личные рекорды") + '</h3></div><div class="pbs">' +
-    '<div><span>🔥</span><b>' + (st.best || 0) + '</b><small>' + L("лучшая серия, дней") + '</small></div>' +
-    '<div><span>⚡</span><b>' + nf(s.bestDay || 0) + '</b><small>' + L("XP за лучший день") + '</small></div>' +
-    '<div><span>🎯</span><b>' + (s.perfect || 0) + '</b><small>' + L("тестов без ошибок") + '</small></div>' +
-    '<div><span>⏱</span><b>' + nf(s.min || 0) + '</b><small>' + L("минут занятий") + '</small></div></div></section>';
+    '<div><span>🔥</span><b data-fxn="' + fk("pb1") + '" data-v="' + (st.best || 0) + '">' + (st.best || 0) + '</b><small>' + L("лучшая серия, дней") + '</small></div>' +
+    '<div><span>⚡</span><b data-fxn="' + fk("pb2") + '" data-v="' + (s.bestDay || 0) + '">' + nf(s.bestDay || 0) + '</b><small>' + L("XP за лучший день") + '</small></div>' +
+    '<div><span>🎯</span><b data-fxn="' + fk("pb3") + '" data-v="' + (s.perfect || 0) + '">' + (s.perfect || 0) + '</b><small>' + L("тестов без ошибок") + '</small></div>' +
+    '<div><span>⏱</span><b data-fxn="' + fk("pb4") + '" data-v="' + Math.round(s.min || 0) + '">' + nf(s.min || 0) + '</b><small>' + L("минут занятий") + '</small></div></div></section>';
   // what to work on
   const skills = [["quiz", L("тесты слов")], ["gram", L("грамматика")], ["func", L("функции")]].filter(x => s[x[0]] && s[x[0]][1] >= 10).sort((a, b) => acc(s[a[0]]) - acc(s[b[0]]));
   const wrong = (d.wrong || []).filter(w => w[0]);
@@ -7429,6 +7617,7 @@ function renderMe() {
   h += xpRules();
   h += '<div class="btnrow center"><button type="button" class="btn btn-ghost btn-small" data-act="me-reload">' + L("Обновить") + '</button></div>';
   el.innerHTML = h;
+  fxEnter(el, "me.enter");
 }
 function xpRules() {
   return '<details class="gcard xprules"><summary>' + L("Как получить XP") + '</summary><ul>' +
@@ -7816,6 +8005,7 @@ function vzGrade(q, grade) {
     else { v.res[q.id] = right ? 1 : 0; if (right) v.fmt[q.id] = q.f; }
   }
   if (right) addPoints(1);
+  fxAnswer(right, $("#v-zone"));     // effects run after the caller's render
   haptic(right ? "success" : "error");
   try { if (inTG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred(right ? "success" : "error"); } catch (e) {}
   if (!right && !q.retry && !v.speed && !v.retried[q.id]) {        // a missed word comes back once at the end, in an easy format
@@ -8122,7 +8312,7 @@ function renderZone() {
 }
 
 /* developers only: ?debug exposes the exercise engine for tests (tests/vocab-audit.html) */
-if (/[?&]debug\b/.test(location.search)) window.__vz = { W: W, byId: byId, vzInfo: vzInfo, gapOf: gapOf, collOf: collOf, typedGrade: typedGrade, vzOpts: vzOpts, SHOW: SHOW, wStatus: wStatus, ws: ws, vzStart: vzStart, S: S, GM: GM };
+if (/[?&]debug\b/.test(location.search)) window.__vz = { W: W, byId: byId, vzInfo: vzInfo, gapOf: gapOf, collOf: collOf, typedGrade: typedGrade, vzOpts: vzOpts, SHOW: SHOW, wStatus: wStatus, ws: ws, vzStart: vzStart, S: S, GM: GM, fx: { motionOK: motionOK, fxAnswer: fxAnswer, fxBurst: fxBurst, FX: FX, FXV: FXV, FXS: FXS } };
 if (/[?&]debug\b/.test(location.search)) window.__gz = { GZS: GZS, GZD: GZD, GR: GR, GX: GX, GM: GM, S: S, gzPool: gzPool, gzMake: gzMake, gzOk: gzOk, gzRight: gzRight, gzCat: gzCat, gzTopics: gzTopics, gzItemById: gzItemById, gzStars: gzStars, gzT: gzT, gzDue: gzDue, gzOpenIds: gzOpenIds, gzApply: gzApply, gzStart: gzStart, local: () => GZL };
 
 function renderAll() { renderHead(); renderTabs(); renderFilters(); renderView(); renderFoot(); }
@@ -8203,6 +8393,7 @@ function setTab(t) {
     S.vz = null;
   }
   S.tab = t;
+  fxReset(t);                             // this tab's bars and numbers animate again on the new visit
   renderTabs();
   $("#searchbar").hidden = t !== "dict";
   renderFilters(); renderView();
@@ -8223,14 +8414,14 @@ function resetSets() {
 }
 
 /* ---------- events ---------- */
-function fcKnow() { const fc = S.fc; if (fc && fc.deck.length) { fc.deck.shift(); fc.known++; fc.flipped = false; haptic("light"); addPoints(1); renderFlash(); } }
+function fcKnow() { const fc = S.fc; if (fc && fc.deck.length) { fc.deck.shift(); fc.known++; fc.flipped = false; haptic("light"); addPoints(1); renderFlash(); fxCardIn(); } }
 function fcAgain() {
   const fc = S.fc;
   if (fc && fc.deck.length) {
     const id = fc.deck.shift();
     fc.hard[id] = 1; fc.flipped = false;
     fc.deck.splice(Math.min(fc.deck.length, 3 + Math.floor(Math.random() * 3)), 0, id);
-    renderFlash();
+    renderFlash(); fxCardIn();
   }
 }
 document.addEventListener("click", ev => {
@@ -8246,7 +8437,7 @@ document.addEventListener("click", ev => {
   else if (a === "sort") { S.sort = b.dataset.v; savePrefs(); renderDict(); }
   else if (a === "more") { S.shown += PAGE; renderDict(); }
   else if (a === "say") { const it = byId[b.dataset.id]; if (it) speak(it.e[4]); }
-  else if (a === "fc-flip") { S.fc.flipped = !S.fc.flipped; renderFlash(); }
+  else if (a === "fc-flip") fcFlip();
   else if (a === "fc-know") fcKnow();
   else if (a === "fc-again") fcAgain();
   else if (a === "fc-shuffle") { shuffle(S.fc.deck); S.fc.flipped = false; renderFlash(); }
@@ -8308,6 +8499,7 @@ document.addEventListener("click", ev => {
   else if (a === "theme") openThemes();
   else if (a === "th-skin") thSet({ skin: b.dataset.v });
   else if (a === "th-mode") thSet({ mode: b.dataset.v });
+  else if (a === "th-motion") { thMotion = b.dataset.v === "calm" ? "calm" : "on"; haptic("light"); renderThemes(); }
   else if (a === "th-reset") thSet({ skin: TH.DEFAULT.skin, mode: TH.DEFAULT.mode });
   else if (a === "th-cancel") { if (thDraft) { thDraft = null; TH.cancel(); } closeDlg("#dlg-theme"); }
   else if (a === "th-apply") thApply();
@@ -8378,7 +8570,7 @@ document.addEventListener("keydown", ev => {
   if (S.tab === "flash" && S.fc && S.fc.deck.length) {
     if (ev.key === " " || ev.key === "Enter") {
       if (t && t.tagName === "BUTTON") return;
-      ev.preventDefault(); S.fc.flipped = !S.fc.flipped; renderFlash();
+      ev.preventDefault(); fcFlip();
     } else if (ev.key === "ArrowRight") { ev.preventDefault(); fcKnow(); }
     else if (ev.key === "ArrowLeft") { ev.preventDefault(); fcAgain(); }
   } else if (S.tab === "quiz" && S.boss && S.boss.phase === "run") {
@@ -8417,7 +8609,7 @@ window.addEventListener("online", flush);
 /* ---------- init ---------- */
 /* ---------- theme gallery (palettes + saving live in themes.js) ---------- */
 const TH = window.RMR_THEME || null;
-let thDraft = null;
+let thDraft = null, thMotion = "on";        // the Animations choice is saved with «Применить» too
 const thName = id => id === "telegram" ? "Telegram" : (TH.THEMES[id] || TH.THEMES.classic).name;
 function thPrev(skin, mode) {
   const p = TH.palette(skin, mode);
@@ -8435,6 +8627,9 @@ function renderThemes() {
       const mode = TH.resolved({ skin: id, mode: thDraft.mode });
       return '<button type="button" class="th-card" data-act="th-skin" data-v="' + id + '" aria-pressed="' + (thDraft.skin === id) + '">' + thPrev(id, mode) + '<span class="th-name"><span lang="en">' + esc(thName(id)) + '</span><span class="th-chk" aria-hidden="true">✓</span></span></button>';
     }).join("") + '</div>' +
+    '<p class="th-lab" id="th-al">' + L("Анимации") + '</p><div class="seg th-modes" role="group" aria-labelledby="th-al">' +
+    [["on", L("Включены")], ["calm", L("Меньше")]].map(m => '<button type="button" data-act="th-motion" data-v="' + m[0] + '" aria-pressed="' + (thMotion === m[0]) + '">' + m[1] + '</button>').join("") + '</div>' +
+    '<p class="th-note">' + L("«Меньше» — для медленных телефонов или если анимации отвлекают.") + '</p>' +
     '<p class="th-note">' + (tg ? L("Цвета и режим берутся из Telegram.") + " " : "") + L("Нажмите на тему, чтобы примерить её. Сохраняется кнопкой «Применить».") + (inTG ? " " + L("Выбор сохранится на всех ваших устройствах с Telegram.") : "") + '</p>' +
     (thDraft.skin !== TH.DEFAULT.skin || thDraft.mode !== TH.DEFAULT.mode ? '<div class="btnrow"><button type="button" class="btn btn-ghost btn-small" data-act="th-reset">↺ ' + L("Вернуть стандартное оформление") + '</button></div>' : "");
   if (f) { const el = d.querySelector(f); if (el) el.focus(); }
@@ -8442,6 +8637,7 @@ function renderThemes() {
 function openThemes() {
   const d = $("#dlg-theme"); if (!TH || !d) return;
   thDraft = Object.assign({}, TH.get());
+  thMotion = CALM ? "calm" : "on";
   renderThemes();
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
@@ -8453,6 +8649,7 @@ function thSet(patch) {
 }
 function thApply() {
   if (thDraft) TH.save(thDraft);
+  setCalm(thMotion === "calm");
   thDraft = null;
   closeDlg("#dlg-theme");
   if ($("#v-me") && S.tab === "me") renderMe();
