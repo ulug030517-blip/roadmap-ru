@@ -5390,7 +5390,7 @@ Object.assign(I18N.uz, {
   "Пропуск": "Bo'sh joy", "Прочитайте ниже": "Quyida o'qing", "Слабые темы": "Zaif mavzular", "Сложность": "Qiyinlik", "Сложные предложения": "Qo'shma gaplar",
   "Составьте предложение из слов.": "So'zlardan gap tuzing.", "Существительные и местоимения": "Otlar va olmoshlar",
   "Темы грамматики на ★★★: проверка без единой ошибки.": "★★★ dagi grammatika mavzulari: birorta ham xatosiz tekshiruv.",
-  "PDF-конспект в Telegram": "PDF konspekt Telegramga", "Скачать PDF-конспект": "PDF konspektni yuklab olish", "Отправляем конспект…": "Konspekt yuborilmoqda…",
+  "Конспект и упражнения (PDF в Telegram)": "Konspekt va mashqlar (PDF Telegramga)", "Конспект и упражнения (PDF)": "Konspekt va mashqlar (PDF)", "Отправляем конспект…": "Konspekt yuborilmoqda…",
   "Бот отправил конспект вам в чат.": "Bot konspektni sizga chatda yubordi.",
   "Бот не может вам написать. Откройте чат с ботом, нажмите «Start» и попробуйте снова.": "Bot sizga yoza olmaydi. Bot bilan chatni ochib, «Start» tugmasini bosing va qayta urinib ko'ring.",
   "Не удалось отправить конспект. Проверьте интернет и попробуйте ещё раз.": "Konspektni yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
@@ -5417,7 +5417,7 @@ Object.assign(I18N.kaa, {
   "Пропуск": "Bos orın", "Прочитайте ниже": "Tómende oqıń", "Слабые темы": "Ázzi temalar", "Сложность": "Qıyınlıq", "Сложные предложения": "Qospa gápler",
   "Составьте предложение из слов.": "Sózlerden gáp dúziń.", "Существительные и местоимения": "Atlıqlar hám almasıqlar",
   "Темы грамматики на ★★★: проверка без единой ошибки.": "★★★ daǵı grammatika temaları: birde-bir qáteliksiz tekseriw.",
-  "PDF-конспект в Telegram": "PDF konspekt Telegramǵa", "Скачать PDF-конспект": "PDF konspektti júklep alıw", "Отправляем конспект…": "Konspekt jiberilmekte…",
+  "Конспект и упражнения (PDF в Telegram)": "Konspekt hám shınıǵıwlar (PDF Telegramǵa)", "Конспект и упражнения (PDF)": "Konspekt hám shınıǵıwlar (PDF)", "Отправляем конспект…": "Konspekt jiberilmekte…",
   "Бот отправил конспект вам в чат.": "Bot konspektti sizge chatta jiberdi.",
   "Бот не может вам написать. Откройте чат с ботом, нажмите «Start» и попробуйте снова.": "Bot sizge jaza almaydı. Bot penen chattı ashıp, «Start» túymesin basıń hám qaytadan urınıp kóriń.",
   "Не удалось отправить конспект. Проверьте интернет и попробуйте ещё раз.": "Konspektti jiberiw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
@@ -6960,7 +6960,7 @@ function gzTopicView(el) {
   if (Array.isArray(x.m) && x.m.length) h += '<p class="gsub">' + L("Частые ошибки") + '</p><ul class="gmis" lang="en">' + x.m.map(p => '<li><s>✗ ' + esc(p[0]) + '</s><b>✓ ' + esc(p[1]) + '</b></li>').join("") + '</ul>';
   h += '</div><div class="btnrow gz-actions">' + (has ? '<button type="button" class="btn btn-primary" data-act="gz-practice">🎯 ' + L("Начать практику") + '</button><button type="button" class="btn" data-act="gz-check">✅ ' + L("Проверка") + '</button>' : "") +
     (d ? '<button type="button" class="btn btn-ghost" data-act="gz-book">📄 ' + L("Упражнения из учебника") + '</button>' : "") +
-    (gzHasPdf(lv, x.l) ? '<button type="button" class="btn btn-ghost" data-act="gz-pdf">📥 ' + (inTG && API ? L("PDF-конспект в Telegram") : L("Скачать PDF-конспект")) + '</button>' : "") +
+    (gzHasPdf(lv, x.l) ? '<button type="button" class="btn btn-ghost" data-act="gz-pdf">📥 ' + (inTG && API ? L("Конспект и упражнения (PDF в Telegram)") : L("Конспект и упражнения (PDF)")) + '</button>' : "") +
     (unitsOf(lv).length && lessonsOf(lv, u).indexOf(x.l) >= 0 ? '<button type="button" class="btn btn-ghost" data-act="g-words" data-lv="' + esc(lv) + '" data-un="' + u + '" data-les="' + esc(x.l) + '">' + L("Слова урока") + ' · ' + esc(x.l) + '</button>' : "") + '</div></div>';
   el.innerHTML = h;
 }
@@ -7093,7 +7093,7 @@ function gzAct(a, b) {
   else if (a === "gz-book" && GZS.topic) gxOpen(GZS.topic.lv, GZS.topic.l);
   else if (a === "gz-pdf" && GZS.topic) gzPdf(GZS.topic.lv, GZS.topic.l);
 }
-/* Grammar sheets: PDFs in sheets/<level>/<lesson>.pdf. In Telegram the bot sends the file to the student's chat (Code.gs → sendGrammarSheet). */
+/* Grammar sheets: PDFs in sheets/<level>/<lesson>.pdf (B1: grammar sheet + lesson handout, merged by Lesson_Handouts/_source/merge.py). In Telegram the bot sends the file to the student's chat (Code.gs → sendGrammarSheet). */
 const GZ_PDF = { B1: /^(10|[1-9])[ABC]$/ };
 const gzHasPdf = (lv, l) => !!(GZ_PDF[lv] && GZ_PDF[lv].test(l));
 let gzPdfBusy = false;
