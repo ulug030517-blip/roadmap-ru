@@ -109,14 +109,6 @@ button{-webkit-tap-highlight-color:transparent}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 48px}
 body.has-savebar .wrap{padding-bottom:132px}
 
-/* header */
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 18px}
-.brand{min-width:0}
-.title{margin:0;font-family:var(--font-dict);font-weight:700;font-size:clamp(32px,7vw,46px);line-height:1.02;letter-spacing:-.012em;overflow-wrap:anywhere}
-.sub{margin:6px 0 0;color:var(--muted);font-size:15px}
-.total{margin:0;flex:none;text-align:right;color:var(--muted);font-size:13px;line-height:1.2}
-.total b{display:block;margin-bottom:2px;font-family:var(--font-dict);font-size:30px;font-weight:700;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
-
 /* tabs */
 .tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -355,11 +347,12 @@ dialog::backdrop{background:rgba(10,16,32,.55)}
 #units:not([hidden])+#lessons:not([hidden]){margin-top:6px}
 .prow .btn{flex:none}
 
-.brandrow{display:flex;align-items:center;gap:14px;min-width:0}
-.logo{flex:none;width:58px;height:58px;border-radius:15px;object-fit:cover;background:var(--surface);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent),0 6px 16px color-mix(in srgb,var(--lapis) 18%,transparent)}
-.logo-set{display:flex;align-items:center;gap:14px;margin:0 0 18px}
-.logo-set .hint{margin:0 0 8px}
-@media (max-width:480px){.logo{width:46px;height:46px;border-radius:12px}.brandrow{gap:11px}}
+/* footer: the school's logo and the app's name */
+.brandrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 18px;text-align:left}
+.logo{flex:none;width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--surface);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent),0 6px 16px color-mix(in srgb,var(--lapis) 18%,transparent)}
+.foot .title{font-family:var(--font-dict);font-weight:700;font-size:22px;line-height:1.1;color:var(--ink)}
+.foot .sub{margin-top:2px;font-size:13px}
+.foot .langsw{margin:0 0 16px}
 .contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 16px}
 .contact{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 .contact svg{color:var(--lapis)}
@@ -399,17 +392,20 @@ p.hint.center{text-align:center;margin:28px 0}
 body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var(--lapis) 13%,transparent),transparent 70%) no-repeat,var(--paper)}
 .wrap{padding:14px 14px calc(var(--bar-h) + 34px + env(safe-area-inset-bottom,0px))}
 
-/* header: brand card */
-.masthead{position:relative;padding:16px 16px 16px;margin-bottom:4px;border-radius:22px;color:var(--on-hero);overflow:hidden;
-  background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 48%,var(--hero-3) 100%);box-shadow:0 10px 26px color-mix(in srgb,var(--hero-2) 28%,transparent)}
-.masthead::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.10)}
-.masthead .title{font-size:clamp(24px,6.4vw,34px);color:var(--on-hero)}
-.masthead .sub{color:rgba(255,255,255,.85);font-size:14px;margin-top:4px}
-.masthead .by{position:relative;z-index:1;margin:3px 0 0;color:rgba(255,255,255,.85);font-size:12px;line-height:1.3}
-.masthead .by a{color:var(--on-hero);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.masthead .total{position:relative;z-index:1;color:rgba(255,255,255,.85);background:rgba(255,255,255,.16);padding:8px 12px;border-radius:14px;text-align:center}
-.masthead .total b{color:var(--on-hero);font-size:22px}
-.logo{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+/* header: one slim bar: who you are (→ profile), streak + daily goal, theme button */
+.masthead{display:flex;align-items:center;gap:6px;min-height:50px}
+.hd-me{display:flex;flex:1;align-items:center;gap:10px;min-width:0;margin:0;padding:2px 4px 2px 2px;border:0;border-radius:16px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.hd-me:active{transform:scale(.98)}
+.hd-ava{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px}
+.hd-ava>svg{position:absolute;inset:0}
+.hd-ava .ava{width:36px;height:36px;font-size:14px}
+.hd-ava .lvb{--s:21px;position:absolute;right:-5px;bottom:-4px;filter:drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1px var(--paper))}
+.hd-ring{fill:none;stroke:var(--line);stroke-width:3.5}
+.hd-ring.v{stroke:var(--saffron);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.hd-who{flex:1;min-width:0}
+.hd-who b,.hd-who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-who b{font-size:16px;line-height:1.25}
+.hd-who small{font-size:12.5px;line-height:1.3;color:var(--muted)}
 
 /* bottom navigation */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:0;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
@@ -420,7 +416,7 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .tab[aria-pressed="true"]{background:transparent;color:var(--lapis)}
 .tab[aria-pressed="true"] .tab-ic{background:color-mix(in srgb,var(--lapis) 15%,transparent)}
 .tab .badge{position:absolute;top:-4px;right:4px;margin:0;min-width:18px;line-height:16px;font-size:11px;padding:1px 5px;box-shadow:0 0 0 2px var(--surface)}
-@media (min-width:760px){.tabs{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:560px;border:1px solid var(--line);border-radius:22px;padding:6px}}
+@media (min-width:760px){.tabs{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:480px;border:1px solid var(--line);border-radius:22px;padding:6px}}
 
 /* search */
 .searchbar{padding:12px 14px 6px;margin:0 -14px;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -434,6 +430,7 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .fl-hint{font-size:12px;color:var(--muted);margin-bottom:8px}
 .route{margin:0 -12px;padding:0 12px 2px;overflow-x:auto;scrollbar-width:none}
 .lv-row{display:flex;gap:8px;width:max-content}
+.route>.fl-label{position:sticky;left:0;width:max-content}      /* stays put when the row scrolls to B1 */
 .lvcard{--c:var(--ink);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:74px;padding:9px 12px 9px 14px;
   border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:left;overflow:hidden;transition:transform .12s ease}
 .lvcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
@@ -481,20 +478,15 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .btn-primary{box-shadow:0 6px 16px color-mix(in srgb,var(--lapis) 30%,transparent)}
 .toast{bottom:calc(var(--bar-h) + 20px + env(safe-area-inset-bottom,0px))}
 .foot{margin-top:28px}
-@media (max-width:480px){.masthead{padding:14px}.logo{width:44px;height:44px}}
 
-/* language switch */
-.mh-right{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
-.langsw{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:rgba(255,255,255,.18)}
-.langsw button{min-width:36px;border:0;background:transparent;color:var(--on-hero);font-weight:700;font-size:12.5px;letter-spacing:.03em;padding:6px 8px;border-radius:9px;cursor:pointer;line-height:1}
-.langsw button[aria-pressed="true"]{background:var(--on-hero);color:var(--hero-2);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.dlg-lang{display:flex;width:max-content;margin:0 0 14px auto;background:var(--line)}
-.dlg-lang button{color:var(--muted)}
-.dlg-lang button[aria-pressed="true"]{background:var(--surface);color:var(--lapis)}
-/* five tabs: keep labels on one line on phones */
+/* language switch: footer, theme gallery, profile, first screen */
+.langsw{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--line)}
+.langsw button{min-width:44px;min-height:34px;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.03em;padding:6px 10px;border-radius:9px;cursor:pointer;line-height:1}
+.langsw button[aria-pressed="true"]{background:var(--surface);color:var(--lapis);box-shadow:0 1px 3px color-mix(in srgb,var(--ink) 15%,transparent)}
+.dlg-lang{display:flex;width:max-content;margin:0 0 14px auto}
+/* keep tab labels on one line on phones */
 .tab{min-width:0}
 .tab>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:400px){.tab{font-size:11px;padding:6px 1px}.tab-ic{width:46px}}
 /* rating */
 .rk-head{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius,18px);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
 .rk-head h2{margin:0 0 4px;font-size:22px}
@@ -550,37 +542,26 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .rk-me ul{margin:6px 0 0;padding-left:18px}
 .rk-me li{margin:3px 0}
 .rk-sep{text-align:center;color:var(--muted);margin:2px 0 8px;letter-spacing:4px}
-/* streak + daily goal (header) */
-button.total{font:inherit;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:74px;-webkit-tap-highlight-color:transparent}
-.masthead button.total b{display:flex;align-items:center;gap:3px;font-size:24px;line-height:1;margin:0}
-.masthead .total .fl{font-size:20px;transition:filter .3s,opacity .3s}
-.masthead .total.cold .fl{filter:grayscale(1);opacity:.55}
-.masthead .total .gbar{display:block;width:58px;height:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
-.masthead .total .gbar span{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s ease}
-.masthead .total.goal-done .gbar span{background:#FFD43B}
-.masthead .total .gtx{font-size:11px;font-weight:700;color:rgba(255,255,255,.9);line-height:1}
-.masthead button.total:active{transform:scale(.96)}
+/* streak + daily goal (header): two pills, one button */
+.hd-st{display:flex;flex:none;gap:6px;margin:0;padding:4px 0;border:0;background:transparent;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hd-st:active{transform:scale(.96)}
+.hd-pill{position:relative;display:flex;align-items:center;gap:3px;height:36px;padding:0 10px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-size:14.5px;font-weight:700;line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;overflow:hidden}
+.hd-pill i{font-style:normal;color:var(--muted);font-weight:600}
+.hd-st .fl{font-size:16px;transition:filter .3s,opacity .3s}
+.hd-st.cold .fl{filter:grayscale(1);opacity:.55}
+.hd-st .gbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+.hd-st .gbar span{display:block;height:100%;background:var(--saffron);transition:width .5s ease}
+.hd-st.goal-done .hd-goal{color:var(--turq)}
+.hd-st.goal-done .gbar span{background:var(--turq)}
 canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
 
 /* ---- gamification: game level badge, profile, missions, achievements, celebrations ---- */
-.mh-chips{display:flex;align-items:center;gap:8px}
-.hlv{display:grid;place-items:center;padding:4px;border:0;border-radius:14px;background:rgba(255,255,255,.16);cursor:pointer;line-height:0}
-.hlv:active{transform:scale(.95)}
 .lvb{--s:36px;position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:calc(var(--s) * 1.1);
   clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 70%,#fff),var(--tc) 55%,color-mix(in srgb,var(--tc) 70%,#000))}
 .lvb::before{content:"";position:absolute;inset:calc(var(--s) * .09);clip-path:inherit;background:linear-gradient(160deg,var(--tc),color-mix(in srgb,var(--tc) 78%,#000))}
 .lvb b{position:relative;color:#fff;font-weight:800;font-size:calc(var(--s) * .42);line-height:1;font-variant-numeric:lining-nums;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .lvb.sm{--s:28px}.lvb.lg{--s:58px}.lvb.xl{--s:104px}
 .sec-title{margin:20px 2px 10px;font-size:17px}
-/* profile card on the tasks tab */
-.mecard{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 12px;padding:14px;border:1px solid var(--line);border-radius:var(--radius,18px);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);text-align:left;font:inherit;cursor:pointer}
-.mecard:active{transform:scale(.99)}
-.mc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.mc-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
-.mc-name b{font-size:17px}
-.mc-name small{color:var(--muted);font-size:13px}
-.mc-lv{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.mc-lv b{color:var(--ink)}
 .chev{flex:none;font-size:26px;line-height:1;color:var(--muted)}
 .ava{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--hero-1),var(--hero-3));color:var(--on-hero);font-weight:800;font-size:18px}
 .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -759,7 +740,7 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
   .done .score-big~h2{animation:fxup .45s .25s ease-out both}
   .done .vz-xp{animation:fxxp .8s .5s ease-out both}
   /* progress: flame, daily goal, missions, XP bar light */
-  .masthead .total:not(.cold) .fl{display:inline-block;transform-origin:50% 90%;animation:fxflame 1.8s ease-in-out infinite}
+  .hd-st:not(.cold) .fl{display:inline-block;transform-origin:50% 90%;animation:fxflame 1.8s ease-in-out infinite}
   .fx-just[data-fxs="goal"]{animation:fxpulse .7s ease-out 2}
   .mis li.fx-just{animation:fxdone .7s cubic-bezier(.2,1.3,.4,1)}
   .mis li.fx-just .mi-ic{animation:fxtick .6s .1s cubic-bezier(.2,1.6,.4,1) both}
@@ -916,6 +897,7 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 .vz-rule{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--saffron-soft);font-size:14px;line-height:1.4}
 .vz-new{margin:16px 0 0;text-align:center;font-weight:700;color:var(--lapis)}
 .vz-xp{display:inline-block;margin:4px 0 0;padding:4px 12px;border-radius:99px;font-weight:800;color:var(--on-turq);background:var(--turq)}
+.done .vz-xp{color:var(--on-turq)}
 .vz-res ul{margin:0;padding:0;list-style:none}
 .vz-res li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .vz-res li:first-child{border-top:0}
@@ -958,9 +940,6 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 .gmis b{color:var(--turq)}
 .gbody .btnrow{margin-top:16px}
 .tab-tx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:420px){.tabs{padding-left:2px;padding-right:2px}.tab{padding:6px 0;font-size:10.5px;letter-spacing:-.02em}.tab-ic{width:44px}}
-@media (max-width:350px){.tab{font-size:9.5px}}
-@media (min-width:760px){.tabs{width:640px}}
 /* grammar bank tables + exercises (achievement-test style) */
 .gx-go{margin:14px 0 2px}
 .gbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1.5px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--surface)}
@@ -1129,21 +1108,17 @@ p.gx-fix{display:block;margin:6px 0 0}
 .gx-pts{margin:4px 0 0;font-weight:600;font-size:14px}
 .gx-note{margin:4px 0 0;color:var(--muted);font-size:12.5px}
 .gx-actions{margin-top:14px;justify-content:center}
-@media (max-width:420px){.tabs .tab{font-size:9.6px;letter-spacing:-.03em}.tabs .tab-ic{width:40px}}
-@media (max-width:350px){.tabs .tab{font-size:8.6px}.tabs .tab-ic{width:34px}}
 
 /* ---- themes (palettes live in themes.js; components use only the tokens) ---- */
 @media (prefers-reduced-motion:no-preference){html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease !important}}
 button.contact{cursor:pointer}
-/* header: theme button + language switch share one row no wider than before (the title has ~8 px to spare at 375 px) */
-.mh-tools{display:flex;align-items:center;gap:3px}
-.mh-tools .langsw button{min-width:27px;padding:6px 4px}
-.th-open{display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:var(--on-hero);cursor:pointer}
-.th-open:hover{background:rgba(255,255,255,.28)}
-.th-open:focus-visible{outline-color:var(--on-hero)}
-.th-open svg{width:17px;height:17px}
+/* header: theme button */
+.th-open{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);color:var(--muted);cursor:pointer}
+.th-open:hover{color:var(--lapis)}
+.th-open svg{width:18px;height:18px}
 #dlg-theme .dlg-actions{position:sticky;bottom:0;z-index:1;background:var(--surface)}
 #dlg-theme .dlg-title{margin-bottom:4px}
+#dlg-theme .th-lab{margin:14px 0 7px}
 .th-lab{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .th-modes{display:flex;width:100%}
 .th-modes button{flex:1;min-height:36px;padding:6px 4px}
@@ -1170,6 +1145,186 @@ button.contact{cursor:pointer}
 .th-me{display:flex;align-items:center;gap:12px}
 .th-me .th-prev{flex:none;width:64px}
 .th-me p{flex:1;min-width:0;margin:0;font-weight:700}
+.th-lang{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.th-lang b{font-size:15px}
+
+/* ---- road map: homework strips, unit band, the road, lesson page ---- */
+#v-tasks{padding-top:10px}
+#v-tasks .gcard{margin-top:12px}
+.rd-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:var(--saffron-soft);color:var(--lapis)}
+.rd-ic svg{width:23px;height:23px}
+.rd-tag{font-size:12.5px;font-weight:700;color:var(--lapis)}
+.rd-chev{flex:none;color:var(--line-strong)}
+/* open homework, above everything else */
+.rd-hw{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.rd-hw li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.rd-hw .rd-ic{width:38px;height:38px;border-radius:12px}
+.rd-hw .rd-ic svg{width:21px;height:21px}
+.rd-hw div{flex:1;min-width:0}
+.rd-hw small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.rd-hw b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.rd-hw .late small:first-child{color:var(--danger);font-weight:700}
+.rd-hw .late .rd-ic{background:color-mix(in srgb,var(--danger) 12%,var(--surface));color:var(--danger)}
+.rd-hw .btn{flex:none}
+.rd-more{margin:-4px 0 12px}
+.rd-more>summary{padding:4px 2px 8px;font-size:14px;font-weight:700;color:var(--lapis);cursor:pointer}
+.rd-more .rd-hw{margin:0}
+.rd-old .tasks{margin-top:12px}
+/* limited-time challenge */
+.rd-ch{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--turq) 35%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--turq) 8%,var(--surface));color:var(--ink);text-align:left;cursor:pointer}
+.rd-ch .ch-ic{flex:none;font-size:26px;line-height:1}
+.rd-ch>span:nth-child(2){flex:1;min-width:0}
+.rd-ch b{display:block;font-size:15px;line-height:1.25}
+.rd-ch small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.ch-dots{display:flex;flex:none;gap:4px}
+.ch-dots i{width:12px;height:12px;border-radius:50%;border:2px solid color-mix(in srgb,var(--turq) 55%,var(--line))}
+.ch-dots i.on{background:var(--turq);border-color:var(--turq)}
+/* the unit band */
+/* the light hero colour glows only behind large text: small text on it would be too weak (about 3.5 : 1) */
+.rd-band{position:relative;margin:0;padding:14px 16px 15px;border-radius:22px;color:var(--on-hero);overflow:hidden;background:radial-gradient(90% 100% at 0 100%,var(--hero-1),transparent 62%),linear-gradient(120deg,var(--hero-2),var(--hero-3))}
+.rd-band::after,.rd-hero::after{content:"";position:absolute;right:-46px;top:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
+.rd-bl{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;line-height:1.3}
+.rd-bl span:last-child{text-align:right;text-wrap:balance}
+/* the book level is a button of its own: students look for "B1", not for the unit */
+.rd-lvb{position:relative;display:inline-flex;flex:none;align-items:center;gap:2px;min-height:34px;margin:-2px 0 0 -2px;padding:0 7px 0 12px;border:0;border-radius:99px;background:var(--on-hero);color:var(--hero-2);font:inherit;font-size:14.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.rd-lvb::before{content:"";position:absolute;inset:-5px}      /* 44 px to tap */
+.rd-lvb svg{width:17px;height:17px}
+.rd-lvb:active{transform:scale(.97)}
+.rd-bt{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.rd-bt h2{margin:0;font:inherit;min-width:0}
+.rd-pick{display:flex;align-items:center;gap:5px;min-height:44px;margin:0 -8px;padding:0 8px;border:0;border-radius:12px;background:transparent;color:var(--on-hero);font-family:var(--font-dict);font-size:29px;font-weight:700;line-height:1.1;cursor:pointer}
+.rd-lvb:focus-visible,.rd-pick:focus-visible,.rd-arr button:focus-visible{outline-color:var(--on-hero)}
+.rd-arr{display:flex;flex:none;align-items:center;gap:8px}
+.rd-arr button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:var(--on-hero);cursor:pointer}
+.rd-arr button:disabled{opacity:.35;cursor:default}
+.rd-bar{position:relative;z-index:1;display:block;height:7px;margin-top:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}
+.rd-bar i{display:block;height:100%;border-radius:4px;background:#FFD43B;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rd-mine{display:flex;width:max-content;max-width:100%;margin:10px auto 0}
+/* first visits: language on top */
+.rd-lang{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-size:14.5px}
+/* practice: doors to grammar and functions */
+.rd-doors{margin-bottom:12px}
+/* the road: stops are placed in % across and px down, the line stretches with the screen */
+.rd-road{position:relative;max-width:470px;margin:4px auto 0}
+.rd-road>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rd-road>svg path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rd-base{stroke:var(--line);stroke-width:30}
+.rd-gone{stroke:color-mix(in srgb,var(--saffron) 66%,var(--paper));stroke-width:30}
+.rd-mid{stroke:var(--surface);stroke-width:2.6;stroke-dasharray:10 11;opacity:.95}
+.rd-stop{position:absolute;left:0;right:0;display:flex;align-items:center;gap:13px;min-height:64px;margin:0;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;transform:translateY(-50%);cursor:pointer}
+.rd-stop.l{padding-left:calc(var(--x) - 27px)}
+.rd-stop.r{flex-direction:row-reverse;padding-right:calc(100% - var(--x) - 27px);text-align:right}
+.rd-stop:focus-visible{outline:none}
+.rd-stop:focus-visible .rd-dot{outline:3px solid var(--lapis);outline-offset:6px}
+.rd-dot{position:relative;display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--saffron) calc(var(--p,0) * 1%),var(--line-strong) 0);box-shadow:0 0 0 5px var(--paper);font-weight:800;font-size:16px;color:var(--muted);transition:transform .15s ease}
+.rd-dot::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--surface)}
+.rd-dot b{position:relative;font-weight:800}
+.rd-stop:active .rd-dot{transform:scale(.94)}
+.rd-stop.done .rd-dot{background:var(--lapis);color:var(--on-lapis);box-shadow:0 0 0 5px var(--paper),0 8px 18px color-mix(in srgb,var(--lapis) 32%,transparent)}
+.rd-stop.done .rd-dot::before{display:none}
+.rd-stop.on .rd-dot{color:var(--lapis)}
+.rd-stop.done.on .rd-dot{color:var(--on-lapis)}
+.rd-stop.now{width:max-content;right:auto;left:var(--x);padding:0;transform:translate(-50%,-50%);z-index:2}
+.rd-stop.now .rd-dot{width:72px;height:72px;font-size:21px;color:var(--lapis);background:conic-gradient(var(--saffron) calc(var(--p,0) * 1%),color-mix(in srgb,var(--saffron) 38%,var(--surface)) 0)}
+.rd-stop.now .rd-dot::before{display:block;inset:5px}
+.rd-stop.now .rd-dot::after{content:"";position:absolute;inset:-13px;z-index:-1;border-radius:50%;background:color-mix(in srgb,var(--saffron) 18%,transparent)}
+.rd-stop.now.done .rd-dot{background:var(--lapis);color:var(--on-lapis)}
+.rd-stop.now.done .rd-dot::before{display:none}
+.rd-lab{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.rd-lab>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--font-dict);font-size:16.5px;line-height:1.18;color:var(--ink);text-shadow:0 0 4px var(--paper),0 0 4px var(--paper),0 0 8px var(--paper)}
+.rd-stop:not(.done):not(.on) .rd-lab>b{color:var(--muted)}
+.rd-lab .gz-stars{margin-top:2px}
+.rd-stop.boss .rd-dot{width:62px;height:62px;border-radius:20px;background:#26305A;color:#FFD34E;box-shadow:0 0 0 5px var(--paper),0 8px 18px rgba(38,48,90,.3)}
+.rd-stop.boss .rd-dot::before{display:none}
+.rd-stop.boss .rd-lab>b{color:var(--ink)}
+.rd-stop.boss.l{padding-left:calc(var(--x) - 31px)}
+.rd-stop.boss.r{padding-right:calc(100% - var(--x) - 31px)}
+.rd-stop.boss.won .rd-dot{background:linear-gradient(145deg,#F6C744,#D9A520);color:#fff}
+.rd-stop.boss.won small{color:var(--turq);font-weight:700}
+.rd-lab small{font-size:12.5px}
+/* the card next to the current stop */
+.rd-call{position:absolute;z-index:1;padding:12px 14px 14px;border-radius:18px;background:var(--surface);box-shadow:0 2px 4px color-mix(in srgb,var(--ink) 6%,transparent),0 14px 34px color-mix(in srgb,var(--ink) 14%,transparent);border:1px solid var(--line)}
+.rd-call.l{left:calc(var(--x) + 62px);right:0}
+.rd-call.r{left:0;right:calc(100% - var(--x) + 62px)}
+.rd-call::before{content:"";position:absolute;top:44px;width:14px;height:14px;background:var(--surface);border:1px solid var(--line);transform:rotate(45deg)}
+.rd-call.l::before{left:-8px;border-top-color:transparent;border-right-color:transparent;border-radius:0 0 0 3px}
+.rd-call.r::before{right:-8px;border-bottom-color:transparent;border-left-color:transparent;border-radius:0 3px 0 0}
+.rd-call>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:1px 0 9px;font-family:var(--font-dict);font-size:18.5px;line-height:1.18}
+.rd-call .btn{width:100%;padding-left:8px;padding-right:8px}
+.rd-wb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+/* which book? (no class level yet) */
+.rd-ask{text-align:center}
+.rd-ask h3{margin:4px 0 4px;font-size:20px}
+.rd-lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 4px}
+.rd-lvs button{min-height:56px;padding:4px;border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--c) 8%,var(--surface));color:var(--c);font-family:var(--font-dict);font-size:21px;font-weight:700;cursor:pointer}
+.rd-lvs button:active{transform:scale(.96)}
+.rd-lvs button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--on-lv)}
+#dlg-road .dlg-title{text-wrap:balance}
+#dlg-road .fl-label{margin:14px 0 8px}
+#dlg-road .rd-lvs{margin:0}
+#dlg-road .rd-lvs button{min-height:46px;font-size:18px}
+.rd-on{margin:12px 0 4px}
+.rd-ask .btn,.rd-ask .langsw{margin-top:12px}
+/* level + unit picker */
+.rd-us{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rd-us button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:66px;padding:8px 4px 9px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer}
+.rd-us small{font-size:11px;color:var(--muted)}
+.rd-us b{font-family:var(--font-dict);font-size:21px;line-height:1.1}
+.rd-us .mi-bar{width:80%;margin-top:4px}
+.rd-us [aria-pressed="true"]{border-color:var(--lapis);box-shadow:0 0 0 3px color-mix(in srgb,var(--lapis) 22%,transparent)}
+.rd-us .cr{position:absolute;top:-8px;right:-4px;font-size:16px;font-style:normal}
+/* lesson page */
+.rd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 12px}
+.rd-top p{margin:0;font-weight:600;font-size:15px;text-align:center}
+.rd-rb{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);cursor:pointer}
+.rd-rb:active{transform:scale(.94)}
+.rd-hero{position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:24px;color:var(--on-hero);overflow:hidden;background:radial-gradient(110% 90% at 0 0,var(--hero-1),transparent 58%),linear-gradient(125deg,var(--hero-2),var(--hero-3))}
+.rd-hero::after{right:-60px;top:auto;bottom:-90px;width:220px;height:220px}
+.rd-hero>div:first-child{position:relative;z-index:1;flex:1;min-width:0}
+.rd-hero .rd-now{display:inline-block;margin:0 0 8px;padding:3px 11px;border-radius:99px;background:var(--on-hero);color:var(--hero-2);font-size:12.5px;font-weight:700}
+.rd-hero h2{margin:0;font-family:var(--font-dict);font-size:46px;line-height:1}
+.rd-hero p{margin:6px 0 0;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.rd-hero small{display:block;margin-top:4px;font-size:13.5px;line-height:1.35}
+.rd-hero .rd-left{margin-top:9px;font-weight:700}
+.rd-ring{position:relative;z-index:1;flex:none;width:82px;height:82px}
+.rd-ring circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:8}
+.rd-ring .v{stroke:#FFD43B;stroke-linecap:round}
+.rd-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:800}
+.rd-steps{display:grid;gap:10px;margin:14px 0 0}
+.rd-row{display:flex;align-items:center;gap:13px;width:100%;margin:0;padding:13px 14px;border:0;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-align:left;cursor:pointer}
+.rd-row:active{transform:scale(.99)}
+.rd-row>span:nth-child(2){flex:1;min-width:0}
+.rd-row b{display:block;font-size:16px;line-height:1.25}
+.rd-row b [lang="en"]{font-family:var(--font-dict);font-size:17px}
+.rd-row small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+.rd-row .mi-bar{height:6px;margin-top:8px}
+.rd-row .mi-bar i{background:var(--saffron)}
+.rd-row .gz-stars{display:block;margin-top:3px}
+.rd-cta{position:sticky;bottom:calc(var(--bar-h) + 16px + env(safe-area-inset-bottom,0px));z-index:5;margin:16px 0 0}
+.rd-cta .btn{width:100%;min-height:54px;border-radius:18px;font-size:16.5px}
+.rd-cta .btn+.btn{margin-top:8px}
+/* a lesson's word list in the dictionary */
+.rd-set{display:flex;align-items:center;gap:12px;margin:12px 0}
+.rd-set div{flex:1;min-width:0}
+.rd-set h2{margin:0;font-size:18px;line-height:1.25}
+.rd-set p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:340px){.rd-call.l{left:calc(var(--x) + 50px)}.rd-call.r{right:calc(100% - var(--x) + 50px)}.hd-pill{padding:0 8px}}
+@media (min-width:760px){.rd-cta{bottom:96px}}
+@media (prefers-reduced-motion:no-preference){
+  .rd-stop.now .rd-dot::after{animation:rdpulse 2.6s ease-in-out infinite}
+  .fx-in .rd-gone{animation:rddraw 1s .1s ease-out backwards}
+  .fx-in .rd-stop{animation:rdpop .45s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--i,0) * .09s)}
+  .fx-in .rd-stop.now{animation-name:rdpopnow}
+  .fx-in .rd-call{animation:fxup .45s .35s ease-out backwards}
+  .fx-in .rd-ring .v{animation:rdring 1s ease-out backwards}
+  .ch-dots i.fx-just{animation:fxpulse .7s ease-out 2}
+}
+@media (prefers-reduced-motion:reduce){.hd-ring.v,.hd-st .fl,.hd-st .gbar span,.rd-bar i{transition:none}}
+@keyframes rdpulse{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.07);opacity:1}}
+@keyframes rddraw{from{opacity:0}}
+@keyframes rdpop{from{opacity:0;transform:translateY(-50%) scale(.8)}}
+@keyframes rdpopnow{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
+@keyframes rdring{from{stroke-dashoffset:220}}
 </style>
 <script src="themes.js"></script>
 </head>
@@ -1363,7 +1518,7 @@ button.contact{cursor:pointer}
 ["wlncz7ky","A1",3,"3B VB","fridge","n","/frɪdʒ/","холодильник","a cold machine that keeps food fresh","There is milk in the fridge.","muzlatkich","muzlatqısh"],
 ["wwhjpmc9","A1",3,"3B VB","hall","n","/hɔːl/","прихожая","the space just inside the front door","Leave your shoes in the hall.","koridor, dahliz","dálíz"],
 ["wcuhy39t","A1",3,"3B VB","mirror","n","/ˈmɪrə/","зеркало","glass where you can see yourself","There is a mirror in the bathroom.","ko'zgu, oyna","ayna"],
-["w0tp1yx2","A1",3,"3B VB","roof","n","/ruːf/","крыша","the top part of a building","Our roof is red.","tom","tóbe, úyding tóbesi"],
+["w0tp1yx2","A1",3,"3B VB","roof","n","/ruːf/","крыша","the top part of a building","Our roof is red.","tom","tóbe, úydiń tóbesi"],
 ["w62lba53","A1",3,"3B VB","washing machine","n","/ˈwɒʃɪŋ məˌʃiːn/","стиральная машина","a machine that washes clothes","The washing machine is in the bathroom.","kir yuvish mashinasi","kir juwıw mashinası"],
 ["wp23l4zg","A1",3,"3B VB","window","n","/ˈwɪndəʊ/","окно","the glass part of a wall that you look through","Open the window, please.","deraza","ayna"],
 ["weiw1xf2","A1",3,"3C VB","big","adj","/bɪɡ/","большой","large in size","They live in a big house.","katta","úlken"],
@@ -1973,7 +2128,7 @@ button.contact{cursor:pointer}
 ["wjyucxlo","A2",2,"2C","gold","adj","/ɡəʊld/","золотой","made of gold, or gold in colour","She wears a gold ring.","oltin, oltin rangli","altın, altın reńli"],
 ["wb3f2ncs","A2",2,"2C","heavy","adj","/ˈhevi/","тяжёлый","difficult to lift","My suitcase is very heavy.","og'ir","awır"],
 ["w2imtume","A2",2,"2C","large","adj","/lɑːdʒ/","большой, крупный","big in size","They live in a large house.","katta, keng","úlken, iri"],
-["wzbkax4o","A2",2,"2C","light","adj","/laɪt/","светлый","not heavy, or with a lot of light","My new laptop is very light.","yengil; yorug'","jaqtı"],
+["wzbkax4o","A2",2,"2C","light","adj","/laɪt/","лёгкий; светлый","not heavy, or with a lot of light","My new laptop is very light.","yengil; yorug'","jeńil; jaqtı"],
 ["we4x65nn","A2",2,"2C","modern","adj","/ˈmɒdn/","современный","new in style","Our centre has a modern building.","zamonaviy","zamanagóy"],
 ["wm4mt3ro","A2",2,"2C","old","adj","/əʊld/","старый","not new, or not young","My grandad's house is very old.","eski; keksa","eski; garrı"],
 ["wuc0lv0b","A2",2,"2C","round","adj","/raʊnd/","круглый","in the shape of a circle","We have a round table in the kitchen.","dumaloq","dóńgelek"],
@@ -2806,7 +2961,7 @@ button.contact{cursor:pointer}
 ["wg54eek2","A2+",2,"2C","creamy","adj","/ˈkriːmi/","сливочный, кремовый","thick and smooth like cream","This soup is very creamy.","qaymoqli, quyuq","qaymaqlı, kremli"],
 ["w2w46r7v","A2+",2,"2C","fresh","adj","/freʃ/","свежий","recently picked or made, not old","The bread is fresh from the tandir.","yangi, toza","jańa, taza"],
 ["wyi3b9fx","A2+",2,"2C","hot","adj","/hɒt/","горячий, жаркий","with a strong burning taste from spices, or very warm","Indian food is often very hot.","achchiq; issiq","ıssı"],
-["wsjwuu05","A2+",2,"2C","light","adj","/laɪt/","светлый","not heavy for your stomach, with little fat","I want something light for lunch.","yengil (taom)","jaqtı"],
+["wsjwuu05","A2+",2,"2C","light","adj","/laɪt/","лёгкий (о еде)","not heavy for your stomach, with little fat","I want something light for lunch.","yengil (taom)","jeńil (awqat)"],
 ["wajinxoz","A2+",2,"2C","plain","adj","/pleɪn/","простой, без добавок","without anything added","I like plain yoghurt.","oddiy, qo'shimchasiz","ápiwayı, qosımshasız"],
 ["wvyi27cp","A2+",2,"2C","sour","adj","/saʊə/","кислый","with a sharp taste like a lemon","These apples are sour.","nordon","ashshı (qıshqıl)"],
 ["wvcj8etx","A2+",2,"2C","sweet","adj","/swiːt/","сладкий","with a taste like sugar","The tea is too sweet.","shirin","tatlı, shiyrin"],
@@ -3689,7 +3844,7 @@ button.contact{cursor:pointer}
 ["w8l3m6no","B1",5,"5B","entrance","n","/ˈentrəns/","вход","a door or gate where you go into a place","Meet me at the main entrance.","kirish joyi","kiriw jeri"],
 ["wwxt2y52","B1",5,"5B","floor","n","/flɔː/","пол; этаж","the part of a room that you walk on; a level of a building","Our flat is on the third floor.","pol; qavat","pol; qabat (etaj)"],
 ["w67yqx9p","B1",5,"5B","patio","n","/ˈpætiəʊ/","патио, терраса","a flat area next to a house where you can sit outside","We have dinner on the patio in summer.","hovlidagi ochiq maydoncha","patio, terrasa"],
-["wy3yqnr8","B1",5,"5B","roof","n","/ruːf/","крыша","the top part of a building","Our roof is red.","tom","tóbe, úyding tóbesi"],
+["wy3yqnr8","B1",5,"5B","roof","n","/ruːf/","крыша","the top part of a building","Our roof is red.","tom","tóbe, úydiń tóbesi"],
 ["waqgjqwo","B1",5,"5B","staircase","n","/ˈsteəkeɪs/","лестница","a set of stairs inside a building","The old staircase is made of wood.","zinapoya","baspaldaq"],
 ["wfyze12r","B1",5,"5B","studio","n","/ˈstjuːdiəʊ/","студия (квартира)","a small flat with one main room","She rents a studio near the university.","bir xonali kvartira","studiya (kvartira)"],
 ["wwtoyz99","B1",5,"5B","terraced house","n","/ˌterəst ˈhaʊs/","таунхаус (дом в ряду)","a house in a row of houses that are joined together","Many people in England live in a terraced house.","bir qatorga tutashgan uy","qatar turǵan úy (taunxaus)"],
@@ -3711,7 +3866,7 @@ button.contact{cursor:pointer}
 ["wjvfk5y8","B1",5,"5C","grilled","adj","/ɡrɪld/","приготовленный на гриле","cooked over a hot fire","Grilled fish is healthy.","grilda pishirilgan","grilde pisirilgen"],
 ["wsatwe39","B1",5,"5C","homemade","adj","/ˌhəʊmˈmeɪd/","домашний","made at home, not in a shop","Homemade bread is the best.","uyda tayyorlangan","úyde tayarlanǵan"],
 ["wikv29mv","B1",5,"5C","bitter","adj","/ˈbɪtə/","горький","with a strong sharp taste, like black coffee","This medicine is very bitter.","taxir, achchiq","ashshı (dámi)"],
-["wfgwmcwk","B1",5,"5C","light","adj","/laɪt/","светлый","not heavy for your stomach, with little fat","I want something light for lunch.","yengil (taom)","jaqtı"],
+["wfgwmcwk","B1",5,"5C","light","adj","/laɪt/","лёгкий (о еде)","not heavy for your stomach, with little fat","I want something light for lunch.","yengil (taom)","jeńil (awqat)"],
 ["w7mg6nu6","B1",5,"5A VB","earrings","n pl","/ˈɪərɪŋz/","серьги","jewellery that you wear on your ears","She bought gold earrings at the market.","sirg'a","sırǵa"],
 ["wab1mmtk","B1",5,"5A VB","scarf","n","/skɑːf/","шарф","you wear it around your neck or on your head","My grandmother wears a silk scarf.","sharf, ro'mol","sharf"],
 ["wg4v9mvm","B1",5,"5A VB","trainers","n pl","/ˈtreɪnəz/","кроссовки","sports shoes","I need new trainers for running.","krossovka","krossovka"],
@@ -3914,7 +4069,7 @@ button.contact{cursor:pointer}
 ["wxpj4ol2","B1",7,"7B","go abroad","v phr","/ˌɡəʊ əˈbrɔːd/","поехать за границу","to go to another country","Many students go abroad to study.","chet elga bormoq","shet elge barıw"],
 ["wqj69uwu","B1",7,"7B","start a business","v phr","/ˌstɑːt ə ˈbɪznəs/","открыть своё дело","to open your own company","My brother wants to start a business.","o'z ishini boshlamoq","óz isin baslaw"],
 ["w097kjuf","B1",7,"7B","leave school","v phr","/ˌliːv ˈskuːl/","окончить школу","to finish school","I left school at seventeen.","maktabni bitirmoq","mektepti pitkeriw"],
-["woz6a1ox","B1",7,"7B","leave home","v phr","/ˌliːv ˈhəʊm/","выходить из дома","to go out of your house","I leave home at half past seven.","uydan chiqmoq","úyden shıǵıw"],
+["woz6a1ox","B1",7,"7B","leave home","v phr","/ˌliːv ˈhəʊm/","уехать из родительского дома","to stop living with your parents","I left home at nineteen and rented a flat.","ota-ona uyidan ko'chib ketmoq","ata-ana úyinen bólek ketiw"],
 ["w4jt5ynu","B1",7,"7B","fall in love","v phr","/ˌfɔːl ɪn ˈlʌv/","влюбиться","to begin to love someone","In the film, they fall in love in Samarqand.","sevib qolmoq","ashıq bolıw, súyip qalıw"],
 ["wjxxb6qt","B1",7,"7C","backpack","n","/ˈbækpæk/","рюкзак","a bag that you carry on your back","My books are in my backpack.","ryukzak","ryukzak"],
 ["w83hc918","B1",7,"7C","camping stove","n","/ˈkæmpɪŋ ˌstəʊv/","походная плитка","a small cooker that you take when you camp","We cooked soup on a camping stove.","sayyoh plitasi","sayaxat plitası"],
@@ -4864,7 +5019,7 @@ button.contact{cursor:pointer}
 "use strict";
 
 /* ---------- config ---------- */
-const CFG = Object.assign({ apiUrl: "" }, window.ROADMAP_CONFIG || {});
+const CFG = Object.assign({ apiUrl: "", appLink: "" }, window.ROADMAP_CONFIG || {});
 const API = String(CFG.apiUrl || "").trim();
 const TG = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 const inTG = !!(TG && TG.initData);
@@ -4911,24 +5066,23 @@ const I18N = {
     "В вопросе:": "Savolda:", "В выбранном наборе": "Tanlangan to'plamda", "В этом наборе нет слов": "Bu to'plamda so'z yo'q",
     "В этом наборе нет слов с переводом": "Bu to'plamda tarjimali so'z yo'q", "Верно!": "To'g'ri!", "Верно:": "To'g'ri:",
     "Весь юнит": "Butun unit", "Вопрос": "Savol", "Вопросов:": "Savollar:", "Все": "Hammasi",
-    "Все задания выполнены!": "Barcha topshiriqlar bajarildi!", "Вы просмотрели все": "Hammasini ko'rib chiqdingiz:",
+ "Вы просмотрели все": "Hammasini ko'rib chiqdingiz:",
     "Выберите английский вариант:": "Inglizcha variantni tanlang:", "Выберите другой уровень или юнит.": "Boshqa daraja yoki unitni tanlang.",
     "Выберите перевод на русский:": "O'zbekcha tarjimasini tanlang:", "Выберите свою группу из списка": "Ro'yxatdan guruhingizni tanlang",
     "Выйти": "Chiqish", "Выучено:": "O'rganildi:", "Группа": "Guruh", "Давайте ещё потренируемся": "Keling, yana mashq qilamiz",
     "Давайте познакомимся": "Keling, tanishib olamiz", "Для задания нужно не меньше": "Topshiriq uchun kamida", "Ещё раз": "Yana bir bor",
-    "Завершить": "Tugatish", "Загружаем задания…": "Topshiriqlar yuklanmoqda…",
+    "Завершить": "Tugatish",
     "Задание выполнено! Учитель увидит результат.": "Topshiriq bajarildi! O'qituvchi natijani ko'radi.", "Задание:": "Topshiriq:",
-    "Заданий пока нет": "Hozircha topshiriq yo'q", "Задания": "Topshiriqlar", "Знаю": "Bilaman", "Изменить": "O'zgartirish",
+    "Заданий пока нет": "Hozircha topshiriq yo'q", "Знаю": "Bilaman", "Изменить": "O'zgartirish",
     "Имя Фамилия": "Ism Familiya", "Имя и фамилия": "Ism va familiya", "Искать на всех уровнях (": "Barcha darajalarda qidirish (",
     "Как в учебнике": "Darslikdagidek", "Карточки": "Kartochkalar",
-    "Когда учитель задаст домашнее задание, оно появится здесь. А пока можно повторять слова в разделах «Карточки» и «Тест».": "O'qituvchi uy vazifasi berganda, u shu yerda paydo bo'ladi. Hozircha «Kartochkalar» va «Test» bo'limlarida so'zlarni takrorlashingiz mumkin.",
-    "Логотип": "Logotip", "Молодец!": "Barakalla!", "Нажмите на карточку, чтобы перевернуть её.": "Kartochkani aylantirish uchun ustiga bosing.",
+ "Молодец!": "Barakalla!", "Нажмите на карточку, чтобы перевернуть её.": "Kartochkani aylantirish uchun ustiga bosing.",
     "Напишите имя И фамилию через пробел, например: Анна Иванова": "Ism VA familiyangizni bo'sh joy bilan yozing, masalan: Aziza Karimova",
     "Начать": "Boshlash", "Начать сначала": "Qaytadan boshlash", "Начать тест": "Testni boshlash",
     "Не удалось загрузить задания. Проверьте интернет и попробуйте ещё раз.": "Topshiriqlarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
     "Недостаточно слов для теста": "Test uchun so'zlar yetarli emas", "Неплохо": "Yomon emas", "Нет связи": "Aloqa yo'q",
     "Ничего не найдено": "Hech narsa topilmadi", "Новый тест": "Yangi test", "Нужно ": "Kerak: ",
-    "Нужно минимум 4 слова с переводом.": "Kamida 4 ta tarjimali so'z kerak.", "Обновить": "Yangilash", "Осталось выполнить:": "Bajarilishi kerak:",
+    "Нужно минимум 4 слова с переводом.": "Kamida 4 ta tarjimali so'z kerak.", "Обновить": "Yangilash",
     "Отличный результат!": "A'lo natija!", "Отмена": "Bekor qilish", "Очистить поиск": "Qidiruvni tozalash",
     "Перевернуть карточку": "Kartochkani aylantirish", "Перемешать": "Aralashtirish", "Повторить": "Takrorlash",
     "Повторить ошибки на карточках": "Xatolarni kartochkalarda takrorlash", "Повторить трудные слова": "Qiyin so'zlarni takrorlash",
@@ -4938,7 +5092,7 @@ const I18N = {
     "Посмотреть результат": "Natijani ko'rish", "Правильный ответ: ": "To'g'ri javob: ", "Проверьте себя": "O'zingizni sinang",
     "Пройти ещё раз": "Yana bir bor topshirish", "Прослушать": "Tinglash", "Разделы": "Bo'limlar", "Русский": "O'zbekcha",
     "Следующий вопрос": "Keyingi savol", "Слова с ошибками": "Xato qilingan so'zlar", "Словарь": "Lug'at", "Сначала:": "Avval:",
-    "Сохранить": "Saqlash", "Срок прошёл — выполните как можно скорее": "Muddat o'tdi — imkon qadar tezroq bajaring", "Срок:": "Muddat:",
+    "Сохранить": "Saqlash", "Срок:": "Muddat:",
     "Тест": "Test", "Уровень": "Daraja", "Уровни": "Darajalar", "Уроки": "Darslar", "Ученик": "O'quvchi",
     "Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.": "O'qituvchi qaysi topshiriqlarni bajarganingizni ko'radi. Haqiqiy ismingizni yozing.",
     "Хороший результат!": "Yaxshi natija!", "Юниты": "Unitlar", "Юниты ·": "Unitlar ·", "все юниты": "barcha unitlar", "из": "/",
@@ -4993,24 +5147,23 @@ const I18N = {
     "В вопросе:": "Sorawda:", "В выбранном наборе": "Tańlanǵan toplamda", "В этом наборе нет слов": "Bul toplamda sóz joq",
     "В этом наборе нет слов с переводом": "Bul toplamda awdarması bar sóz joq", "Верно!": "Durıs!", "Верно:": "Durıs:",
     "Весь юнит": "Pútkil unit", "Вопрос": "Soraw", "Вопросов:": "Sorawlar:", "Все": "Barlıǵı",
-    "Все задания выполнены!": "Barlıq tapsırmalar orınlandı!", "Вы просмотрели все": "Barlıǵın kórip shıqtıńız:",
+ "Вы просмотрели все": "Barlıǵın kórip shıqtıńız:",
     "Выберите английский вариант:": "Inglisshe variantın tańlań:", "Выберите другой уровень или юнит.": "Basqa dárejeni yamasa unitti tańlań.",
     "Выберите перевод на русский:": "Qaraqalpaqsha awdarmasın tańlań:", "Выберите свою группу из списка": "Diziminen toparıńızdı tańlań",
     "Выйти": "Shıǵıw", "Выучено:": "Úyrenildi:", "Группа": "Topar", "Давайте ещё потренируемся": "Keliń, jáne shınıǵayıq",
     "Давайте познакомимся": "Keliń, tanısıp alayıq", "Для задания нужно не меньше": "Tapsırma ushın keminde", "Ещё раз": "Jáne bir ret",
-    "Завершить": "Tamamlaw", "Загружаем задания…": "Tapsırmalar júklenbekte…",
+    "Завершить": "Tamamlaw",
     "Задание выполнено! Учитель увидит результат.": "Tapsırma orınlandı! Muǵallim nátiyjeni kóredi.", "Задание:": "Tapsırma:",
-    "Заданий пока нет": "Házirshe tapsırma joq", "Задания": "Tapsırmalar", "Знаю": "Bilemen", "Изменить": "Ózgertiw",
+    "Заданий пока нет": "Házirshe tapsırma joq", "Знаю": "Bilemen", "Изменить": "Ózgertiw",
     "Имя Фамилия": "Atı Familiyası", "Имя и фамилия": "Atı hám familiyası", "Искать на всех уровнях (": "Barlıq dárejelerde izlew (",
     "Как в учебнике": "Sabaqlıqtaǵıday", "Карточки": "Kartochkalar",
-    "Когда учитель задаст домашнее задание, оно появится здесь. А пока можно повторять слова в разделах «Карточки» и «Тест».": "Muǵallim úy tapsırmasın bergende, ol usı jerde payda boladı. Házirshe «Kartochkalar» hám «Test» bólimlerinde sózlerdi qaytalawıńız múmkin.",
-    "Логотип": "Logotip", "Молодец!": "Bárekella!", "Нажмите на карточку, чтобы перевернуть её.": "Kartochkanı awdarıw ushın onı basıń.",
+ "Молодец!": "Bárekella!", "Нажмите на карточку, чтобы перевернуть её.": "Kartochkanı awdarıw ushın onı basıń.",
     "Напишите имя И фамилию через пробел, например: Анна Иванова": "Atıńız HÁM familiyańızdı bos orın menen jazıń, mısalı: Aygúl Seytmuratova",
     "Начать": "Baslaw", "Начать сначала": "Qaytadan baslaw", "Начать тест": "Testti baslaw",
     "Не удалось загрузить задания. Проверьте интернет и попробуйте ещё раз.": "Tapsırmalardı júklew múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
     "Недостаточно слов для теста": "Test ushın sózler jetkiliksiz", "Неплохо": "Jaman emes", "Нет связи": "Baylanıs joq",
     "Ничего не найдено": "Hesh nárse tabılmadı", "Новый тест": "Jańa test", "Нужно ": "Kerek: ",
-    "Нужно минимум 4 слова с переводом.": "Keminde 4 awdarması bar sóz kerek.", "Обновить": "Jańalaw", "Осталось выполнить:": "Orınlanıwı kerek:",
+    "Нужно минимум 4 слова с переводом.": "Keminde 4 awdarması bar sóz kerek.", "Обновить": "Jańalaw",
     "Отличный результат!": "Ájayıp nátiyje!", "Отмена": "Biykar etiw", "Очистить поиск": "Izlewdi tazalaw",
     "Перевернуть карточку": "Kartochkanı awdarıw", "Перемешать": "Aralastırıw", "Повторить": "Qaytalaw",
     "Повторить ошибки на карточках": "Qátelerdi kartochkalarda qaytalaw", "Повторить трудные слова": "Qıyın sózlerdi qaytalaw",
@@ -5020,7 +5173,7 @@ const I18N = {
     "Посмотреть результат": "Nátiyjeni kóriw", "Правильный ответ: ": "Durıs juwap: ", "Проверьте себя": "Ózińizdi sınap kóriń",
     "Пройти ещё раз": "Jáne bir ret tapsırıw", "Прослушать": "Tıńlaw", "Разделы": "Bólimler", "Русский": "Qaraqalpaqsha",
     "Следующий вопрос": "Keyingi soraw", "Слова с ошибками": "Qáte jiberilgen sózler", "Словарь": "Sózlik", "Сначала:": "Aldın:",
-    "Сохранить": "Saqlaw", "Срок прошёл — выполните как можно скорее": "Múddet ótti — múmkinshilikke qaray tezirek orınlań", "Срок:": "Múddet:",
+    "Сохранить": "Saqlaw", "Срок:": "Múddet:",
     "Тест": "Test", "Уровень": "Dáreje", "Уровни": "Dárejeler", "Уроки": "Sabaqlar", "Ученик": "Oqıwshı",
     "Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.": "Muǵallim qaysı tapsırmalardı orınlaǵanıńızdı kóredi. Haqıyqıy atıńızdı jazıń.",
     "Хороший результат!": "Jaqsı nátiyje!", "Юниты": "Unitler", "Юниты ·": "Unitler ·", "все юниты": "barlıq unitler", "из": "/",
@@ -5149,7 +5302,7 @@ Object.assign(I18N.uz, {
   "Медаль — за 1, 2 или 3 место в рейтинге недели. Медали остаются навсегда и открывают значки «Соревнование» в профиле.": "Medal — haftalik reytingdagi 1, 2 yoki 3-o'rin uchun. Medallar abadiy qoladi va profildagi «Musobaqa» nishonlarini ochadi.",
   "Места 1–3 в рейтинге недели (медали).": "Haftalik reytingda 1–3-o'rinlar (medallar).",
   "Месяц": "Oy", "Миссии дня": "Kunlik missiyalar", "Мой прогресс": "Mening natijam", "Мой профиль": "Mening profilim", "Моя группа": "Mening guruhim",
-  "Над чем поработать": "Nimaga e'tibor berish kerak", "Нажмите, чтобы открыть профиль": "Profilni ochish uchun bosing", "Назад": "Orqaga",
+  "Над чем поработать": "Nimaga e'tibor berish kerak", "Назад": "Orqaga",
   "Не удалось загрузить профиль. Проверьте интернет и попробуйте ещё раз.": "Profilni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
   "Недельный рейтинг начинается заново каждый понедельник, но ваш XP не пропадает — он копится в рейтинге «Всё время» и в вашем уровне.": "Haftalik reyting har dushanba yangidan boshlanadi, lekin XP yo'qolmaydi — u «Barcha vaqt» reytingida va darajangizda to'planadi.",
   "Неделя": "Hafta", "Новое достижение!": "Yangi yutuq!", "Новые миссии — каждый день.": "Har kuni yangi missiyalar.",
@@ -5217,7 +5370,7 @@ Object.assign(I18N.kaa, {
   "Медаль — за 1, 2 или 3 место в рейтинге недели. Медали остаются навсегда и открывают значки «Соревнование» в профиле.": "Medal — hápte reytingindegi 1, 2 yamasa 3-orın ushın. Medallar máńgi qaladı hám profildegi «Jarıs» belgilerin ashadı.",
   "Места 1–3 в рейтинге недели (медали).": "Hápte reytingindegi 1–3-orınlar (medallar).",
   "Месяц": "Ay", "Миссии дня": "Kúnlik missiyalar", "Мой прогресс": "Meniń nátiyjem", "Мой профиль": "Meniń profilim", "Моя группа": "Meniń toparım",
-  "Над чем поработать": "Neni jaqsılaw kerek", "Нажмите, чтобы открыть профиль": "Profildi ashıw ushın basıń", "Назад": "Artqa",
+  "Над чем поработать": "Neni jaqsılaw kerek", "Назад": "Artqa",
   "Не удалось загрузить профиль. Проверьте интернет и попробуйте ещё раз.": "Profildi júklew múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "Недельный рейтинг начинается заново каждый понедельник, но ваш XP не пропадает — он копится в рейтинге «Всё время» и в вашем уровне.": "Hápte reytingi hár dúysembi jańadan baslanadı, biraq XP joǵalmaydı — ol «Barlıq waqıt» reytinginde hám dárejeńizde jıynaladı.",
   "Неделя": "Hápte", "Новое достижение!": "Jańa jetiskenlik!", "Новые миссии — каждый день.": "Hár kúni jańa missiyalar.",
@@ -5424,6 +5577,43 @@ Object.assign(I18N.kaa, {
   "Упражнения из учебника": "Sabaqlıqtaǵı shınıǵıwlar","Условные предложения": "Shárt gápler", "на повтор": "qaytalaw", "пройдено": "orınlandı", "убрать": "alıp taslaw",
   "★★ — проверка на 80%+, ★★★ — проверка без ошибок.": "★★ — tekseriw 80%+, ★★★ — qáteliksiz tekseriw."
 });
+/* Road map, lesson pages, New Year challenge */
+Object.assign(I18N.uz, {
+  "Дорога": "Yo'l", "Домашнее задание": "Uy vazifasi", "Срок прошёл:": "Muddat o'tdi:", "Задание до {d}": "Topshiriq muddati: {d}", "Ещё заданий: {n}": "Yana topshiriqlar: {n}",
+  "Заданий пока нет. Когда учитель задаст домашнее задание, оно появится вверху этой страницы.": "Hozircha topshiriq yo'q. O'qituvchi uy vazifasi berganda, u shu sahifaning yuqorisida paydo bo'ladi.",
+  "Выполненные задания": "Bajarilgan topshiriqlar", "Правило, практика и проверка": "Qoida, amaliyot va tekshiruv", "Полезные фразы и упражнения": "Foydali iboralar va mashqlar", "К уроку {l}": "{l} darsiga", "К дороге": "Yo'lga",
+  "По какому учебнику вы занимаетесь?": "Qaysi darslik bo'yicha o'qiyapsiz?",
+  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Yo'l va amaliyot shu darajada ochiladi. Uni istalgan vaqtda o'zgartirish mumkin.", "Все уровни сразу": "Barcha darajalar birga",
+  "Уроков пройдено: {a} из {b}": "O'tilgan darslar: {a} / {b}", "Выбрать другой уровень": "Boshqa darajani tanlash", "Выбрать другой юнит": "Boshqa unitni tanlash", "Предыдущий юнит": "Oldingi unit", "Следующий юнит": "Keyingi unit", "К уроку группы: {l}": "Guruh darsiga: {l}",
+  "Вернуться в Unit {n}": "Unit {n} ga qaytish", "Урок": "Dars", "Сегодня в классе": "Bugun darsda", "Продолжите здесь": "Shu yerdan davom eting", "Начните здесь": "Shu yerdan boshlang", "Побеждён": "Yengilgan",
+  "+{n} XP за победу": "G'alaba uchun +{n} XP", "Дальше: Unit {n}": "Keyingisi: Unit {n}", "Выберите уровень и юнит": "Daraja va unitni tanlang", "звезда": "yulduz", "звезды": "yulduz", "звёзд": "yulduz", "упражнения": "mashqlar",
+  "Поделиться уроком": "Darsni ulashish", "Осталось: {x}": "Qoldi: {x}", "Урок пройден!": "Dars o'tildi!", "Пройдено {a} из {b}": "O'tildi: {a} / {b}", "Бот пришлёт файл вам в чат": "Bot faylni sizga chatda yuboradi",
+  "Откроется в новой вкладке": "Yangi oynada ochiladi", "Учить": "O'rganish", "Учить {n}": "{n} o'rganish", "Открыть грамматику": "Grammatikani ochish", "Пройти проверку по грамматике": "Grammatika tekshiruvidan o'tish",
+  "Начать упражнения": "Mashqlarni boshlash", "Следующий урок: {l}": "Keyingi dars: {l}", "Ссылка на урок скопирована.": "Dars havolasi nusxalandi.",
+  "Нажмите «Назад» ещё раз, чтобы закончить упражнение.": "Mashqni tugatish uchun «Orqaga»ni yana bosing.", "Оформление и язык": "Bezak va til", "Язык приложения": "Ilova tili", "Новогодний марафон": "Yangi yil marafoni",
+  "Праздничные значки": "Bayram nishonlari", "С {a} по {b}: занимайтесь в любые {n} дней и получите значок.": "{a} – {b}: istalgan {n} kun shug'ullaning va nishon oling.",
+  "Занимайтесь в любые {n} дней. Осталось дней: {d}": "Istalgan {n} kun shug'ullaning. Qolgan kunlar: {d}", "Готово! Значок уже в вашем профиле.": "Tayyor! Nishon profilingizda.",
+  "Занимайтесь в любые 5 дней новогоднего марафона. Потом этот значок получить нельзя.": "Yangi yil marafoni davomida istalgan 5 kun shug'ullaning. Keyin bu nishonni olib bo'lmaydi.",
+  "{n} правильных ответов за день": "Bir kunda {n} ta to'g'ri javob", "Слова из навыков": "Ko'nikma so'zlari"
+});
+Object.assign(I18N.kaa, {
+  "Дорога": "Jol", "Домашнее задание": "Úy tapsırması", "Срок прошёл:": "Múddet ótti:", "Задание до {d}": "Tapsırma múddeti: {d}", "Ещё заданий: {n}": "Jáne tapsırmalar: {n}",
+  "Заданий пока нет. Когда учитель задаст домашнее задание, оно появится вверху этой страницы.": "Házirshe tapsırma joq. Muǵallim úy tapsırmasın bergende, ol usı bettiń joqarısında payda boladı.",
+  "Выполненные задания": "Orınlanǵan tapsırmalar", "Правило, практика и проверка": "Qaǵıyda, ámeliyat hám tekseriw", "Полезные фразы и упражнения": "Paydalı sózlikler hám shınıǵıwlar", "К уроку {l}": "{l} sabaǵına",
+  "К дороге": "Jolǵa", "По какому учебнику вы занимаетесь?": "Qaysı sabaqlıq boyınsha oqıp atırsız?",
+  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Jol hám ámeliyat usı dárejede ashıladı. Onı qálegen waqıtta ózgertiwge boladı.", "Все уровни сразу": "Barlıq dárejeler birge",
+  "Уроков пройдено: {a} из {b}": "Ótilgen sabaqlar: {a} / {b}", "Выбрать другой уровень": "Basqa dárejeni tańlaw", "Выбрать другой юнит": "Basqa unitti tańlaw", "Предыдущий юнит": "Aldınǵı unit", "Следующий юнит": "Keyingi unit", "К уроку группы: {l}": "Topar sabaǵına: {l}",
+  "Вернуться в Unit {n}": "Qaytıw: Unit {n}", "Урок": "Sabaq", "Сегодня в классе": "Búgin sabaqta", "Продолжите здесь": "Usı jerden dawam etiń", "Начните здесь": "Usı jerden baslań", "Побеждён": "Jeńilgen",
+  "+{n} XP за победу": "Jeńis ushın +{n} XP", "Дальше: Unit {n}": "Keyingisi: Unit {n}", "Выберите уровень и юнит": "Dáreje hám unitti tańlań", "звезда": "juldız", "звезды": "juldız", "звёзд": "juldız", "упражнения": "shınıǵıwlar",
+  "Поделиться уроком": "Sabaqtı bólisiw", "Осталось: {x}": "Qaldı: {x}", "Урок пройден!": "Sabaq ótildi!", "Пройдено {a} из {b}": "Ótildi: {a} / {b}", "Бот пришлёт файл вам в чат": "Bot fayldı sizge chatta jiberedi",
+  "Откроется в новой вкладке": "Jańa aynada ashıladı", "Учить": "Úyreniw", "Учить {n}": "{n} úyreniw", "Открыть грамматику": "Grammatikanı ashıw", "Пройти проверку по грамматике": "Grammatika tekseriwinen ótiw",
+  "Начать упражнения": "Shınıǵıwlardı baslaw", "Следующий урок: {l}": "Keyingi sabaq: {l}", "Ссылка на урок скопирована.": "Sabaq siltemesi kóshirildi.",
+  "Нажмите «Назад» ещё раз, чтобы закончить упражнение.": "Shınıǵıwdı tamamlaw ushın «Artqa»nı jáne basıń.", "Оформление и язык": "Bezew hám til", "Язык приложения": "Qosımsha tili", "Новогодний марафон": "Jańa jıl marafonı",
+  "Праздничные значки": "Bayram belgileri", "С {a} по {b}: занимайтесь в любые {n} дней и получите значок.": "{a} – {b}: qálegen {n} kún shuǵıllanıń hám belgi alıń.",
+  "Занимайтесь в любые {n} дней. Осталось дней: {d}": "Qálegen {n} kún shuǵıllanıń. Qalǵan kúnler: {d}", "Готово! Значок уже в вашем профиле.": "Tayın! Belgi profilińizde.",
+  "Занимайтесь в любые 5 дней новогоднего марафона. Потом этот значок получить нельзя.": "Jańa jıl marafonı dawamında qálegen 5 kún shuǵıllanıń. Keyin bul belgini alıp bolmaydı.",
+  "{n} правильных ответов за день": "Bir kúnde {n} durıs juwap", "Слова из навыков": "Kónlikpe sózleri"
+});
 const MONTHS_L = {
   uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
   kaa: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"]
@@ -5517,17 +5707,24 @@ const skAny = (lv, un) => W.some(it => (!lv || it.e[1] === lv) && (!un || it.e[2
 function skFix() { if (S.sk && !skAny(S.lv, S.un)) S.sk = ""; if (S.les && !!S.sk !== SK_RE.test(S.les)) S.les = ""; }
 
 /* ---------- state ---------- */
-const S = { tab: API ? "tasks" : "dict", q: "", lv: "", un: 0, les: "", sk: "", sort: "book", shown: PAGE, fcDir: "en", qzDir: "en", qzLen: 0, fc: null, qz: null, hw: null };
+/* own: the student chose the level / unit filter themself; otherwise practice uses the unit they are on (setDefault).
+   keep: the student's filters while a lesson or a homework uses its own word set (setUse / setBack).
+   from: the lesson page of the road map that words, practice, grammar or functions were opened from (rdFrom / rdRet). */
+const S = { tab: API ? "tasks" : "dict", own: false, keep: null, from: null, q: "", lv: "", un: 0, les: "", sk: "", sort: "book", shown: PAGE, fcDir: "en", qzDir: "en", qzLen: 0, fc: null, qz: null, hw: null };
 function loadPrefs() {
   const p = lsGet(K_PREFS, {});
   if (p.sort === "az" || p.sort === "book") S.sort = p.sort;
   if (p.fcDir === "ru" || p.fcDir === "en") S.fcDir = p.fcDir;
   if (p.qzDir === "ru" || p.qzDir === "en") S.qzDir = p.qzDir;
-  if (p.lv && LV[p.lv]) { S.lv = p.lv; if (p.un) S.un = parseInt(p.un, 10) || 0; if (p.les) S.les = str(p.les, 12); }
+  if (p.lv && LV[p.lv]) { S.own = true; S.lv = p.lv; if (p.un) S.un = parseInt(p.un, 10) || 0; if (p.les) S.les = str(p.les, 12); }
+  if (p.own) S.own = true;                    // "All" chosen on purpose
   if (p.sk === "all") S.sk = "all";
   skFix();
 }
-function savePrefs() { lsSet(K_PREFS, { sort: S.sort, fcDir: S.fcDir, qzDir: S.qzDir, qzLen: S.qzLen, lv: S.lv, un: S.un, les: S.les, sk: S.sk }); }
+function savePrefs() {
+  const f = S.keep || S, own = !!f.own;                   // a lesson's or homework's word set and the default unit never replace the student's own choice
+  lsSet(K_PREFS, { sort: S.sort, fcDir: S.fcDir, qzDir: S.qzDir, qzLen: S.qzLen, own: own ? 1 : 0, lv: own ? f.lv : "", un: own ? f.un : 0, les: own ? f.les : "", sk: own ? f.sk : "" });
+}
 
 /* ---------- student profile ---------- */
 const tgUser = () => (inTG && TG.initDataUnsafe && TG.initDataUnsafe.user) || null;
@@ -5633,9 +5830,8 @@ function renderStreak() {
   el.classList.toggle("cold", !st.today);
   el.classList.toggle("goal-done", p >= GOAL);
   el.setAttribute("aria-label", L("Серия и цель на сегодня"));
-  el.innerHTML = '<b data-fxs="goal" data-v="' + (p >= GOAL ? 1 : 0) + '"><span class="fl" aria-hidden="true">🔥</span>' + st.n + '</b>' +
-    '<span class="gbar"><span data-fxw="hdr.goal" style="width:' + Math.round(p * 100 / GOAL) + '%"></span></span>' +
-    '<span class="gtx">' + (p >= GOAL ? "✓ " : "") + p + "/" + GOAL + '</span>';
+  el.innerHTML = '<span class="hd-pill" data-fxs="goal" data-v="' + (p >= GOAL ? 1 : 0) + '"><span class="fl" aria-hidden="true">🔥</span>' + st.n + '</span>' +
+    '<span class="hd-pill hd-goal">' + (p >= GOAL ? "✓ " : "") + p + '<i>/ ' + GOAL + '</i><span class="gbar"><span data-fxw="hdr.goal" style="width:' + Math.round(p * 100 / GOAL) + '%"></span></span></span>';
 }
 function streakToast() {
   const st = streakInfo(), p = todayPts();
@@ -5783,7 +5979,9 @@ function fxCardIn() { const c = $(".fc-stage"); if (c && motionOK()) c.classList
 try { new MutationObserver(fxScan).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 
 /* ---------- homework ---------- */
+const K_HW = "rmr-hw-v1";
 const HW = { loading: false, loaded: false, err: "", list: [] };
+(() => { const c = lsGet(K_HW, null); if (c && c.uid === P.uid && Array.isArray(c.list)) HW.list = c.list; })();      // shown at once, then refreshed
 let DONE = lsGet(K_DONE, {});
 function mergeDone(list) {
   if (!Array.isArray(list)) return;
@@ -5797,8 +5995,10 @@ async function loadTasks() {
   try {
     const res = await apiGet({ action: "tasks", uid: P.uid });
     if (!res || !res.ok) throw new Error((res && res.error) || "bad");
-    if (typeof res.group === "string" && res.group !== P.group) { P.group = str(res.group, 40); lsSet(K_PROF, P); }   // the teacher sets the group in the sheet
+    if (typeof res.group === "string" && res.group !== P.group) { P.group = str(res.group, 40); lsSet(K_PROF, P); renderLvl(); }   // the teacher sets the group in the sheet
+    if (res.cls !== undefined) rdClass(res.cls);                                                                       // … and the group's level and current lesson
     HW.list = Array.isArray(res.tasks) ? res.tasks : [];
+    lsSet(K_HW, { uid: P.uid, list: HW.list });
     HW.list.forEach(t => { if (t.done && !DONE[t.id]) DONE[t.id] = { pct: t.best, at: t.doneAt || "" }; });
     lsSet(K_DONE, DONE);
     HW.loaded = true;
@@ -5807,8 +6007,10 @@ async function loadTasks() {
   }
   HW.loading = false;
   renderTabs();
-  if (S.tab === "tasks") renderTasks();
+  if (S.tab === "tasks") renderTasks(); else zoneFresh();
 }
+/** the class's level or the profile has just arrived: the practice page follows */
+function zoneFresh() { if (S.tab === "zone" && !S.vz) { setDefault("zone"); renderFilters(); renderZone(); } }
 const taskDone = t => !!(t.done || DONE[t.id]);
 function taskBest(t) {
   const a = DONE[t.id] && DONE[t.id].pct, b = t.best;
@@ -5827,52 +6029,65 @@ function setLabel(t) {
 function taskItems(t) {
   return W.filter(it => it.e[1] === t.level && (!t.unit || it.e[2] === +t.unit) && (!t.lesson || it.e[3] === t.lesson));
 }
+/** The home tab: open homework → the road of one unit (or a lesson page) → review, missions, finished homework. */
 function renderTasks() {
   const el = $("#v-tasks");
   if (!API) { el.innerHTML = ""; return; }
-  let h = meCard() + reviewCard() + missionsCard() + bossCard() + '<h2 class="sec-title">' + L("Домашние задания") + '</h2>';
-  if (HW.loading && !HW.loaded) { el.innerHTML = h + ('<p class="hint center">' + L("Загружаем задания…") + '</p>'); return; }
-  if (HW.err) {
-    el.innerHTML = h + emptyBlock(L("Нет связи"), HW.err, ('<button type="button" class="btn btn-primary" data-act="hw-reload">' + L("Повторить") + '</button>'));
-    return;
-  }
-  const list = HW.list.slice();
-  if (!list.length) {
-    el.innerHTML = h + emptyBlock(L("Заданий пока нет"), L("Когда учитель задаст домашнее задание, оно появится здесь. А пока можно повторять слова в разделах «Карточки» и «Тест»."),
-      ('<button type="button" class="btn btn-ghost" data-act="hw-reload">' + L("Обновить") + '</button>'));
-    return;
-  }
-  list.sort((a, b) => (taskDone(a) - taskDone(b)) || String(a.due || "9999").localeCompare(String(b.due || "9999")));
-  const open = list.filter(t => !taskDone(t)).length;
-  h += '<div class="resbar"><p>' + (open ? (L("Осталось выполнить:") + " <b>") + open + ("</b> " + L("из") + " ") + list.length : L("Все задания выполнены!")) + '</p>' +
-    ('<button type="button" class="btn btn-ghost btn-small" data-act="hw-reload">' + L("Обновить") + '</button></div><ul class="tasks">');
-  list.forEach(t => {
-    const done = taskDone(t), ds = dueState(t), best = taskBest(t), n = taskItems(t).length;
-    const l = LV[t.level] || ALL_LEVELS[0];
-    const type = t.type === "cards" ? L("Карточки") : L("Тест");
-    let state = "";
-    if (done) state = ('<p class="task-state ok">' + L("✓ Выполнено")) + (best != null && t.type !== "cards" ? " · " + best + "%" : "") + '</p>';
-    else if (ds === "late") state = ('<p class="task-state bad">' + L("Срок прошёл — выполните как можно скорее") + '</p>');
-    const need = t.type === "cards" ? L("пройти все карточки") : L("набрать не меньше ") + (t.minScore || 70) + "%";
-    h += '<li class="task' + (done ? " is-done" : ds === "late" ? " is-late" : "") + '" style="--c:var(' + l.c + ')">' +
-      '<div class="task-top"><span class="lvtag">' + esc(setLabel(t)) + '</span><span class="task-type">' + type + '</span></div>' +
-      '<h3>' + esc(t.title || setLabel(t)) + '</h3>' +
-      (t.note ? '<p class="task-note">' + esc(t.note) + '</p>' : "") +
-      '<p class="task-meta">' + (t.due ? (L("Срок:") + " <b>") + esc(fmtDate(t.due)) + "</b> · " : "") + L("Нужно ") + need + " · " + words(n) + '</p>' + state +
-      '<div class="btnrow"><button type="button" class="btn ' + (done ? "btn-ghost" : "btn-primary") + '" data-act="hw-start" data-id="' + esc(t.id) + '"' + (n ? "" : " disabled") + '>' +
-      (done ? L("Повторить") : L("Начать")) + '</button></div></li>';
-  });
-  el.innerHTML = h + '</ul>';
+  if (RD.les && !rdLesson(RD.les.lv, RD.les.l)) RD.les = null;
+  const h = RD.les ? rdPageHtml() : langFirst() + hwTop() + chalCard() + rdHome() + reviewCard() + missionsCard() + hwRest();
+  if (h === RD.html) return;                                 // fresh data, same page: keep it as it is
+  const open = [".rd-more", ".rd-old"].filter(s => { const d = el.querySelector(s); return d && d.open; });
+  if (FXV["tasks.enter"]) el.classList.remove("fx-in");      // the entrance plays once per visit
+  el.innerHTML = RD.html = h;
+  open.forEach(s => { const d = el.querySelector(s); if (d) d.open = true; });
+  fxEnter(el, "tasks.enter");
+}
+/** the first visits: the language switch on top, until a language is tapped (later it is in the profile, the theme gallery and the footer) */
+const langFirst = () => lsGet(K_LANG, "") ? "" : '<div class="rd-lang"><b>Язык · Til</b>' + langSw() + '</div>';
+const taskNeed = t => L("Нужно ") + (t.type === "cards" ? L("пройти все карточки") : L("набрать не меньше ") + (t.minScore || 70) + "%");
+/** open homework as strips on top of the home page, the earliest deadline first */
+function hwTop() {
+  const open = HW.list.filter(t => !taskDone(t)).sort((a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")));
+  let h = "";
+  if (HW.err && !HW.loaded) h += '<div class="resbar"><p>' + esc(HW.err) + '</p><button type="button" class="btn btn-ghost btn-small" data-act="hw-reload">' + L("Повторить") + '</button></div>';
+  const strip = t => {
+    const late = dueState(t) === "late", best = taskBest(t), n = taskItems(t).length;
+    return '<li' + (late ? ' class="late"' : "") + '><span class="rd-ic" aria-hidden="true">' + RD_IC.hw + '</span><div><small>' +
+      (!t.due ? L("Домашнее задание") : late ? L("Срок прошёл:") + " " + esc(fmtDate(t.due)) : L("Задание до {d}").replace("{d}", esc(fmtDate(t.due)))) + '</small><b>' + esc(t.title || setLabel(t)) + '</b><small>' +
+      [t.title ? esc(setLabel(t)) : "", taskNeed(t), words(n), best != null && t.type !== "cards" ? L("Лучший результат:") + " " + best + "%" : ""].filter(Boolean).join(" · ") + '</small>' +
+      (t.note ? '<small>' + esc(t.note) + '</small>' : "") + '</div><button type="button" class="btn btn-primary btn-small" data-act="hw-start" data-id="' + esc(t.id) + '"' + (n ? "" : " disabled") + '>' + L("Начать") + '</button></li>';
+  };
+  if (open.length) h += '<ul class="rd-hw">' + open.slice(0, 2).map(strip).join("") + '</ul>';
+  if (open.length > 2) h += '<details class="rd-more"><summary>' + L("Ещё заданий: {n}").replace("{n}", open.length - 2) + '</summary><ul class="rd-hw">' + open.slice(2).map(strip).join("") + '</ul></details>';
+  return h;
+}
+/** the end of the home page: finished homework, or a note that there is none */
+function hwRest() {
+  if (!HW.loaded && !HW.list.length) return "";
+  const re = '<button type="button" class="btn btn-ghost btn-small" data-act="hw-reload">' + L("Обновить") + '</button>';
+  if (!HW.list.length) return '<div class="resbar"><p>' + L("Заданий пока нет. Когда учитель задаст домашнее задание, оно появится вверху этой страницы.") + '</p>' + re + '</div>';
+  const done = HW.list.filter(taskDone).sort((a, b) => String(b.due || "").localeCompare(String(a.due || "")));
+  if (!done.length) return "";
+  return '<details class="gcard rd-old"><summary>' + L("Выполненные задания") + ' (' + done.length + ')</summary><ul class="tasks">' + done.map(t => {
+    const best = taskBest(t), n = taskItems(t).length, l = LV[t.level] || ALL_LEVELS[0];
+    return '<li class="task is-done" style="--c:var(' + l.c + ')"><div class="task-top"><span class="lvtag">' + esc(setLabel(t)) + '</span><span class="task-type">' + (t.type === "cards" ? L("Карточки") : L("Тест")) + '</span></div>' +
+      '<h3>' + esc(t.title || setLabel(t)) + '</h3>' + (t.note ? '<p class="task-note">' + esc(t.note) + '</p>' : "") +
+      '<p class="task-meta">' + (t.due ? L("Срок:") + " <b>" + esc(fmtDate(t.due)) + "</b> · " : "") + taskNeed(t) + " · " + words(n) + '</p>' +
+      '<p class="task-state ok">' + L("✓ Выполнено") + (best != null && t.type !== "cards" ? " · " + best + "%" : "") + '</p>' +
+      '<div class="btnrow"><button type="button" class="btn btn-ghost" data-act="hw-start" data-id="' + esc(t.id) + '"' + (n ? "" : " disabled") + '>' + L("Повторить") + '</button></div></li>';
+  }).join("") + '</ul><div class="btnrow center">' + re + '</div></details>';
 }
 function startTask(id) {
   const t = HW.list.filter(x => String(x.id) === String(id))[0];
   if (!t) return;
   const items = taskItems(t);
   if (!items.length) return;
-  S.hw = t;
-  S.lv = t.level; S.un = t.unit ? +t.unit : 0; S.les = t.lesson || "";
+  const half = S.hw && String(S.hw.id) === String(id) && (t.type === "cards" ? S.fc && S.fc.deck.length && S.fc.known && !S.fc.custom : S.qz && S.qz.phase === "run" && !S.qz.review);
+  S.hw = t; S.boss = null;
+  setUse(t.level, t.unit, t.lesson);
   S.shown = PAGE; S.q = ""; $("#q").value = "";
-  if (t.type === "cards") { fcNew(); setTab("flash"); }
+  if (half) setTab(t.type === "cards" ? "flash" : "quiz");      // left in the middle: go on from there
+  else if (t.type === "cards") { fcNew(); setTab("flash"); }
   else {
     const want = parseInt(t.questions, 10) || 0;
     qzStart(null, want);
@@ -5994,22 +6209,27 @@ function emptyBlock(h2, p, extra) {
 
 /* ---------- render: head, tabs, filters ---------- */
 function renderHead() {
-  const lg = $("#h-logo");
-  if (SET.logo) { lg.src = SET.logo; lg.alt = L("Логотип"); lg.hidden = false; } else lg.hidden = true;
-  $("#h-title").textContent = SET.title || L("Словарь");
-  const sub = $("#h-sub"); sub.textContent = SET.sub || ""; sub.hidden = !SET.sub;
   renderStreak();
   renderLvl();
   document.title = SET.title || L("Словарь");
 }
+/** the bottom tab a screen belongs to: grammar, functions, cards and the quiz live in Practice, everything opened from the road stays with it */
+function navTab() {
+  if (S.tab === "me") return "";
+  const ex = S.tab === "flash" || S.tab === "quiz";
+  if (S.from || (S.hw && ex) || (S.boss && S.tab === "quiz" && BS.back === "tasks")) return "tasks";
+  return PRACTICE.indexOf(S.tab) >= 0 ? "zone" : S.tab;
+}
+const PRACTICE = ["zone", "flash", "quiz", "gram", "func"];
 function renderTabs() {
+  const cur = navTab();
   document.querySelectorAll("#tabs .tab").forEach(b => {
-    b.setAttribute("aria-pressed", String(b.dataset.tab === S.tab || (b.dataset.tab === "zone" && (S.tab === "flash" || S.tab === "quiz"))));
+    b.setAttribute("aria-pressed", String(b.dataset.tab === cur));
     if (b.dataset.tab === "rank") b.hidden = !API;
     if (b.dataset.tab === "tasks") {
       b.hidden = !API;
       const open = HW.list.filter(t => !taskDone(t)).length;
-      b.innerHTML = tabInner("tasks", L("Задания"), open);
+      b.innerHTML = tabInner("tasks", L("Дорога"), open);
     }
   });
 }
@@ -6022,7 +6242,7 @@ function lessonsOf(lv, un) {
 }
 function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un) n++; }); return n; }
 function renderFilters() {
-  const show = S.tab === "dict" || S.tab === "flash" || (S.tab === "quiz" && !S.boss) || (S.tab === "zone" && !S.vz);   // a Boss fight and a practice session are full-screen
+  const show = !S.from && (S.tab === "dict" || ((S.tab === "flash" || S.tab === "quiz") && !S.hw && !S.boss) || (S.tab === "zone" && !S.vz && !zoneGap()));   // a Boss fight and a practice session are full-screen; a lesson's words and a homework need no filters
   $("#filters").hidden = !show;
   if (!show) return;
   const route = $("#route"), keep = route.scrollLeft, counts = levelCounts();
@@ -6080,7 +6300,7 @@ function entryHtml(it) {
 }
 function renderDict() {
   const el = $("#v-dict"), r = results(), list = r.list;
-  let h = '<div class="resbar"><p>' + (r.q ? nf(list.length) + " " + plural(list.length, L("результат"), L("результата"), L("результатов")) : words(list.length)) + '</p>' +
+  let h = S.from ? rdSetCard() : '<div class="resbar"><p>' + (r.q ? nf(list.length) + " " + plural(list.length, L("результат"), L("результата"), L("результатов")) : words(list.length)) + '</p>' +
     (r.q ? "" : seg("sort", [["book", L("Как в учебнике")], ["az", "A–Z"]], S.sort)) + '</div>';
   if (!list.length) {
     h += emptyBlock(L("Ничего не найдено"), L("Попробуйте написать иначе или выберите другой уровень."),
@@ -6325,7 +6545,8 @@ function renderFoot() {
   if (tg) c += '<a class="contact" href="https://t.me/' + esc(tg) + '" target="_blank" rel="noopener">' + ICON.tg + '<span>@' + esc(tg) + '</span></a>';
   if (SET.phone) c += '<a class="contact" href="tel:' + esc(String(SET.phone).replace(/[^0-9+]/g, "")) + '">' + ICON.phone + '<span>' + esc(fmtPhone(SET.phone)) + '</span></a>';
   if (window.RMR_THEME) c += '<button type="button" class="contact" data-act="theme">' + ICON.palette + '<span>' + L("Оформление") + '</span></button>';
-  $("#foot").innerHTML = (c ? '<div class="contacts">' + c + '</div>' : "") + (SET.foot ? '<p>' + esc(L(SET.foot)) + '</p>' : "") +
+  $("#foot").innerHTML = '<div class="brandrow">' + (SET.logo ? '<img class="logo" src="' + esc(SET.logo) + '" alt="">' : "") + '<div><p class="title">' + esc(SET.title || L("Словарь")) + '</p>' + (SET.sub ? '<p class="sub">' + esc(SET.sub) + '</p>' : "") + '</div></div>' +
+    langSw() + (c ? '<div class="contacts">' + c + '</div>' : "") + (SET.foot ? '<p>' + esc(L(SET.foot)) + '</p>' : "") +
     '<p class="credit">Developed by Teacher <a href="https://t.me/ulugbek_tastaev" target="_blank" rel="noopener">Ulugbek Tastaev</a></p>';
 }
 let toastT = 0;
@@ -6946,7 +7167,7 @@ function gzTopicView(el) {
   const lvo = LV[lv] || ALL_LEVELS[0], t = gzT(lv, x.l), st = gzStars(lv, x.l), d = gxData(lv, x.l), has = gzHas(lv, x.l);
   const cat = GZ_CAT.filter(c => c[0] === gzCat(lv, x))[0], rules = grTxt(x.r), u = grUnit(x), due = gzDue(lv, x.l).length;
   const step = (n, act, title, sub, cls) => '<li><button type="button" class="gz-step' + (cls || "") + '"' + (act ? ' data-act="' + act + '"' : ' aria-current="step"') + (act && !has ? " disabled" : "") + '><b>' + n + ' · ' + title + '</b><small>' + sub + '</small></button></li>';
-  let h = '<div class="gx gz-topic" style="--c:var(' + lvo.c + ')"><div class="gx-top"><button type="button" class="btn btn-ghost btn-small" data-act="gz-home">← ' + L("К темам") + '</button>' + gzStarHtml(st) + '</div>';
+  let h = '<div class="gx gz-topic" style="--c:var(' + lvo.c + ')"><div class="gx-top"><button type="button" class="btn btn-ghost btn-small" data-act="' + (S.from ? "rd-ret" : "gz-home") + '">← ' + (S.from ? rdRetTxt() : L("К темам")) + '</button>' + gzStarHtml(st) + '</div>';
   h += '<div class="gx-paper"><div class="gx-head"><span class="gles">' + esc(x.l) + '</span><div><p class="gx-kind">Grammar' + (cat ? ' · ' + esc(L(cat[2])) : "") + '</p><h2 lang="en">' + esc(x.t) + '</h2>' +
     (grTxt(x.n) ? '<p class="gx-sub" lang="' + LANG + '">' + esc(grTxt(x.n)) + '</p>' : "") + '</div></div>';
   h += '<ol class="gz-steps">' + step(1, "", "📖 " + L("Правило"), L("Прочитайте ниже"), " now") +
@@ -7054,7 +7275,8 @@ function gzDone(el) {
   }).join("") + '</ol></section>';
   const tops = s.lv ? gzTopics(s.lv).filter(x => gzHas(s.lv, x.l)) : [], ni = tops.findIndex(x => x.l === s.l), nx = check && ni >= 0 ? tops[ni + 1] : null;
   h += '<div class="btnrow center gz-actions">' + (wrong.length ? '<button type="button" class="btn btn-primary" data-act="gz-redo">' + L("Повторить ошибки") + '</button>' : "") +
-    (nx && fin.pct >= 80 ? '<button type="button" class="btn' + (wrong.length ? "" : " btn-primary") + '" data-act="gz-open" data-lv="' + esc(s.lv) + '" data-l="' + esc(nx.l) + '">' + L("Следующая тема") + ' →</button>' : "") +
+    (S.from ? '<button type="button" class="btn' + (wrong.length ? "" : " btn-primary") + '" data-act="rd-ret">' + rdRetTxt() + '</button>' : "") +
+    (nx && fin.pct >= 80 && !S.from ? '<button type="button" class="btn' + (wrong.length ? "" : " btn-primary") + '" data-act="gz-open" data-lv="' + esc(s.lv) + '" data-l="' + esc(nx.l) + '">' + L("Следующая тема") + ' →</button>' : "") +
     (s.mode !== "redo" ? '<button type="button" class="btn btn-ghost" data-act="gz-again">' + L("Ещё раз") + '</button>' : "") +
     (s.l && !check ? '<button type="button" class="btn btn-ghost" data-act="gz-check">✅ ' + L("Проверка") + '</button>' : "") +
     '<button type="button" class="btn btn-ghost" data-act="gz-back">' + (s.l ? L("К теме") : L("К темам")) + '</button></div>';
@@ -7115,6 +7337,8 @@ async function gzPdf(lv, l) {
 
 function renderView() {
   ["tasks", "dict", "gram", "func", "zone", "flash", "quiz", "rank", "me"].forEach(v => { $("#v-" + v).hidden = v !== S.tab; });
+  $(".masthead").hidden = S.tab === "tasks" && !!RD.les;      // a lesson page has its own bar
+  setTimeout(navSync, 0);
   if (S.tab === "rank") { renderRank(); return; }
   if (S.tab === "me") { renderMe(); return; }
   if (S.tab === "gram" || S.tab === "func") { renderGram(); return; }
@@ -7123,8 +7347,6 @@ function renderView() {
   else if (S.tab === "dict") renderDict();
   else if (S.tab === "flash") renderFlash();
   else renderQuiz();
-  // flashcards and the classic quiz live inside the Practice tab now: a way back to the Zone
-  $("#vz-back").hidden = !((S.tab === "flash" || S.tab === "quiz") && !S.hw && !S.boss);
 }
 
 /* ---------- gamification: XP, game levels, achievements, missions, profile ---------- */
@@ -7155,7 +7377,8 @@ const ACH_UI = {
   m1: ["missions", 1, "✅", "Mission Ready"], m2: ["missions", 2, "🛰️", "Mission Specialist"], m3: ["missions", 3, "🎖️", "Mission Commander"],
   h1: ["hw", 1, "📝", "On Duty"], h2: ["hw", 2, "📋", "Reliable Student"], h3: ["hw", 3, "🏅", "Model Student"],
   l1: ["level", 1, "⬆️", "Rising Learner"], l2: ["level", 2, "🌄", "Seasoned Learner"], l3: ["level", 4, "👑", "Learning Legend"],
-  c1: ["comp", 1, "🥉", "First Medal"], c2: ["comp", 2, "⭐", "Rising Star"], c3: ["comp", 3, "🥈", "Podium Master"], c4: ["comp", 4, "🏛️", "Hall of Fame"]
+  c1: ["comp", 1, "🥉", "First Medal"], c2: ["comp", 2, "⭐", "Rising Star"], c3: ["comp", 3, "🥈", "Podium Master"], c4: ["comp", 4, "🏛️", "Hall of Fame"],
+  ny27: ["event", 3, "🎄", "New Year Marathon"]                   // limited: CHALLENGE in Code.gs
 };
 /* conditions shown to students; keep in sync with ACH in Code.gs: [metric, need, XP] */
 const ACH_RULE = {
@@ -7172,10 +7395,13 @@ const ACH_RULE = {
   m1: ["missions", 1, 10], m2: ["missions", 10, 30], m3: ["missions", 50, 60],
   h1: ["homework", 1, 10], h2: ["homework", 10, 30], h3: ["homework", 30, 60],
   l1: ["level", 5, 0], l2: ["level", 15, 0], l3: ["level", 30, 0],
-  c1: ["prizes", 1, 0], c2: ["prizes", 3, 0], c3: ["prizes", 6, 0], c4: ["prizes", 10, 0]
+  c1: ["prizes", 1, 0], c2: ["prizes", 3, 0], c3: ["prizes", 6, 0], c4: ["prizes", 10, 0],
+  ny27: ["ny27", 5, 30]
 };
+/** a limited badge is listed only while its challenge is on, or if the student has it */
+const achShown = id => ACH_UI[id][0] !== "event" || !!((GM.data && GM.data.ach) || {})[id] || !!(GM.data && GM.data.ch && GM.data.ch.id === id);
 const ACH_CAT = [["vocab", "Словарный запас"], ["acc", "Точность"], ["gram", "Грамматика"], ["func", "Functional English"], ["units", "Юниты"], ["boss", "Боссы юнитов"],
-  ["streak", "Постоянство"], ["missions", "Миссии дня"], ["hw", "Домашние задания"], ["level", "Игровой уровень"], ["comp", "Соревнование"]];
+  ["streak", "Постоянство"], ["missions", "Миссии дня"], ["hw", "Домашние задания"], ["level", "Игровой уровень"], ["comp", "Соревнование"], ["event", "Праздничные значки"]];
 const ACH_HOW = {
   mastered: "Слово выучено, когда вы правильно ответили на него в тесте в 3 разных дня без ошибок между ними.",
   deep: "Слово освоено в Практике: верно в 4 разных дня подряд без ошибок и хотя бы раз написано или собрано самостоятельно.",
@@ -7190,7 +7416,8 @@ const ACH_HOW = {
   missions: "Дни, когда вы выполнили все 3 миссии дня.",
   homework: "Выполненные домашние задания от учителя.",
   level: "Игровой уровень за XP.",
-  prizes: "Места 1–3 в рейтинге недели (медали)."
+  prizes: "Места 1–3 в рейтинге недели (медали).",
+  ny27: "Занимайтесь в любые 5 дней новогоднего марафона. Потом этот значок получить нельзя."
 };
 const MIS_UI = {
   goal: ["🎯", "Дневная цель: {n} правильных ответов", "quiz"],
@@ -7231,7 +7458,7 @@ async function loadGame(force) {
   renderLvl();
   if (S.tab === "me") renderMe();
   else if (S.tab === "tasks") renderTasks();
-  else if (S.tab === "zone" && !S.vz) renderZone();
+  else zoneFresh();
 }
 /** reloads the profile a moment after results reached the server */
 function gameSoon(ms) { clearTimeout(GM.timer); GM.timer = setTimeout(() => loadGame(true), ms || 1500); }
@@ -7273,7 +7500,7 @@ function showCel() {
   const el = document.createElement("div");
   el.id = "cel"; el.className = "cel"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
   el.innerHTML = '<div class="cel-card">' + h + '<button type="button" class="btn btn-primary" data-act="cel-ok">' + L("Продолжить") + '</button></div>';
-  document.body.appendChild(el);
+  document.body.appendChild(el); navSync();
   confetti(c.type === "level" || c.type === "dia" || (c.type === "medal" && c.place === 1) || (c.type === "at" && c.at === 1)); haptic("success");
   setTimeout(() => { const b = el.querySelector("button"); if (b) b.focus(); }, 60);
 }
@@ -7283,7 +7510,7 @@ function awardHtml(icon, metal) {
   for (let i = 0; i < 8; i++) s += '<i class="aw-spark" style="--a:' + (i * 45 + 20) + 'deg;animation-delay:' + (i * .22).toFixed(2) + 's">✦</i>';
   return '<div class="aw aw-' + metal + '" aria-hidden="true"><span class="aw-rays"></span><span class="aw-icon">' + icon + '</span>' + s + '</div>';
 }
-function closeCel() { const el = $("#cel"); if (el) el.remove(); if (CEL.length) setTimeout(showCel, 250); }
+function closeCel() { const el = $("#cel"); if (el) el.remove(); if (CEL.length) setTimeout(showCel, 250); else navSync(); }
 
 /* ---- instant XP estimate (the server's number is authoritative) ---- */
 function xpPop(n) {
@@ -7301,15 +7528,7 @@ function quizAttempt(set) {
   return A[k];
 }
 
-/* ---- pieces shared by the tasks tab and the profile ---- */
-function meCard() {
-  const d = GM.data, name = P.name || L("Ученик");
-  let h = '<button type="button" class="mecard" data-act="me" aria-label="' + L("Мой профиль") + '">' + avatarHtml(name) +
-    '<span class="mc-main"><span class="mc-name"><b>' + esc(name) + '</b>' + (P.group ? '<small>' + esc(P.group) + '</small>' : "") + '</span>';
-  if (d) h += '<span class="mc-lv">' + lvBadge(d.level, "sm", "lv.card") + '<span><b>' + esc(tierOf(d.level)[0]) + '</b> · ' + L("уровень") + ' ' + d.level + '</span></span>' + xpBar(d);
-  else h += '<span class="mc-lv muted">' + (GM.loading ? L("Загружаем прогресс…") : L("Нажмите, чтобы открыть профиль")) + '</span>';
-  return h + '</span><span class="chev" aria-hidden="true">›</span></button>';
-}
+/* ---- pieces shared by the home page and the profile ---- */
 function missionsCard() {
   const d = GM.data;
   if (!d || !Array.isArray(d.missions)) return "";
@@ -7378,7 +7597,8 @@ function bossSize(lv, un) { const g = Math.min(BOSS.GX, bossGx(lv, un).length); 
 const bossBeaten = (lv, un) => !!BOSS_WON[lv + "|" + un] || ((GM.data && GM.data.stats && GM.data.stats.bosses) || []).indexOf(lv + "|" + un) >= 0;
 function bossLevel() {
   if (BS.lv && LV[BS.lv]) return BS.lv;
-  return LV[S.lv] && unitsOf(S.lv).length ? S.lv : (LEVELS[0] || ALL_LEVELS[0]).k;
+  const here = rdHere(), lv = S.lv || (here ? here.lv : ""); // the student's own filter, else the level of the class
+  return LV[lv] && unitsOf(lv).length ? lv : (LEVELS[0] || ALL_LEVELS[0]).k;
 }
 function bossCard() {
   if (!GM.data) return "";
@@ -7511,11 +7731,16 @@ function bossExit() {
   BS.back = "";
   setTab(t); window.scrollTo(0, 0);
 }
+/** header button: avatar in a ring (XP on the way to the next game level) with the level hexagon, name, group → profile */
 function renderLvl() {
   const b = $("#h-lvl"); if (!b) return;
-  const d = GM.data;
-  b.hidden = !d;
-  if (d) { b.innerHTML = lvBadge(d.level, "sm", "lv.hdr"); b.setAttribute("aria-label", L("Мой профиль") + ": " + L("уровень") + " " + d.level + ", " + d.xp + " XP"); }
+  if (!API) { b.disabled = true; b.innerHTML = '<span class="hd-who"><b>' + esc(SET.title) + '</b><small>' + esc(SET.sub) + '</small></span>'; return; }
+  const d = GM.data, name = P.name || L("Ученик"), R = 2 * Math.PI * 21;
+  const pct = !d ? 0 : d.lvTo ? Math.max(0.03, Math.min(1, (d.xp - d.lvFrom) / Math.max(1, d.lvTo - d.lvFrom))) : 1;
+  b.innerHTML = '<span class="hd-ava"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle class="hd-ring" cx="23" cy="23" r="21"/>' +
+    (d ? '<circle class="hd-ring v" cx="23" cy="23" r="21" stroke-dasharray="' + R.toFixed(1) + '" stroke-dashoffset="' + (R * (1 - pct)).toFixed(1) + '" transform="rotate(-90 23 23)"/>' : "") + '</svg>' +
+    avatarHtml(name) + (d ? lvBadge(d.level, "", "lv.hdr") : "") + '</span><span class="hd-who"><b>' + esc(name) + '</b><small>' + esc(P.group || SET.sub) + '</small></span>';
+  b.setAttribute("aria-label", L("Мой профиль") + ": " + name + (d ? ", " + L("уровень") + " " + d.level + ", " + d.xp + " XP" : ""));
 }
 function achIcon(id, got, cls) {
   const a = ACH_UI[id];
@@ -7523,7 +7748,11 @@ function achIcon(id, got, cls) {
 }
 
 /* ---- profile page ---- */
-function openMe() { if (S.tab !== "me") GM.back = S.tab; setTab("me"); window.scrollTo(0, 0); }
+function openMe() {
+  if (S.from) rdRet();                         // from a lesson's words or grammar: back to that lesson afterwards
+  if (S.tab !== "me") GM.back = S.tab;
+  setTab("me"); window.scrollTo(0, 0);
+}
 function renderMe() {
   const el = $("#v-me"); if (!el) return;
   const d = GM.data, name = P.name || L("Ученик");
@@ -7553,7 +7782,7 @@ function renderMe() {
     '<p class="gc-sub">' + L("Активность за 4 недели") + '</p><div class="heat" aria-label="' + L("Активность за 4 недели") + '">' + (d.act28 || []).map(a => '<i class="' + (a ? "on" : "") + '"></i>').join("") + '</div>' +
     '<p class="gc-foot">' + L("Дней с занятиями за 4 недели:") + ' <b>' + (d.act28 || []).filter(Boolean).length + '</b> / 28</p></section>';
   // achievements
-  const got = d.ach || {}, ids = Object.keys(ACH_UI), n = ids.filter(id => got[id]).length, m = d.metrics || {};
+  const got = d.ach || {}, ids = Object.keys(ACH_UI).filter(achShown), n = ids.filter(id => got[id]).length, m = d.metrics || {};
   const prog = id => { const rule = ACH_RULE[id]; return Math.min(rule[1], m[rule[0]] || 0) / rule[1]; };
   const achBtn = id => '<button type="button" class="achb' + (got[id] ? "" : " off") + '" data-act="ach" data-id="' + id + '" data-fxs="ach.' + id + '" data-v="' + (got[id] ? 1 : 0) + '" data-fxb="1">' + achIcon(id, !!got[id]) + '<span lang="en">' + esc(ACH_UI[id][3]) + '</span>' +
     (got[id] ? "" : '<span class="mi-bar"><i data-fxw="' + fk("ach." + id) + '" style="width:' + Math.round(prog(id) * 100) + '%"></i></span>') + '</button>';
@@ -7569,7 +7798,7 @@ function renderMe() {
     }).join("") + '</ul>';
   }
   h += '<details class="allach"><summary>' + L("Все достижения") + ' (' + ids.length + ')</summary>';
-  ACH_CAT.forEach(c => { h += '<p class="gc-sub">' + esc(L(c[1])) + '</p><div class="achs">' + ids.filter(id => ACH_UI[id][0] === c[0]).map(achBtn).join("") + '</div>'; });
+  ACH_CAT.filter(c => ids.some(id => ACH_UI[id][0] === c[0])).forEach(c => { h += '<p class="gc-sub">' + esc(L(c[1])) + '</p><div class="achs">' + ids.filter(id => ACH_UI[id][0] === c[0]).map(achBtn).join("") + '</div>'; });
   h += '</details></section>';
   // learning progress (real English, separate from XP)
   const s = d.stats || {}, wm = (d.words && d.words.m) || [], wl = (d.words && d.words.l) || [];
@@ -7958,7 +8187,8 @@ function vzItem(it, f, extra) {
 function pairsItem(list) {
   return { f: "p", ids: list.map(it => it.e[0]), left: shuffle(list.map(it => it.e[0])), right: shuffle(list.map(it => it.e[0])), sel: "", got: {}, miss: {}, bad: "", done: false };
 }
-function vzStart(mode, ids) {
+/** ids: only these words; set: the level / unit / lesson they come from, for the teacher's sheet (road map lessons) */
+function vzStart(mode, ids, set) {
   const M = VZ_MODES[mode]; if (!M) return false;
   vzStop();
   if (M.sec) return spStart(mode);
@@ -7984,8 +8214,8 @@ function vzStart(mode, ids) {
     });
   }
   if (!items.length) return false;
-  S.vz = { mode: mode, items: items, i: 0, t0: Date.now(), phase: "run", res: {}, fmt: {}, before: before, retried: {}, logged: false,
-    set: ids ? { lv: "", un: "", les: "" } : mode === "review" ? { lv: "", un: "", les: "" } : { lv: S.lv, un: S.un || "", les: S.les } };
+  S.vz = { mode: mode, ids: ids || null, items: items, i: 0, t0: Date.now(), phase: "run", res: {}, fmt: {}, before: before, retried: {}, logged: false,
+    set: set ? set : ids ? { lv: "", un: "", les: "" } : mode === "review" ? { lv: "", un: "", les: "" } : { lv: S.lv, un: S.un || "", les: S.les } };
   S.hw = null; S.boss = null;
   if (S.tab !== "zone") setTab("zone"); else { renderFilters(); renderZone(); }
   window.scrollTo(0, 0);
@@ -8234,14 +8464,26 @@ function qHtml(q) {
 const VZ_CARDS = [["recall", "🧠", "Угадай слово", "Определение → слово: выбрать или написать"], ["context", "📝", "Слова в контексте", "Предложения и устойчивые сочетания"],
   ["puzzle", "🧩", "Головоломки", "Собрать слово из букв и найти пары"], ["listen", "🎧", "Слушай и пиши", "Услышать слово и написать его"]];
 function setName() { const l = LV[S.lv]; return S.lv ? (l ? l.n : S.lv) + (S.un ? " · Unit " + S.un : "") + (S.les ? " · " + lesLabel(S.les) : S.sk ? " · " + SK_ALL : "") : L("Все уровни"); }
+/** practice has no level yet: "load" or "ask" (see rdGap) */
+const zoneGap = () => S.own || S.lv ? "" : rdGap();
+/** grammar and functions: doors in the practice tab */
+function zoneDoors() {
+  if (!GR_LEVELS.length) return "";
+  const lv = GR[GZS.lv] ? GZS.lv : GR_LEVELS[0].k, tops = gzTopics(lv), st = tops.reduce((n, x) => n + gzStars(lv, x.l), 0);
+  const door = (t, ic, title, sub, foot) => '<button type="button" class="vz-mode" data-act="tab" data-tab="' + t + '"><span class="vz-ic" aria-hidden="true">' + ic + '</span><b>' + title + '</b><small>' + sub + '</small><i>' + foot + '</i></button>';
+  return '<div class="vz-grid rd-doors">' + door("gram", "✏️", L("Грамматика"), L("Правило, практика и проверка"), esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3) +
+    door("func", "💬", L("Функции"), L("Полезные фразы и упражнения"), "English in action") + '</div>';
+}
 function renderZoneHome(el) {
   wsPrune();
+  const gap = zoneGap();
+  if (gap) { el.innerHTML = (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : rdAsk(true)) + zoneDoors(); return; }
   const set = setItems(), cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 };
   set.forEach(it => { cnt[wStatus(it.e[0])]++; });
   const due = reviewIds().length, tot = set.length || 1;
   let h = '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' +
     (due ? L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '. ' + L("Каждое слово — в новом формате.") : L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.")) + '</p></div>' +
-    (due ? '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button>' : "") + '</section>';
+    (due ? '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button>' : "") + '</section>' + zoneDoors();
   h += '<section class="gcard vz-set"><div class="gc-head"><h3>' + esc(setName()) + '</h3><span class="gc-tag">' + words(set.length) + '</span></div>' +
     '<div class="vz-stbar" role="img" aria-label="' + esc(VZ_ST.map(s => stName(s[0]) + ": " + cnt[s[0]]).join(", ")) + '">' + VZ_ST.map(s => cnt[s[0]] ? '<i class="st-' + s[0] + '" style="width:' + (cnt[s[0]] * 100 / tot) + '%"></i>' : "").join("") + '</div>' +
     '<ul class="vz-legend">' + VZ_ST.map(s => '<li><span class="dot st-' + s[0] + '"></span>' + esc(stName(s[0])) + ' <b>' + cnt[s[0]] + '</b></li>').join("") + '</ul>' +
@@ -8285,11 +8527,13 @@ function renderZoneDone(el) {
       (a !== b ? stChip(b) + '<span aria-hidden="true">→</span>' : "") + stChip(a) + '</span></li>';
   }).join("") + '</ul></section>';
   h += '<div class="btnrow center">' + (missed.length ? '<button type="button" class="btn btn-primary" data-act="vz-missed">' + L("Повторить ошибки") + '</button>' : "") +
-    '<button type="button" class="btn btn-ghost" data-act="vz-again">' + L("Ещё раз") + '</button><button type="button" class="btn btn-ghost" data-act="vz-home">' + L("К практике") + '</button></div>';
+    (S.from ? '<button type="button" class="btn' + (missed.length ? "" : " btn-primary") + '" data-act="rd-ret">' + rdRetTxt() + '</button>' : "") +
+    '<button type="button" class="btn btn-ghost" data-act="vz-again">' + L("Ещё раз") + '</button>' + (S.from ? "" : '<button type="button" class="btn btn-ghost" data-act="vz-home">' + L("К практике") + '</button>') + '</div>';
   el.innerHTML = h;
 }
 function renderZone() {
   const el = $("#v-zone"); if (!el) return;
+  setTimeout(navSync, 0);
   const v = S.vz;
   if (!v) { renderZoneHome(el); return; }
   if (v.phase === "done") { renderZoneDone(el); return; }
@@ -8315,6 +8559,406 @@ function renderZone() {
 if (/[?&]debug\b/.test(location.search)) window.__vz = { W: W, byId: byId, vzInfo: vzInfo, gapOf: gapOf, collOf: collOf, typedGrade: typedGrade, vzOpts: vzOpts, SHOW: SHOW, wStatus: wStatus, ws: ws, vzStart: vzStart, S: S, GM: GM, fx: { motionOK: motionOK, fxAnswer: fxAnswer, fxBurst: fxBurst, FX: FX, FXV: FXV, FXS: FXS } };
 if (/[?&]debug\b/.test(location.search)) window.__gz = { GZS: GZS, GZD: GZD, GR: GR, GX: GX, GM: GM, S: S, gzPool: gzPool, gzMake: gzMake, gzOk: gzOk, gzRight: gzRight, gzCat: gzCat, gzTopics: gzTopics, gzItemById: gzItemById, gzStars: gzStars, gzT: gzT, gzDue: gzDue, gzOpenIds: gzOpenIds, gzApply: gzApply, gzStart: gzStart, local: () => GZL };
 
+/* ================= Road map: the home tab =================
+   One unit is one road: its lessons are the stops and the Unit Boss stands at the end. A stop opens the lesson page with
+   that lesson's words, grammar or functions and the PDF: only data the app already has. The teacher writes each group's
+   level and current lesson in the Groups sheet (Code.gs → classFor); without them the road opens where the student was last.
+   Nothing is locked, and the road gives no XP of its own. Docs: docs/ROAD-MAP.md */
+const K_ROAD = "rmr-road-v1";
+const RD = { lv: "", un: 0, les: null, pk: "", y: 0, html: "" };      // unit on screen ("" = where the student is), open lesson page, level in the unit picker
+const rdSvg = (d, n) => '<svg width="' + (n || 24) + '" height="' + (n || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const RD_IC = {
+  hw: rdSvg('<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5V3h6v1.5M9 13l2.2 2.2L15.5 11"/>'),
+  words: rdSvg('<rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17"/>'),
+  VB: rdSvg('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5zM5 18.5A1.5 1.5 0 0 0 6.5 20H19M9 7.5h6M9 11h4"/>'),
+  DR: rdSvg('<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V19"/>'),
+  DL: rdSvg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.5" height="7" rx="2"/><rect x="16.5" y="13.5" width="4.5" height="7" rx="2"/>'),
+  DW: rdSvg('<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5"/>'),
+  gram: rdSvg('<path d="M3 18L8 6l5 12M4.7 14h6.6M15 8h6M15 13h6M15 18h6"/>'),
+  func: rdSvg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3A1.5 1.5 0 0 1 4 11.5z"/><path d="M19 9h.5a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H19v3l-3.5-3H12a1.5 1.5 0 0 1-1.5-1.5V16"/>'),
+  pdf: rdSvg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/>'),
+  back: rdSvg('<path d="M15 5l-7 7 7 7"/>', 22), next: rdSvg('<path d="M9 5l7 7-7 7"/>', 22), down: rdSvg('<path d="M6 9.5l6 6 6-6"/>', 20),
+  share: rdSvg('<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>', 21),
+  crown: '<svg width="32" height="28" viewBox="0 0 34 30" fill="currentColor" aria-hidden="true"><path d="M3 8l7 6.5L17 3l7 11.5L31 8l-3 16H6z"/><rect x="6" y="25.5" width="22" height="3.5" rx="1.7"/></svg>'
+};
+
+/* ---- the course: level → unit → lesson code → word ids ---- */
+const RDX = {}, RDL = {};
+function rdIdx(lv) {
+  if (!RDX[lv]) { const x = RDX[lv] = {}; W.forEach(it => { if (it.e[1] !== lv) return; const u = x[it.e[2]] || (x[it.e[2]] = {}); (u[it.e[3]] || (u[it.e[3]] = [])).push(it.e[0]); }); }
+  return RDX[lv];
+}
+const rdUnits = lv => Object.keys(rdIdx(lv)).map(Number).sort((a, b) => a - b);
+/** one lesson: its core words, its extra word lists (vocabulary bank, Develop pages), its grammar or function topic; null if there is none */
+function rdLesson(lv, l) {
+  const k = lv + "|" + l; if (RDL[k] !== undefined) return RDL[k];
+  const un = parseInt(l, 10) || 0, u = (LV[lv] && rdIdx(lv)[un]) || {}, top = kind => (GR[lv] || []).filter(x => x.l === l && grKind(x) === kind)[0] || null;
+  const o = { lv: lv, l: l, un: un, core: u[l] || [], extra: ["VB", "DR", "DL", "DW"].filter(c => u[l + " " + c]).map(c => ({ k: c, c: l + " " + c, ids: u[l + " " + c] })), g: top("g"), f: top("f") };
+  return (RDL[k] = o.core.length || o.extra.length || o.g || o.f ? o : null);
+}
+const rdLessons = (lv, un) => "ABCD".split("").map(x => rdLesson(lv, un + x)).filter(Boolean);
+/** the stop's name: the grammar or function topic; A2+ has no topics, so a few of its words */
+function rdTitle(o) {
+  if (o.g || o.f) return (o.g || o.f).t;
+  const w = o.core.map(id => byId[id].e[4]), s = w.filter(x => x.length <= 14);
+  return (s.length >= 3 ? s : w).slice(0, 3).join(", ") + "…";
+}
+
+/* ---- progress of a lesson ---- */
+const rdKnown = id => { const w = ws(id); return !!w && (w[0] > 0 || w[1] > 0); };      // answered right at least once
+/** words 80 % met and right, grammar ★★ and functions 80 % = the stop is done (whatever of these the lesson has) */
+function rdProg(o) {
+  const n = o.core.length, w = o.core.filter(rdKnown).length, p = { n: n, w: w, st: -1, fn: -1, fm: 0 }, parts = [], d = o.f && gxData(o.lv, o.l);
+  if (n) parts.push([w / n, w >= n * 0.8]);
+  if (o.g && gzHas(o.lv, o.l)) { p.st = gzStars(o.lv, o.l); parts.push([p.st / 3, p.st >= 2]); }
+  if (d) {
+    p.fm = gxMax(d); p.fn = Math.min(p.fm, Math.max(GXB[gxKey(o.lv, o.l, "f")] || 0, (GM.data && GM.data.fx && GM.data.fx[o.lv + "|" + o.l]) || 0));
+    parts.push([p.fn / p.fm, p.fn >= p.fm * 0.8]);
+  }
+  p.pct = parts.length ? Math.round(parts.reduce((s, x) => s + x[0], 0) * 100 / parts.length) : 0;
+  p.done = parts.length > 0 && parts.every(x => x[1]);
+  return p;
+}
+
+/* ---- where the student is ---- */
+/** the class's level and current lesson, kept on the phone so the road shows at once next time */
+function rdClass(c) {
+  const lv = c && LV[c.lv] && rdUnits(c.lv).length ? c.lv : "", un = lv && rdUnits(lv).indexOf(parseInt(c.l, 10)) >= 0 ? parseInt(c.l, 10) : 0;      // (a D lesson of A2+ has no page in the app: only the unit is known)
+  const was = P.cls || null, now = lv ? { lv: lv, un: un, l: un && rdLesson(lv, c.l) ? c.l : "" } : null;
+  if (JSON.stringify(was) === JSON.stringify(now)) return;
+  P.cls = now; lsSet(K_PROF, P);
+  if (now && (!was || was.lv !== now.lv || was.un !== now.un)) {      // a new unit or level: the road and practice move on with the class
+    if (!RD.les) { RD.lv = ""; RD.un = 0; }
+    GZS.lv = ""; GS.lv = "";
+    Object.assign(S.keep || S, { own: false, lv: "", un: 0, les: "", sk: "" });
+    savePrefs();
+  }
+}
+/** the last unit in the student's recent activity (of one level, if given) */
+function rdLast(lv) {
+  const r = (GM.data && GM.data.recent) || [];
+  for (let i = 0; i < r.length; i++) {
+    const un = parseInt(r[i][3], 10);
+    if (LV[r[i][2]] && (!lv || r[i][2] === lv) && rdUnits(r[i][2]).indexOf(un) >= 0) return { lv: r[i][2], un: un };
+  }
+  return null;
+}
+/** the class's lesson → the unit opened here last → the last activity → the level chosen for practice; null = nobody knows yet */
+function rdHere() {
+  const c = P.cls, lv = c ? c.lv : "";
+  if (c && c.un) return { lv: lv, un: c.un, l: c.l };
+  const s = lsGet(K_ROAD, null), ok = s && s.uid === P.uid && LV[s.lv] && rdUnits(s.lv).indexOf(s.un) >= 0 && (!lv || s.lv === lv);
+  const x = ok ? s : rdLast(lv), f = S.keep || S;
+  if (x) return { lv: x.lv, un: x.un, l: "" };
+  if (lv) return { lv: lv, un: rdUnits(lv)[0], l: "" };
+  if (f.own && f.lv && rdUnits(f.lv).length) return { lv: f.lv, un: f.un || rdUnits(f.lv)[0], l: "" };
+  return null;
+}
+/** no level known: "load" while the server is being asked, then "ask" (the student picks the book) */
+function rdGap() {
+  if (rdHere()) return "";
+  return API && !needProfile() && !((HW.loaded || HW.err) && (GM.data || GM.err)) ? "load" : "ask";
+}
+/** practice without a chosen level uses the unit the student is on (it used to mix A1–B2); the dictionary stays complete */
+function setDefault(t) {
+  const h = PRACTICE.indexOf(t) >= 0 ? rdHere() : null;
+  if (h && !GZS.lv) GZS.lv = GR[h.lv] ? h.lv : h.lv === "A2+" ? "A2" : "";
+  if (h && !GS.lv) GS.lv = GR[h.lv] ? h.lv : h.lv === "A2+" ? "A2" : "";
+  if (S.own || S.keep) return;
+  S.lv = h ? h.lv : ""; S.un = h ? h.un : 0; S.les = ""; S.sk = "";
+}
+
+/* ---- a lesson or a homework uses its own word set; the student's filters come back afterwards ---- */
+function setUse(lv, un, les) {
+  if (!S.keep) S.keep = { own: S.own, lv: S.lv, un: S.un, les: S.les, sk: S.sk };
+  S.lv = lv; S.un = un ? +un : 0; S.les = les || ""; S.sk = SK_RE.test(S.les) ? "all" : "";
+}
+function setBack() {
+  if (S.keep) { Object.assign(S, S.keep); S.keep = null; }
+  if (S.from) { S.from = null; GS.un = 0; GZS.topic = null; if (GS.open.f && GS.open.f.cur && GS.open.f.cur.done) GS.open.f = null; }
+}
+/** something opened from a lesson page (or a unit's workbook words): «‹ К уроку 5C» leads back */
+function rdFrom(lv, un, l, code) { S.from = { lv: lv, un: un, l: l }; setUse(lv, un, code); }
+const rdRetTxt = () => S.from && S.from.l ? L("К уроку {l}").replace("{l}", S.from.l) : S.from ? L("К дороге") : L("Практика");
+function rdRet() {
+  const f = S.from;
+  if (f) { RD.les = f.l ? { lv: f.lv, l: f.l } : null; RD.lv = f.lv; RD.un = f.un; }
+  setBack(); setTab("tasks"); window.scrollTo(0, 0);
+}
+
+/* ---- the road ---- */
+function rdHome() {
+  const here = rdHere(), gap = RD.lv ? "" : rdGap();
+  if (gap === "load") return '<p class="hint center">' + L("Загружаем прогресс…") + '</p>';
+  if (gap) return rdAsk();
+  const lv = RD.lv || here.lv, un = RD.lv ? RD.un : here.un, wb = Object.keys(rdIdx(lv)[un] || {}).filter(c => /^WB /.test(c));
+  return rdBand(lv, un, here) + rdRoad(lv, un, here) +
+    (wb.length ? '<div class="rd-wb">' + wb.map(c => '<button type="button" class="chip" data-act="rd-words" data-lv="' + esc(lv) + '" data-un="' + un + '" data-c="' + esc(c) + '"><span aria-hidden="true">' + SKILL[c.slice(3)][0] + '</span> <span lang="en">' + esc(srcName(c)) + '</span> · ' + words(rdIdx(lv)[un][c].length) + '</button>').join("") + '</div>' : "");
+}
+const rdLvBtns = (act, cur) => LEVELS.filter(l => rdUnits(l.k).length).map(l => '<button type="button" data-act="' + act + '" data-lv="' + esc(l.k) + '" style="--c:var(' + l.c + ')"' + (cur == null ? "" : ' aria-pressed="' + (cur === l.k) + '"') + '>' + esc(l.n) + '</button>').join("");
+/** asked once, when neither the teacher's sheet nor the student's activity tells the level */
+function rdAsk(practice) {
+  return '<section class="gcard rd-ask"><h3>' + L("По какому учебнику вы занимаетесь?") + '</h3><p class="gc-note">' + L("Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.") + '</p><div class="rd-lvs">' + rdLvBtns("rd-level") + '</div>' +
+    (practice ? '<button type="button" class="btn btn-ghost btn-small" data-act="lv" data-lv="">' + L("Все уровни сразу") + '</button>' : "") + '</section>';
+}
+function rdBand(lv, un, here) {
+  const us = rdUnits(lv), i = us.indexOf(un), ps = rdLessons(lv, un).map(rdProg), done = ps.filter(p => p.done).length;
+  const arrow = (to, ic, txt) => '<button type="button" data-act="rd-go" data-lv="' + esc(lv) + '" data-un="' + (to || "") + '"' + (to ? "" : " disabled") + ' aria-label="' + txt + '">' + ic + '</button>';
+  return '<section class="rd-band"><div class="rd-bl"><button type="button" class="rd-lvb" data-act="rd-pick" aria-haspopup="dialog" aria-label="Roadmap ' + esc(LV[lv].n) + '. ' + L("Выбрать другой уровень") + '"><span lang="en">Roadmap ' + esc(LV[lv].n) + '</span>' + RD_IC.down + '</button><span>' + L("Уроков пройдено: {a} из {b}").replace("{a}", done).replace("{b}", ps.length) + '</span></div>' +
+    '<div class="rd-bt"><h2><button type="button" class="rd-pick" data-act="rd-pick" aria-haspopup="dialog" aria-label="Unit ' + un + '. ' + L("Выбрать другой юнит") + '"><span lang="en">Unit ' + un + '</span>' + RD_IC.down + '</button></h2>' +
+    '<div class="rd-arr">' + arrow(us[i - 1], RD_IC.back, L("Предыдущий юнит")) + arrow(us[i + 1], RD_IC.next, L("Следующий юнит")) + '</div></div>' +
+    '<span class="rd-bar"><i data-fxw="tasks.unit.' + lv + un + '" style="width:' + Math.round(ps.reduce((s, p) => s + p.pct, 0) / (ps.length || 1)) + '%"></i></span></section>' +
+    (here && (here.lv !== lv || here.un !== un) ? '<button type="button" class="btn btn-ghost btn-small rd-mine" data-act="rd-here">' + (here.l ? L("К уроку группы: {l}").replace("{l}", (here.lv !== lv ? LV[here.lv].n + " " : "") + here.l) : L("Вернуться в Unit {n}").replace("{n}", here.un)) + '</button>' : "");
+}
+const RD_X = [64, 268, 74, 262];                       // stop centres, of 343 (the road stretches with the screen)
+function rdRoad(lv, un, here) {
+  const les = rdLessons(lv, un), ps = les.map(rdProg), mine = !!here && here.lv === lv && here.un === un, n = les.length, us = rdUnits(lv), nextU = us[us.indexOf(un) + 1];
+  let now = mine && here.l ? les.findIndex(o => o.l === here.l) : -1, y;
+  const today = now >= 0;
+  if (mine && now < 0) now = ps.findIndex(p => !p.done);      // no class lesson: the first one that isn't done
+  const pts = []; y = now === 0 ? 62 : 44;
+  les.forEach((o, i) => { pts.push([RD_X[i % 4], y]); y += i === now ? 128 : 104; });
+  const boss = bossSize(lv, un) >= BOSS.MIN, won = boss && bossBeaten(lv, un);
+  if (boss) { pts.push([n % 2 ? 262 : 122, y]); y += 44; } else y -= 60;
+  const road = pts.slice(1).map((b, i) => { const a = pts[i], d = Math.round((b[1] - a[1]) * .72); return "M" + a[0] + " " + a[1] + "C" + a[0] + " " + (a[1] + d) + " " + b[0] + " " + (b[1] - d) + " " + b[0] + " " + b[1]; });
+  const at = i => '--x:' + (pts[i][0] * 100 / 343).toFixed(1) + '%;--i:' + i, side = i => pts[i][0] < 172 ? "l" : "r";
+  let h = '<div class="rd-road" style="height:' + y + 'px"><svg viewBox="0 0 343 ' + y + '" preserveAspectRatio="none" aria-hidden="true"><path class="rd-base" d="' + road.join("") + '"/>' +
+    road.map((d, i) => ps[i].done ? '<path class="rd-gone" d="' + d + '"/>' : "").join("") + '<path class="rd-mid" d="' + road.join("") + '"/></svg>';
+  les.forEach((o, i) => {
+    const p = ps[i], cur = i === now, t = rdTitle(o), go = ' data-act="rd-les" data-lv="' + esc(lv) + '" data-l="' + o.l + '"';
+    h += '<button type="button" class="rd-stop ' + side(i) + (p.done ? " done" : p.pct ? " on" : "") + (cur ? " now" : "") + '"' + go + ' style="' + at(i) + ';top:' + pts[i][1] + 'px;--p:' + p.pct + '" aria-label="' + esc(L("Урок") + " " + o.l + ": " + t + ", " + p.pct + "%") + '">' +
+      '<span class="rd-dot" data-fxs="rd.' + lv + o.l + '" data-v="' + (p.done ? 1 : 0) + '" data-fxb="1"><b>' + o.l + '</b></span>' + (cur ? "" : '<span class="rd-lab"><b lang="en">' + esc(t) + '</b>' + rdSub(o, p) + '</span>') + '</button>';
+    if (cur) h += '<div class="rd-call ' + side(i) + '" style="' + at(i) + ';top:' + (pts[i][1] - 54) + 'px"><span class="rd-tag">' + (today ? L("Сегодня в классе") : p.pct || i ? L("Продолжите здесь") : L("Начните здесь")) + '</span><b lang="en">' + esc(t) + '</b>' +
+      '<button type="button" class="btn btn-primary btn-small"' + go + '>' + (p.done ? L("Повторить") : p.pct ? L("Продолжить") : L("Начать")) + '</button></div>';
+  });
+  if (boss) h += '<button type="button" class="rd-stop boss ' + side(n) + (won ? " won" : "") + '" data-act="boss" data-lv="' + esc(lv) + '" data-un="' + un + '" style="' + at(n) + ';top:' + pts[n][1] + 'px"><span class="rd-dot" data-fxs="rd.boss.' + lv + un + '" data-v="' + (won ? 1 : 0) + '" data-fxb="1">' + RD_IC.crown + '</span>' +
+    '<span class="rd-lab"><b>' + L("Босс юнита") + '</b><small>' + (won ? "✓ " + L("Побеждён") : L("+{n} XP за победу").replace("{n}", BOSS.XP)) + '</small></span></button>';
+  h += '</div>';
+  if (n && nextU && ps.every(p => p.done)) h += '<div class="btnrow center rd-on"><button type="button" class="btn btn-ghost" data-act="rd-go" data-lv="' + esc(lv) + '" data-un="' + nextU + '">' + L("Дальше: Unit {n}").replace("{n}", nextU) + ' ›</button></div>';
+  return h;
+}
+/** the second line under a stop's name */
+function rdSub(o, p) {
+  if (o.g && p.st >= 0) return gzStarHtml(p.st);
+  if (o.f) return '<small>' + L("Функции") + (p.fn > 0 ? " · " + Math.round(p.fn * 100 / p.fm) + "%" : "") + '</small>';
+  return '<small>' + words(p.n) + '</small>';
+}
+function rdGo(lv, un) {
+  RD.lv = lv; RD.un = +un; RD.les = null; RD.html = "";
+  lsSet(K_ROAD, { uid: P.uid, lv: lv, un: RD.un });
+  fxReset("tasks");
+  if (S.tab === "tasks") renderView(); else setTab("tasks");
+}
+/** the level and unit picker (opened by both names on the card): every level with its units, their progress and beaten Bosses */
+function rdPick(open) {
+  const d = $("#dlg-road"), here = rdHere(), cur = RD.lv || (here && here.lv) || LEVELS[0].k, un = RD.lv ? RD.un : here ? here.un : 0;
+  if (open) RD.pk = cur;
+  const lv = RD.pk;
+  d.querySelector(".dlg-body").innerHTML = '<h2 class="dlg-title" id="rd-pt">' + L("Выберите уровень и юнит") + '</h2><p class="fl-label">' + L("Уровень") + '</p><div class="rd-lvs" role="group" aria-label="' + L("Уровень") + '">' + rdLvBtns("rd-pklv", lv) + '</div>' +
+    '<p class="fl-label">' + L("Юниты ·") + ' ' + esc(LV[lv].n) + '</p><div class="rd-us" role="group" aria-label="' + L("Юниты") + '">' + rdUnits(lv).map(u => {
+      const ps = rdLessons(lv, u).map(rdProg), pct = Math.round(ps.reduce((s, p) => s + p.pct, 0) / (ps.length || 1)), won = bossBeaten(lv, u);
+      return '<button type="button" data-act="rd-go" data-lv="' + esc(lv) + '" data-un="' + u + '" aria-pressed="' + (lv === cur && u === un) + '"' + (lv === cur && u === un ? " autofocus" : "") + ' aria-label="Unit ' + u + ', ' + pct + '%' + (won ? ", " + L("Босс побеждён!") : "") + '"><small>Unit</small><b>' + u + '</b><span class="mi-bar"><i style="width:' + pct + '%"></i></span>' + (won ? '<i class="cr" aria-hidden="true">👑</i>' : "") + '</button>';
+    }).join("") + '</div>';
+  if (open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+}
+
+/* ---- the lesson page ---- */
+function rdOpen(lv, l) {
+  if (!rdLesson(lv, l)) return;
+  if (S.tab === "tasks" && !RD.les) RD.y = window.scrollY;
+  RD.les = { lv: lv, l: l }; RD.html = "";
+  fxReset("tasks"); renderView(); renderTabs(); window.scrollTo(0, 0);
+}
+function rdClose() {
+  const x = RD.les; if (!x) return;
+  RD.lv = x.lv; RD.un = parseInt(x.l, 10); RD.les = null; RD.html = "";
+  fxReset("tasks"); renderView(); window.scrollTo(0, RD.y || 0); RD.y = 0;
+}
+function rdPageHtml() {
+  const o = rdLesson(RD.les.lv, RD.les.l), p = rdProg(o), c = P.cls, t = rdTitle(o), note = o.g ? grTxt(o.g.n) : o.f ? grTxt(o.f.n) : "", R = 2 * Math.PI * 35;
+  const left = [], star = 3 - p.st;
+  if (p.w < p.n) left.push(words(p.n - p.w));
+  if (p.st >= 0 && star) left.push(star + " " + plural(star, L("звезда"), L("звезды"), L("звёзд")));
+  if (p.fn >= 0 && p.fn < p.fm * 0.8) left.push(L("упражнения"));
+  let h = '<div class="rd-top"><button type="button" class="rd-rb" data-act="rd-back" aria-label="' + L("Назад") + '">' + RD_IC.back + '</button><p lang="en">Roadmap ' + esc(LV[o.lv].n) + ', Unit ' + o.un + '</p>' +
+    '<button type="button" class="rd-rb" data-act="rd-share" aria-label="' + L("Поделиться уроком") + '"' + (CFG.appLink ? "" : ' style="visibility:hidden"') + '>' + RD_IC.share + '</button></div>';
+  h += '<section class="rd-hero"><div>' + (c && c.lv === o.lv && c.l === o.l ? '<span class="rd-now">' + L("Сегодня в классе") + '</span>' : "") + '<h2>' + o.l + '</h2><p lang="en">' + esc(t) + '</p>' + (note ? '<small lang="' + LANG + '">' + esc(note) + '</small>' : "") +
+    '<small class="rd-left">' + (left.length ? L("Осталось: {x}").replace("{x}", left.join(", ")) : "✓ " + L("Урок пройден!")) + '</small></div>' +
+    '<div class="rd-ring" role="img" aria-label="' + p.pct + '%"><svg width="82" height="82" viewBox="0 0 82 82"><circle cx="41" cy="41" r="35"/><circle class="v" cx="41" cy="41" r="35" stroke-dasharray="' + R.toFixed(1) + '" stroke-dashoffset="' + (R * (1 - p.pct / 100)).toFixed(1) + '" transform="rotate(-90 41 41)"' + (p.pct ? "" : ' style="visibility:hidden"') + '/></svg><b>' + p.pct + '%</b></div></section>';
+  const row = (act, ic, title, sub, data, bar) => '<button type="button" class="rd-row" data-act="' + act + '"' + (data || "") + '><span class="rd-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b><small>' + sub + '</small>' + (bar || "") + '</span><span class="rd-chev" aria-hidden="true">' + RD_IC.next + '</span></button>';
+  const list = (code, ids, ic, title) => {
+    const k = ids.filter(rdKnown).length;
+    return row("rd-words", ic, title, L("Пройдено {a} из {b}").replace("{a}", k).replace("{b}", ids.length), ' data-lv="' + esc(o.lv) + '" data-un="' + o.un + '" data-l="' + o.l + '" data-c="' + esc(code) + '"',
+      '<span class="mi-bar"><i data-fxw="tasks.w.' + o.lv + esc(code) + '" style="width:' + Math.round(k * 100 / ids.length) + '%"></i></span>');
+  };
+  h += '<div class="rd-steps">' + (o.core.length ? list(o.l, o.core, RD_IC.words, L("Слова урока")) : "") +
+    (o.g ? row("rd-gram", RD_IC.gram, L("Грамматика"), L("Правило, практика и проверка"), "", p.st >= 0 ? gzStarHtml(p.st) : "") : "") +
+    (o.f ? row("rd-func", RD_IC.func, L("Функции"), L("Полезные фразы и упражнения"), "", p.fm ? '<span class="mi-bar"><i data-fxw="tasks.f.' + o.lv + o.l + '" style="width:' + Math.round(p.fn * 100 / p.fm) + '%"></i></span>' : "") : "") +
+    o.extra.map(x => list(x.c, x.ids, RD_IC[x.k], '<span lang="en">' + (x.k === "VB" ? "Vocabulary bank" : esc(srcName(x.c))) + '</span>')).join("") +
+    (gzHasPdf(o.lv, o.l) ? row("rd-pdf", RD_IC.pdf, L("Конспект и упражнения (PDF)"), inTG && API ? L("Бот пришлёт файл вам в чат") : L("Откроется в новой вкладке")) : "") + '</div>';
+  const nx = rdNext(o, p);
+  return h + (nx ? '<div class="rd-cta"><button type="button" class="btn btn-primary" data-act="' + nx[0] + '" data-lv="' + esc(o.lv) + '" data-un="' + (nx[3] || o.un) + '" data-l="' + (nx[2] || o.l) + '">' + nx[1] + '</button></div>' : "");
+}
+/** the one thing to do next in this lesson, for the big button: [action, label, lesson, unit] */
+function rdNext(o, p) {
+  const left = p.n - p.w;
+  if (left > 0) return ["rd-learn", L("Учить {n}").replace("{n}", words(Math.min(RD_NEW, left)))];
+  if (p.st === 0) return ["rd-gram", L("Открыть грамматику")];
+  if (p.st === 1) return ["rd-check", L("Пройти проверку по грамматике")];
+  if (p.fn >= 0 && p.fn < p.fm * 0.8) return ["rd-fx", L("Начать упражнения")];
+  const all = rdLessons(o.lv, o.un), nl = all[all.indexOf(o) + 1], us = rdUnits(o.lv), nu = us[us.indexOf(o.un) + 1];
+  if (nl) return ["rd-les", L("Следующий урок: {l}").replace("{l}", nl.l), nl.l];
+  if (bossSize(o.lv, o.un) >= BOSS.MIN && !bossBeaten(o.lv, o.un)) return ["boss", L("Сразиться с Боссом юнита") + " " + o.un];
+  return nu ? ["rd-go", L("Дальше: Unit {n}").replace("{n}", nu), "", nu] : null;
+}
+const RD_NEW = 10;                                      // new words in one go
+/** what the lesson page's buttons do; `x` = the lesson on screen */
+function rdAct(a, b) {
+  const x = RD.les, o = x && rdLesson(x.lv, x.l);
+  if (a === "rd-les") rdOpen(b.dataset.lv, b.dataset.l);
+  else if (a === "rd-back") rdClose();
+  else if (a === "rd-ret") rdRet();
+  else if (a === "rd-go") { const d = $("#dlg-road"); if (d.open) closeDlg("#dlg-road"); rdGo(b.dataset.lv, b.dataset.un); if (d.contains(b) || x) window.scrollTo(0, 0); }
+  else if (a === "rd-here") { RD.lv = ""; RD.un = 0; RD.html = ""; fxReset("tasks"); renderView(); }
+  else if (a === "rd-pick") rdPick(true);
+  else if (a === "rd-pklv") { RD.pk = b.dataset.lv; rdPick(false); }
+  else if (a === "rd-pkx") closeDlg("#dlg-road");
+  else if (a === "rd-level") {
+    lsSet(K_ROAD, { uid: P.uid, lv: b.dataset.lv, un: rdUnits(b.dataset.lv)[0] });
+    RD.lv = ""; RD.un = 0; setDefault(S.tab); renderFilters(); renderView();
+  }
+  else if (a === "rd-share") rdShare();
+  else if (a === "rd-words") {
+    rdFrom(b.dataset.lv, +b.dataset.un, b.dataset.l || "", b.dataset.c);
+    S.q = ""; S.shown = PAGE; $("#q").value = ""; $("#q-clear").hidden = true;
+    setTab("dict"); window.scrollTo(0, 0);
+  }
+  else if (!o) return;
+  else if (a === "rd-learn") {
+    rdFrom(o.lv, o.un, o.l, o.l);
+    if (!vzStart("mix", o.core.filter(id => !rdKnown(id)).slice(0, RD_NEW), { lv: o.lv, un: o.un, les: o.l })) rdRet();
+  }
+  else if (a === "rd-gram" || a === "rd-check") {
+    rdFrom(o.lv, o.un, o.l, o.l);
+    GZS.lv = o.lv; GZS.topic = { lv: o.lv, l: o.l }; GZS.s = null; GS.open.g = null;
+    setTab("gram"); window.scrollTo(0, 0);
+    if (a === "rd-check") gzStart("check", { lv: o.lv, l: o.l });
+  }
+  else if (a === "rd-func" || a === "rd-fx") {
+    rdFrom(o.lv, o.un, o.l, o.l);
+    GS.lv = o.lv; GS.un = o.un; if (GS.open.f && GS.open.f.l !== o.l) GS.open.f = null;
+    setTab("func"); window.scrollTo(0, 0);
+    if (a === "rd-fx") { if (!GS.open.f) gxOpen(o.lv, o.l); }
+    else { const d = $("#v-func details.gcard"); if (d) d.open = true; }
+  }
+  else if (a === "rd-pdf") gzPdf(o.lv, o.l);
+}
+/** head of a lesson's word list in the dictionary */
+function rdSetCard() {
+  const set = setItems(), k = set.filter(it => rdKnown(it.e[0])).length;
+  return '<div class="gcard rd-set"><div><h2>' + (SK_RE.test(S.les) ? '<span lang="en">' + esc(lesLabel(S.les)) + '</span>' : / VB$/.test(S.les) ? '<span lang="en">' + esc(S.les.replace(" VB", " Vocabulary bank")) + '</span>' : L("Слова урока") + " " + esc(S.les)) + '</h2><p>' +
+    L("Пройдено {a} из {b}").replace("{a}", k).replace("{b}", set.length) + '</p></div><button type="button" class="btn btn-primary btn-small" data-act="vz-go" data-m="mix">' + L("Учить") + '</button></div>';
+}
+
+/* ---- links that open one lesson: the share button, QR codes on the handouts, the bot's /start B1-5C ---- */
+const rdCode = (lv, l) => lv.replace("+", "p") + "-" + l;                       // the same codes as lessonCode() in Code.gs
+function rdParse(s) {
+  const m = /^(A1|A2|A2P|B1|B2)-((?:10|[1-9])[A-D])$/.exec(String(s || "").toUpperCase()), o = m && rdLesson(m[1].replace("P", "+"), m[2]);
+  return o ? { lv: o.lv, l: o.l } : null;
+}
+/** the lesson in the address the app was opened with */
+function rdStart() {
+  let q = "";
+  try { const u = new URLSearchParams(location.search); q = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || u.get("tgWebAppStartParam") || u.get("l") || ""; } catch (e) {}
+  const x = API && rdParse(q);
+  if (x) { S.tab = "tasks"; RD.les = x; RD.lv = x.lv; RD.un = parseInt(x.l, 10); }
+}
+function rdShare() {
+  const o = RD.les && rdLesson(RD.les.lv, RD.les.l); if (!o || !CFG.appLink) return;
+  const url = CFG.appLink + rdCode(o.lv, o.l), text = "Roadmap " + LV[o.lv].n + " · " + o.l + " · " + rdTitle(o);
+  if (inTG && TG.openTelegramLink) { try { TG.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text)); return; } catch (e) {} }
+  if (navigator.share) { navigator.share({ title: text, url: url }).catch(() => {}); return; }
+  const bad = () => toast(url, 8000);
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast(L("Ссылка на урок скопирована.")), bad); else bad();
+}
+
+/* ---- limited-time challenge (Code.gs → CHALLENGE): a card from a week before the start until the last day ---- */
+function chalCard() {
+  const c = GM.data && GM.data.ch; if (!c || !ACH_UI[c.id]) return "";
+  const days = c.days || [], n = Math.min(c.need, days.length), done = n >= c.need;
+  if (done && days[days.length - 1] !== dkey()) return "";                      // finished on an earlier day: the badge is in the profile
+  const sub = done ? L("Готово! Значок уже в вашем профиле.") : c.on ? L("Занимайтесь в любые {n} дней. Осталось дней: {d}").replace("{d}", c.left)
+    : L("С {a} по {b}: занимайтесь в любые {n} дней и получите значок.").replace("{a}", fmtDate(c.from)).replace("{b}", fmtDate(c.to).replace(/ \d{4}$/, ""));
+  return '<button type="button" class="rd-ch" data-act="ach" data-id="' + esc(c.id) + '"><span class="ch-ic" aria-hidden="true">🎄</span><span><b>' + L("Новогодний марафон") + '</b><small>' + sub.replace("{n}", c.need) + '</small></span>' +
+    '<span class="ch-dots" role="img" aria-label="' + n + ' / ' + c.need + '">' + Array.from({ length: c.need }, (_, i) => '<i' + (i < n ? ' class="on"' : "") + ' data-fxs="ch.' + i + '" data-v="' + (i < n ? 1 : 0) + '"></i>').join("") + '</span></button>';
+}
+
+/* ================= Back: Telegram's button, Android's Back and «‹» all go one step back =================
+   On the road itself Telegram's button is hidden, so Back closes the app there and nowhere else. */
+let backAt = 0;
+/** is an exercise on the screen? 0 no · 1 yes, nothing answered yet · 2 yes, with answers */
+function exState() {
+  if (S.tab === "zone") { const v = S.vz; return !v || v.phase !== "run" ? 0 : v.speed || Object.keys(v.res).length || v.items.some(q => q.f === "p" && Object.keys(q.got).length) ? 2 : 1; }
+  if (S.tab === "quiz") {
+    if (S.boss) return S.boss.phase !== "run" ? 0 : S.boss.qs.some(q => q.pick >= 0) ? 2 : 1;
+    return !S.qz || S.qz.phase !== "run" ? 0 : S.qz.qs.some(q => q.pick >= 0) ? 2 : 1;
+  }
+  if (S.tab === "gram" || S.tab === "func") {
+    const op = GS.open[grTab()], c = op && op.cur, s = S.tab === "gram" ? GZS.s : null;
+    if (c) return c.done ? 0 : Object.keys(c.ans).length ? 2 : 1;
+    return !s || s.phase !== "run" ? 0 : s.i > 0 || (s.items[s.i] && gzAnswered(s.items[s.i])) ? 2 : 1;
+  }
+  return 0;
+}
+const navRoot = () => !$("#cel") && !document.querySelector("dialog[open]") && (API ? S.tab === "tasks" && !RD.les && !navAway() : S.tab === "dict");
+/** another unit than the student's own is on the road */
+function navAway() { const h = rdHere(); return !!RD.lv && !!h && (h.lv !== RD.lv || h.un !== RD.un); }
+function navBack() {
+  if ($("#cel")) { closeCel(); return; }
+  const d = document.querySelector("dialog[open]");
+  if (d) { if (!d.dataset.force) closeDlg("#" + d.id); setTimeout(navSync, 0); return; }      // closing the theme gallery also undoes the preview
+  const ex = exState(), gx = (S.tab === "gram" || S.tab === "func") && GS.open[grTab()];
+  if (ex === 2) {
+    if (Date.now() - backAt > 3000) { backAt = Date.now(); toast(L("Нажмите «Назад» ещё раз, чтобы закончить упражнение."), 3000); return; }
+    backAt = 0; $("#toast").hidden = true;                                        // the second time = «Завершить»
+    if (S.tab === "zone") vzQuit();
+    else if (S.boss) { S.boss.phase = "done"; bossFinish(); renderBoss(); }
+    else if (S.tab === "quiz") { S.qz.phase = "done"; renderQuiz(); }
+    else if (gx) gxClose();
+    else gzQuit();
+    window.scrollTo(0, 0); return;
+  }
+  if (gx) { gxClose(); window.scrollTo(0, 0); }
+  else if (S.tab === "quiz" && S.boss) bossExit();
+  else if ((S.tab === "flash" || S.tab === "quiz") && S.hw) {                     // a homework that isn't finished can be continued from the road
+    if (S.tab === "quiz" ? !ex : !(S.fc && S.fc.deck.length)) { S.hw = null; S.qz = null; S.fc = null; }
+    setTab("tasks"); window.scrollTo(0, 0);
+  }
+  else if (S.tab === "gram" && GZS.s) { const s = GZS.s; GZS.s = null; GZS.topic = s.l ? { lv: s.lv, l: s.l } : null; renderGz(); window.scrollTo(0, 0); }
+  else if (S.from) rdRet();
+  else if (S.tab === "gram" && GZS.topic) { GZS.topic = null; renderGz(); window.scrollTo(0, 0); }
+  else if (S.tab === "me") { setTab(GM.back && GM.back !== "me" ? GM.back : "tasks"); window.scrollTo(0, 0); }
+  else if (S.tab === "zone" ? S.vz : PRACTICE.indexOf(S.tab) >= 0) { vzStop(); S.vz = null; S.qz = null; S.fc = null; setTab("zone"); window.scrollTo(0, 0); }
+  else if (S.tab !== "tasks") { setTab("tasks"); window.scrollTo(0, 0); }
+  else if (RD.les) rdClose();
+  else { RD.lv = ""; RD.un = 0; RD.html = ""; fxReset("tasks"); renderView(); }
+}
+/** after every step: the «‹» button above a screen, Telegram's Back button, and a question before the app closes in the middle of an exercise */
+function navSync() {
+  const b = $("#vz-back"); if (!b) return;
+  const ex = exState(), gx = (S.tab === "gram" || S.tab === "func") && !!GS.open[grTab()], c = gx && GS.open[grTab()].cur;
+  const show = S.tab === "dict" ? !!S.from : S.tab === "flash" || S.tab === "quiz" ? !S.hw && !S.boss : S.tab === "func" ? !gx || (!!S.from && !!c && c.done) : S.tab === "gram" ? !gx && !GZS.s && !GZS.topic : false;
+  b.hidden = !show; b.textContent = "‹ " + rdRetTxt();
+  if (!inTG) return;
+  try {
+    const root = navRoot(), ok = v => !TG.isVersionAtLeast || TG.isVersionAtLeast(v);
+    if (TG.BackButton && ok("6.1")) { if (root) TG.BackButton.hide(); else TG.BackButton.show(); }
+    if (ok("6.2") && TG.enableClosingConfirmation) { if (ex === 2) TG.enableClosingConfirmation(); else TG.disableClosingConfirmation(); }
+  } catch (e) {}
+}
+
+if (/[?&]debug\b/.test(location.search)) window.__rd = { S: S, RD: RD, GM: GM, HW: HW, LEVELS: LEVELS, W: W, L: L, profile: () => P, rdUnits: rdUnits, rdLessons: rdLessons, rdLesson: rdLesson, rdProg: rdProg, rdTitle: rdTitle, rdIdx: rdIdx, rdHere: rdHere, rdGap: rdGap, rdClass: rdClass,
+  rdCode: rdCode, rdParse: rdParse, rdGo: rdGo, rdOpen: rdOpen, exState: exState, navBack: navBack, setTab: setTab, bossSize: bossSize, renderTasks: renderTasks, WS: () => WSL, ACH_UI: ACH_UI, ACH_RULE: ACH_RULE };
 function renderAll() { renderHead(); renderTabs(); renderFilters(); renderView(); renderFoot(); }
 
 /* ---------- profile dialog ---------- */
@@ -8349,7 +8993,7 @@ function closeDlg(sel) { const d = $(sel); if (d.close) d.close(); else d.remove
 
 /* ---------- shell ---------- */
 const TAB_ICON = {
-  tasks: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 12.5l2 2 4-4"/></svg>',
+  tasks: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>',
   dict: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19M9 7.5h6"/></svg>',
   flash: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="15" rx="2.5"/><path d="M5 7v11a3 3 0 0 0 3 3h8"/></svg>',
   quiz: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><path d="M12 17.5h.01"/></svg>',
@@ -8363,13 +9007,14 @@ const tabBtn = (t, label) => '<button type="button" class="tab" data-act="tab" d
 function mountShell() {
   const app = document.getElementById("app");
   app.innerHTML =
-    '<header class="masthead"><div class="brandrow"><img class="logo" id="h-logo" alt="" hidden><div class="brand"><h1 class="title" id="h-title"></h1><p class="sub" id="h-sub"></p><p class="by">Developed by Teacher <a href="https://t.me/ulugbek_tastaev" target="_blank" rel="noopener">Ulugbek Tastaev</a></p></div></div><div class="mh-right"><div class="mh-chips"><button type="button" class="hlv" id="h-lvl" data-act="me" hidden></button><button type="button" class="total" id="h-total" data-act="streak"></button></div><div class="mh-tools"><button type="button" class="th-open" data-act="theme" aria-label="' + L("Оформление") + '" title="' + L("Оформление") + '">' + ICON.palette + '</button>' + langSw() + '</div></div></header>' +
-    ('<nav class="tabs" id="tabs" aria-label="' + L("Разделы") + '">') + tabBtn("tasks", L("Задания")) + tabBtn("dict", L("Словарь")) + tabBtn("gram", L("Грамматика")) + tabBtn("func", L("Функции")) + tabBtn("zone", L("Практика")) + tabBtn("rank", L("Рейтинг")) + '</nav>' +
+    '<header class="masthead"><h1 class="sr">' + esc(SET.title) + '</h1><button type="button" class="hd-me" id="h-lvl" data-act="me"></button><button type="button" class="hd-st" id="h-total" data-act="streak"></button>' +
+    '<button type="button" class="th-open" data-act="theme" aria-label="' + L("Оформление и язык") + '" title="' + L("Оформление и язык") + '">' + ICON.palette + '</button></header>' +
+    ('<nav class="tabs" id="tabs" aria-label="' + L("Разделы") + '">') + tabBtn("tasks", L("Дорога")) + tabBtn("dict", L("Словарь")) + tabBtn("zone", L("Практика")) + tabBtn("rank", L("Рейтинг")) + '</nav>' +
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
     ('<button type="button" class="clear" id="q-clear" aria-label="' + L("Очистить поиск") + '" hidden>') + ICON.x + '</button></div></div>' +
     ('<div id="filters"><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
-    '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="vz-home" hidden>‹ ' + L("Практика") + '</button><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
+    '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="nav-back" hidden></button><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
     '<footer class="foot" id="foot"></footer>';
   const extra = document.createElement("div");
   extra.innerHTML =
@@ -8381,21 +9026,27 @@ function mountShell() {
     ('<div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" id="pf-cancel" data-act="pf-cancel">' + L("Отмена") + '</button>') +
     ('<button type="button" class="btn btn-primary" data-act="pf-save">' + L("Сохранить") + '</button></div></dialog>') +
     ('<dialog id="dlg-theme" aria-labelledby="th-title"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" data-act="th-cancel">' + L("Отмена") + '</button><button type="button" class="btn btn-primary" data-act="th-apply">' + L("Применить") + '</button></div></dialog>') +
+    ('<dialog id="dlg-road" aria-labelledby="rd-pt"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" data-act="rd-pkx">' + L("Закрыть") + '</button></div></dialog>') +
     ('<dialog id="dlg-ach" aria-label="' + L("Достижения") + '"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-primary" data-act="ach-close">' + L("Закрыть") + '</button></div></dialog>');
   while (extra.firstChild) document.body.appendChild(extra.firstChild);
 }
 function setTab(t) {
   if (t === "tasks" && !API) t = "dict";
+  if ((t === "flash" || t === "quiz") && !S.hw && !S.boss && !(S.fc && S.fc.custom) && !(S.qz && S.qz.review) && zoneGap()) t = "zone";      // no level yet: the practice page asks for it
   if (t !== "gram" && GZS.s) gzLeave();   // leaving a grammar session: a practice is saved, an unfinished check is dropped
   if (t !== "zone" && S.vz) {             // leaving a practice session: a speed round ends, any session is saved
     vzStop();
     if (S.vz.phase === "run") { S.vz.phase = "done"; if (!S.vz.fin) S.vz.fin = vzFinish(); }
     S.vz = null;
   }
+  if ((t === "flash" || t === "quiz") && S.hw) setUse(S.hw.level, S.hw.unit, S.hw.lesson);      // a homework uses its own word set
+  else if (!S.from && !(t === "flash" && S.fc && S.fc.custom)) setBack();                       // … and the student's filters come back after it
+  setDefault(t);
+  if (t === "tasks") RD.html = "";        // the road is drawn (and animated) again on every visit
   S.tab = t;
   fxReset(t);                             // this tab's bars and numbers animate again on the new visit
   renderTabs();
-  $("#searchbar").hidden = t !== "dict";
+  $("#searchbar").hidden = t !== "dict" || !!S.from;
   renderFilters(); renderView();
   if (t === "tasks" && !HW.loading) loadTasks();
   if (t === "rank") loadRating();
@@ -8407,7 +9058,9 @@ function keepTop() {
   const top = f.getBoundingClientRect().top, bot = sb.hidden ? 0 : sb.getBoundingClientRect().bottom;
   if (top < bot) window.scrollBy(0, top - bot - 4);
 }
+/** the student changed the level, unit or lesson filter: from now on it is their own choice */
 function resetSets() {
+  S.own = true; S.keep = null; S.from = null;
   S.shown = PAGE; S.fc = null; S.hw = null; S.boss = null; S.vz = null;
   if (S.qz && S.qz.phase !== "setup") S.qz = null;
   savePrefs(); renderFilters(); renderView(); keepTop();
@@ -8428,8 +9081,25 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest ? ev.target.closest("[data-act]") : null;
   if (!b || b.disabled) return;
   const a = b.dataset.act;
-  if (a === "lang") { if (b.dataset.v !== LANG) setLang(b.dataset.v); return; }
-  if (a === "tab") setTab(b.dataset.tab);
+  if (a === "lang") {
+    if (b.dataset.v !== LANG) setLang(b.dataset.v);
+    else if (!lsGet(K_LANG, "")) { lsSet(K_LANG, LANG); if (S.tab === "tasks") renderTasks(); }      // "this one is right": the first-visit switch goes away
+    return;
+  }
+  if (a === "tab") {
+    const t = b.dataset.tab;
+    if (b.closest("#tabs")) {                 // the bottom bar leads to the main page of a section
+      setBack();
+      if (S.hw && (S.qz ? S.qz.phase === "done" : !!S.fc && !S.fc.deck.length)) { S.hw = null; S.qz = null; S.fc = null; }
+      if (t === "tasks") { if (S.tab === "tasks" && !RD.les) { RD.lv = ""; RD.un = 0; } RD.les = null; }
+      setTab(t); window.scrollTo(0, 0);
+    } else {
+      if (t === "gram") { GZS.topic = null; GS.open.g = null; }
+      setTab(t); if (t === "gram" || t === "func") window.scrollTo(0, 0);
+    }
+  }
+  else if (a === "nav-back") navBack();
+  else if (a.slice(0, 3) === "rd-") rdAct(a, b);
   else if (a === "lv") { S.lv = b.dataset.lv; S.un = 0; S.les = ""; resetSets(); }
   else if (a === "un") { const nu = parseInt(b.dataset.un, 10) || 0; S.un = nu === S.un ? 0 : nu; S.les = ""; resetSets(); }
   else if (a === "les") { S.les = b.dataset.les || ""; resetSets(); }
@@ -8470,7 +9140,9 @@ document.addEventListener("click", ev => {
   else if (a === "g-un") { GS.un = parseInt(b.dataset.un, 10) || 0; renderGram(); }
   else if (a === "say-t") speak(String(b.dataset.t || "").replace(/\([^)]*\)/g, "").replace(/\s—\s/g, ". "));
   else if (a === "g-words") {
-    S.lv = b.dataset.lv; S.un = parseInt(b.dataset.un, 10) || 0; S.les = b.dataset.les || ""; S.sk = ""; S.q = ""; S.shown = PAGE;
+    if (S.from) setUse(b.dataset.lv, b.dataset.un, b.dataset.les);
+    else { S.own = true; S.keep = null; S.lv = b.dataset.lv; S.un = parseInt(b.dataset.un, 10) || 0; S.les = b.dataset.les || ""; S.sk = ""; }
+    S.q = ""; S.shown = PAGE;
     const q = $("#q"); if (q) q.value = ""; const qc = $("#q-clear"); if (qc) qc.hidden = true;
     savePrefs(); setTab("dict"); window.scrollTo(0, 0);
   }
@@ -8486,9 +9158,9 @@ document.addEventListener("click", ev => {
   else if (a === "vz-pr") vzPair("r", b.dataset.id);
   else if (a === "vz-next") vzNext();
   else if (a === "vz-quit") vzQuit();
-  else if (a === "vz-again") { const m = S.vz ? S.vz.mode : "mix"; S.vz = null; if (!vzStart(m)) { renderFilters(); renderZone(); } }
-  else if (a === "vz-missed") { const v = S.vz, ids = v ? Object.keys(v.res).filter(id => v.res[id] === 0) : []; S.vz = null; if (!vzStart("mix", ids)) { renderFilters(); renderZone(); } }
-  else if (a === "vz-home") { vzStop(); S.vz = null; S.qz = null; S.fc = null; setTab("zone"); window.scrollTo(0, 0); }
+  else if (a === "vz-again") { const v = S.vz || { mode: "mix" }; S.vz = null; if (!vzStart(v.mode, v.ids, v.ids ? v.set : null)) { if (S.from) rdRet(); else { renderFilters(); renderZone(); } } }
+  else if (a === "vz-missed") { const v = S.vz, ids = v ? Object.keys(v.res).filter(id => v.res[id] === 0) : []; S.vz = null; if (!vzStart("mix", ids, S.from && v ? v.set : null)) { if (S.from) rdRet(); else { renderFilters(); renderZone(); } } }
+  else if (a === "vz-home") { setBack(); vzStop(); S.vz = null; S.qz = null; S.fc = null; setTab("zone"); window.scrollTo(0, 0); }
   else if (a === "hw-start") startTask(b.dataset.id);
   else if (a === "hw-reload") { HW.loaded = false; loadTasks(); }
   else if (a === "streak") streakToast();
@@ -8603,6 +9275,9 @@ document.addEventListener("input", ev => {
 document.addEventListener("click", ev => {
   if (ev.target.closest && ev.target.closest("#q-clear")) { S.q = ""; $("#q").value = ""; $("#q-clear").hidden = true; renderDict(); $("#q").focus(); }
 });
+/* the Back button follows every step */
+["click", "keyup"].forEach(k => document.addEventListener(k, () => setTimeout(navSync, 0)));
+document.addEventListener("close", () => setTimeout(navSync, 0), true);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
 window.addEventListener("online", flush);
 
@@ -8621,7 +9296,8 @@ function renderThemes() {
   const f = document.activeElement && d.contains(document.activeElement) && document.activeElement.dataset.act ? '[data-act="' + document.activeElement.dataset.act + '"][data-v="' + document.activeElement.dataset.v + '"]' : "";
   const tg = thDraft.skin === "telegram", ids = TH.ORDER.concat(TH.hasTelegram() || tg ? ["telegram"] : []);
   const modes = [["system", inTG ? L("Как в Telegram") : L("Как в системе")], ["light", L("Светлая")], ["dark", L("Тёмная")]];
-  $("#dlg-theme .dlg-body").innerHTML = '<h2 class="dlg-title" id="th-title">' + L("Оформление") + '</h2>' +
+  $("#dlg-theme .dlg-body").innerHTML = '<h2 class="dlg-title" id="th-title">' + L("Оформление и язык") + '</h2>' +
+    '<p class="th-lab">' + L("Язык") + '</p>' + langSw() +
     '<p class="th-lab" id="th-ml">' + L("Режим") + '</p><div class="seg th-modes" role="group" aria-labelledby="th-ml">' + modes.map(m => '<button type="button" data-act="th-mode" data-v="' + m[0] + '" aria-pressed="' + (!tg && thDraft.mode === m[0]) + '"' + (tg ? " disabled" : "") + '>' + m[1] + '</button>').join("") + '</div>' +
     '<p class="th-lab" id="th-tl">' + L("Тема") + '</p><div class="th-grid" role="group" aria-labelledby="th-tl">' + ids.map(id => {
       const mode = TH.resolved({ skin: id, mode: thDraft.mode });
@@ -8656,11 +9332,12 @@ function thApply() {
   toast(L("Оформление сохранено"), 2500);
 }
 function themeMeCard() {
-  if (!TH) return "";
+  const lang = '<div class="th-lang"><b>' + L("Язык приложения") + '</b>' + langSw() + '</div>';
+  if (!TH) return '<section class="gcard">' + lang + '</section>';
   const p = TH.get(), sh = TH.shown() || {};
   const mode = p.skin === "telegram" ? L("как в Telegram") : p.mode === "light" ? L("светлая") : p.mode === "dark" ? L("тёмная") : inTG ? L("как в Telegram") : L("как в системе");
   return '<section class="gcard"><div class="gc-head"><h3>' + L("Оформление") + '</h3></div><div class="th-me">' + thPrev(p.skin, sh.resolved || "light") +
-    '<p><span lang="en">' + esc(thName(p.skin)) + '</span><br><small class="hint">' + mode + '</small></p><button type="button" class="btn btn-ghost btn-small" data-act="theme">' + L("Изменить") + '</button></div></section>';
+    '<p><span lang="en">' + esc(thName(p.skin)) + '</span><br><small class="hint">' + mode + '</small></p><button type="button" class="btn btn-ghost btn-small" data-act="theme">' + L("Изменить") + '</button></div>' + lang + '</section>';
 }
 /* fallback when themes.js did not load: just follow Telegram light/dark */
 function applyTheme() {
@@ -8674,9 +9351,11 @@ function askWrite() {
 }
 async function boot() {
   if (TG) { try { TG.ready(); TG.expand(); } catch (e) {} }
+  if (inTG && TG.BackButton) { try { TG.BackButton.onClick(navBack); } catch (e) {} }
   if (!TH) { applyTheme(); if (TG && TG.onEvent) { try { TG.onEvent("themeChanged", applyTheme); } catch (e) {} } }
   loadPrefs();
   if (S.lv && !unitsOf(S.lv).length) { S.lv = ""; S.un = 0; S.les = ""; }
+  rdStart();
   mountShell();
   if (TH) {
     $("#dlg-theme").addEventListener("close", () => { if (thDraft) { thDraft = null; TH.cancel(); } });
