@@ -8987,6 +8987,7 @@ function saveProfile() {
   dailyOpen();
   flush();
   loadTasks();
+  loadGame();                        // the road waits for both (rdGap)
   renderAll();
 }
 function closeDlg(sel) { const d = $(sel); if (d.close) d.close(); else d.removeAttribute("open"); }
