@@ -7316,7 +7316,7 @@ function gzAct(a, b) {
   else if (a === "gz-pdf" && GZS.topic) gzPdf(GZS.topic.lv, GZS.topic.l);
 }
 /* Grammar sheets: PDFs in sheets/<level>/<lesson>.pdf (grammar sheet + lesson handout, merged by Lesson_Handouts/_source/merge.py). In Telegram the bot sends the file to the student's chat (Code.gs → sendGrammarSheet). */
-const GZ_PDF = { A1: /^(10|[1-9])[ABC]$/, A2: /^(10|[1-9])[ABC]$/, B1: /^(10|[1-9])[ABC]$/ };
+const GZ_PDF = { A1: /^(10|[1-9])[ABC]$/, A2: /^(10|[1-9])[ABC]$/, B1: /^(10|[1-9])[ABC]$/, B2: /^(10|[1-9])[ABC]$/ };
 const gzHasPdf = (lv, l) => !!(GZ_PDF[lv] && GZ_PDF[lv].test(l));
 let gzPdfBusy = false;
 async function gzPdf(lv, l) {
