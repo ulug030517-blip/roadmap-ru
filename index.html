@@ -8995,7 +8995,21 @@ const rsDone = x => rsOk(x, rsBest(x));
 const rsXp = (x, n) => 2 * n + (rsOk(x, n) ? 10 : 0);     // all the XP that a best result of n gives (Code.gs → playEvent)
 /** under a story's name: the best result, "continue", or the XP that it can give */
 const rsLine = x => { const b = rsBest(x); return rsDone(x) ? "✓ " + b + " / " + x.q : rsMem().p[x.id] ? L("Продолжить") : b ? b + " / " + x.q : "+" + rsXp(x, x.q) + " XP"; };
-const rsImg = (x, w, h) => '<img src="stories/' + x.id + '.svg" alt="" width="' + w + '" height="' + h + '" loading="lazy">';
+/** a cover; until it has loaded, its place has the colours of the story, not an empty box */
+const rsImg = (x, w, h) => '<img src="stories/' + x.id + '.svg" alt="" width="' + w + '" height="' + h + '" style="background:linear-gradient(135deg,' + esc(x.c[0]) + ',' + esc(x.c[1]) + ')">';
+/** weak internet: a cover that failed is asked for again, 4 times, more and more slowly */
+const RS_PIC = /^stories\/[\w-]+\.svg/, RS_NONE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+document.addEventListener("error", e => {
+  const i = e.target, src = i && i.tagName === "IMG" ? i.getAttribute("src") || "" : ""; if (!RS_PIC.test(src)) return;
+  const n = +i.dataset.n || 0; i.dataset.n = n + 1; i.src = RS_NONE;                    // no "broken picture" sign meanwhile
+  if (n < 4) setTimeout(() => { if (i.isConnected) i.src = src.split("?")[0] + "?r=" + (n + 1); }, 1500 * Math.pow(2, n));
+}, true);
+/** the covers of the student's level load in the background, one after another, before the list is opened */
+function rsWarm() {
+  const c = navigator.connection; if (c && c.saveData) return;
+  const l = rsList(rsMine()).slice(), next = () => { const x = l.shift(); if (!x) return; const i = new Image(); i.onload = i.onerror = next; i.src = "stories/" + x.id + ".svg"; };
+  next();
+}
 const rsOpenAct = x => ' data-act="rs-open" data-lv="' + esc(x.lv) + '" data-un="' + x.u + '"';
 
 /* ---- where a story can be opened ---- */
@@ -9058,7 +9072,7 @@ function rsOpen(lv, un) {
     buzz: haptic,
     link: u => { try { if (inTG && TG.openLink) { TG.openLink(u); return true; } } catch (e) {} return false; } };
   box.id = "story"; box.className = "rs-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", x.t);
-  box.innerHTML = '<div class="rs-wait" style="--c1:' + esc(x.c[0]) + '">' + rsImg(x, 480, 270).replace(' loading="lazy"', "") + '<div><b lang="en">' + esc(x.t) + '</b><p role="status">' + L("Загружаем историю…") + '</p><div class="pbar indet"><span></span></div>' +
+  box.innerHTML = '<div class="rs-wait" style="--c1:' + esc(x.c[0]) + '">' + rsImg(x, 480, 270) + '<div><b lang="en">' + esc(x.t) + '</b><p role="status">' + L("Загружаем историю…") + '</p><div class="pbar indet"><span></span></div>' +
     '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="rs-again">' + L("Повторить") + '</button><button type="button" class="btn btn-ghost" data-act="rs-shut">' + L("Закрыть") + '</button></div></div></div>' +
     '<iframe title="' + esc(x.t) + '" src="stories/' + x.id + '.html"></iframe><button type="button" class="rs-x" data-act="rs-shut" aria-label="' + L("Закрыть") + '">' + ICON.x + '</button>';
   const fail = () => { if (RS.open === me && !me.ok) { box.classList.add("err"); box.querySelector("[role=status]").textContent = L("Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз."); } };
@@ -9589,6 +9603,7 @@ async function boot() {
   } else { const tb = $(".th-open"); if (tb) tb.hidden = true; }
   $("#searchbar").hidden = S.tab !== "dict";
   renderAll();
+  setTimeout(rsWarm, 4000);
   if (!API) return;
   askWrite();
   if (needProfile()) openProfile(true);
