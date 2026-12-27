@@ -860,8 +860,28 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 .vz-sp-tx p{margin:0;font-size:12.5px;color:var(--muted)}
 .vz-sp-tx b{color:var(--ink)}
 .vz-sp-btn{display:flex;gap:6px;flex:none}
-.vz-classic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.vz-classic .btn svg{width:20px;height:20px}
+.vz-tl .vz-mode{flex-direction:row;align-items:center;gap:10px;min-height:64px;padding:10px 12px}
+.vz-tl .vz-ic,.vz-row .vz-ic{flex:none;margin:0}
+.vz-tl .vz-mode>span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.vz-tl b,.vz-tl small{display:block}
+.vz-tl b{font-size:14.5px}
+.vz-rest{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:var(--radius,18px);background:color-mix(in srgb,var(--turq) 10%,var(--surface));font-size:13.5px;line-height:1.4}
+.vz-rest span{flex:none;color:var(--turq);font-size:18px;font-weight:800}
+#zone-top .vz-hero{margin:12px 0 0}
+.vz-h{margin:22px 2px 8px}
+.fl-bar{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fl-bar[hidden]{display:none}
+.fl-bar>span{flex:1;min-width:0}
+.fl-bar small,.fl-bar b{display:block}
+.fl-bar small{font-size:12.5px;color:var(--muted)}
+.fl-bar b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.fl-bar i{flex:none;padding:8px 14px;border-radius:99px;background:var(--saffron-soft);color:var(--lapis);font-size:14px;font-style:normal;font-weight:700}
+#filters:not(.shut) .fl-bar{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#filters.shut>.route,#filters.shut>.units{display:none}
+/* the word set and its progress look like one card */
+#filters.zn{margin-top:12px;padding:12px 14px 6px;border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;box-shadow:none}
+#filters.zn:not([hidden])~main #v-zone{padding-top:0}
+#filters.zn:not([hidden])~main .vz-set{margin-top:0;padding:4px 14px 14px;border-top:0;border-radius:0 0 var(--radius) var(--radius)}
 .vz-card{padding:22px 18px 18px}
 .vz-def{margin:0;font-size:19px;line-height:1.45;font-weight:600}
 .vz-sent{margin:0;font-family:var(--font-dict);font-size:21px;line-height:1.5}
@@ -1324,11 +1344,14 @@ button.contact{cursor:pointer}
 .rd-stop.rs.now .rs-pic{box-shadow:0 0 0 4px var(--surface),0 0 0 13px color-mix(in srgb,var(--saffron) 20%,transparent),0 10px 24px color-mix(in srgb,var(--ink) 24%,transparent)}
 .rd-call.rs.l{left:calc(var(--x) + 74px)}
 .rd-call.rs.r{right:calc(100% - var(--x) + 74px)}
-.vz-mode.rs-door{grid-column:1/-1;flex-direction:row;align-items:center;gap:13px;min-height:0;padding:12px}
-.rs-door img{flex:none;width:104px;height:74px;border-radius:14px;background:var(--line-strong);object-fit:cover}
-.rs-door>span{flex:1;min-width:0}
-.rs-door b,.rs-door small{display:block}
-.vz-mode.rs-door i{margin:0;padding:0;white-space:nowrap}
+.rd-doors{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius,18px);background:var(--surface);box-shadow:var(--shadow)}
+.vz-mode.vz-row{width:100%;flex-direction:row;align-items:center;gap:13px;min-height:68px;padding:11px 14px;border:0;border-radius:0;background:none;box-shadow:none}
+.vz-row+.vz-row{border-top:1px solid var(--line)!important}
+.vz-row .vz-ic,.vz-row.rs-door img{width:52px;height:44px;border-radius:12px}
+.rs-door img{flex:none;background:var(--line-strong);object-fit:cover}
+.vz-row>span:not(.vz-ic){flex:1;min-width:0}
+.vz-row b,.vz-row small{display:block}
+.vz-mode.vz-row i{margin:0;padding:0;white-space:nowrap}
 .rs-h{margin:4px 0 0;font-family:var(--font-dict);font-size:28px;line-height:1.1}
 .rs-sub{margin:5px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
 .rd-lvs.rs-lvs{grid-template-columns:repeat(4,1fr);margin:12px 0 14px}
@@ -5665,13 +5688,13 @@ Object.assign(I18N.kaa, {
 });
 /* unit stories */
 Object.assign(I18N.uz, {
-  "Чтение": "O'qish", "Читать": "O'qish", "История": "Hikoya", "Истории по юнитам": "Unitlar bo'yicha hikoyalar", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
+  "Набор слов": "So'zlar to'plami", "Чтение и грамматика": "O'qish va grammatika", "Чтение": "O'qish", "Читать": "O'qish", "История": "Hikoya", "Истории по юнитам": "Unitlar bo'yicha hikoyalar", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitlar bo'yicha hikoyalar: avval A, B va C darslarining so'zlari, keyin o'qish.",
   "Загружаем историю…": "Hikoya yuklanmoqda…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Hikoyani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
   "История юнита: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
 });
 Object.assign(I18N.kaa, {
-  "Чтение": "Oqıw", "Читать": "Oqıw", "История": "Gúrriń", "Истории по юнитам": "Unitler boyınsha gúrrińler", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
+  "Набор слов": "Sózler toplamı", "Чтение и грамматика": "Oqıw hám grammatika", "Чтение": "Oqıw", "Читать": "Oqıw", "История": "Gúrriń", "Истории по юнитам": "Unitler boyınsha gúrrińler", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitler boyınsha gúrrińler: aldın A, B hám C sabaqlarınıń sózleri, keyin oqıw.",
   "Загружаем историю…": "Gúrriń júklenbekte…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Gúrrińdi ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "История юнита: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
@@ -6307,7 +6330,16 @@ function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && 
 function renderFilters() {
   const show = !S.from && (S.tab === "dict" || ((S.tab === "flash" || S.tab === "quiz") && !S.hw && !S.boss) || (S.tab === "zone" && !S.vz && !zoneGap()));   // a Boss fight and a practice session are full-screen; a lesson's words and a homework need no filters
   $("#filters").hidden = !show;
+  zoneTop();
   if (!show) return;
+  const zone = S.tab === "zone", bar = $("#fl-bar");      // practice: one line with the word set, the filters open on demand
+  $("#filters").classList.toggle("shut", zone && !S.flOpen);
+  $("#filters").classList.toggle("zn", zone);
+  bar.hidden = !zone;
+  if (zone) {
+    bar.setAttribute("aria-expanded", String(!!S.flOpen));
+    bar.innerHTML = '<span><small>' + L("Набор слов") + '</small><b>' + esc(setName()) + '</b></span><i>' + (S.flOpen ? L("Готово") : L("Изменить")) + '</i>';
+  }
   const route = $("#route"), keep = route.scrollLeft, counts = levelCounts();
   let h = ('<p class="fl-label">' + L("Уровень") + '</p><div class="lv-row" role="group" aria-label="' + L("Уровни") + '">') +
     '<button type="button" class="lvcard lv-all" data-act="lv" data-lv="" aria-pressed="' + (!S.lv) + ('"><b>' + L("Все") + '</b><small>') + nf(W.length) + '</small></button>';
@@ -8537,9 +8569,19 @@ const zoneGap = () => S.own || S.lv ? "" : rdGap();
 function zoneDoors() {
   if (!GR_LEVELS.length) return "";
   const lv = GR[GZS.lv] ? GZS.lv : GR_LEVELS[0].k, tops = gzTopics(lv), st = tops.reduce((n, x) => n + gzStars(lv, x.l), 0);
-  const door = (t, ic, title, sub, foot) => '<button type="button" class="vz-mode" data-act="tab" data-tab="' + t + '"><span class="vz-ic" aria-hidden="true">' + ic + '</span><b>' + title + '</b><small>' + sub + '</small><i>' + foot + '</i></button>';
-  return '<div class="vz-grid rd-doors">' + rsDoor() + door("gram", "✏️", L("Грамматика"), L("Правило, практика и проверка"), esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3) +
-    door("func", "💬", L("Функции"), L("Полезные фразы и упражнения"), "English in action") + '</div>';
+  const door = (t, ic, title, sub, foot) => '<button type="button" class="vz-mode vz-row" data-act="tab" data-tab="' + t + '"><span class="vz-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b><small>' + sub + '</small></span><i>' + foot + '</i></button>';
+  return '<h2 class="fl-label vz-h">' + L("Чтение и грамматика") + '</h2><div class="rd-doors">' + rsDoor() + door("gram", "✏️", L("Грамматика"), L("Правило, практика и проверка"), esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3) +
+    door("func", "💬", L("Функции"), L("Полезные фразы и упражнения"), "") + '</div>';
+}
+/** "smart review" on top of the practice page, above the word set: it takes words from every level */
+function zoneTop() {
+  const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !zoneGap();
+  el.hidden = !show;
+  if (!show) { el.innerHTML = ""; return; }
+  const due = reviewIds().length;
+  el.innerHTML = due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
+    '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button></section>'
+    : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>';
 }
 function renderZoneHome(el) {
   wsPrune();
@@ -8547,27 +8589,23 @@ function renderZoneHome(el) {
   if (gap) { el.innerHTML = (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : rdAsk(true)) + zoneDoors(); return; }
   const set = setItems(), cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 };
   set.forEach(it => { cnt[wStatus(it.e[0])]++; });
-  const due = reviewIds().length, tot = set.length || 1;
-  let h = '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' +
-    (due ? L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '. ' + L("Каждое слово — в новом формате.") : L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.")) + '</p></div>' +
-    (due ? '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button>' : "") + '</section>' + zoneDoors();
-  h += '<section class="gcard vz-set"><div class="gc-head"><h3>' + esc(setName()) + '</h3><span class="gc-tag">' + words(set.length) + '</span></div>' +
+  const tot = set.length || 1;
+  zoneTop();
+  let h = '<section class="gcard vz-set">' +
     '<div class="vz-stbar" role="img" aria-label="' + esc(VZ_ST.map(s => stName(s[0]) + ": " + cnt[s[0]]).join(", ")) + '">' + VZ_ST.map(s => cnt[s[0]] ? '<i class="st-' + s[0] + '" style="width:' + (cnt[s[0]] * 100 / tot) + '%"></i>' : "").join("") + '</div>' +
-    '<ul class="vz-legend">' + VZ_ST.map(s => '<li><span class="dot st-' + s[0] + '"></span>' + esc(stName(s[0])) + ' <b>' + cnt[s[0]] + '</b></li>').join("") + '</ul>' +
+    '<ul class="vz-legend">' + VZ_ST.filter(s => cnt[s[0]]).map(s => '<li><span class="dot st-' + s[0] + '"></span>' + esc(stName(s[0])) + ' <b>' + cnt[s[0]] + '</b></li>').join("") + '</ul>' +
     '<button type="button" class="btn btn-primary vz-learn" data-act="vz-go" data-m="mix"' + (set.length ? "" : " disabled") + '>' + L("Учить этот набор") + '</button>' +
-    '<p class="vz-note">' + L("«Освоено» — слово верно вспомнили в 4 разных дня подряд и хотя бы раз написали сами.") + '</p></section>';
-  h += '<div class="vz-grid">' + VZ_CARDS.map(c => {
-    const n = set.filter(it => c[0] === "puzzle" ? vzFits(it, "up") : vzFits(it, VZ_MODES[c[0]].f)).length;
-    return '<button type="button" class="vz-mode" data-act="vz-go" data-m="' + c[0] + '"' + (n >= 4 ? "" : " disabled") + '><span class="vz-ic" aria-hidden="true">' + c[1] + '</span><b>' + esc(L(c[2])) + '</b><small>' + esc(L(c[3])) + '</small><i>' + (n >= 4 ? words(n) : L("мало слов в наборе")) + '</i></button>';
-  }).join("") + '</div>';
-  const spN = set.filter(it => vzFits(it, "tg")).length;
-  h += '<section class="gcard vz-speed"><span class="vz-ic" aria-hidden="true">⚡</span><div class="vz-sp-tx"><h3>' + L("Скоростной раунд") + '</h3><p>' + L("Рекорд:") + ' 30 ' + L("с") + ' — <b>' + spBest(30) + '</b> · 60 ' + L("с") + ' — <b>' + spBest(60) + '</b></p></div>' +
-    '<div class="vz-sp-btn"><button type="button" class="btn btn-small" data-act="vz-go" data-m="speed30"' + (spN >= 4 ? "" : " disabled") + '>30 ' + L("с") + '</button><button type="button" class="btn btn-small" data-act="vz-go" data-m="speed60"' + (spN >= 4 ? "" : " disabled") + '>60 ' + L("с") + '</button></div></section>';
-  h += '<div class="vz-classic"><button type="button" class="btn btn-ghost" data-act="tab" data-tab="flash">' + TAB_ICON.flash + (LANG === "ru" ? L("Карточки") : "Kartalar") + '</button>' +
-    '<button type="button" class="btn btn-ghost" data-act="tab" data-tab="quiz">' + TAB_ICON.quiz + L("Тест") + '</button></div>';
+    (cnt.fam || cnt.mast ? '<p class="vz-note">' + L("«Освоено» — слово верно вспомнили в 4 разных дня подряд и хотя бы раз написали сами.") + '</p>' : "") + '</section>';
+  const tile = (attr, ic, title, off) => '<button type="button" class="vz-mode" ' + attr + (off ? " disabled" : "") + '><span class="vz-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b>' + (off ? '<small>' + L("мало слов в наборе") + '</small>' : "") + '</span></button>';
+  h += '<div class="vz-grid vz-tl">' + VZ_CARDS.map(c => tile('data-act="vz-go" data-m="' + c[0] + '" title="' + esc(L(c[3])) + '"', c[1], esc(L(c[2])),
+    set.filter(it => c[0] === "puzzle" ? vzFits(it, "up") : vzFits(it, VZ_MODES[c[0]].f)).length < 4)).join("") +
+    tile('data-act="tab" data-tab="flash"', "🃏", LANG === "ru" ? L("Карточки") : "Kartalar") + tile('data-act="tab" data-tab="quiz"', "✅", L("Тест")) + '</div>';
+  const spN = set.filter(it => vzFits(it, "tg")).length, spB = n => '<button type="button" class="btn btn-small" data-act="vz-go" data-m="speed' + n + '"' + (spN >= 4 ? "" : " disabled") + '>' + n + ' ' + L("с") + '</button>';
+  h += '<section class="gcard vz-speed"><span class="vz-ic" aria-hidden="true">⚡</span><div class="vz-sp-tx"><h3>' + L("Скоростной раунд") + '</h3>' +
+    (spBest(30) || spBest(60) ? '<p>' + L("Рекорд:") + ' <b>' + spBest(30) + '</b> · <b>' + spBest(60) + '</b></p>' : "") + '</div><div class="vz-sp-btn">' + spB(30) + spB(60) + '</div></section>';
   const st = GM.data && GM.data.stats;
   if (st && st.pracCap) h += '<p class="vz-note center">' + L("XP за практику сегодня:") + ' <b>' + Math.max(st.pracToday || 0, (lsGet(K_PX, {}).day === dkey() ? lsGet(K_PX, {}).xp : 0)) + '</b> / ' + st.pracCap + '</p>';
-  el.innerHTML = h;
+  el.innerHTML = h + zoneDoors();
 }
 function renderZoneDone(el) {
   const v = S.vz, first = !v.fin;
@@ -9029,7 +9067,7 @@ function rsMine() {
 function rsDoor() {
   const lv = rsMine(), list = rsList(lv), h = rdHere(), un = h && h.lv === lv ? h.un : 1; if (!list.length) return "";
   const i = Math.max(0, list.findIndex(x => x.u === un)), x = list.slice(i).concat(list.slice(0, i)).filter(y => !rsBest(y))[0] || list[i];
-  return '<button type="button" class="vz-mode rs-door" data-act="tab" data-tab="read">' + rsImg(x, 104, 74) + '<span><b>' + L("Чтение") + '</b><small>' + L("Истории по юнитам") + '</small></span><i>' + esc(LV[lv].n) + ' · ' + list.filter(rsDone).length + ' / ' + list.length + '</i></button>';
+  return '<button type="button" class="vz-mode vz-row rs-door" data-act="tab" data-tab="read">' + rsImg(x, 104, 74) + '<span><b>' + L("Чтение") + '</b><small>' + L("Истории по юнитам") + '</small></span><i>' + esc(LV[lv].n) + ' · ' + list.filter(rsDone).length + ' / ' + list.length + '</i></button>';
 }
 function renderRead() {
   const el = $("#v-read"), lv = rsMine(), list = rsList(lv);
@@ -9251,7 +9289,7 @@ function mountShell() {
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
     ('<button type="button" class="clear" id="q-clear" aria-label="' + L("Очистить поиск") + '" hidden>') + ICON.x + '</button></div></div>' +
-    ('<div id="filters"><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
+    ('<div id="zone-top" hidden></div><div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="fl-fold" hidden></button><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
     '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="nav-back" hidden></button><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-read" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
     '<footer class="foot" id="foot"></footer>';
   const extra = document.createElement("div");
@@ -9280,6 +9318,7 @@ function setTab(t) {
   if ((t === "flash" || t === "quiz") && S.hw) setUse(S.hw.level, S.hw.unit, S.hw.lesson);      // a homework uses its own word set
   else if (!S.from && !(t === "flash" && S.fc && S.fc.custom)) setBack();                       // … and the student's filters come back after it
   setDefault(t);
+  S.flOpen = false;
   if (t === "tasks") RD.html = "";        // the road is drawn (and animated) again on every visit
   S.tab = t;
   fxReset(t);                             // this tab's bars and numbers animate again on the new visit
@@ -9337,6 +9376,7 @@ document.addEventListener("click", ev => {
     }
   }
   else if (a === "nav-back") navBack();
+  else if (a === "fl-fold") { S.flOpen = !S.flOpen; renderFilters(); keepTop(); }
   else if (a.slice(0, 3) === "rd-") rdAct(a, b);
   else if (a.slice(0, 3) === "rs-") rsAct(a, b);
   else if (a === "lv") { S.lv = b.dataset.lv; S.un = 0; S.les = ""; resetSets(); }
