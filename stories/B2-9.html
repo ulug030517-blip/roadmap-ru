@@ -713,26 +713,27 @@ return {
 
 /* One engine for all unit readings. Before it on the page: DATA (text, words, questions; from build.js), art.js (drawing helpers), A (the story file: pictures and small games). */
 
-/* ---------- texts of the app: Russian, Uzbek, Karakalpak ---------- */
+/* ---------- texts of the app: Russian, Uzbek, Karakalpak, English (only in the app, for students who chose English there) ---------- */
 const S = {
-  start: ["Начать", "Boshlash", "Baslaw"], next: ["Дальше", "Keyingisi", "Keyingisi"], back: ["Назад", "Orqaga", "Artqa"], listen: ["Прослушать", "Tinglash", "Tıńlaw"], stop: ["Стоп", "To'xtatish", "Toqtatıw"],
-  tap: ["Нажмите на любое слово, чтобы увидеть перевод.", "Tarjimasini ko'rish uchun istalgan so'zni bosing.", "Awdarmasın kóriw ushın qálegen sózdi basıń."],
-  hunt: ["Слова Unit {u}: найдите {n}", "Unit {u} so'zlari: {n} ta toping", "Unit {u} sózleri: {n} sóz tabıń"],
-  show: ["Показать", "Ko'rsatish", "Kórsetiw"], all: ["Здесь все слова найдены!", "Bu yerdagi hamma so'zlar topildi!", "Bul jerdegi barlıq sózler tabıldı!"],
-  mission: ["{n} {w} в тексте. Найдёте все?", "Matnda Unit {u} so'zlaridan {n} tasi yashiringan. Hammasini topasizmi?", "Tekstte Unit {u} sózlerinen {n} sóz jasırınǵan. Barlıǵın tabasız ba?"],
-  gy: ["Ваша догадка верна!", "Taxminingiz to'g'ri chiqdi!", "Boljawıńız durıs shıqtı!"], gn: ["Теперь вы знаете ответ на первый вопрос.", "Endi birinchi savolning javobini bilasiz.", "Endi birinshi sorawdıń juwabın bilesiz."],
-  qn: ["Вопрос {i} из {n}", "{i}-savol, jami {n} ta", "{i}-soraw, barlıǵı {n}"], full: ["Весь текст", "To'liq matn", "Tolıq tekst"], yes: ["Верно!", "To'g'ri!", "Durıs!"], no: ["Неверно.", "Noto'g'ri.", "Nadurıs."], inText: ["В тексте:", "Matnda:", "Tekstte:"],
-  gaps: ["Вставьте слова из Unit {u}.", "Unit {u} so'zlarini joyiga qo'ying.", "Unit {u} sózlerin ornına qoyıń."],
-  r5: ["Отлично! Всё верно!", "Ajoyib! Hammasi to'g'ri!", "Ájayıp! Hámmesi durıs!"], r0: ["Попробуйте ещё раз!", "Yana urinib ko'ring!", "Jáne bir ret urınıp kóriń!"], r4: ["Хорошо! Посмотрите на ошибки.", "Yaxshi! Xatolarni ko'rib chiqing.", "Jaqsı! Qátelerdi kórip shıǵıń."],
-  tQ: ["верных ответов", "to'g'ri javob", "durıs juwap"], tW: ["слов найдено", "so'z topildi", "sóz tabıldı"], words: ["Слова Unit {u}", "Unit {u} so'zlari", "Unit {u} sózleri"],
-  again: ["Начать сначала", "Qaytadan boshlash", "Qaytadan baslaw"], nxt: ["Дальше: {x}", "Keyingisi: {x}", "Keyingisi: {x}"], light: ["Светлая", "Yorug'", "Jaqtı"], dark: ["Тёмная", "Qorong'i", "Qarańǵı"], close: ["Закрыть", "Yopish", "Jabıw"], list: ["Все истории", "Hamma hikoyalar", "Barlıq gúrrińler"],
-  more: ["Ещё раз", "Yana bir marta", "Jáne bir ret"], fin: ["Готово", "Tayyor", "Tayın"], menu: ["Меню", "Menyu", "Menyu"]
+  start: ["Начать", "Boshlash", "Baslaw", "Start"], next: ["Дальше", "Keyingisi", "Keyingisi", "Next"], back: ["Назад", "Orqaga", "Artqa", "Back"], listen: ["Прослушать", "Tinglash", "Tıńlaw", "Listen"], stop: ["Стоп", "To'xtatish", "Toqtatıw", "Stop"],
+  tap: ["Нажмите на любое слово, чтобы увидеть перевод.", "Tarjimasini ko'rish uchun istalgan so'zni bosing.", "Awdarmasın kóriw ushın qálegen sózdi basıń.", "Tap any word to see its translation."],
+  hunt: ["Слова Unit {u}: найдите {n}", "Unit {u} so'zlari: {n} ta toping", "Unit {u} sózleri: {n} sóz tabıń", "Words of Unit {u}: find {n}"],
+  show: ["Показать", "Ko'rsatish", "Kórsetiw", "Show"], all: ["Здесь все слова найдены!", "Bu yerdagi hamma so'zlar topildi!", "Bul jerdegi barlıq sózler tabıldı!", "You have found all the words here!"],
+  mission: ["{n} {w} в тексте. Найдёте все?", "Matnda Unit {u} so'zlaridan {n} tasi yashiringan. Hammasini topasizmi?", "Tekstte Unit {u} sózlerinen {n} sóz jasırınǵan. Barlıǵın tabasız ba?", "{n} words of Unit {u} are hidden in the text. Can you find them all?"],
+  gy: ["Ваша догадка верна!", "Taxminingiz to'g'ri chiqdi!", "Boljawıńız durıs shıqtı!", "Your guess was right!"], gn: ["Теперь вы знаете ответ на первый вопрос.", "Endi birinchi savolning javobini bilasiz.", "Endi birinshi sorawdıń juwabın bilesiz.", "Now you know the answer to the first question."],
+  qn: ["Вопрос {i} из {n}", "{i}-savol, jami {n} ta", "{i}-soraw, barlıǵı {n}", "Question {i} of {n}"], full: ["Весь текст", "To'liq matn", "Tolıq tekst", "Full text"], yes: ["Верно!", "To'g'ri!", "Durıs!", "Correct!"], no: ["Неверно.", "Noto'g'ri.", "Nadurıs.", "Not correct."], inText: ["В тексте:", "Matnda:", "Tekstte:", "In the text:"],
+  gaps: ["Вставьте слова из Unit {u}.", "Unit {u} so'zlarini joyiga qo'ying.", "Unit {u} sózlerin ornına qoyıń.", "Put the words of Unit {u} in the gaps."],
+  r5: ["Отлично! Всё верно!", "Ajoyib! Hammasi to'g'ri!", "Ájayıp! Hámmesi durıs!", "Excellent! All correct!"], r0: ["Попробуйте ещё раз!", "Yana urinib ko'ring!", "Jáne bir ret urınıp kóriń!", "Try again!"], r4: ["Хорошо! Посмотрите на ошибки.", "Yaxshi! Xatolarni ko'rib chiqing.", "Jaqsı! Qátelerdi kórip shıǵıń.", "Good! Look at your mistakes."],
+  tQ: ["верных ответов", "to'g'ri javob", "durıs juwap", "correct answers"], tW: ["слов найдено", "so'z topildi", "sóz tabıldı", "words found"], words: ["Слова Unit {u}", "Unit {u} so'zlari", "Unit {u} sózleri", "Words of Unit {u}"],
+  again: ["Начать сначала", "Qaytadan boshlash", "Qaytadan baslaw", "Start again"], nxt: ["Дальше: {x}", "Keyingisi: {x}", "Keyingisi: {x}", "Next: {x}"], light: ["Светлая", "Yorug'", "Jaqtı", "Light"], dark: ["Тёмная", "Qorong'i", "Qarańǵı", "Dark"], close: ["Закрыть", "Yopish", "Jabıw", "Close"], list: ["Все истории", "Hamma hikoyalar", "Barlıq gúrrińler", "All stories"],
+  more: ["Ещё раз", "Yana bir marta", "Jáne bir ret", "Again"], fin: ["Готово", "Tayyor", "Tayın", "Done"], menu: ["Меню", "Menyu", "Menyu", "Menu"]
 };
 /* Inside the app the page stands in a frame. The app (roadmap-ru/index.html, "Unit stories") gives the language, the colours and the place where the student stopped, and gets the result. Opened by itself, the page keeps these things in its own memory. */
 const HOST = (() => { try { const h = window.parent !== window && parent.RMR_STORY; return h && h.id === DATA.id ? h : null; } catch (e) { return null; } })();
 const keep = (k, v) => { if (HOST) return null; try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-let L = Math.min(2, HOST ? HOST.lang : +keep("rr-lang") || 0);
-const T = (k, o) => { let s = S[k][L]; o = Object.assign({ u: DATA.u }, o); for (const x in o) s = s.replace("{" + x + "}", o[x]); return s; };
+let L = Math.min(2, HOST ? HOST.lang : +keep("rr-lang") || 0);      // the language of the translations; the labels (ui) can be English, too
+const ui = () => HOST && HOST.ui === 3 ? 3 : L;
+const T = (k, o) => { let s = S[k][ui()]; o = Object.assign({ u: DATA.u }, o); for (const x in o) s = s.replace("{" + x + "}", o[x]); return s; };
 const ruWords = n => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? `слово из Unit ${DATA.u} спрятано` : a > 1 && a < 5 && (b < 12 || b > 14) ? `слова из Unit ${DATA.u} спрятаны` : `слов из Unit ${DATA.u} спрятаны`; };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $("#app"), stage = $("#stage"), sheet = $("#sheet"), foot = $("#foot"), root = document.documentElement;
@@ -1105,7 +1106,7 @@ const mq = matchMedia("(prefers-color-scheme: dark)"), setDark = d => { root.dat
 /* the app's own colours: h = { dark, vars: { "--paper": …, … } } */
 const appLook = h => { setDark(h.dark); root.dataset.app = 1; for (const k in h.vars) root.style.setProperty(k, h.vars[k]); };
 if (HOST) appLook(HOST); else { setDark(saved === null || saved === undefined ? mq.matches : saved === "1"); mq.addEventListener("change", e => { if (keep("rr-dark") === null) setDark(e.matches); }); }
-root.lang = ["ru", "uz", "kaa"][L];
+root.lang = ["ru", "uz", "kaa", "en"][ui()];
 function menu() {
   const m = $("#menu"); if (!m.hidden) { m.hidden = true; return; } closeTip(); const dk = root.dataset.t === "dark";
   m.innerHTML = HOST ? `<button data-a="w">${T("full")}</button><button data-a="r">${T("again")}</button>` : ["Русский", "O'zbekcha", "Qaraqalpaqsha"].map((n, i) => `<button data-l="${i}" aria-pressed="${L === i}">${n}</button>`).join("") + `<hr><div class="two"><button data-d="0" aria-pressed="${!dk}">☀ ${T("light")}</button><button data-d="1" aria-pressed="${dk}">☾ ${T("dark")}</button></div><hr><button data-a="w">${T("full")}</button><button data-a="r">${T("again")}</button><button data-a="l">${T("list")}</button>`;

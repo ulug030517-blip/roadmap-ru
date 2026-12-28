@@ -15,6 +15,7 @@
 <script src="gz_A1.js"></script>
 <script src="stories.js"></script>
 <script src="curious.js"></script>
+<script>try { if (localStorage.getItem("rmr-lang-v1") === '"en"') document.write('<script src="en.js"><\/script>'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap&subset=cyrillic">
@@ -733,6 +734,7 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
   .opt.wrong,.vz-in.bad,.vz-slots.bad,.gz-fill.bad,.gz-in.bad,.gz-line.bad,.gz-tok.bad{animation:bshake .4s}
   .fb,.gz-fb{animation:fxup .35s ease-out both}
   .fc-stage.fx-next .fc{animation:fxcard .4s cubic-bezier(.2,.9,.3,1)}
+  #v-flash{margin:0 -14px;padding:0 14px;overflow-x:clip}      /* the next card flies in from the right: the page must not get wider for that moment */
   /* result screens: the score pops and counts up, the text follows */
   .done .score-big{animation:celpop .7s cubic-bezier(.2,1.4,.4,1) both}
   .done .score-big~h2{animation:fxup .45s .25s ease-out both}
@@ -1162,9 +1164,10 @@ button.contact{cursor:pointer}
 .th-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .th-me{display:flex;align-items:center;gap:12px}
 .th-me .th-prev{flex:none;width:64px}
-.th-me p{flex:1;min-width:0;margin:0;font-weight:700}
+.th-me p{flex:1;min-width:0;margin:0;font-weight:700;overflow-wrap:anywhere}
 .th-lang{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .th-lang b{font-size:15px}
+@media (max-width:350px){.th-me{gap:10px}.th-me .th-prev{width:48px}.th-lang{flex-wrap:wrap}}
 
 /* ---- road map: homework strips, unit band, the road, lesson page ---- */
 #v-tasks{padding-top:10px}
@@ -1344,8 +1347,34 @@ button.contact{cursor:pointer}
 .rd-doors{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius,18px);background:var(--surface);box-shadow:var(--shadow)}
 .vz-mode.vz-row{width:100%;flex-direction:row;align-items:center;gap:13px;min-height:68px;padding:11px 14px;border:0;border-radius:0;background:none;box-shadow:none}
 .vz-row+.vz-row{border-top:1px solid var(--line)!important}
-.vz-row .vz-ic,.vz-row.rs-door img{width:52px;height:44px;border-radius:12px}
-.rs-door img{flex:none;background:var(--line-strong);object-fit:cover}
+.vz-row .vz-ic{width:52px;height:44px;border-radius:12px}
+/* the reading card on top of Practice. --c1 = the colour of the story; darkened to 62% white stands on every one of them with 5:1 (tests/story-test.html, part 6) */
+.rs-hero{--h:148px;position:relative;margin:12px 0 0;border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--c1) 62%,black);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--c1) 34%,transparent)}
+.rs-hero button{font:inherit;cursor:pointer}
+.rs-hero-go{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left}
+.rs-cov{display:block;position:relative;height:var(--h);overflow:hidden}
+.rs-cov img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+/* the labels stand low: the faces are in the upper half of the covers */
+.rs-tag{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:99px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:800;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.rs-tag i{font-style:normal}
+.rs-new{position:absolute;right:12px;top:calc(var(--h) - 48px);display:grid;place-items:center;min-height:44px;margin:0;padding:0 12px;border:0;background:none;color:var(--on-saffron);font-size:12.5px!important;font-weight:800!important;letter-spacing:.02em;white-space:nowrap;isolation:isolate}
+.rs-new::before{content:"";position:absolute;inset:7px 0;z-index:-1;border-radius:99px;background:var(--saffron);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.rs-bt{display:flex;align-items:center;gap:12px;padding:12px 14px 13px 16px}
+.rs-bt>span{flex:1;min-width:0}
+.rs-bt small{display:block;margin-bottom:2px;font-size:13px;font-weight:600}
+.rs-bt em{display:inline-block;margin-left:5px;padding:1px 8px;border-radius:99px;background:#FFD43B;color:color-mix(in srgb,var(--c1) 34%,black);font-style:normal;font-weight:800}
+.rs-bt b{display:block;font-family:var(--font-dict);font-size:21px;line-height:1.15}
+.rs-go{flex:none;padding:12px 18px;border-radius:14px;background:#fff;color:color-mix(in srgb,var(--c1) 62%,black);font-size:15.5px;font-style:normal;font-weight:800;line-height:1.2}
+.rs-hero-go:active .rs-go{transform:scale(.95)}
+.rs-door{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:0 14px 0 16px;border:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.14);color:inherit;font-size:13.5px!important;font-weight:700!important;text-align:left}
+.rs-door>span{white-space:nowrap}
+.rs-dots{flex:1;display:flex;gap:3px;min-width:0}
+.rs-dots i{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.3)}
+.rs-dots i.ok{background:#FFD43B}
+.rs-dots i.mid{background:color-mix(in srgb,#FFD43B 45%,transparent)}
+.rs-hero button:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:18px}
+@media (min-width:560px){.rs-hero{--h:230px}}
+@media (max-width:350px){.rs-dots{display:none}.rs-cnt{flex:1}.rs-bt{padding-left:14px}.rs-go{padding:12px 14px}}
 .vz-row>span:not(.vz-ic){flex:1;min-width:0}
 .vz-row b,.vz-row small{display:block}
 .vz-mode.vz-row i{margin:0;padding:0;white-space:nowrap}
@@ -1404,6 +1433,11 @@ html.rs-lock,html.rs-lock body{overflow:hidden}
   .fx-in .rd-call{animation:fxup .45s .35s ease-out backwards}
   .fx-in .rd-ring .v{animation:rdring 1s ease-out backwards}
   .ch-dots i.fx-just{animation:fxpulse .7s ease-out 2}
+  .fx-in .rs-cov img{animation:rszoom 1.3s cubic-bezier(.2,.7,.3,1) backwards}
+  .fx-in .rs-cov::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%);animation:rsshine .9s .45s ease-in-out}
+  .fx-in .rs-new{animation:fxpop .5s cubic-bezier(.2,1.6,.4,1) .55s backwards}
+  .fx-in .rs-go{animation:rsgo .5s .95s ease-out}
+  .fx-in .rs-dots i{animation:rsdot .4s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(.25s + var(--i,0) * .06s)}
 }
 @media (prefers-reduced-motion:reduce){.hd-ring.v,.hd-st .fl,.hd-st .gbar span,.rd-bar i{transition:none}}
 @keyframes rdpulse{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.07);opacity:1}}
@@ -1411,6 +1445,10 @@ html.rs-lock,html.rs-lock body{overflow:hidden}
 @keyframes rdpop{from{opacity:0;transform:translateY(-50%) scale(.8)}}
 @keyframes rdpopnow{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
 @keyframes rdring{from{stroke-dashoffset:220}}
+@keyframes rszoom{from{transform:scale(1.14)}}
+@keyframes rsshine{to{transform:translateX(330%)}}
+@keyframes rsgo{40%{transform:scale(1.07)}}
+@keyframes rsdot{from{opacity:0;transform:scaleX(.2)}}
 </style>
 <script src="themes.js"></script>
 </head>
@@ -1444,23 +1482,33 @@ let LEVELS = ALL_LEVELS;
 const PAGE = 60;
 const K_PREFS = "rmr-prefs-v1", K_PROF = "rmr-profile-v1", K_QUEUE = "rmr-queue-v1", K_DONE = "rmr-done-v1", K_OPEN = "rmr-open-v1";
 
-/* ---------- languages: Русский / O'zbekcha / Qaraqalpaqsha ---------- */
+/* ---------- languages ----------
+   LANG = the language of the app itself (buttons, titles): Russian, Uzbek, Karakalpak or English.
+   TR = the language of the translations: words, grammar rules, the bot's messages. English has none, so in the English version the student chooses TR with a second switch (trSw).
+   The English texts are in en.js, which only these students load. */
 const LANGS = [
   { k: "ru", n: "Русский", short: "РУ", col: 7, code: "RU" },
   { k: "uz", n: "O'zbekcha", short: "UZ", col: 10, code: "UZ" },
   { k: "kaa", n: "Qaraqalpaqsha", short: "QQ", col: 11, code: "QQ" }
 ];
-const K_LANG = "rmr-lang-v1";
-const LANG = (() => {
-  let v = ""; try { v = JSON.parse(localStorage.getItem(K_LANG) || "null") || ""; } catch (e) {}
-  if (!LANGS.some(l => l.k === v)) {
-    let tl = ""; try { tl = String(TG && TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code || navigator.language || ""); } catch (e) {}
-    v = /^uz/i.test(tl) ? "uz" : "ru";
-  }
-  return v;
+const UI_LANGS = LANGS.concat({ k: "en", n: "English", short: "EN" });
+const K_LANG = "rmr-lang-v1", K_TR = "rmr-tr-v1";
+const [LANG, TR] = (() => {
+  const saved = (key, list) => { let v = ""; try { v = JSON.parse(localStorage.getItem(key) || "null") || ""; } catch (e) {} return list.some(l => l.k === v) ? v : ""; };
+  let tl = ""; try { tl = String(TG && TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code || navigator.language || ""); } catch (e) {}
+  const guess = /^uz/i.test(tl) ? "uz" : "ru", v = saved(K_LANG, UI_LANGS) || guess;
+  return [v, v === "en" ? saved(K_TR, LANGS) || guess : v];
 })();
-const LG = LANGS.filter(l => l.k === LANG)[0];
-function setLang(k) { try { localStorage.setItem(K_LANG, JSON.stringify(k)); } catch (e) {} location.reload(); }
+const LG = LANGS.filter(l => l.k === TR)[0];
+if (LANG === "en") document.documentElement.lang = "en";
+function setLang(k) {
+  try {
+    if (k === "en" && localStorage.getItem(K_LANG)) localStorage.setItem(K_TR, JSON.stringify(TR));      // the translations stay in the language used until now
+    localStorage.setItem(K_LANG, JSON.stringify(k));
+  } catch (e) {}
+  location.reload();
+}
+function setTr(k) { try { localStorage.setItem(K_TR, JSON.stringify(k)); } catch (e) {} location.reload(); }
 const I18N = {
   uz: {
     " (отвечено ": " (javob berildi: ", " Трудных: ": " Qiyin so'zlar: ", " из ": " / ",
@@ -1493,7 +1541,7 @@ const I18N = {
     "Показать все": "Hammasini ko'rsatish", "Показать ещё": "Yana ko'rsatish",
     "Попробуйте написать иначе или выберите другой уровень.": "Boshqacha yozib ko'ring yoki boshqa darajani tanlang.",
     "Посмотреть результат": "Natijani ko'rish", "Правильный ответ: ": "To'g'ri javob: ", "Проверьте себя": "O'zingizni sinang",
-    "Пройти ещё раз": "Yana bir bor topshirish", "Прослушать": "Tinglash", "Разделы": "Bo'limlar", "Русский": "O'zbekcha",
+    "Пройти ещё раз": "Yana bir bor topshirish", "Прослушать": "Tinglash", "Разделы": "Bo'limlar",
     "Следующий вопрос": "Keyingi savol", "Слова с ошибками": "Xato qilingan so'zlar", "Словарь": "Lug'at", "Сначала:": "Avval:",
     "Сохранить": "Saqlash", "Срок:": "Muddat:",
     "Тест": "Test", "Уровень": "Daraja", "Уровни": "Darajalar", "Уроки": "Darslar", "Ученик": "O'quvchi",
@@ -1574,7 +1622,7 @@ const I18N = {
     "Показать все": "Barlıǵın kórsetiw", "Показать ещё": "Jáne kórsetiw",
     "Попробуйте написать иначе или выберите другой уровень.": "Basqasha jazıp kóriń yamasa basqa dárejeni tańlań.",
     "Посмотреть результат": "Nátiyjeni kóriw", "Правильный ответ: ": "Durıs juwap: ", "Проверьте себя": "Ózińizdi sınap kóriń",
-    "Пройти ещё раз": "Jáne bir ret tapsırıw", "Прослушать": "Tıńlaw", "Разделы": "Bólimler", "Русский": "Qaraqalpaqsha",
+    "Пройти ещё раз": "Jáne bir ret tapsırıw", "Прослушать": "Tıńlaw", "Разделы": "Bólimler",
     "Следующий вопрос": "Keyingi soraw", "Слова с ошибками": "Qáte jiberilgen sózler", "Словарь": "Sózlik", "Сначала:": "Aldın:",
     "Сохранить": "Saqlaw", "Срок:": "Múddet:",
     "Тест": "Test", "Уровень": "Dáreje", "Уровни": "Dárejeler", "Уроки": "Sabaqlar", "Ученик": "Oqıwshı",
@@ -1634,19 +1682,10 @@ Object.assign(I18N.uz, {
   "В рейтинге считается лучший результат по каждой теме за неделю.": "Reytingda har bir mavzu bo'yicha haftalik eng yaxshi natija hisoblanadi.",
   "Полезные фразы и упражнения для разговора по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.": "Roadmap darsligi darslari bo'yicha suhbat uchun foydali iboralar va mashqlar. Mavzuni ochish uchun ustiga bosing.",
   "Grammar bank, правила и упражнения по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.": "Roadmap darsligi darslari bo'yicha Grammar bank, qoidalar va mashqlar. Mavzuni ochish uchun ustiga bosing.",
-  "Ð£Ð¿ÑÐ°Ð¶Ð½ÐµÐ½Ð¸Ñ": "Mashqlar", "ÐÑÐ¾Ð²ÐµÑÐ¸ÑÑ": "Tekshirish", "Ð ÑÐµÐ¼Ð°Ð¼": "Mavzularga", "Ð¡Ð»ÐµÐ´ÑÑÑÐ°Ñ ÑÐµÐ¼Ð°": "Keyingi mavzu",
-  "ÐÐ°Ð¶Ð¸Ð¼Ð°Ð¹ÑÐµ Ð½Ð° ÑÐ»Ð¾Ð²Ð° Ð¿Ð¾ Ð¿Ð¾ÑÑÐ´ÐºÑ": "So'zlarni tartib bilan bosing", "ÐÐµÐ· Ð¾ÑÐ²ÐµÑÐ°:": "Javobsiz:",
-  "ÐÐ°Ð¶Ð¼Ð¸ÑÐµ Â«ÐÑÐ¾Ð²ÐµÑÐ¸ÑÑÂ» ÐµÑÑ ÑÐ°Ð·, ÑÑÐ¾Ð±Ñ Ð·Ð°ÐºÐ¾Ð½ÑÐ¸ÑÑ.": "Tugatish uchun Â«TekshirishÂ»ni yana bosing.",
-  "ÐÑÐ»Ð¸ÑÐ½Ð¾! ÐÑÑ Ð²ÐµÑÐ½Ð¾!": "Ajoyib! Hammasi to'g'ri!", "ÐÑÐµÐ½Ñ ÑÐ¾ÑÐ¾ÑÐ¾!": "Juda yaxshi!", "Ð¥Ð¾ÑÐ¾ÑÐ¾! ÐÐ¾ÑÐ¼Ð¾ÑÑÐ¸ÑÐµ Ð½Ð° Ð¾ÑÐ¸Ð±ÐºÐ¸.": "Yaxshi! Xatolarni ko'rib chiqing.",
-  "ÐÐ¾Ð²ÑÐ¾ÑÐ¸ÑÐµ Ð¿ÑÐ°Ð²Ð¸Ð»Ð¾ Ð¸ Ð¿Ð¾Ð¿ÑÐ¾Ð±ÑÐ¹ÑÐµ ÐµÑÑ ÑÐ°Ð·.": "Qoidani takrorlang va yana urinib ko'ring.", "Ðº ÑÐµÐ»Ð¸ Ð´Ð½Ñ": "kunlik maqsadga", "Ð´Ð¾": "", "Ð¾ÑÐºÐ¾Ð² Ð² ÑÐµÐ¹ÑÐ¸Ð½Ð³": "reyting ochkosigacha",
-  "Ð ÑÐµÐ¹ÑÐ¸Ð½Ð³Ðµ ÑÑÐ¸ÑÐ°ÐµÑÑÑ Ð»ÑÑÑÐ¸Ð¹ ÑÐµÐ·ÑÐ»ÑÑÐ°Ñ Ð¿Ð¾ ÐºÐ°Ð¶Ð´Ð¾Ð¹ ÑÐµÐ¼Ðµ Ð·Ð° Ð½ÐµÐ´ÐµÐ»Ñ.": "Reytingda har bir mavzu bo'yicha haftalik eng yaxshi natija hisoblanadi.",
-  "ÐÐ¾Ð»ÐµÐ·Ð½ÑÐµ ÑÑÐ°Ð·Ñ Ð¸ ÑÐ¿ÑÐ°Ð¶Ð½ÐµÐ½Ð¸Ñ Ð´Ð»Ñ ÑÐ°Ð·Ð³Ð¾Ð²Ð¾ÑÐ° Ð¿Ð¾ ÑÑÐ¾ÐºÐ°Ð¼ ÑÑÐµÐ±Ð½Ð¸ÐºÐ° Roadmap. ÐÐ°Ð¶Ð¼Ð¸ÑÐµ Ð½Ð° ÑÐµÐ¼Ñ, ÑÑÐ¾Ð±Ñ Ð¾ÑÐºÑÑÑÑ ÐµÑ.": "Roadmap darsligi darslari bo'yicha suhbat uchun foydali iboralar va mashqlar. Mavzuni ochish uchun ustiga bosing.",
-  "Grammar bank, Ð¿ÑÐ°Ð²Ð¸Ð»Ð° Ð¸ ÑÐ¿ÑÐ°Ð¶Ð½ÐµÐ½Ð¸Ñ Ð¿Ð¾ ÑÑÐ¾ÐºÐ°Ð¼ ÑÑÐµÐ±Ð½Ð¸ÐºÐ° Roadmap. ÐÐ°Ð¶Ð¼Ð¸ÑÐµ Ð½Ð° ÑÐµÐ¼Ñ, ÑÑÐ¾Ð±Ñ Ð¾ÑÐºÑÑÑÑ ÐµÑ.": "Roadmap darsligi darslari bo'yicha Grammar bank, qoidalar va mashqlar. Mavzuni ochish uchun ustiga bosing.",
-  "Грамматика": "Grammatika", "Функции": "Funksiyalar", "Правило": "Qoida", "Схема": "Tuzilish", "Примеры": "Misollar",
+  "Правило": "Qoida", "Схема": "Tuzilish", "Примеры": "Misollar",
   "Частые ошибки": "Ko'p uchraydigan xatolar", "Полезные фразы": "Foydali iboralar", "тема": "mavzu", "темы": "mavzu", "тем": "mavzu",
   "Все юниты": "Barcha unitlar", "Слова урока": "Dars so'zlari", "Темы пока не добавлены": "Mavzular hali qo'shilmagan",
-  "Для этого уровня пока нет тем.": "Bu daraja uchun hali mavzular yo'q.",
-  "Грамматика и полезные фразы по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.": "Roadmap darsligi darslari bo'yicha grammatika va foydali iboralar. Mavzuni ochish uchun ustiga bosing."
+  "Для этого уровня пока нет тем.": "Bu daraja uchun hali mavzular yo'q."
 });
 Object.assign(I18N.kaa, {
   "Упражнения": "Shınıǵıwlar", "Проверить": "Tekseriw", "К темам": "Temalarǵa", "Следующая тема": "Keyingi tema",
@@ -1657,19 +1696,10 @@ Object.assign(I18N.kaa, {
   "В рейтинге считается лучший результат по каждой теме за неделю.": "Reytingte hár bir tema boyınsha háptelik eń jaqsı nátiyje esaplanadı.",
   "Полезные фразы и упражнения для разговора по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.": "Roadmap sabaqlıǵı sabaqları boyınsha sóylesiw ushın paydalı sóz dizbekleri hám shınıǵıwlar. Temanı ashıw ushın onı basıń.",
   "Grammar bank, правила и упражнения по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.": "Roadmap sabaqlıǵı sabaqları boyınsha Grammar bank, qaǵıydalar hám shınıǵıwlar. Temanı ashıw ushın onı basıń.",
-  "Ð£Ð¿ÑÐ°Ð¶Ð½ÐµÐ½Ð¸Ñ": "ShÄ±nÄ±ÇµÄ±wlar", "ÐÑÐ¾Ð²ÐµÑÐ¸ÑÑ": "Tekseriw", "Ð ÑÐµÐ¼Ð°Ð¼": "TemalarÇµa", "Ð¡Ð»ÐµÐ´ÑÑÑÐ°Ñ ÑÐµÐ¼Ð°": "Keyingi tema",
-  "ÐÐ°Ð¶Ð¸Ð¼Ð°Ð¹ÑÐµ Ð½Ð° ÑÐ»Ð¾Ð²Ð° Ð¿Ð¾ Ð¿Ð¾ÑÑÐ´ÐºÑ": "SÃ³zlerdi tÃ¡rtip penen basÄ±Å", "ÐÐµÐ· Ð¾ÑÐ²ÐµÑÐ°:": "JuwapsÄ±z:",
-  "ÐÐ°Ð¶Ð¼Ð¸ÑÐµ Â«ÐÑÐ¾Ð²ÐµÑÐ¸ÑÑÂ» ÐµÑÑ ÑÐ°Ð·, ÑÑÐ¾Ð±Ñ Ð·Ð°ÐºÐ¾Ð½ÑÐ¸ÑÑ.": "Tamamlaw ushÄ±n Â«TekseriwÂ»di jÃ¡ne basÄ±Å.",
-  "ÐÑÐ»Ð¸ÑÐ½Ð¾! ÐÑÑ Ð²ÐµÑÐ½Ð¾!": "ÃjayÄ±p! HÃ¡mmesi durÄ±s!", "ÐÑÐµÐ½Ñ ÑÐ¾ÑÐ¾ÑÐ¾!": "JÃºda jaqsÄ±!", "Ð¥Ð¾ÑÐ¾ÑÐ¾! ÐÐ¾ÑÐ¼Ð¾ÑÑÐ¸ÑÐµ Ð½Ð° Ð¾ÑÐ¸Ð±ÐºÐ¸.": "JaqsÄ±! QÃ¡telerdi kÃ³rip shÄ±ÇµÄ±Å.",
-  "ÐÐ¾Ð²ÑÐ¾ÑÐ¸ÑÐµ Ð¿ÑÐ°Ð²Ð¸Ð»Ð¾ Ð¸ Ð¿Ð¾Ð¿ÑÐ¾Ð±ÑÐ¹ÑÐµ ÐµÑÑ ÑÐ°Ð·.": "QaÇµÄ±ydanÄ± tÃ¡kirarlaÅ hÃ¡m jÃ¡ne urÄ±nÄ±p kÃ³riÅ.", "Ðº ÑÐµÐ»Ð¸ Ð´Ð½Ñ": "kÃºnlik maqsetke", "Ð´Ð¾": "", "Ð¾ÑÐºÐ¾Ð² Ð² ÑÐµÐ¹ÑÐ¸Ð½Ð³": "reyting ochkosÄ±na shekem",
-  "Ð ÑÐµÐ¹ÑÐ¸Ð½Ð³Ðµ ÑÑÐ¸ÑÐ°ÐµÑÑÑ Ð»ÑÑÑÐ¸Ð¹ ÑÐµÐ·ÑÐ»ÑÑÐ°Ñ Ð¿Ð¾ ÐºÐ°Ð¶Ð´Ð¾Ð¹ ÑÐµÐ¼Ðµ Ð·Ð° Ð½ÐµÐ´ÐµÐ»Ñ.": "Reytingte hÃ¡r bir tema boyÄ±nsha hÃ¡ptelik eÅ jaqsÄ± nÃ¡tiyje esaplanadÄ±.",
-  "ÐÐ¾Ð»ÐµÐ·Ð½ÑÐµ ÑÑÐ°Ð·Ñ Ð¸ ÑÐ¿ÑÐ°Ð¶Ð½ÐµÐ½Ð¸Ñ Ð´Ð»Ñ ÑÐ°Ð·Ð³Ð¾Ð²Ð¾ÑÐ° Ð¿Ð¾ ÑÑÐ¾ÐºÐ°Ð¼ ÑÑÐµÐ±Ð½Ð¸ÐºÐ° Roadmap. ÐÐ°Ð¶Ð¼Ð¸ÑÐµ Ð½Ð° ÑÐµÐ¼Ñ, ÑÑÐ¾Ð±Ñ Ð¾ÑÐºÑÑÑÑ ÐµÑ.": "Roadmap sabaqlÄ±ÇµÄ± sabaqlarÄ± boyÄ±nsha sÃ³ylesiw ushÄ±n paydalÄ± sÃ³zlikler hÃ¡m shÄ±nÄ±ÇµÄ±wlar. TemanÄ± ashÄ±w ushÄ±n onÄ± basÄ±Å.",
-  "Grammar bank, Ð¿ÑÐ°Ð²Ð¸Ð»Ð° Ð¸ ÑÐ¿ÑÐ°Ð¶Ð½ÐµÐ½Ð¸Ñ Ð¿Ð¾ ÑÑÐ¾ÐºÐ°Ð¼ ÑÑÐµÐ±Ð½Ð¸ÐºÐ° Roadmap. ÐÐ°Ð¶Ð¼Ð¸ÑÐµ Ð½Ð° ÑÐµÐ¼Ñ, ÑÑÐ¾Ð±Ñ Ð¾ÑÐºÑÑÑÑ ÐµÑ.": "Roadmap sabaqlÄ±ÇµÄ± sabaqlarÄ± boyÄ±nsha Grammar bank, qaÇµÄ±ydalar hÃ¡m shÄ±nÄ±ÇµÄ±wlar. TemanÄ± ashÄ±w ushÄ±n onÄ± basÄ±Å.",
-  "Грамматика": "Grammatika", "Функции": "Funkciyalar", "Правило": "Qaǵıyda", "Схема": "Dúzilis", "Примеры": "Mısallar",
+  "Правило": "Qaǵıyda", "Схема": "Dúzilis", "Примеры": "Mısallar",
   "Частые ошибки": "Jiyi ushırasatuǵın qáteler", "Полезные фразы": "Paydalı sóz dizbekleri", "тема": "tema", "темы": "tema", "тем": "tema",
   "Все юниты": "Barlıq unitler", "Слова урока": "Sabaq sózleri", "Темы пока не добавлены": "Temalar ele qosılmaǵan",
-  "Для этого уровня пока нет тем.": "Bul dáreje ushın ele temalar joq.",
-  "Грамматика и полезные фразы по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.": "Roadmap sabaqlıǵı sabaqları boyınsha grammatika hám paydalı sóz dizbekleri. Temanı ashıw ushın onı basıń."
+  "Для этого уровня пока нет тем.": "Bul dáreje ushın ele temalar joq."
 });
 /* gamification strings */
 Object.assign(I18N.uz, {
@@ -1733,11 +1763,11 @@ Object.assign(I18N.uz, {
   "Упражнение по функциям на 80% и выше (каждое упражнение считается один раз).": "Funksiyalar mashqi 80% va undan yuqori (har bir mashq bir marta hisoblanadi).",
   "Цель:": "Maqsad:", "Частые ошибки за 30 дней": "30 kundagi ko'p xatolar",
   "Это ваши настоящие знания, а не игровые очки.": "Bu o'yin ochkolari emas, haqiqiy bilimingiz.",
-  "бриллиант": "olmos", "грамматика": "grammatika", "ещё {n} XP до уровня {l}": "{l}-darajagacha yana {n} XP", "ещё не начато": "hali boshlanmagan",
+  "бриллиант": "olmos", "ещё {n} XP до уровня {l}": "{l}-darajagacha yana {n} XP", "ещё не начато": "hali boshlanmagan",
   "за всё время": "barcha vaqt", "карт.": "kart.", "лучшая серия, дней": "eng yaxshi seriya, kun", "место за неделю": "haftalik o'rin",
   "минут занятий": "mashg'ulot daqiqasi", "награда": "mukofot", "пока нет XP за этот период": "bu davrda hali XP yo'q", "сегодня": "bugun",
   "серия, дней": "seriya, kun", "слов в процессе": "o'rganilayotgan so'z", "слов выучено": "o'rganilgan so'z", "тестов": "test",
-  "тестов без ошибок": "xatosiz test", "тесты слов": "so'z testlari", "точность": "aniqlik", "упражн.": "mashq", "уровень": "daraja", "функции": "funksiyalar",
+  "тестов без ошибок": "xatosiz test", "тесты слов": "so'z testlari", "точность": "aniqlik", "упражн.": "mashq", "уровень": "daraja",
   "юнитов сдано": "topshirilgan unit", "Уровень": "Daraja"
 });
 Object.assign(I18N.kaa, {
@@ -1801,11 +1831,11 @@ Object.assign(I18N.kaa, {
   "Упражнение по функциям на 80% и выше (каждое упражнение считается один раз).": "Funkciyalar shınıǵıwı 80% hám onnan joqarı (hár bir shınıǵıw bir ret esaplanadı).",
   "Цель:": "Maqset:", "Частые ошибки за 30 дней": "30 kúndegi jiyi qáteler",
   "Это ваши настоящие знания, а не игровые очки.": "Bul oyın ochkoları emes, haqıyqıy bilimińiz.",
-  "бриллиант": "almaz", "грамматика": "grammatika", "ещё {n} XP до уровня {l}": "{l}-dárejege shekem jáne {n} XP", "ещё не начато": "ele baslanbaǵan",
+  "бриллиант": "almaz", "ещё {n} XP до уровня {l}": "{l}-dárejege shekem jáne {n} XP", "ещё не начато": "ele baslanbaǵan",
   "за всё время": "barlıq waqıt", "карт.": "kart.", "лучшая серия, дней": "eń jaqsı seriya, kún", "место за неделю": "háptelik orın",
   "минут занятий": "shuǵıllanıw minutı", "награда": "sıylıq", "пока нет XP за этот период": "bul dáwirde ele XP joq", "сегодня": "búgin",
   "серия, дней": "seriya, kún", "слов в процессе": "úyrenilip atırǵan sóz", "слов выучено": "úyrenilgen sóz", "тестов": "test",
-  "тестов без ошибок": "qátesiz test", "тесты слов": "sóz testleri", "точность": "anıqlıq", "упражн.": "shınıǵıw", "уровень": "dáreje", "функции": "funkciyalar",
+  "тестов без ошибок": "qátesiz test", "тесты слов": "sóz testleri", "точность": "anıqlıq", "упражн.": "shınıǵıw", "уровень": "dáreje",
   "юнитов сдано": "tapsırılǵan unit", "Уровень": "Dáreje"
 });
 /* phase 2: review queue + Unit Boss */
@@ -2019,27 +2049,38 @@ Object.assign(I18N.kaa, {
 });
 /* unit stories */
 Object.assign(I18N.uz, {
-  "Набор слов": "So'zlar to'plami", "Загружаем слова…": "So'zlar yuklanmoqda…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "So'zlarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.", "Чтение и грамматика": "O'qish va grammatika", "Чтение": "O'qish", "Читать": "O'qish", "История": "Hikoya", "Истории по юнитам": "Unitlar bo'yicha hikoyalar", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
+  "Грамматика и полезные фразы": "Grammatika va foydali iboralar",
+  "Набор слов": "So'zlar to'plami", "Загружаем слова…": "So'zlar yuklanmoqda…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "So'zlarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.", "Читать": "O'qish", "История": "Hikoya", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitlar bo'yicha hikoyalar: avval A, B va C darslarining so'zlari, keyin o'qish.",
-  "Истории": "Hikoyalar", "Истории по юнитам и Curious": "Unitlar bo'yicha hikoyalar va Curious", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Fan haqida maqolalar. Ulardagi yangi so'zlar aqlli takrorlashda qaytadi.", "{m} мин · {n} новых слов": "{m} daqiqa · {n} ta yangi so'z",
+  "Истории": "Hikoyalar", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Fan haqida maqolalar. Ulardagi yangi so'zlar aqlli takrorlashda qaytadi.", "{m} мин · {n} новых слов": "{m} daqiqa · {n} ta yangi so'z",
   "Следующая статья": "Keyingi maqola", "Загружаем статью…": "Maqola yuklanmoqda…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqolani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
   "Загружаем историю…": "Hikoya yuklanmoqda…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Hikoyani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
   "История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi yoki Curious maqolasi: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
 });
 Object.assign(I18N.kaa, {
-  "Набор слов": "Sózler toplamı", "Загружаем слова…": "Sózler júklenip atır…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "Sózlerdi júklep bolmadı. Internetti tekserip, qayta urınıp kóriń.", "Чтение и грамматика": "Oqıw hám grammatika", "Чтение": "Oqıw", "Читать": "Oqıw", "История": "Gúrriń", "Истории по юнитам": "Unitler boyınsha gúrrińler", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
+  "Грамматика и полезные фразы": "Grammatika hám paydalı sóz dizbekleri",
+  "Набор слов": "Sózler toplamı", "Загружаем слова…": "Sózler júklenip atır…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "Sózlerdi júklep bolmadı. Internetti tekserip, qayta urınıp kóriń.", "Читать": "Oqıw", "История": "Gúrriń", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitler boyınsha gúrrińler: aldın A, B hám C sabaqlarınıń sózleri, keyin oqıw.",
-  "Истории": "Gúrrińler", "Истории по юнитам и Curious": "Unitler boyınsha gúrrińler hám Curious", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Ilim haqqında maqalalar. Olardaǵı jańa sózler aqıllı tákirarlawda qaytadı.", "{m} мин · {n} новых слов": "{m} minut · {n} jańa sóz",
+  "Истории": "Gúrrińler", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Ilim haqqında maqalalar. Olardaǵı jańa sózler aqıllı tákirarlawda qaytadı.", "{m} мин · {n} новых слов": "{m} minut · {n} jańa sóz",
   "Следующая статья": "Keyingi maqala", "Загружаем статью…": "Maqala júklenbekte…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqalanı ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "Загружаем историю…": "Gúrriń júklenbekte…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Gúrrińdi ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi yamasa Curious maqalası: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
 });
+/* the study sections have English names in every language (the teacher's decision, 2026-12-28) */
+const SEC = { read: "Reading", gram: "Grammar", func: "Functions" }, secName = k => '<span lang="en">' + SEC[k] + '</span>';
 const MONTHS_L = {
   uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
-  kaa: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"]
+  kaa: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 };
-function L(s) { const d = I18N[LANG]; return d && d[s] != null ? d[s] : s; }
-const langSw = cls => '<div class="langsw' + (cls ? " " + cls : "") + '" role="group" aria-label="' + L("Язык") + '">' + LANGS.map(l => '<button type="button" data-act="lang" data-v="' + l.k + '" aria-pressed="' + (l.k === LANG) + '" title="' + l.n + '">' + l.short + '</button>').join("") + '</div>';
+if (LANG === "en" && window.ROADMAP_EN) I18N.en = window.ROADMAP_EN;
+const TXT = I18N[LANG] || I18N[TR];      // en.js did not come (weak internet): the language of the translations
+/** the text s in the chosen language; as: which meaning, where another language needs two words («Повторить» = "Review" words, but "Try again" after an error) */
+function L(s, as) { const t = TXT && as ? TXT[s + "|" + as] : null; return t != null ? t : TXT && TXT[s] != null ? TXT[s] : s; }
+const swHtml = (act, list, on, label, cls) => '<div class="langsw' + (cls ? " " + cls : "") + '" role="group" aria-label="' + label + '">' + list.map(l => '<button type="button" data-act="' + act + '" data-v="' + l.k + '" aria-pressed="' + (l.k === on) + '" title="' + l.n + '">' + l.short + '</button>').join("") + '</div>';
+const langSw = cls => swHtml("lang", UI_LANGS, LANG, L("Язык"), cls);
+/** the English version only, so its label needs no translation */
+const TR_LABEL = "Translate words into", trSw = () => swHtml("lang-tr", LANGS, TR, TR_LABEL);
 
 const ICON = {
   palette: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>',
@@ -2057,7 +2098,7 @@ const $ = (s, r) => (r || document).querySelector(s);
 const ESCM = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ESCM[c]);
 const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const nf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const nf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "en" ? "," : " ");
 function rid(n) {
   const a = "abcdefghijklmnopqrstuvwxyz0123456789", b = new Uint8Array(n);
   try { crypto.getRandomValues(b); } catch (e) { for (let i = 0; i < n; i++) b[i] = Math.floor(Math.random() * 256); }
@@ -2085,6 +2126,7 @@ function fmtDate(iso) {
   return d.getDate() + " " + (MONTHS_L[LANG] || MONTHS)[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
 }
 function plural(n, one, few, many) {
+  if (LANG === "en") return Math.abs(n) === 1 ? one : many;
   const a = Math.abs(n) % 100, b = a % 10;
   if (a > 10 && a < 20) return many;
   if (b > 1 && b < 5) return few;
@@ -2117,7 +2159,7 @@ function wAdd(lv, rows) {
   if (WON[lv]) return;
   const n = LV[lv].i * 1e5;
   rows.forEach((e, i) => {
-    if (LANG !== "ru" && e[LG.col]) e[7] = e[LG.col];
+    if (TR !== "ru" && e[LG.col]) e[7] = e[LG.col];
     const it = { e: e, o: n + i, h: norm(e[4]), u: norm(e[7]), d: norm(e[8]) };
     W.push(it); byId[e[0]] = it;
   });
@@ -2170,7 +2212,7 @@ async function wRest() {
 const CUD = Array.isArray(window.ROADMAP_CURIOUS) ? window.ROADMAP_CURIOUS.filter(x => LV[x.lv] && Array.isArray(x.w)) : [], CUW = [];
 CUD.forEach(x => {
   x.cu = true; x.code = "Curious " + x.n; x.key = x.lv + "|" + x.code;
-  x.w.forEach(e => { if (byId[e[0]]) return; if (LANG !== "ru" && e[LG.col]) e[7] = e[LG.col]; CUW.push(byId[e[0]] = { e: e, o: 9e5 + CUW.length, h: norm(e[4]), u: norm(e[7]), d: norm(e[8]) }); });
+  x.w.forEach(e => { if (byId[e[0]]) return; if (TR !== "ru" && e[LG.col]) e[7] = e[LG.col]; CUW.push(byId[e[0]] = { e: e, o: 9e5 + CUW.length, h: norm(e[4]), u: norm(e[7]), d: norm(e[8]) }); });
 });
 const wEvery = () => W.concat(CUW);
 const cuBy = code => CUD.filter(x => x.code === code)[0] || null;      // "Curious 1" in the sheet and in a word's lesson
@@ -2235,7 +2277,7 @@ async function apiPost(obj) {
 }
 function auth() {
   const u = tgUser();
-  return { initData: inTG ? TG.initData : "", uid: P.uid, name: P.name, lang: LANG, streak: streakInfo().n, sday: streakInfo().last, tg: u && u.username ? "@" + u.username : "" };
+  return { initData: inTG ? TG.initData : "", uid: P.uid, name: P.name, lang: TR, streak: streakInfo().n, sday: streakInfo().last, tg: u && u.username ? "@" + u.username : "" };
 }
 let Q = lsGet(K_QUEUE, []);
 if (!Array.isArray(Q)) Q = [];
@@ -2537,7 +2579,8 @@ function renderTasks() {
   fxEnter(el, "tasks.enter");
 }
 /** the first visits: the language switch on top, until a language is tapped (later it is in the profile, the theme gallery and the footer) */
-const langFirst = () => lsGet(K_LANG, "") ? "" : '<div class="rd-lang"><b>Язык · Til</b>' + langSw() + '</div>';
+const langFirst = () => !lsGet(K_LANG, "") ? '<div class="rd-lang"><b>Язык · Til</b>' + langSw() + '</div>' :
+  LANG === "en" && !lsGet(K_TR, "") ? '<div class="rd-lang"><b>' + TR_LABEL + '</b>' + trSw() + '</div>' : "";
 const taskNeed = t => L("Нужно ") + (t.type === "cards" ? L("пройти все карточки") : L("набрать не меньше ") + (t.minScore || 70) + "%");
 /** open homework as strips on top of the home page, the earliest deadline first */
 function hwTop() {
@@ -2800,7 +2843,7 @@ function entryHtml(it) {
     (e[6] ? '<span class="ipa">' + esc(e[6]) + '</span>' : "") +
     sayBtn(e[0], "say") +
     '<span class="meta"><span class="lvtag">' + esc(l.n) + '</span><span>' + (e[3] ? esc(lesBase(e)) : "Unit " + e[2]) + '</span></span></div>' +
-    (e[7] ? '<p class="uz" lang="' + LANG + '">' + esc(e[7]) + '</p>' : ('<p class="gap">' + L("перевод пока не добавлен") + '</p>')) +
+    (e[7] ? '<p class="uz" lang="' + TR + '">' + esc(e[7]) + '</p>' : ('<p class="gap">' + L("перевод пока не добавлен") + '</p>')) +
     (e[8] ? '<p class="def" lang="en">' + esc(e[8]) + '</p>' : "") +
     (e[9] ? '<p class="ex" lang="en">' + hl(e[9], e[4]) + '</p>' : "") +
     srcLine(e) + '</li>';
@@ -2850,7 +2893,7 @@ function renderFlash() {
   }
   const pct = Math.round(fc.known * 100 / fc.total);
   let h = hwBanner() + ('<div class="study-head"><p class="study-count">' + L("Выучено:") + ' <b>') + fc.known + '</b> / ' + fc.total + '</p>' +
-    ('<div class="study-tools"><span class="seg-label">' + L("Сначала:") + '</span>') + seg("fcdir", [["en", "English"], ["ru", L("Русский")]], S.fcDir) +
+    ('<div class="study-tools"><span class="seg-label">' + L("Сначала:") + '</span>') + seg("fcdir", [["en", "English"], ["ru", LG.n]], S.fcDir) +
     ('<button type="button" class="btn btn-small" data-act="fc-shuffle" aria-label="' + L("Перемешать") + '">') + ICON.shuffle + '</button></div></div>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>';
   if (!fc.deck.length) {
@@ -2864,7 +2907,7 @@ function renderFlash() {
   const it = byId[fc.deck[0]], e = it.e, l = LV[e[1]] || ALL_LEVELS[0];
   const meta = [e[5], e[6]].filter(Boolean).map(esc).join("&nbsp;&nbsp;");
   const enFace = '<p class="fc-word" lang="en">' + esc(e[4]) + '</p>' + (meta ? '<p class="fc-meta">' + meta + '</p>' : "");
-  const ruFace = '<p class="fc-uz" lang="' + LANG + '">' + (e[7] ? esc(e[7]) : ('<span class="gap">' + L("перевод не добавлен") + '</span>')) + '</p>';
+  const ruFace = '<p class="fc-uz" lang="' + TR + '">' + (e[7] ? esc(e[7]) : ('<span class="gap">' + L("перевод не добавлен") + '</span>')) + '</p>';
   const more = (e[8] ? '<p class="fc-def" lang="en">' + esc(e[8]) + '</p>' : "") + (e[9] ? '<p class="fc-ex" lang="en">' + hl(e[9], e[4]) + '</p>' : "");
   const front = S.fcDir === "en" ? enFace : ruFace;
   const back = (S.fcDir === "en" ? ruFace : enFace) + more;
@@ -2978,7 +3021,7 @@ function renderQuiz() {
     if (W.filter(it => it.e[7]).length < 4) { el.innerHTML = emptyBlock(L("Недостаточно слов для теста"), L("Нужно минимум 4 слова с переводом.")); return; }
     if (!pool.length) { el.innerHTML = emptyBlock(L("В этом наборе нет слов с переводом"), L("Выберите другой уровень или юнит.")); return; }
     el.innerHTML = ('<div class="done"><h2>' + L("Проверьте себя") + '</h2><p>' + L("В выбранном наборе") + ' ') + words(pool.length) + (L(". К каждому вопросу — 4 варианта ответа.") + '</p>') +
-      ('<div class="setup"><div class="setup-row"><span class="seg-label">' + L("В вопросе:") + '</span>') + seg("qzdir", [["en", "English"], ["ru", L("Русский")]], S.qzDir) + '</div>' +
+      ('<div class="setup"><div class="setup-row"><span class="seg-label">' + L("В вопросе:") + '</span>') + seg("qzdir", [["en", "English"], ["ru", LG.n]], S.qzDir) + '</div>' +
       '</div>' +
       ('<button type="button" class="btn btn-primary" data-act="qz-start">' + L("Начать тест") + '</button></div>') + bossQuizHint();
     return;
@@ -2998,7 +3041,7 @@ function renderQuiz() {
     }
     el.innerHTML = hwBanner() + '<div class="done"><p class="score-big">' + qz.score + "/" + tot + '</p><h2>' + grade + '</h2><p>' + pct + L("% правильных ответов") + (ans.length < tot ? L(" (отвечено ") + ans.length + L(" из ") + tot + ")" : "") + '.</p>' + hwMsg +
       (missed.length ? ('<p class="missed-title">' + L("Слова с ошибками") + '</p><ul class="missed">') + missed.map(it =>
-        '<li><span lang="en">' + esc(it.e[4]) + '</span><span lang="' + LANG + '">' + esc(it.e[7]) + '</span></li>').join("") + '</ul>' : "") +
+        '<li><span lang="en">' + esc(it.e[4]) + '</span><span lang="' + TR + '">' + esc(it.e[7]) + '</span></li>').join("") + '</ul>' : "") +
       '<div class="btnrow center">' + (missed.length ? ('<button type="button" class="btn btn-primary" data-act="qz-review">' + L("Повторить ошибки на карточках") + '</button>') : "") +
       '<button type="button" class="btn btn-ghost" data-act="qz-new">' + (S.hw ? L("Пройти ещё раз") : L("Новый тест")) + '</button></div></div>';
     return;
@@ -3013,7 +3056,7 @@ function renderQuiz() {
     '<div class="pbar"><span style="width:' + Math.round(qz.i * 100 / qz.qs.length) + '%"></span></div>' +
     '<div class="qz-card" style="--c:var(' + l.c + ')">' +
     (qz.dir === "en" ? '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + (meta ? '<p class="qz-sub">' + meta + '</p>' : "") + sayBtn(e[0], "btn btn-round")
-      : '<p class="qz-word qz-uz" lang="' + LANG + '">' + esc(e[7]) + '</p>') + '</div>' +
+      : '<p class="qz-word qz-uz" lang="' + TR + '">' + esc(e[7]) + '</p>') + '</div>' +
     '<p class="qz-ask">' + (qz.dir === "en" ? L("Выберите перевод на русский:") : L("Выберите английский вариант:")) + '</p><div class="opts">';
   q.opts.forEach((id, i) => {
     const o = byId[id]; if (!o) return;
@@ -3021,7 +3064,7 @@ function renderQuiz() {
     let cls = "";
     if (done) cls = id === q.id ? " correct" : (i === q.pick ? " wrong" : " dim");
     h += '<button type="button" class="opt' + cls + '" data-act="qz-pick" data-i="' + i + '"' + (done ? " disabled" : "") + '>' +
-      '<span class="optk">' + "ABCD"[i] + '</span><span' + (qz.dir === "ru" ? ' lang="en"' : ' lang="' + LANG + '"') + '>' + esc(txt) + '</span></button>';
+      '<span class="optk">' + "ABCD"[i] + '</span><span' + (qz.dir === "ru" ? ' lang="en"' : ' lang="' + TR + '"') + '>' + esc(txt) + '</span></button>';
   });
   h += '</div>';
   if (done) {
@@ -3072,7 +3115,7 @@ const GS = { lv: "", un: 0, open: { g: null, f: null } };
 const K_GX = "rmr-gx-v1";
 let GXB = lsGet(K_GX, {});
 if (!GXB || typeof GXB !== "object" || Array.isArray(GXB)) GXB = {};
-const grTxt = o => o == null ? "" : (typeof o === "string" || Array.isArray(o)) ? o : (o[LANG] != null ? o[LANG] : (o.ru || ""));
+const grTxt = o => o == null ? "" : (typeof o === "string" || Array.isArray(o)) ? o : (o[TR] != null ? o[TR] : (o.ru || ""));
 const grUnit = x => parseInt(x.l, 10) || 0;
 const grKind = x => x.k === "f" ? "f" : "g";
 const grTab = () => S.tab === "func" ? "f" : "g";
@@ -3241,7 +3284,7 @@ function renderGx(el) {
   let h = '<div class="gx" style="--c:var(' + lv.c + ')"><div class="gx-top"><button type="button" class="btn btn-ghost btn-small" data-act="gx-close">← ' + L("К темам") + '</button>' +
     '<span class="gx-brand">ROADMAP<sup>™</sup> ' + esc(lv.n || cur.lv) + '</span></div>' +
     '<div class="gx-paper"><div class="gx-head"><span class="gles">' + esc(cur.l) + '</span><div><p class="gx-kind">' + (cur.k === "f" ? "English in action" : "Grammar") + '</p><h2 lang="en">' + esc(x.t) + '</h2>' +
-    (grTxt(x.n) ? '<p class="gx-sub" lang="' + LANG + '">' + esc(grTxt(x.n)) + '</p>' : "") + '</div></div>';
+    (grTxt(x.n) ? '<p class="gx-sub" lang="' + TR + '">' + esc(grTxt(x.n)) + '</p>' : "") + '</div></div>';
   if (cur.done && cur.res) {
     const r = cur.res, pct = r.n ? Math.round(r.c * 100 / r.n) : 0;
     const msg = pct === 100 ? L("Отлично! Всё верно!") : pct >= 80 ? L("Очень хорошо!") : pct >= 60 ? L("Хорошо! Посмотрите на ошибки.") : L("Повторите правило и попробуйте ещё раз.");
@@ -3276,12 +3319,12 @@ function grCard(x) {
   const u = grUnit(x), rules = grTxt(x.r), d = gxData(GS.lv, x.l), k = grKind(x), best = GXB[gxKey(GS.lv, x.l, k)];
   const max = d ? gxMax(d) : 0;
   let h = '<details class="gcard"><summary><span class="gles">' + esc(x.l) + '</span><span class="gtt"><b lang="en">' + esc(x.t) + '</b>' +
-    (grTxt(x.n) ? '<small lang="' + LANG + '">' + esc(grTxt(x.n)) + '</small>' : "") + '</span>' +
+    (grTxt(x.n) ? '<small lang="' + TR + '">' + esc(grTxt(x.n)) + '</small>' : "") + '</span>' +
     (best != null && max ? '<span class="gx-badge' + (best === max ? " full" : "") + '">' + (best === max ? "✓ " : "") + best + '/' + max + '</span>' : "") +
     '<svg class="gchev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="gbody">';
   if (d) h += '<div class="btnrow gx-go"><button type="button" class="btn btn-primary btn-small" data-act="gx-open" data-l="' + esc(x.l) + '">✍️ ' + L("Упражнения") + ' · ' + max + '</button></div>';
   if (d && d.tb) h += '<p class="gsub">Grammar bank</p>' + gxTable(d.tb);
-  if (rules && rules.length) h += '<p class="gsub">' + L("Правило") + '</p><ul class="grules" lang="' + LANG + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>';
+  if (rules && rules.length) h += '<p class="gsub">' + L("Правило") + '</p><ul class="grules" lang="' + TR + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>';
   if (Array.isArray(x.f) && x.f.length) h += '<p class="gsub">' + L("Схема") + '</p><div class="gform" lang="en">' + x.f.map(s => '<div>' + esc(s) + '</div>').join("") + '</div>';
   if (Array.isArray(x.e) && x.e.length) h += '<p class="gsub">' + L("Примеры") + '</p>' + grLines("gex", x.e);
   if (Array.isArray(x.m) && x.m.length) h += '<p class="gsub">' + L("Частые ошибки") + '</p><ul class="gmis" lang="en">' + x.m.map(p => '<li><s>✗ ' + esc(p[0]) + '</s><b>✓ ' + esc(p[1]) + '</b></li>').join("") + '</ul>';
@@ -3302,7 +3345,7 @@ function renderGram() {
   }
   const intro = kind === "f"
     ? '<div class="rk-head gr-head"><h2 lang="en">English in action</h2><p>' + L("Полезные фразы и упражнения для разговора по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.") + '</p></div>'
-    : '<div class="rk-head gr-head"><h2>' + L("Грамматика") + '</h2><p>' + L("Grammar bank, правила и упражнения по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.") + '</p></div>';
+    : '<div class="rk-head gr-head"><h2>' + secName("gram") + '</h2><p>' + L("Grammar bank, правила и упражнения по урокам учебника Roadmap. Нажмите на тему, чтобы открыть её.") + '</p></div>';
   if (!GR_LEVELS.length) { el.innerHTML = intro + emptyBlock(L("Темы пока не добавлены"), L("Для этого уровня пока нет тем.")); return; }
   if (!GR[GS.lv]) GS.lv = S.lv && GR[S.lv] && GR[S.lv].length ? S.lv : GR_LEVELS[0].k;
   const all = GR[GS.lv], lv = LV[GS.lv] || ALL_LEVELS[0];
@@ -3347,7 +3390,7 @@ const GZS = { lv: "", view: "book", q: "", topic: null, s: null, srv: null, srvM
 const GZC = {};
 const gzTopics = lv => (GR[lv] || []).filter(x => grKind(x) === "g");
 const gzTopic = (lv, l) => gzTopics(lv).filter(x => x.l === l)[0] || null;
-const gzWhy = it => it && it.why ? String((LANG === "uz" ? it.why[1] : LANG === "kaa" ? it.why[2] : it.why[0]) || it.why[0] || "") : "";
+const gzWhy = it => it && it.why ? String((TR === "uz" ? it.why[1] : TR === "kaa" ? it.why[2] : it.why[0]) || it.why[0] || "") : "";
 const gzReduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** category of a topic: from gz_*.js, otherwise guessed from the topic name */
@@ -3624,7 +3667,7 @@ function gzStarHtml(n) {
 function gzRow(lv, x) {
   const st = gzStars(lv, x.l), rev = gzDue(lv, x.l).length;
   return '<button type="button" class="gz-row" data-act="gz-open" data-lv="' + esc(lv) + '" data-l="' + esc(x.l) + '"><span class="gles">' + esc(x.l) + '</span><span class="gtt"><b lang="en">' + esc(x.t) + '</b>' +
-    (grTxt(x.n) ? '<small lang="' + LANG + '">' + esc(grTxt(x.n)) + '</small>' : "") + '</span><span class="gz-rt">' + gzStarHtml(st) +
+    (grTxt(x.n) ? '<small lang="' + TR + '">' + esc(grTxt(x.n)) + '</small>' : "") + '</span><span class="gz-rt">' + gzStarHtml(st) +
     (rev ? '<span class="gz-tag rev">' + L("на повтор") + '</span>' : "") + '</span></button>';
 }
 function gzListHtml() {
@@ -3651,7 +3694,7 @@ function gzHub(el) {
   let stars = 0, mast = 0;
   tops.forEach(x => { const n = gzStars(lv, x.l); stars += n; if (n === 3) mast++; });
   const max = tops.length * 3 || 1, open = gzOpenIds(), due = gzDue();
-  let h = '<section class="vz-hero gz-hero"><div class="vz-hero-tx"><h2>✏️ ' + L("Грамматика") + ' · ' + esc(lvo.n) + '</h2><p>' + L("Правило → практика → проверка. Ваши ошибки вернутся для повторения.") + '</p>' +
+  let h = '<section class="vz-hero gz-hero"><div class="vz-hero-tx"><h2>✏️ ' + secName("gram") + ' · ' + esc(lvo.n) + '</h2><p>' + L("Правило → практика → проверка. Ваши ошибки вернутся для повторения.") + '</p>' +
     '<div class="gz-meter" role="img" aria-label="' + L("Звёзды:") + ' ' + stars + '/' + max + '"><i style="width:' + Math.round(stars * 100 / max) + '%"></i></div>' +
     '<p class="gz-meta">★ ' + stars + ' / ' + max + ' · ' + L("Освоено тем:") + ' ' + mast + ' / ' + tops.length + '</p></div></section>';
   const next = tops.filter(x => gzHas(lv, x.l) && gzStars(lv, x.l) < 2)[0];
@@ -3677,13 +3720,13 @@ function gzTopicView(el) {
   const step = (n, act, title, sub, cls) => '<li><button type="button" class="gz-step' + (cls || "") + '"' + (act ? ' data-act="' + act + '"' : ' aria-current="step"') + (act && !has ? " disabled" : "") + '><b>' + n + ' · ' + title + '</b><small>' + sub + '</small></button></li>';
   let h = '<div class="gx gz-topic" style="--c:var(' + lvo.c + ')"><div class="gx-top"><button type="button" class="btn btn-ghost btn-small" data-act="' + (S.from ? "rd-ret" : "gz-home") + '">← ' + (S.from ? rdRetTxt() : L("К темам")) + '</button>' + gzStarHtml(st) + '</div>';
   h += '<div class="gx-paper"><div class="gx-head"><span class="gles">' + esc(x.l) + '</span><div><p class="gx-kind">Grammar' + (cat ? ' · ' + esc(L(cat[2])) : "") + '</p><h2 lang="en">' + esc(x.t) + '</h2>' +
-    (grTxt(x.n) ? '<p class="gx-sub" lang="' + LANG + '">' + esc(grTxt(x.n)) + '</p>' : "") + '</div></div>';
+    (grTxt(x.n) ? '<p class="gx-sub" lang="' + TR + '">' + esc(grTxt(x.n)) + '</p>' : "") + '</div></div>';
   h += '<ol class="gz-steps">' + step(1, "", "📖 " + L("Правило"), L("Прочитайте ниже"), " now") +
     step(2, "gz-practice", "🎯 " + L("Практика"), t.pr >= 5 ? "✓ " + L("пройдено") : L("10 вопросов с подсказками"), t.pr >= 5 ? " ok" : "") +
     step(3, "gz-check", "✅ " + L("Проверка"), t.best ? L("Лучший результат:") + " " + t.best + "%" : L("12 вопросов без подсказок"), t.best >= 80 ? " ok" : "") + '</ol>';
-  if (due) h += '<p class="vz-rule gz-due">🔁 ' + L("Ошибки по этой теме ждут повторения: {n}").replace("{n}", due) + ' <button type="button" class="btn btn-small" data-act="gz-mis" data-lv="' + esc(lv) + '" data-l="' + esc(x.l) + '">' + L("Повторить") + '</button></p>';
+  if (due) h += '<p class="vz-rule gz-due">🔁 ' + L("Ошибки по этой теме ждут повторения: {n}").replace("{n}", due) + ' <button type="button" class="btn btn-small" data-act="gz-mis" data-lv="' + esc(lv) + '" data-l="' + esc(x.l) + '">' + L("Повторить", "review") + '</button></p>';
   if (d && d.tb) h += '<p class="gsub">Grammar bank</p>' + gxTable(d.tb);
-  if (rules && rules.length) h += '<p class="gsub">' + L("Правило") + '</p><ul class="grules" lang="' + LANG + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>';
+  if (rules && rules.length) h += '<p class="gsub">' + L("Правило") + '</p><ul class="grules" lang="' + TR + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>';
   if (Array.isArray(x.f) && x.f.length) h += '<p class="gsub">' + L("Схема") + '</p><div class="gform" lang="en">' + x.f.map(s => '<div>' + esc(s) + '</div>').join("") + '</div>';
   if (Array.isArray(x.e) && x.e.length) h += '<p class="gsub">' + L("Примеры") + '</p>' + grLines("gex", x.e);
   if (Array.isArray(x.m) && x.m.length) h += '<p class="gsub">' + L("Частые ошибки") + '</p><ul class="gmis" lang="en">' + x.m.map(p => '<li><s>✗ ' + esc(p[0]) + '</s><b>✓ ' + esc(p[1]) + '</b></li>').join("") + '</ul>';
@@ -3705,8 +3748,8 @@ function gzFb(q) {
   const x = gzTopic(q.it.lv, q.it.l), why = gzWhy(q.it), rules = x ? grTxt(x.r) : null, last = GZS.s.i + 1 >= GZS.s.items.length;
   return '<div class="gz-fb ' + (q.ok ? "ok" : "bad") + '" role="status"><p class="gz-fb-h">' + (q.ok ? "✓ " + L("Верно!") : "✗ " + L("Неверно.")) + '</p>' +
     (q.ok ? "" : '<p class="gz-right"><span>' + L("Правильно:") + '</span> <b lang="en">' + esc(gzRight(q)) + '</b></p>') +
-    (why ? '<p class="gz-why" lang="' + LANG + '">💡 ' + esc(why) + '</p>' : "") +
-    (rules && rules.length ? '<details class="gz-rule"' + (!why && !q.ok ? " open" : "") + '><summary>' + L("Правило") + ' · <span lang="en">' + esc(x.t) + '</span></summary><ul class="grules" lang="' + LANG + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></details>' : "") + '</div>' +
+    (why ? '<p class="gz-why" lang="' + TR + '">💡 ' + esc(why) + '</p>' : "") +
+    (rules && rules.length ? '<details class="gz-rule"' + (!why && !q.ok ? " open" : "") + '><summary>' + L("Правило") + ' · <span lang="en">' + esc(x.t) + '</span></summary><ul class="grules" lang="' + TR + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></details>' : "") + '</div>' +
     '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="gz-next" id="gz-nx">' + (last ? L("Посмотреть результат") : L("Дальше")) + '</button></div>';
 }
 function gzQHtml(q) {
@@ -3779,7 +3822,7 @@ function gzDone(el) {
   h += '</div><section class="gcard vz-res gz-res"><div class="gc-head"><h3>' + L("Ваши ответы") + '</h3></div><ol>' + qs.map(q => {
     const ok = s.res[q.id] === 1, mine = gzMine(q), why = gzWhy(q.it);
     return '<li><span class="vz-mark ' + (ok ? "ok" : "bad") + '" role="img" aria-label="' + (ok ? L("Верно!") : L("Неверно.")) + '">' + (ok ? "✓" : "✗") + '</span><div><p lang="en">' + esc(gzRight(q)) + '</p>' +
-      (!ok ? '<p class="gz-mine">' + (!mine ? L("Нет ответа") : q.t === "F" ? L("Вы отметили:") + ' <s lang="en">' + esc(mine) + '</s>' : '<s lang="en">' + esc(mine) + '</s>') + '</p>' + (why ? '<p class="gz-why" lang="' + LANG + '">💡 ' + esc(why) + '</p>' : "") : "") + '</div></li>';
+      (!ok ? '<p class="gz-mine">' + (!mine ? L("Нет ответа") : q.t === "F" ? L("Вы отметили:") + ' <s lang="en">' + esc(mine) + '</s>' : '<s lang="en">' + esc(mine) + '</s>') + '</p>' + (why ? '<p class="gz-why" lang="' + TR + '">💡 ' + esc(why) + '</p>' : "") : "") + '</div></li>';
   }).join("") + '</ol></section>';
   const tops = s.lv ? gzTopics(s.lv).filter(x => gzHas(s.lv, x.l)) : [], ni = tops.findIndex(x => x.l === s.l), nx = check && ni >= 0 ? tops[ni + 1] : null;
   h += '<div class="btnrow center gz-actions">' + (wrong.length ? '<button type="button" class="btn btn-primary" data-act="gz-redo">' + L("Повторить ошибки") + '</button>' : "") +
@@ -3909,7 +3952,7 @@ const ACH_RULE = {
 };
 /** a limited badge is listed only while its challenge is on, or if the student has it */
 const achShown = id => ACH_UI[id][0] !== "event" || !!((GM.data && GM.data.ach) || {})[id] || !!(GM.data && GM.data.ch && GM.data.ch.id === id);
-const ACH_CAT = [["vocab", "Словарный запас"], ["acc", "Точность"], ["gram", "Грамматика"], ["func", "Functional English"], ["units", "Юниты"], ["boss", "Боссы юнитов"],
+const ACH_CAT = [["vocab", "Словарный запас"], ["acc", "Точность"], ["gram", SEC.gram], ["func", "Functional English"], ["units", "Юниты"], ["boss", "Боссы юнитов"],
   ["streak", "Постоянство"], ["missions", "Миссии дня"], ["hw", "Домашние задания"], ["level", "Игровой уровень"], ["comp", "Соревнование"], ["event", "Праздничные значки"]];
 const ACH_HOW = {
   mastered: "Слово выучено, когда вы правильно ответили на него в тесте в 3 разных дня без ошибок между ними.",
@@ -4072,7 +4115,7 @@ function reviewCard() {
   const ids = dueIds(), n = Math.max(ids.length, (w.dueN || 0) - Object.keys(RV_DONE).length);
   return '<section class="gcard rv"><span class="rv-ic" aria-hidden="true">🔁</span><div class="rv-tx"><h3>' + L("Повторение слов") + '</h3><p>' +
     (ids.length ? L("Пора повторить: {n}").replace("{n}", "<b>" + words(n) + "</b>") : L("Всё повторено! Новые слова для повторения появятся завтра.")) + '</p></div>' +
-    (ids.length ? '<button type="button" class="btn btn-primary btn-small" data-act="rv-go">' + L("Повторить") + '</button>' : "") + '</section>';
+    (ids.length ? '<button type="button" class="btn btn-primary btn-small" data-act="rv-go">' + L("Повторить", "review") + '</button>' : "") + '</section>';
 }
 /** starts a quiz with up to 20 due words; with `fallback` also words still being learned */
 function reviewGo(fallback) {
@@ -4105,6 +4148,8 @@ function bossGx(lv, un) {
   return out;
 }
 function bossSize(lv, un) { const g = Math.min(BOSS.GX, bossGx(lv, un).length); return g + Math.min(BOSS.N - g, bossWords(lv, un).length); }
+const bossName = un => LANG === "en" ? "Unit " + un + " Boss" : L("Босс юнита") + " " + un;
+const bossTxt = un => LANG === "en" ? "Fight the Unit " + un + " Boss" : L("Сразиться с Боссом юнита") + " " + un;
 const bossBeaten = (lv, un) => !!BOSS_WON[lv + "|" + un] || ((GM.data && GM.data.stats && GM.data.stats.bosses) || []).indexOf(lv + "|" + un) >= 0;
 function bossLevel() {
   if (BS.lv && LV[BS.lv]) return BS.lv;
@@ -4120,13 +4165,13 @@ function bossCard() {
     '<div class="bs-grid">' + units.map(u => {
       const w = bossBeaten(lv, u), ok = bossSize(lv, u) >= BOSS.MIN;
       return '<button type="button" class="bs-u' + (w ? " won" : "") + '" data-act="boss" data-lv="' + esc(lv) + '" data-un="' + u + '"' + (ok ? "" : " disabled") +
-        ' aria-label="' + esc(L("Босс юнита") + " " + u + (w ? " — " + L("побеждён") : "")) + '"><span aria-hidden="true">' + (w ? "👑" : "👾") + '</span><small>Unit ' + u + '</small></button>';
+        ' aria-label="' + esc(bossName(u) + (w ? " — " + L("побеждён") : "")) + '"><span aria-hidden="true">' + (w ? "👑" : "👾") + '</span><small>Unit ' + u + '</small></button>';
     }).join("") + '</div><p class="gc-foot">' + L("Слова и грамматика юнита, 3 жизни. Первая победа над Боссом — +{n} XP.").replace("{n}", BOSS.XP) + '</p></section>';
   return h;
 }
 function bossQuizHint() {
   if (!API || !S.un || !LV[S.lv] || bossSize(S.lv, S.un) < BOSS.MIN) return "";
-  return '<div class="btnrow center"><button type="button" class="btn btn-ghost" data-act="boss" data-lv="' + esc(S.lv) + '" data-un="' + S.un + '">⚔️ ' + L("Сразиться с Боссом юнита") + ' ' + S.un + '</button></div>';
+  return '<div class="btnrow center"><button type="button" class="btn btn-ghost" data-act="boss" data-lv="' + esc(S.lv) + '" data-un="' + S.un + '">⚔️ ' + bossTxt(S.un) + '</button></div>';
 }
 function bossOpen(lv, un) {
   un = parseInt(un, 10) || 0;
@@ -4177,7 +4222,7 @@ function bossFinish() {
 }
 function renderBoss(hit) {
   const el = $("#v-quiz"), b = S.boss, l = LV[b.lv] || ALL_LEVELS[0];
-  const title = L("Босс юнита") + " " + b.un;
+  const title = bossName(b.un);
   if (b.phase === "intro") {
     el.innerHTML = '<div class="done boss-intro"><div class="boss-face" aria-hidden="true">👾</div><p class="cel-kicker">' + esc(l.n) + ' · Unit ' + b.un + '</p><h2>' + esc(title) + '</h2>' +
       '<ul><li><span aria-hidden="true">📚</span><span>' + L("{n} вопросов: слова, грамматика и функции этого юнита.").replace("{n}", bossSize(b.lv, b.un)) + '</span></li>' +
@@ -4194,7 +4239,7 @@ function renderBoss(hit) {
       '<p>' + L("Правильных ответов:") + ' <b>' + b.score + ' / ' + tot + '</b></p>' +
       (b.won ? (b.first ? '<p class="cel-xp">+' + BOSS.XP + ' XP</p><p>' + L("Корона юнита {u} — ваша!").replace("{u}", b.un) + '</p>' : '<p>' + L("Отличная тренировка! XP за этого Босса уже получен.") + '</p>')
         : '<p>' + L("Повторите слова и грамматику юнита и попробуйте снова.") + '</p>') +
-      (missW.length ? '<p class="missed-title">' + L("Слова с ошибками") + '</p><ul class="missed">' + missW.map(it => '<li><span lang="en">' + esc(it.e[4]) + '</span><span lang="' + LANG + '">' + esc(it.e[7]) + '</span></li>').join("") + '</ul>' : "") +
+      (missW.length ? '<p class="missed-title">' + L("Слова с ошибками") + '</p><ul class="missed">' + missW.map(it => '<li><span lang="en">' + esc(it.e[4]) + '</span><span lang="' + TR + '">' + esc(it.e[7]) + '</span></li>').join("") + '</ul>' : "") +
       (missG.length ? '<p class="missed-title">' + L("Грамматика с ошибками") + '</p><ul class="missed">' + missG.map(q => '<li><span lang="en">' + esc(q.pre) + '<b>' + esc(q.opts[q.right]) + '</b>' + esc(q.post) + '</span></li>').join("") + '</ul>' : "") +
       '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="boss-again">' + L("Сразиться ещё раз") + '</button>' +
       (missW.length ? '<button type="button" class="btn btn-ghost" data-act="boss-cards">' + L("Повторить ошибки на карточках") + '</button>' : "") +
@@ -4213,15 +4258,15 @@ function renderBoss(hit) {
     if (!q.opts) q.opts = qzOpts(it, q.dir);
     const e = it.e;
     h += '<div class="qz-card' + (hit ? " boss-shake" : "") + '" style="--c:var(' + l.c + ')"><span class="boss-tag">' + L("Слово") + '</span>' +
-      (q.dir === "en" ? '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + sayBtn(e[0], "btn btn-round") : '<p class="qz-word qz-uz" lang="' + LANG + '">' + esc(e[7]) + '</p>') + '</div>' +
+      (q.dir === "en" ? '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + sayBtn(e[0], "btn btn-round") : '<p class="qz-word qz-uz" lang="' + TR + '">' + esc(e[7]) + '</p>') + '</div>' +
       '<p class="qz-ask">' + (q.dir === "en" ? L("Выберите перевод на русский:") : L("Выберите английский вариант:")) + '</p><div class="opts">';
     q.opts.forEach((id, i) => {
       const o = byId[id]; if (!o) return;
       const cls = done ? (id === q.id ? " correct" : i === q.pick ? " wrong" : " dim") : "";
-      h += '<button type="button" class="opt' + cls + '" data-act="boss-pick" data-i="' + i + '"' + (done ? " disabled" : "") + '><span class="optk">' + "ABCD"[i] + '</span><span lang="' + (q.dir === "en" ? LANG : "en") + '">' + esc(q.dir === "en" ? o.e[7] : o.e[4]) + '</span></button>';
+      h += '<button type="button" class="opt' + cls + '" data-act="boss-pick" data-i="' + i + '"' + (done ? " disabled" : "") + '><span class="optk">' + "ABCD"[i] + '</span><span lang="' + (q.dir === "en" ? TR : "en") + '">' + esc(q.dir === "en" ? o.e[7] : o.e[4]) + '</span></button>';
     });
   } else {
-    h += '<div class="qz-card' + (hit ? " boss-shake" : "") + '" style="--c:var(' + l.c + ')"><span class="boss-tag">' + L("Грамматика") + '</span><p class="boss-q" lang="en">' + esc(q.pre) + '<span class="bq-gap">' + (done ? esc(q.opts[q.right]) : "") + '</span>' + esc(q.post) + '</p></div>' +
+    h += '<div class="qz-card' + (hit ? " boss-shake" : "") + '" style="--c:var(' + l.c + ')"><span class="boss-tag">' + secName("gram") + '</span><p class="boss-q" lang="en">' + esc(q.pre) + '<span class="bq-gap">' + (done ? esc(q.opts[q.right]) : "") + '</span>' + esc(q.post) + '</p></div>' +
       '<p class="qz-ask">' + L("Выберите правильный вариант:") + '</p><div class="opts">';
     q.opts.forEach((o, i) => {
       const cls = done ? (i === q.right ? " correct" : i === q.pick ? " wrong" : " dim") : "";
@@ -4324,7 +4369,7 @@ function renderMe() {
     return '<div class="crs-r"><span class="crs-l" style="--c:var(' + l.c + ')">' + esc(l.n) + '</span><span class="crs-b"><i data-fxw="' + fk("crs." + l.k) + '" style="width:' + Math.max(have ? 2 : 0, pct) + '%;background:var(' + l.c + ')"></i></span><small>' + have + ' / ' + tot + '</small></div>';
   }).join("") + '</div>';
   const tile = (title, a, extra) => '<div class="sk"><p>' + title + '</p><b>' + (acc(a) == null ? "—" : acc(a) + "%") + '</b><small>' + (a && a[0] ? L("точность") + " · " + a[0] + " " + extra : L("ещё не начато")) + '</small></div>';
-  h += '<p class="gc-sub">' + L("Точность") + '</p><div class="sks">' + tile(L("Тесты слов"), s.quiz, L("тестов")) + tile(L("Грамматика"), s.gram, L("упражн.")) + tile(L("Функции"), s.func, L("упражн.")) + '</div></section>';
+  h += '<p class="gc-sub">' + L("Точность") + '</p><div class="sks">' + tile(L("Тесты слов"), s.quiz, L("тестов")) + tile(secName("gram"), s.gram, L("упражн.")) + tile(secName("func"), s.func, L("упражн.")) + '</div></section>';
   // personal bests
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Личные рекорды") + '</h3></div><div class="pbs">' +
     '<div><span>🔥</span><b data-fxn="' + fk("pb1") + '" data-v="' + (st.best || 0) + '">' + (st.best || 0) + '</b><small>' + L("лучшая серия, дней") + '</small></div>' +
@@ -4332,7 +4377,7 @@ function renderMe() {
     '<div><span>🎯</span><b data-fxn="' + fk("pb3") + '" data-v="' + (s.perfect || 0) + '">' + (s.perfect || 0) + '</b><small>' + L("тестов без ошибок") + '</small></div>' +
     '<div><span>⏱</span><b data-fxn="' + fk("pb4") + '" data-v="' + Math.round(s.min || 0) + '">' + nf(s.min || 0) + '</b><small>' + L("минут занятий") + '</small></div></div></section>';
   // what to work on
-  const skills = [["quiz", L("тесты слов")], ["gram", L("грамматика")], ["func", L("функции")]].filter(x => s[x[0]] && s[x[0]][1] >= 10).sort((a, b) => acc(s[a[0]]) - acc(s[b[0]]));
+  const skills = [["quiz", L("тесты слов")], ["gram", SEC.gram], ["func", SEC.func]].filter(x => s[x[0]] && s[x[0]][1] >= 10).sort((a, b) => acc(s[a[0]]) - acc(s[b[0]]));
   const wrong = (d.wrong || []).filter(w => w[0]);
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Над чем поработать") + '</h3></div>';
   if (!skills.length && !wrong.length) h += '<p class="gc-note">' + L("Пройдите несколько тестов и упражнений — здесь появятся советы.") + '</p>';
@@ -4346,7 +4391,7 @@ function renderMe() {
   }
   h += '</section>';
   // recent activity
-  const TY = { quiz: L("Тест слов"), grammar: L("Грамматика"), gpractice: L("Практика грамматики"), function: L("Функции"), cards: L("Карточки"), boss: L("Босс юнита"), practice: L("Практика слов"), reading: L("Чтение") };
+  const TY = { quiz: L("Тест слов"), grammar: SEC.gram, gpractice: L("Практика грамматики"), function: SEC.func, cards: L("Карточки"), boss: L("Босс юнита"), practice: L("Практика слов"), reading: SEC.read };
   if ((d.recent || []).length) {
     h += '<section class="gcard"><div class="gc-head"><h3>' + L("Последняя активность") + '</h3></div><ul class="rec">' + d.recent.slice(0, 8).map(x => {
       const sy = x[1] === "reading" && rsGet(x[2], parseInt(x[3], 10)) || cuBy(x[3]);      // a story or an article: its name instead of the code "5R" or "Curious 1"
@@ -4879,7 +4924,7 @@ function wordPanel(it, extra) {
   const e = it.e;
   return '<div class="vz-word"><div class="hw-line"><b lang="en">' + esc(e[4]) + '</b>' + (e[5] ? '<span class="pos">' + esc(e[5]) + '</span>' : "") +
     (e[6] ? '<span class="ipa">' + esc(e[6]) + '</span>' : "") + sayBtn(e[0], "say") + '</div>' +
-    (e[7] ? '<p class="uz" lang="' + LANG + '">' + esc(e[7]) + '</p>' : "") + (e[8] ? '<p class="def" lang="en">' + esc(e[8]) + '</p>' : "") +
+    (e[7] ? '<p class="uz" lang="' + TR + '">' + esc(e[7]) + '</p>' : "") + (e[8] ? '<p class="def" lang="en">' + esc(e[8]) + '</p>' : "") +
     (e[9] ? '<p class="ex" lang="en">' + hl(e[9], e[4]) + '</p>' : "") + (extra || "") + '</div>';
 }
 const blank = '<span class="vz-blank">_____</span>';
@@ -4890,7 +4935,7 @@ function optsHtml(q, label) {
     const txt = co ? o : q.f === "t" ? x.e[7] : q.f === "m" ? x.e[8] : x.e[4];
     let cls = "";
     if (q.done) cls = right ? " correct" : (i === q.pick ? " wrong" : " dim");
-    return '<button type="button" class="opt' + cls + '" data-act="vz-pick" data-i="' + i + '"' + (q.done ? " disabled" : "") + '><span class="optk">' + "ABCD"[i] + '</span><span lang="' + (q.f === "t" ? LANG : "en") + '">' + esc(txt) + '</span></button>';
+    return '<button type="button" class="opt' + cls + '" data-act="vz-pick" data-i="' + i + '"' + (q.done ? " disabled" : "") + '><span class="optk">' + "ABCD"[i] + '</span><span lang="' + (q.f === "t" ? TR : "en") + '">' + esc(txt) + '</span></button>';
   }).join("") + '</div>';
 }
 function typeBox(q, ph) {
@@ -4921,7 +4966,7 @@ function qHtml(q) {
   if (q.f === "p") {
     let h = ask(L("Найдите пары: слово и перевод")) + '<div class="vz-pairs"><div>';
     h += q.left.map(id => '<button type="button" class="vz-pc' + (q.got[id] ? " got" : q.sel === id ? " sel" : "") + '" data-act="vz-pl" data-id="' + id + '"' + (q.got[id] ? " disabled" : "") + ' lang="en">' + esc(byId[id].e[4]) + '</button>').join("");
-    h += '</div><div>' + q.right.map(id => '<button type="button" class="vz-pc' + (q.got[id] ? " got" : q.bad === id ? " bad" : "") + '" data-act="vz-pr" data-id="' + id + '"' + (q.got[id] ? " disabled" : "") + ' lang="' + LANG + '">' + esc(byId[id].e[7]) + '</button>').join("") + '</div></div>';
+    h += '</div><div>' + q.right.map(id => '<button type="button" class="vz-pc' + (q.got[id] ? " got" : q.bad === id ? " bad" : "") + '" data-act="vz-pr" data-id="' + id + '"' + (q.got[id] ? " disabled" : "") + ' lang="' + TR + '">' + esc(byId[id].e[7]) + '</button>').join("") + '</div></div>';
     if (q.done) {
       const miss = Object.keys(q.miss).length;
       h += '<p class="fb ' + (miss ? "bad" : "ok") + '" role="status">' + (miss ? L("Готово! Ошибок: ") + miss : L("Все пары без ошибок!")) + '</p>' +
@@ -4944,10 +4989,10 @@ function qHtml(q) {
     const g = vzInfo(it).gap;
     // the meaning is shown as a clue: without it several options could fit the sentence ("The film was ___": boring / exciting)
     h = card('<p class="vz-sent" lang="en">' + esc(g.pre) + (q.done ? '<b>' + esc(g.ans) + '</b>' : blank) + esc(g.post) + '</p>' +
-      (e[7] ? '<p class="qz-sub" lang="' + LANG + '">' + esc(e[7]) + '</p>' : e[8] ? '<p class="qz-sub" lang="en">' + esc(e[8]) + '</p>' : "")) + ask(L("Какое слово пропущено?")) + optsHtml(q);
+      (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : e[8] ? '<p class="qz-sub" lang="en">' + esc(e[8]) + '</p>' : "")) + ask(L("Какое слово пропущено?")) + optsHtml(q);
   } else if (q.f === "o") {
     const co = vzInfo(it).coll;
-    h = card('<p class="vz-sent big" lang="en">' + (q.done ? '<b>' + esc(co.v) + '</b>' : blank) + ' ' + esc(co.rest) + '</p>' + (e[7] ? '<p class="qz-sub" lang="' + LANG + '">' + esc(e[7]) + '</p>' : "")) +
+    h = card('<p class="vz-sent big" lang="en">' + (q.done ? '<b>' + esc(co.v) + '</b>' : blank) + ' ' + esc(co.rest) + '</p>' + (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) +
       ask(L("Какой глагол образует устойчивое сочетание?")) + optsHtml(q);
   } else if (q.f === "u") {
     const hw = String(e[4]), slots = [];
@@ -4956,7 +5001,7 @@ function qHtml(q) {
       if (/[a-z]/i.test(ch)) { const p = k++; slots.push(q.put[p] != null ? '<button type="button" class="vz-slot full" data-act="vz-untile" data-p="' + p + '"' + (q.done ? " disabled" : "") + '>' + esc(q.tiles[q.put[p]]) + '</button>' : '<span class="vz-slot"></span>'); }
       else slots.push(ch === " " ? "</span><span class=\"vz-wgrp\">" : '<span class="vz-gapch">' + esc(ch) + '</span>');      // each word wraps as a whole
     });
-    h = card('<p class="vz-def" lang="en">' + esc(e[8] || "") + '</p>' + (e[7] ? '<p class="qz-sub" lang="' + LANG + '">' + esc(e[7]) + '</p>' : "")) +
+    h = card('<p class="vz-def" lang="en">' + esc(e[8] || "") + '</p>' + (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) +
       ask(L("Соберите слово из букв:")) + '<div class="vz-slots' + (q.done ? (q.ok ? " ok" : " bad") : "") + '" lang="en"><span class="vz-wgrp">' + slots.join("") + '</span></div>' +
       (q.done ? "" : '<div class="vz-tiles">' + q.tiles.map((c, i) => '<button type="button" class="vz-tile" data-act="vz-tile" data-k="' + i + '"' + (q.put.indexOf(i) >= 0 ? " disabled" : "") + '>' + esc(c) + '</button>').join("") + '</div>' +
         '<div class="btnrow center"><button type="button" class="btn btn-small btn-ghost" data-act="vz-giveup">' + L("Не знаю") + '</button></div>');
@@ -4964,15 +5009,15 @@ function qHtml(q) {
     const hw = String(e[4]), n = hw.replace(/[^a-z]/gi, "").length;
     const shown = hw.split("").map((ch, i) => /[a-z]/i.test(ch) ? ((q.hints >= 1 && i === 0) || (q.hints >= 3 && i % 2 === 0) ? ch : "_") : ch === " " ? "&nbsp;&nbsp;" : ch).join(" ");
     h = card('<p class="vz-def" lang="en">' + esc(e[8]) + '</p>' + (e[5] ? '<p class="qz-sub">' + esc(e[5]) + ' · ' + n + ' ' + L("букв") + '</p>' : "") +
-      '<p class="vz-pattern" lang="en">' + shown + '</p>' + (q.hints >= 2 && e[7] ? '<p class="qz-sub" lang="' + LANG + '">💡 ' + esc(e[7]) + '</p>' : "")) +
+      '<p class="vz-pattern" lang="en">' + shown + '</p>' + (q.hints >= 2 && e[7] ? '<p class="qz-sub" lang="' + TR + '">💡 ' + esc(e[7]) + '</p>' : "")) +
       ask(L("Напишите слово по определению:")) + typeBox(q, L("Ваш ответ"));
   } else if (q.f === "l") {
     h = card('<button type="button" class="btn vz-play" data-act="say" data-id="' + e[0] + '" aria-label="' + L("Прослушать") + '">🔊</button><p class="qz-sub">' + L("Нажмите, чтобы послушать ещё раз") + '</p>' +
-      (e[7] ? '<p class="vz-clue" lang="' + LANG + '">' + esc(e[7]) + '</p>' : "")) + ask(L("Послушайте и напишите слово:")) + typeBox(q, L("Что вы услышали?"));
+      (e[7] ? '<p class="vz-clue" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) + ask(L("Послушайте и напишите слово:")) + typeBox(q, L("Что вы услышали?"));
   } else if (q.f === "s") {
     const g = vzInfo(it).gap;
     h = card('<p class="vz-sent" lang="en">' + esc(g.pre) + (q.done ? '<b>' + esc(g.ans) + '</b>' : '<span class="vz-blank">' + esc(g.ans.charAt(0)) + "_____" + '</span>') + esc(g.post) + '</p>' +
-      (e[7] ? '<p class="qz-sub" lang="' + LANG + '">' + esc(e[7]) + '</p>' : "")) + ask(L("Впишите слово в нужной форме:")) + typeBox(q, L("Ваш ответ"));
+      (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) + ask(L("Впишите слово в нужной форме:")) + typeBox(q, L("Ваш ответ"));
   }
   return h + feedbackHtml(q);
 }
@@ -4981,28 +5026,31 @@ const VZ_CARDS = [["recall", "🧠", "Угадай слово", "Определ�
 function setName() { const l = LV[S.lv]; return S.lv ? (l ? l.n : S.lv) + (S.un ? " · Unit " + S.un : "") + (S.les ? " · " + lesLabel(S.les) : S.sk ? " · " + SK_ALL : "") : L("Все уровни"); }
 /** practice has no level yet: "load" or "ask" (see rdGap) */
 const zoneGap = () => S.own || S.lv ? "" : rdGap();
-/** reading, grammar and functions: doors in the practice tab */
+/** grammar and functions: doors at the bottom of the practice tab (reading has its card on top: rsHero) */
 function zoneDoors() {
   if (!GR_LEVELS.length) return "";
   const lv = GR[GZS.lv] ? GZS.lv : GR_LEVELS[0].k, tops = gzTopics(lv), st = tops.reduce((n, x) => n + gzStars(lv, x.l), 0);
   const door = (t, ic, title, sub, foot) => '<button type="button" class="vz-mode vz-row" data-act="tab" data-tab="' + t + '"><span class="vz-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b><small>' + sub + '</small></span><i>' + foot + '</i></button>';
-  return '<h2 class="fl-label vz-h">' + L("Чтение и грамматика") + '</h2><div class="rd-doors">' + rsDoor() + door("gram", "✏️", L("Грамматика"), L("Правило, практика и проверка"), esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3) +
-    door("func", "💬", L("Функции"), L("Полезные фразы и упражнения"), "") + '</div>';
+  return '<h2 class="fl-label vz-h">' + L("Грамматика и полезные фразы") + '</h2><div class="rd-doors">' + door("gram", "✏️", secName("gram"), L("Правило, практика и проверка"), esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3) +
+    door("func", "💬", secName("func"), L("Полезные фразы и упражнения"), "") + '</div>';
 }
-/** "smart review" on top of the practice page, above the word set: it takes words from every level */
+/** the top of the practice page, above the word set: "smart review", which takes words from every level, and the reading card */
+let zoneTopHtml = "";
 function zoneTop() {
-  const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !zoneGap();
+  const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !zoneGap(), due = show ? reviewIds().length : 0;
   el.hidden = !show;
-  if (!show) { el.innerHTML = ""; return; }
-  const due = reviewIds().length;
-  el.innerHTML = due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
+  const h = !show ? "" : (due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
     '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button></section>'
-    : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>';
+    : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>') + rsHero();
+  if (h === zoneTopHtml) return;                             // the page is drawn twice when it opens: the entrance must not start again
+  if (FXV["zone.enter"]) el.classList.remove("fx-in");
+  el.innerHTML = zoneTopHtml = h;
+  if (h) fxEnter(el, "zone.enter");
 }
 function renderZoneHome(el) {
   wsPrune();
   const gap = zoneGap();
-  if (gap) { el.innerHTML = (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : rdAsk(true)) + zoneDoors(); return; }
+  if (gap) { el.innerHTML = (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : rdAsk(true)) + rsHero() + zoneDoors(); return; }
   const set = setItems(), cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 };
   set.forEach(it => { cnt[wStatus(it.e[0])]++; });
   const tot = set.length || 1;
@@ -5015,7 +5063,7 @@ function renderZoneHome(el) {
   const tile = (attr, ic, title, off) => '<button type="button" class="vz-mode" ' + attr + (off ? " disabled" : "") + '><span class="vz-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b>' + (off ? '<small>' + L("мало слов в наборе") + '</small>' : "") + '</span></button>';
   h += '<div class="vz-grid vz-tl">' + VZ_CARDS.map(c => tile('data-act="vz-go" data-m="' + c[0] + '" title="' + esc(L(c[3])) + '"', c[1], esc(L(c[2])),
     set.filter(it => c[0] === "puzzle" ? vzFits(it, "up") : vzFits(it, VZ_MODES[c[0]].f)).length < 4)).join("") +
-    tile('data-act="tab" data-tab="flash"', "🃏", LANG === "ru" ? L("Карточки") : "Kartalar") + tile('data-act="tab" data-tab="quiz"', "✅", L("Тест")) + '</div>';
+    tile('data-act="tab" data-tab="flash"', "🃏", LANG === "uz" || LANG === "kaa" ? "Kartalar" : L("Карточки")) + tile('data-act="tab" data-tab="quiz"', "✅", L("Тест")) + '</div>';
   const spN = set.filter(it => vzFits(it, "tg")).length, spB = n => '<button type="button" class="btn btn-small" data-act="vz-go" data-m="speed' + n + '"' + (spN >= 4 ? "" : " disabled") + '>' + n + ' ' + L("с") + '</button>';
   h += '<section class="gcard vz-speed"><span class="vz-ic" aria-hidden="true">⚡</span><div class="vz-sp-tx"><h3>' + L("Скоростной раунд") + '</h3>' +
     (spBest(30) || spBest(60) ? '<p>' + L("Рекорд:") + ' <b>' + spBest(30) + '</b> · <b>' + spBest(60) + '</b></p>' : "") + '</div><div class="vz-sp-btn">' + spB(30) + spB(60) + '</div></section>';
@@ -5262,7 +5310,7 @@ function rdRoad(lv, un, here) {
     const o = x.o, p = x.p, t = rdTitle(o), go = ' data-act="rd-les" data-lv="' + esc(lv) + '" data-l="' + o.l + '"';
     h += '<button type="button" class="rd-stop ' + side(i) + (p.done ? " done" : p.pct ? " on" : "") + (cur ? " now" : "") + '"' + go + ' style="' + at(i) + ';top:' + pts[i][1] + 'px;--p:' + p.pct + '" aria-label="' + esc(L("Урок") + " " + o.l + ": " + t + ", " + p.pct + "%") + '">' +
       '<span class="rd-dot" data-fxs="rd.' + lv + o.l + '" data-v="' + (p.done ? 1 : 0) + '" data-fxb="1"><b>' + o.l + '</b></span>' + (cur ? "" : '<span class="rd-lab"><b lang="en">' + esc(t) + '</b>' + rdSub(o, p) + '</span>') + '</button>';
-    if (cur) h += call(i, "", today ? L("Сегодня в классе") : p.pct || i ? L("Продолжите здесь") : L("Начните здесь"), t, go, p.done ? L("Повторить") : p.pct ? L("Продолжить") : L("Начать"));
+    if (cur) h += call(i, "", today ? L("Сегодня в классе") : p.pct || i ? L("Продолжите здесь") : L("Начните здесь"), t, go, p.done ? L("Повторить", "review") : p.pct ? L("Продолжить") : L("Начать"));
   });
   if (boss) h += '<button type="button" class="rd-stop boss ' + side(n) + (won ? " won" : "") + '" data-act="boss" data-lv="' + esc(lv) + '" data-un="' + un + '" style="' + at(n) + ';top:' + pts[n][1] + 'px"><span class="rd-dot" data-fxs="rd.boss.' + lv + un + '" data-v="' + (won ? 1 : 0) + '" data-fxb="1">' + RD_IC.crown + '</span>' +
     '<span class="rd-lab"><b>' + L("Босс юнита") + '</b><small>' + (won ? "✓ " + L("Побеждён") : L("+{n} XP за победу").replace("{n}", BOSS.XP)) + '</small></span></button>';
@@ -5273,7 +5321,7 @@ function rdRoad(lv, un, here) {
 /** the second line under a stop's name */
 function rdSub(o, p) {
   if (o.g && p.st >= 0) return gzStarHtml(p.st);
-  if (o.f) return '<small>' + L("Функции") + (p.fn > 0 ? " · " + Math.round(p.fn * 100 / p.fm) + "%" : "") + '</small>';
+  if (o.f) return '<small>' + secName("func") + (p.fn > 0 ? " · " + Math.round(p.fn * 100 / p.fm) + "%" : "") + '</small>';
   return '<small>' + words(p.n) + '</small>';
 }
 function rdGo(lv, un) {
@@ -5315,7 +5363,7 @@ function rdPageHtml() {
   if (p.fn >= 0 && p.fn < p.fm * 0.8) left.push(L("упражнения"));
   let h = '<div class="rd-top"><button type="button" class="rd-rb" data-act="rd-back" aria-label="' + L("Назад") + '">' + RD_IC.back + '</button><p lang="en">Roadmap ' + esc(LV[o.lv].n) + ', Unit ' + o.un + '</p>' +
     '<button type="button" class="rd-rb" data-act="rd-share" aria-label="' + L("Поделиться уроком") + '"' + (CFG.appLink ? "" : ' style="visibility:hidden"') + '>' + RD_IC.share + '</button></div>';
-  h += '<section class="rd-hero"><div>' + (c && c.lv === o.lv && c.l === o.l ? '<span class="rd-now">' + L("Сегодня в классе") + '</span>' : "") + '<h2>' + o.l + '</h2><p lang="en">' + esc(t) + '</p>' + (note ? '<small lang="' + LANG + '">' + esc(note) + '</small>' : "") +
+  h += '<section class="rd-hero"><div>' + (c && c.lv === o.lv && c.l === o.l ? '<span class="rd-now">' + L("Сегодня в классе") + '</span>' : "") + '<h2>' + o.l + '</h2><p lang="en">' + esc(t) + '</p>' + (note ? '<small lang="' + TR + '">' + esc(note) + '</small>' : "") +
     '<small class="rd-left">' + (left.length ? L("Осталось: {x}").replace("{x}", left.join(", ")) : "✓ " + L("Урок пройден!")) + '</small></div>' +
     '<div class="rd-ring" role="img" aria-label="' + p.pct + '%"><svg width="82" height="82" viewBox="0 0 82 82"><circle cx="41" cy="41" r="35"/><circle class="v" cx="41" cy="41" r="35" stroke-dasharray="' + R.toFixed(1) + '" stroke-dashoffset="' + (R * (1 - p.pct / 100)).toFixed(1) + '" transform="rotate(-90 41 41)"' + (p.pct ? "" : ' style="visibility:hidden"') + '/></svg><b>' + p.pct + '%</b></div></section>';
   const row = (act, ic, title, sub, data, bar) => '<button type="button" class="rd-row" data-act="' + act + '"' + (data || "") + '><span class="rd-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b><small>' + sub + '</small>' + (bar || "") + '</span><span class="rd-chev" aria-hidden="true">' + RD_IC.next + '</span></button>';
@@ -5325,8 +5373,8 @@ function rdPageHtml() {
       '<span class="mi-bar"><i data-fxw="tasks.w.' + o.lv + esc(code) + '" style="width:' + Math.round(k * 100 / ids.length) + '%"></i></span>');
   };
   h += '<div class="rd-steps">' + (o.core.length ? list(o.l, o.core, RD_IC.words, L("Слова урока")) : "") +
-    (o.g ? row("rd-gram", RD_IC.gram, L("Грамматика"), L("Правило, практика и проверка"), "", p.st >= 0 ? gzStarHtml(p.st) : "") : "") +
-    (o.f ? row("rd-func", RD_IC.func, L("Функции"), L("Полезные фразы и упражнения"), "", p.fm ? '<span class="mi-bar"><i data-fxw="tasks.f.' + o.lv + o.l + '" style="width:' + Math.round(p.fn * 100 / p.fm) + '%"></i></span>' : "") : "") +
+    (o.g ? row("rd-gram", RD_IC.gram, secName("gram"), L("Правило, практика и проверка"), "", p.st >= 0 ? gzStarHtml(p.st) : "") : "") +
+    (o.f ? row("rd-func", RD_IC.func, secName("func"), L("Полезные фразы и упражнения"), "", p.fm ? '<span class="mi-bar"><i data-fxw="tasks.f.' + o.lv + o.l + '" style="width:' + Math.round(p.fn * 100 / p.fm) + '%"></i></span>' : "") : "") +
     o.extra.map(x => list(x.c, x.ids, RD_IC[x.k], '<span lang="en">' + (x.k === "VB" ? "Vocabulary bank" : esc(srcName(x.c))) + '</span>')).join("") +
     (gzHasPdf(o.lv, o.l) ? row("rd-pdf", RD_IC.pdf, L("Конспект и упражнения (PDF)"), inTG && API ? L("Бот пришлёт файл вам в чат") : L("Откроется в новой вкладке")) : "") + '</div>';
   const nx = rdNext(o, p);
@@ -5342,7 +5390,7 @@ function rdNext(o, p) {
   const all = rdLessons(o.lv, o.un), nl = all[all.indexOf(o) + 1], us = rdUnits(o.lv), nu = us[us.indexOf(o.un) + 1], sy = rsGet(o.lv, o.un);
   if (sy && !rsBest(sy) && o.l.slice(-1) === (sy.d || "C")) return ["rs-open", L("Читать историю юнита")];
   if (nl) return ["rd-les", L("Следующий урок: {l}").replace("{l}", nl.l), nl.l];
-  if (bossSize(o.lv, o.un) >= BOSS.MIN && !bossBeaten(o.lv, o.un)) return ["boss", L("Сразиться с Боссом юнита") + " " + o.un];
+  if (bossSize(o.lv, o.un) >= BOSS.MIN && !bossBeaten(o.lv, o.un)) return ["boss", bossTxt(o.un)];
   return nu ? ["rd-go", L("Дальше: Unit {n}").replace("{n}", nu), "", nu] : null;
 }
 const RD_NEW = 10;                                      // new words in one go
@@ -5488,11 +5536,26 @@ function rsMine() {
   const h = rdHere(), k = h ? (h.lv === "A2+" ? "A2" : h.lv) : "";
   return rsList(RS.lv).length ? RS.lv : rsList(k).length ? k : (rsLevels()[0] || { k: "" }).k;
 }
-/** the door in Practice, with the picture of the story to read next: the one of the student's unit, else the next one not read yet */
-function rsDoor() {
-  const lv = rsMine(), list = rsList(lv), h = rdHere(), un = h && h.lv === lv ? h.un : 1; if (!list.length) return "";
-  const i = Math.max(0, list.findIndex(x => x.u === un)), x = list.slice(i).concat(list.slice(0, i)).filter(y => !rsBest(y))[0] || list[i];
-  return '<button type="button" class="vz-mode vz-row rs-door" data-act="tab" data-tab="read">' + rsImg(x, 104, 74) + '<span><b>' + L("Чтение") + '</b><small>' + (CUD.length ? L("Истории по юнитам и Curious") : L("Истории по юнитам")) + '</small></span><i>' + esc(LV[lv].n) + ' · ' + list.filter(rsDone).length + ' / ' + list.length + '</i></button>';
+/** the newest article, until the student has opened it (on this phone) or finished it (anywhere) */
+const cuNew = () => { const x = CUD[0]; return x && !(rsMem().o || {})[x.id] && !rsBest(x) ? x : null; };
+/** stories that never stand on the big card (the teacher's choice, 2026-12-28); they stay in the list and on the road */
+const RS_OFF = ["A1-3"], rsOff = x => RS_OFF.indexOf(x.id) >= 0;
+/** what to read next: a story left in the middle, the one of the student's unit, the next one not read yet, then an article of the student's level.
+    When the story of the student's unit is not for the card, the unit before comes first: its words are known already */
+function rsPick(lv, list) {
+  const h = rdHere(), n = Math.max(0, list.findIndex(x => x.u === (h && h.lv === lv ? h.un : 1))), i = n && rsOff(list[n]) ? n - 1 : n, l = list.slice(i).concat(list.slice(0, i)).filter(x => !rsOff(x)), p = rsMem().p;
+  return l.filter(x => p[x.id] && !rsBest(x))[0] || l.filter(x => !rsBest(x))[0] || CUD.filter(x => LV[x.lv].i <= LV[lv].i && !rsFin(x))[0] || l[0];
+}
+/** the reading card on top of Practice: the picture and the name of the next story (they open it), "NEW" while an article has not been opened, and a line that leads to the reading page */
+function rsHero() {
+  const lv = rsMine(), list = rsList(lv); if (!list.length) return "";
+  const x = rsPick(lv, list), n = list.filter(rsDone).length, fin = rsFin(x), go = fin ? L("Ещё раз") : rsMem().p[x.id] ? L("Продолжить") : L("Читать");
+  return '<section class="rs-hero" style="--c1:' + esc(x.c[0]) + '" aria-label="' + SEC.read + '"><button type="button" class="rs-hero-go"' + (x.cu ? ' data-act="rs-cu" data-id="' + esc(x.id) + '"' : rsOpenAct(x)) + '>' +
+    '<span class="rs-cov">' + rsImg(x, 480, 270) + '<span class="rs-tag"><i aria-hidden="true">📖</i>' + secName("read") + '</span></span>' +
+    '<span class="rs-bt"><span><small>' + (x.cu ? "Curious · " + esc(LV[x.lv].n) : "Unit " + x.u) + (fin ? " · " + rsLine(x) : ' <em>+' + (rsXp(x, x.q) - rsXp(x, rsBest(x))) + ' XP</em>') + '</small><b lang="en">' + esc(x.t) + '</b></span><i class="rs-go">' + go + '</i></span></button>' +
+    (cuNew() ? '<button type="button" class="rs-new" lang="en" data-act="rs-new">NEW · Curious</button>' : "") +
+    '<button type="button" class="rs-door" data-act="tab" data-tab="read"><span class="rs-dots" aria-hidden="true" data-fxs="zone.rs.' + esc(lv) + '" data-v="' + n + '" data-fxb="1">' + list.map((y, k) => '<i style="--i:' + k + '"' + (rsDone(y) ? ' class="ok"' : rsBest(y) ? ' class="mid"' : "") + '></i>').join("") + '</span>' +
+    '<span class="rs-cnt">' + esc(LV[lv].n) + ' · ' + n + ' / ' + list.length + '</span><span class="rs-all">' + L("Истории") + (CUD.length ? ' · <span lang="en">Curious</span>' : "") + ' ›</span></button></section>';
 }
 /** the photo card of the newest article, and the smaller ones of the others */
 const cuMeta = x => L("{m} мин · {n} новых слов").replace("{m}", x.m).replace("{n}", x.w.length);
@@ -5504,7 +5567,7 @@ function renderRead() {
   if (!list.length && !cu) { el.innerHTML = ""; return; }
   if (FXV["read.enter"]) el.classList.remove("fx-in");
   const part = (v, t, en) => '<button type="button" data-act="rs-part" data-v="' + v + '" aria-pressed="' + ((RS.part || "") === v) + '"' + (en ? ' lang="en"' : "") + '>' + t + '</button>';
-  const head = '<section><h2 class="rs-h">' + L("Чтение") + '</h2>' + (CUD.length ? '<div class="rs-parts" role="group" aria-label="' + L("Чтение") + '">' + part("", L("Истории")) + part("cu", "Curious", true) + '</div>' : "");
+  const head = '<section><h2 class="rs-h">' + secName("read") + '</h2>' + (CUD.length ? '<div class="rs-parts" role="group" aria-label="' + SEC.read + '">' + part("", L("Истории")) + part("cu", "Curious", true) + '</div>' : "");
   if (cu) el.innerHTML = head + '<p class="rs-sub">' + L("Статьи о науке. Новые слова из них вернутся в умном повторении.") + '</p></section><section class="rs-list cu-list">' + cuTop(CUD[0]) + CUD.slice(1).map(cuCard).join("") + '</section>';
   else el.innerHTML = head + '<p class="rs-sub">' + L("Истории по юнитам: сначала слова уроков A, B и C, потом чтение.") + '</p>' +
     '<div class="rd-lvs rs-lvs" role="group" aria-label="' + L("Уровень") + '">' + rdLvBtns("rs-lv", lv, rsLevels()) + '</div></section><section class="rs-list">' +
@@ -5533,8 +5596,9 @@ function rsShow(x) {
   if (was) rsDrop();
   try { if (hasTTS) speechSynthesis.cancel(); if (netAudio) netAudio.pause(); } catch (e) {}
   const me = RS.open = { x: x, box: box, ok: false, list: was ? was.list : S.tab === "read", y: was ? was.y : window.scrollY, t: 0 };
-  window.RMR_STORY = { id: x.id, lang: LANGS.indexOf(LG), calm: !motionOK(), dark: look.dark, vars: look.vars, place: rsMem().p[x.id] || null,
+  window.RMR_STORY = { id: x.id, lang: LANGS.indexOf(LG), ui: UI_LANGS.findIndex(l => l.k === LANG), calm: !motionOK(), dark: look.dark, vars: look.vars, place: rsMem().p[x.id] || null,
     ready: () => {
+      if (x.cu) rsSave(m => { (m.o = m.o || {})[x.id] = 1; });
       me.ok = true; clearTimeout(me.t); box.classList.remove("err"); box.classList.add("on");
       setTimeout(() => { box.querySelectorAll(".rs-wait,.rs-x").forEach(e => e.remove()); if (RS.open === me) try { box.querySelector("iframe").contentWindow.focus(); } catch (e) {} }, 320);
     },
@@ -5612,6 +5676,7 @@ function rsAct(a, b) {
   else if (a === "rs-cu") rsShow(CUD.filter(x => x.id === b.dataset.id)[0]);
   else if (a === "rs-lv") { RS.lv = b.dataset.lv; renderRead(); }
   else if (a === "rs-part") { RS.part = b.dataset.v; renderRead(); }
+  else if (a === "rs-new") { RS.part = "cu"; setTab("read"); window.scrollTo(0, 0); }
   else if (a === "rs-shut") rsShut();
   else if (a === "rs-again" && RS.open) rsShow(RS.open.x);
 }
@@ -5682,7 +5747,7 @@ function navSync() {
   } catch (e) {}
 }
 
-if (/[?&]debug\b/.test(location.search)) window.__rd = { S: S, RD: RD, GM: GM, gzHasPdf: gzHasPdf, HW: HW, LEVELS: LEVELS, W: W, L: L, profile: () => P, rdUnits: rdUnits, rdLessons: rdLessons, rdLesson: rdLesson, rdProg: rdProg, rdTitle: rdTitle, rdIdx: rdIdx, rdHere: rdHere, rdGap: rdGap, rdClass: rdClass,
+if (/[?&]debug\b/.test(location.search)) window.__rd = { S: S, RD: RD, GM: GM, gzHasPdf: gzHasPdf, HW: HW, LEVELS: LEVELS, W: W, L: L, I18N: I18N, TXT: TXT, TR: TR, words: words, profile: () => P, rdUnits: rdUnits, rdLessons: rdLessons, rdLesson: rdLesson, rdProg: rdProg, rdTitle: rdTitle, rdIdx: rdIdx, rdHere: rdHere, rdGap: rdGap, rdClass: rdClass,
   rdCode: rdCode, rdParse: rdParse, rdGo: rdGo, rdOpen: rdOpen, exState: exState, navBack: navBack, setTab: setTab, bossSize: bossSize, renderTasks: renderTasks, WS: () => WSL, ACH_UI: ACH_UI, ACH_RULE: ACH_RULE };
 function renderAll() { renderHead(); renderTabs(); renderFilters(); renderView(); renderFoot(); }
 
@@ -5812,6 +5877,11 @@ function onAct(b) {
   if (a === "lang") {
     if (b.dataset.v !== LANG) setLang(b.dataset.v);
     else if (!lsGet(K_LANG, "")) { lsSet(K_LANG, LANG); if (S.tab === "tasks") renderTasks(); }      // "this one is right": the first-visit switch goes away
+    return;
+  }
+  if (a === "lang-tr") {
+    if (b.dataset.v !== TR) setTr(b.dataset.v);
+    else if (!lsGet(K_TR, "")) { lsSet(K_TR, TR); if (S.tab === "tasks") renderTasks(); }
     return;
   }
   if (a === "tab") {
@@ -6028,7 +6098,7 @@ function renderThemes() {
   const tg = thDraft.skin === "telegram", ids = TH.ORDER.concat(TH.hasTelegram() || tg ? ["telegram"] : []);
   const modes = [["system", inTG ? L("Как в Telegram") : L("Как в системе")], ["light", L("Светлая")], ["dark", L("Тёмная")]];
   $("#dlg-theme .dlg-body").innerHTML = '<h2 class="dlg-title" id="th-title">' + L("Оформление и язык") + '</h2>' +
-    '<p class="th-lab">' + L("Язык") + '</p>' + langSw() +
+    '<p class="th-lab">' + L("Язык") + '</p>' + langSw() + (LANG === "en" ? '<p class="th-lab">' + TR_LABEL + '</p>' + trSw() : "") +
     '<p class="th-lab" id="th-ml">' + L("Режим") + '</p><div class="seg th-modes" role="group" aria-labelledby="th-ml">' + modes.map(m => '<button type="button" data-act="th-mode" data-v="' + m[0] + '" aria-pressed="' + (!tg && thDraft.mode === m[0]) + '"' + (tg ? " disabled" : "") + '>' + m[1] + '</button>').join("") + '</div>' +
     '<p class="th-lab" id="th-tl">' + L("Тема") + '</p><div class="th-grid" role="group" aria-labelledby="th-tl">' + ids.map(id => {
       const mode = TH.resolved({ skin: id, mode: thDraft.mode });
@@ -6063,7 +6133,7 @@ function thApply() {
   toast(L("Оформление сохранено"), 2500);
 }
 function themeMeCard() {
-  const lang = '<div class="th-lang"><b>' + L("Язык приложения") + '</b>' + langSw() + '</div>';
+  const lang = '<div class="th-lang"><b>' + L("Язык приложения") + '</b>' + langSw() + '</div>' + (LANG === "en" ? '<div class="th-lang"><b>' + TR_LABEL + '</b>' + trSw() + '</div>' : "");
   if (!TH) return '<section class="gcard">' + lang + '</section>';
   const p = TH.get(), sh = TH.shown() || {};
   const mode = p.skin === "telegram" ? L("как в Telegram") : p.mode === "light" ? L("светлая") : p.mode === "dark" ? L("тёмная") : inTG ? L("как в Telegram") : L("как в системе");

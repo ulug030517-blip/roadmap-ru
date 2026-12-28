@@ -187,21 +187,22 @@ const DATA = {"id":"dont-yawn","lv":"B1","m":4,"g":{"the":["the","","артик�
    the results (roadmap-ru/index.html, "Curious"; the same bridge as the unit stories). Opened by itself, it has its own menu for language and theme. */
 const HOST = (() => { try { const h = window.parent !== window && parent.RMR_STORY; return h && h.id === DATA.id ? h : null; } catch (e) { return null; } })();
 
-/* ---------- texts of the app: Russian, Uzbek, Karakalpak; most of them stand in the unit stories, too ---------- */
+/* ---------- texts of the app: Russian, Uzbek, Karakalpak, English (only in the app, for students who chose English there); most of them stand in the unit stories, too ---------- */
 const S = {
-  listen: ["Прослушать", "Tinglash", "Tıńlaw"], stop: ["Стоп", "To'xtatish", "Toqtatıw"], next: ["Дальше", "Keyingisi", "Keyingisi"], more: ["Ещё раз", "Yana bir marta", "Jáne bir ret"],
-  yes: ["Верно!", "To'g'ri!", "Durıs!"], no: ["Неверно.", "Noto'g'ri.", "Nadurıs."], inText: ["В тексте:", "Matnda:", "Tekstte:"],
-  light: ["Светлая", "Yorug'", "Jaqtı"], dark: ["Тёмная", "Qorong'i", "Qarańǵı"], tQ: ["верных ответов", "to'g'ri javob", "durıs juwap"],
-  r5: ["Отлично! Всё верно!", "Ajoyib! Hammasi to'g'ri!", "Ájayıp! Hámmesi durıs!"], r4: ["Хорошо! Посмотрите на ошибки.", "Yaxshi! Xatolarni ko'rib chiqing.", "Jaqsı! Qátelerdi kórip shıǵıń."],
-  hint: ["Новые слова выделены. Нажмите на любое слово, чтобы увидеть перевод.", "Yangi so'zlar ajratib ko'rsatilgan. Tarjimasini ko'rish uchun istalgan so'zni bosing.", "Jańa sózler ajıratıp kórsetilgen. Awdarmasın kóriw ushın qálegen sózdi basıń."],
-  meta: ["{m} мин · {n} новых слов", "{m} daqiqa · {n} ta yangi so'z", "{m} minut · {n} jańa sóz"],
-  qs: ["Вопросы по тексту", "Matn bo'yicha savollar", "Tekst boyınsha sorawlar"], ws: ["Новые слова", "Yangi so'zlar", "Jańa sózler"], pick: ["Какое слово подходит?", "Qaysi so'z mos keladi?", "Qaysı sóz sáykes keledi?"],
-  first: ["слов с первого раза", "so'z birinchi urinishda", "sóz birinshi urınıwda"], left: ["Осталось вопросов: {n}", "{n} ta savol qoldi", "{n} soraw qaldı"],
-  close: ["Закрыть", "Yopish", "Jabıw"], fin: ["Готово", "Tayyor", "Tayın"], saved: ["Эти слова уже в умном повторении. Они вернутся, когда придёт время.", "Bu so'zlar endi aqlli takrorlashda. Vaqti kelganda ular qaytadi.", "Bul sózler endi aqıllı tákirarlawda. Waqtı kelgende olar qaytadı."]
+  listen: ["Прослушать", "Tinglash", "Tıńlaw", "Listen"], stop: ["Стоп", "To'xtatish", "Toqtatıw", "Stop"], next: ["Дальше", "Keyingisi", "Keyingisi", "Next"], more: ["Ещё раз", "Yana bir marta", "Jáne bir ret", "Again"],
+  yes: ["Верно!", "To'g'ri!", "Durıs!", "Correct!"], no: ["Неверно.", "Noto'g'ri.", "Nadurıs.", "Not correct."], inText: ["В тексте:", "Matnda:", "Tekstte:", "In the text:"],
+  light: ["Светлая", "Yorug'", "Jaqtı", "Light"], dark: ["Тёмная", "Qorong'i", "Qarańǵı", "Dark"], tQ: ["верных ответов", "to'g'ri javob", "durıs juwap", "correct answers"],
+  r5: ["Отлично! Всё верно!", "Ajoyib! Hammasi to'g'ri!", "Ájayıp! Hámmesi durıs!", "Excellent! All correct!"], r4: ["Хорошо! Посмотрите на ошибки.", "Yaxshi! Xatolarni ko'rib chiqing.", "Jaqsı! Qátelerdi kórip shıǵıń.", "Good! Look at your mistakes."],
+  hint: ["Новые слова выделены. Нажмите на любое слово, чтобы увидеть перевод.", "Yangi so'zlar ajratib ko'rsatilgan. Tarjimasini ko'rish uchun istalgan so'zni bosing.", "Jańa sózler ajıratıp kórsetilgen. Awdarmasın kóriw ushın qálegen sózdi basıń.", "The new words are highlighted. Tap any word to see its translation."],
+  meta: ["{m} мин · {n} новых слов", "{m} daqiqa · {n} ta yangi so'z", "{m} minut · {n} jańa sóz", "{m} min · {n} new words"],
+  qs: ["Вопросы по тексту", "Matn bo'yicha savollar", "Tekst boyınsha sorawlar", "Questions about the text"], ws: ["Новые слова", "Yangi so'zlar", "Jańa sózler", "New words"], pick: ["Какое слово подходит?", "Qaysi so'z mos keladi?", "Qaysı sóz sáykes keledi?", "Which word fits?"],
+  first: ["слов с первого раза", "so'z birinchi urinishda", "sóz birinshi urınıwda", "words right the first time"], left: ["Осталось вопросов: {n}", "{n} ta savol qoldi", "{n} soraw qaldı", "Questions left: {n}"],
+  close: ["Закрыть", "Yopish", "Jabıw", "Close"], fin: ["Готово", "Tayyor", "Tayın", "Done"], saved: ["Эти слова уже в умном повторении. Они вернутся, когда придёт время.", "Bu so'zlar endi aqlli takrorlashda. Vaqti kelganda ular qaytadi.", "Bul sózler endi aqıllı tákirarlawda. Waqtı kelgende olar qaytadı.", "These words are now in your smart review. They will come back when it is time."]
 };
 const keep = (k, v) => { if (HOST) return null; try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-let L = Math.min(2, HOST ? HOST.lang : +keep("rr-lang") || 0); // by itself: the same settings as in the unit stories
-const T = (k, o = {}) => { let s = S[k][L]; for (const x in o) s = s.replace("{" + x + "}", o[x]); return s.replace(/'/g, "’"); };
+let L = Math.min(2, HOST ? HOST.lang : +keep("rr-lang") || 0); // the language of the translations; by itself: the same settings as in the unit stories
+const ui = () => HOST && HOST.ui === 3 ? 3 : L; // the labels can be English, too
+const T = (k, o = {}) => { let s = S[k][ui()]; for (const x in o) s = s.replace("{" + x + "}", o[x]); return s.replace(/'/g, "’"); };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = !!(HOST && HOST.calm) || matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
 const ICO = { spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>', stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/></svg>', x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' };
@@ -347,7 +348,7 @@ addEventListener("online", () => $$(".off img").forEach(reload));
 const mq = matchMedia("(prefers-color-scheme: dark)"), setDark = d => { root.dataset.t = d ? "dark" : "light"; }, saved = keep("rr-dark");
 if (HOST) appLook(HOST); else { setDark(saved === null || saved === undefined ? mq.matches : saved === "1"); mq.addEventListener("change", e => { if (keep("rr-dark") === null) setDark(e.matches); }); }
 function speech() { // everything that is written in the student's language
-  root.lang = ["ru", "uz", "kaa"][L]; $("#mb").textContent = ["RU", "UZ", "QQ"][L]; $("#mb").setAttribute("aria-label", "Language / Menu");
+  root.lang = ["ru", "uz", "kaa", "en"][ui()]; $("#mb").textContent = ["RU", "UZ", "QQ"][L]; $("#mb").setAttribute("aria-label", "Language / Menu");
   $("#meta").textContent = DATA.lv + " · " + T("meta", { m: DATA.m, n: DATA.pr.length }); $("#hint").textContent = T("hint"); label(); quiz(); words();
 }
 $("#mb").onclick = () => {
@@ -359,7 +360,7 @@ restart(); if (was.w) { [queue, done, first] = was.w; missed = new Set(was.w[3])
 
 const SAY = {"guess":{"yes":"Yes! Read on.","no":"Not quite. Read on."},"hold":{"on":"Wider… wider…","smile":"That was a smile, not a yawn. Hold the button longer.","mouse":"You yawn like a mouse.","dog":"You yawn like a dog.","camel":"You yawn like a camel.","person":"A real human yawn. Well done!","asleep":"Hello? Are you asleep?"},"bet":{"button":"I yawned!","first":"1 : 0 for the page!","second":"Again? 2 : 0!","third":"Are you tired?","more":"Go to bed!","won":"Not one yawn? You win! Or did you forget to press the button?","lost":"The page wins. You yawned {twice}, and the first yawn came after {2 minutes 5 seconds}."}};
 (function () {
-  S.yawns = ["ваши зевки", "marta esnadingiz", "ret esnedińiz"];
+  S.yawns = ["ваши зевки", "marta esnadingiz", "ret esnedińiz", "your yawns"];
   /* ---------- the living letter: k = 0 a normal o, k = 1 the widest yawn ---------- */
   const E = (x, y, a, b) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`, rest = calm ? .5 : 0, ease = x => x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
   const ring = (s, k) => {
