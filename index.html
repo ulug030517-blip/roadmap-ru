@@ -1408,6 +1408,7 @@ button.contact{cursor:pointer}
 .rs-parts button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .rs-parts button[aria-pressed="true"]{background:var(--surface);font-weight:700;box-shadow:0 1px 3px color-mix(in srgb,var(--ink) 20%,transparent)}
 .cu-list{margin-top:14px}
+.cu-list .rs-card img{aspect-ratio:112/92} /* a tall photo does not make its card taller */
 .cu-top{display:block;grid-column:1/-1;width:100%;margin:0;padding:0;border:0;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:left;overflow:hidden;cursor:pointer}
 .cu-top:active{transform:scale(.99)}
 .cu-top img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
@@ -5522,7 +5523,7 @@ const rsXp = (x, n) => 2 * n + (rsOk(x, n) ? 10 : 0);     // all the XP that a b
 const rsHalf = x => { const p = x.cu && rsMem().p[x.id]; return !!(p && p.s && p.s[0] && !p.s[1]); }, rsFin = x => rsDone(x) && !rsHalf(x);
 const rsLine = x => { const b = rsBest(x); return rsFin(x) ? "✓ " + b + " / " + x.q : rsMem().p[x.id] ? L("Продолжить") : b ? b + " / " + x.q : "+" + rsXp(x, x.q) + " XP"; };
 /** a cover; until it has loaded, its place has the colours of the story, not an empty box */
-const rsImg = (x, w, h) => '<img src="' + (x.cu ? esc(x.p) : 'stories/' + x.id + '.svg') + '" alt="" width="' + w + '" height="' + h + '" style="background:linear-gradient(135deg,' + esc(x.c[0]) + ',' + esc(x.c[1]) + ')' + (x.cu ? ';object-position:' + esc(x.o) : '') + '">';
+const rsImg = (x, w, h) => '<img src="' + (x.cu ? esc(w > 120 ? x.p : x.p.replace("width=500", "width=250")) : 'stories/' + x.id + '.svg') + '" alt="" width="' + w + '" height="' + h + '" style="background:linear-gradient(135deg,' + esc(x.c[0]) + ',' + esc(x.c[1]) + ')' + (x.cu ? ';object-position:' + esc(x.o) : '') + '">';
 /** weak internet: a cover that failed is asked for again, 4 times, more and more slowly */
 const RS_PIC = /^(stories\/[\w-]+\.svg|https:\/\/commons\.wikimedia\.org\/)/, RS_NONE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 document.addEventListener("error", e => {
