@@ -14,6 +14,7 @@
 <script src="gx_B2.js"></script>
 <script src="gz_A1.js"></script>
 <script src="stories.js"></script>
+<script src="curious.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap&subset=cyrillic">
@@ -1365,6 +1366,23 @@ button.contact{cursor:pointer}
 .rs-card b{display:block;margin-top:1px;font-size:16.5px;line-height:1.22}
 .rs-card i{display:block;margin-top:4px;color:var(--muted);font-size:13px;font-style:normal;font-weight:600}
 .rs-card .ok{color:var(--turq);font-weight:700}
+/* Curious: the switch on the reading page, the photo card of the newest article */
+.rs-parts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 10px;padding:4px;border-radius:16px;background:var(--line)}
+.rs-parts button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.rs-parts button[aria-pressed="true"]{background:var(--surface);font-weight:700;box-shadow:0 1px 3px color-mix(in srgb,var(--ink) 20%,transparent)}
+.cu-list{margin-top:14px}
+.cu-top{display:block;grid-column:1/-1;width:100%;margin:0;padding:0;border:0;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:left;overflow:hidden;cursor:pointer}
+.cu-top:active{transform:scale(.99)}
+.cu-top img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.cu-top>span{display:block;padding:15px 18px 18px}
+.cu-top small{display:block;color:var(--lapis);font-size:13.5px;font-weight:700}
+.cu-top b{display:block;margin:2px 0 7px;font-size:33px;font-weight:800;line-height:1.02;letter-spacing:-.035em}
+.cu-top em{display:block;font-size:16px;font-style:normal;line-height:1.4}
+.cu-top i{display:block;margin-top:9px;color:var(--muted);font-size:14px;font-style:normal;font-weight:600}
+.cu-top .cu-st{margin-top:3px;font-weight:700}
+.cu-top .cu-st.ok{color:var(--turq)}
+@media (min-width:640px){.cu-top{display:flex}.cu-top img{flex:none;align-self:stretch;width:46%}.cu-top>span{flex:1;align-self:center;padding:24px 28px}}
+.rs-box.cu .rs-x{left:auto;right:12px}
 html.rs-lock,html.rs-lock body{overflow:hidden}
 .rs-box{position:fixed;inset:0;z-index:45;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:var(--surface)}
 .rs-box iframe{display:block;width:100%;height:100%;border:0;opacity:0}
@@ -5690,14 +5708,18 @@ Object.assign(I18N.kaa, {
 Object.assign(I18N.uz, {
   "Набор слов": "So'zlar to'plami", "Чтение и грамматика": "O'qish va grammatika", "Чтение": "O'qish", "Читать": "O'qish", "История": "Hikoya", "Истории по юнитам": "Unitlar bo'yicha hikoyalar", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitlar bo'yicha hikoyalar: avval A, B va C darslarining so'zlari, keyin o'qish.",
+  "Истории": "Hikoyalar", "Истории по юнитам и Curious": "Unitlar bo'yicha hikoyalar va Curious", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Fan haqida maqolalar. Ulardagi yangi so'zlar aqlli takrorlashda qaytadi.", "{m} мин · {n} новых слов": "{m} daqiqa · {n} ta yangi so'z",
+  "Следующая статья": "Keyingi maqola", "Загружаем статью…": "Maqola yuklanmoqda…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqolani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
   "Загружаем историю…": "Hikoya yuklanmoqda…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Hikoyani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
-  "История юнита: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
+  "История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi yoki Curious maqolasi: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
 });
 Object.assign(I18N.kaa, {
   "Набор слов": "Sózler toplamı", "Чтение и грамматика": "Oqıw hám grammatika", "Чтение": "Oqıw", "Читать": "Oqıw", "История": "Gúrriń", "Истории по юнитам": "Unitler boyınsha gúrrińler", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitler boyınsha gúrrińler: aldın A, B hám C sabaqlarınıń sózleri, keyin oqıw.",
+  "Истории": "Gúrrińler", "Истории по юнитам и Curious": "Unitler boyınsha gúrrińler hám Curious", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Ilim haqqında maqalalar. Olardaǵı jańa sózler aqıllı tákirarlawda qaytadı.", "{m} мин · {n} новых слов": "{m} minut · {n} jańa sóz",
+  "Следующая статья": "Keyingi maqala", "Загружаем статью…": "Maqala júklenbekte…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqalanı ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "Загружаем историю…": "Gúrriń júklenbekte…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Gúrrińdi ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
-  "История юнита: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
+  "История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi yamasa Curious maqalası: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
 });
 const MONTHS_L = {
   uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
@@ -5775,6 +5797,14 @@ const W = base.words.filter(e => Array.isArray(e) && e[4] && LV[e[1]]).map((e, i
 if (LANG !== "ru") W.forEach(it => { const t = it.e[LG.col]; if (t) { it.e[7] = t; it.u = norm(t); } });
 const byId = {};
 W.forEach(it => { byId[it.e[0]] = it; });
+/* Curious (docs/CURIOUS.md): the science articles, the newest first, each with its new words. These words are in no unit and in no word set.
+   A student gets them by finishing the article (then they are in the smart review), and the search finds them. WX = every word of the app */
+const CUD = Array.isArray(window.ROADMAP_CURIOUS) ? window.ROADMAP_CURIOUS.filter(x => LV[x.lv] && Array.isArray(x.w)) : [], WX = W.slice();
+CUD.forEach(x => {
+  x.cu = true; x.code = "Curious " + x.n; x.key = x.lv + "|" + x.code;
+  x.w.forEach(e => { if (byId[e[0]]) return; if (LANG !== "ru" && e[LG.col]) e[7] = e[LG.col]; WX.push(byId[e[0]] = { e: e, o: WX.length, h: norm(e[4]), u: norm(e[7]), d: norm(e[8]) }); });
+});
+const cuBy = code => CUD.filter(x => x.code === code)[0] || null;      // "Curious 1" in the sheet and in a word's lesson
 LEVELS = ALL_LEVELS.filter(l => W.some(it => it.e[1] === l.k));
 /* Skills words: vocabulary from the Develop lessons (lesson code "1A DR" / "1B DL" / "1C DW")
    and the Workbook skills pages ("WB R" / "WB L"). See docs/SKILLS-VOCABULARY.md. */
@@ -6215,10 +6245,10 @@ function results() {
   const q = norm(S.q);
   if (!q) { const list = W.filter(inSet); list.sort(S.sort === "az" ? azSort : bookSort); return { list: list, q: "", other: 0 }; }
   const sc = [];
-  W.forEach(it => { if (!inSet(it)) return; const s = score(it, q); if (s >= 0) sc.push([s, it]); });
+  WX.forEach(it => { if (!inSet(it)) return; const s = score(it, q); if (s >= 0) sc.push([s, it]); });
   sc.sort((a, b) => a[0] - b[0] || a[1].h.length - b[1].h.length || bookSort(a[1], b[1]));
   let other = 0;
-  if (!sc.length && (S.lv || S.un || S.les)) W.forEach(it => { if (score(it, q) >= 0) other++; });
+  if (!sc.length && (S.lv || S.un || S.les)) WX.forEach(it => { if (score(it, q) >= 0) other++; });
   return { list: sc.map(x => x[1]), q: q, other: other };
 }
 const setItems = () => W.filter(inSet);
@@ -6379,7 +6409,10 @@ function renderFilters() {
 }
 
 /* ---------- render: dictionary ---------- */
-function srcLine(e) { const k = skillOf(e); return k ? '<p class="src"><span aria-hidden="true">' + SKILL[k][0] + '</span><span class="sr">' + L("Источник слова") + ': </span><span lang="en">' + esc(srcName(e[3])) + '</span></p>' : ""; }
+function srcLine(e) {
+  const k = skillOf(e), c = k ? null : cuBy(e[3]); if (!k && !c) return "";
+  return '<p class="src"><span aria-hidden="true">' + (k ? SKILL[k][0] : "🔎") + '</span><span class="sr">' + L("Источник слова") + ': </span><span lang="en">' + esc(k ? srcName(e[3]) : "Curious: " + c.t) + '</span></p>';
+}
 function entryHtml(it) {
   const e = it.e, l = LV[e[1]] || ALL_LEVELS[0];
   return '<li class="entry" style="--c:var(' + l.c + ')">' +
@@ -7903,7 +7936,7 @@ function renderMe() {
   h += '<section class="gcard learn"><div class="gc-head"><h3>' + L("Ваш английский") + '</h3></div><p class="gc-note">' + L("Это ваши настоящие знания, а не игровые очки.") + '</p>' +
     '<div class="lw"><div><b data-fxn="' + fk("wm") + '" data-v="' + wm.length + '">' + nf(wm.length) + '</b><small>' + L("слов выучено") + '</small></div><div><b data-fxn="' + fk("wl") + '" data-v="' + wl.length + '">' + nf(wl.length) + '</b><small>' + L("слов в процессе") + '</small></div><div><b>' + ((s.units || []).length) + '</b><small>' + L("юнитов сдано") + '</small></div></div>' +
     '<p class="gc-sub">' + L("Курс по уровням (выучено слов)") + '</p>';
-  const ml = {}; wm.forEach(id => { const it = byId[id]; if (it) ml[it.e[1]] = (ml[it.e[1]] || 0) + 1; });
+  const ml = {}; wm.forEach(id => { const it = byId[id]; if (it && it.e[2]) ml[it.e[1]] = (ml[it.e[1]] || 0) + 1; });      // a Curious word is in no unit: it is no part of the course
   const cnt = levelCounts();
   h += '<div class="crs">' + LEVELS.map(l => {
     const have = ml[l.k] || 0, tot = cnt[l.k] || 1, pct = Math.round(have * 100 / tot);
@@ -7935,7 +7968,7 @@ function renderMe() {
   const TY = { quiz: L("Тест слов"), grammar: L("Грамматика"), gpractice: L("Практика грамматики"), function: L("Функции"), cards: L("Карточки"), boss: L("Босс юнита"), practice: L("Практика слов"), reading: L("Чтение") };
   if ((d.recent || []).length) {
     h += '<section class="gcard"><div class="gc-head"><h3>' + L("Последняя активность") + '</h3></div><ul class="rec">' + d.recent.slice(0, 8).map(x => {
-      const sy = x[1] === "reading" && rsGet(x[2], parseInt(x[3], 10));      // a story: its name instead of the code "5R"
+      const sy = x[1] === "reading" && rsGet(x[2], parseInt(x[3], 10)) || cuBy(x[3]);      // a story or an article: its name instead of the code "5R" or "Curious 1"
       return '<li><span class="rec-t"><b>' + esc(TY[x[1]] || x[1]) + '</b> <small>' + esc([x[2], sy ? sy.t : x[3]].filter(Boolean).join(" · ")) + '</small><small>' + (x[0] ? fmtDate(x[0]) : "") + '</small></span><span class="rec-s">' +
         (x[1] === "cards" ? x[5] + " " + L("карт.") : x[4] + "/" + x[5]) + '</span><span class="rec-x' + (x[6] ? "" : " zero") + '">+' + (x[6] || 0) + ' XP</span></li>';
     }).join("") + '</ul></section>';
@@ -7952,7 +7985,7 @@ function xpRules() {
     '<li>' + L("+5 XP — тест без ошибок (от 10 вопросов).") + '</li>' +
     '<li>' + L("2 XP — каждый правильный ответ в упражнении по грамматике или функциям, но только если вы улучшили свой лучший результат.") + '</li>' +
     '<li>' + L("+10 XP — упражнение впервые выполнено на 80%+.") + '</li>' +
-    '<li>' + L("История юнита: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.") + '</li>' +
+    '<li>' + L("История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.") + '</li>' +
     '<li>' + L("+2 XP — за каждое выученное слово (верно в 3 разных дня).") + '</li>' +
     '<li>' + L("+25 XP — тест по всему юниту на 80%+ (от 20 вопросов).") + '</li>' +
     '<li>' + L("+50 XP — первая победа над Боссом юнита (не больше 2 ошибок).") + '</li>' +
@@ -8421,6 +8454,20 @@ function spNext() {
 }
 
 /* ---- finishing: local memory, event for the server, XP estimate ---- */
+/** XP estimate for words answered right, with the server's rules (Code.gs → playEvent "practice"): each word once a day, at most VZ_XP.cap a day */
+function pxAdd(ok, fmt, review) {
+  let px = lsGet(K_PX, {}); const day = dkey();
+  if (!px || px.day !== day) px = { day: day, ids: {}, xp: 0, rv: 0 };
+  let n = 0;
+  ok.forEach(id => {
+    if (px.ids[id]) return; px.ids[id] = 1;
+    const g = Math.min(VZ_PROD.indexOf(fmt[id]) >= 0 ? VZ_XP.prod : VZ_XP.recog, VZ_XP.cap - px.xp);
+    if (g > 0) { px.xp += g; n += g; }
+  });
+  if (review && !px.rv) { px.rv = 1; n += VZ_XP.review; }
+  lsSet(K_PX, px);
+  return n;
+}
 function vzFinish() {
   const v = S.vz; if (!v || v.logged) return null;
   v.logged = true;
@@ -8435,17 +8482,7 @@ function vzFinish() {
     seconds: Math.round((Date.now() - v.t0) / 1000), hw: "", review: v.mode === "review" ? 1 : 0,
     wrong: bad.map(id => byId[id] && byId[id].e[4]).filter(Boolean), ok: ok, bad: bad, fmt: ok.map(id => id + ":" + v.fmt[id]) });
   if (v.mode === "review") ids.forEach(id => { RV_DONE[id] = 1; });
-  // XP estimate with the server's rules (Code.gs → playEvent "practice")
-  let px = lsGet(K_PX, {}); const day = dkey();
-  if (!px || px.day !== day) px = { day: day, ids: {}, xp: 0, rv: 0 };
-  let n = 0;
-  ok.slice(0, correct).forEach(id => {
-    if (px.ids[id]) return; px.ids[id] = 1;
-    const g = Math.min(VZ_PROD.indexOf(v.fmt[id]) >= 0 ? VZ_XP.prod : VZ_XP.recog, VZ_XP.cap - px.xp);
-    if (g > 0) { px.xp += g; n += g; }
-  });
-  if (v.mode === "review" && answered >= 10 && !px.rv) { px.rv = 1; n += VZ_XP.review; }
-  lsSet(K_PX, px);
+  const n = pxAdd(ok.slice(0, correct), v.fmt, v.mode === "review" && answered >= 10);
   if (n > 0) xpPop(n);
   let best = false;
   if (v.speed) {
@@ -9015,11 +9052,13 @@ function chalCard() {
    the app gives the language, the colours and the place where the student stopped, the story gives back the result.
    A story opens from the road (the stop after lesson C) or from the list in Practice. A result is an Activity row of type "Reading" with the
    lesson code "5R". The pages, their covers (.svg) and stories.js are built by review/readings/_source: never edit them by hand.
-   Docs: docs/UNIT-STORIES.md */
+   Docs: docs/UNIT-STORIES.md
+   The second part of the reading page is Curious: science articles for B1 and B2 (curious.js, curious/<id>.html; docs/CURIOUS.md). An article opens in the same
+   frame. Its five answers are a "Reading" row with the lesson code "Curious 1", its word practice is a "Practice" row, which puts its new words into the smart review. */
 const RSD = window.ROADMAP_STORIES && typeof window.ROADMAP_STORIES === "object" ? window.ROADMAP_STORIES : {};
 Object.keys(RSD).forEach(lv => (RSD[lv] = Array.isArray(RSD[lv]) ? RSD[lv] : []).forEach(x => { x.lv = lv; x.id = lv + "-" + x.u; x.key = lv + "|" + x.u + "R"; }));
 const K_READ = "rmr-read-v1";
-const RS = { lv: "", open: null };                       // level of the list in Practice; the story on the screen
+const RS = { part: "", lv: "", open: null };             // part of the reading page ("" stories, "cu" Curious) and level of its list; the story or article on the screen
 const rsList = lv => RSD[lv] || [];
 const rsGet = (lv, un) => rsList(lv).filter(x => x.u === +un)[0] || null;
 const rsLevels = () => LEVELS.filter(l => rsList(l.k).length);
@@ -9032,15 +9071,17 @@ const rsOk = (x, n) => n * 100 >= 80 * x.q;               // 4 of 5
 const rsDone = x => rsOk(x, rsBest(x));
 const rsXp = (x, n) => 2 * n + (rsOk(x, n) ? 10 : 0);     // all the XP that a best result of n gives (Code.gs → playEvent)
 /** under a story's name: the best result, "continue", or the XP that it can give */
-const rsLine = x => { const b = rsBest(x); return rsDone(x) ? "✓ " + b + " / " + x.q : rsMem().p[x.id] ? L("Продолжить") : b ? b + " / " + x.q : "+" + rsXp(x, x.q) + " XP"; };
+/** an article whose questions are done but whose words are not: the student goes on, because only finished words join the smart review */
+const rsHalf = x => { const p = x.cu && rsMem().p[x.id]; return !!(p && p.s && p.s[0] && !p.s[1]); }, rsFin = x => rsDone(x) && !rsHalf(x);
+const rsLine = x => { const b = rsBest(x); return rsFin(x) ? "✓ " + b + " / " + x.q : rsMem().p[x.id] ? L("Продолжить") : b ? b + " / " + x.q : "+" + rsXp(x, x.q) + " XP"; };
 /** a cover; until it has loaded, its place has the colours of the story, not an empty box */
-const rsImg = (x, w, h) => '<img src="stories/' + x.id + '.svg" alt="" width="' + w + '" height="' + h + '" style="background:linear-gradient(135deg,' + esc(x.c[0]) + ',' + esc(x.c[1]) + ')">';
+const rsImg = (x, w, h) => '<img src="' + (x.cu ? esc(x.p) : 'stories/' + x.id + '.svg') + '" alt="" width="' + w + '" height="' + h + '" style="background:linear-gradient(135deg,' + esc(x.c[0]) + ',' + esc(x.c[1]) + ')' + (x.cu ? ';object-position:' + esc(x.o) : '') + '">';
 /** weak internet: a cover that failed is asked for again, 4 times, more and more slowly */
-const RS_PIC = /^stories\/[\w-]+\.svg/, RS_NONE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const RS_PIC = /^(stories\/[\w-]+\.svg|https:\/\/commons\.wikimedia\.org\/)/, RS_NONE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 document.addEventListener("error", e => {
   const i = e.target, src = i && i.tagName === "IMG" ? i.getAttribute("src") || "" : ""; if (!RS_PIC.test(src)) return;
   const n = +i.dataset.n || 0; i.dataset.n = n + 1; i.src = RS_NONE;                    // no "broken picture" sign meanwhile
-  if (n < 4) setTimeout(() => { if (i.isConnected) i.src = src.split("?")[0] + "?r=" + (n + 1); }, 1500 * Math.pow(2, n));
+  if (n < 4) setTimeout(() => { if (i.isConnected) i.src = src.replace(/[?&]r=\d+$/, "") + (/\?width/.test(src) ? "&r=" : "?r=") + (n + 1); }, 1500 * Math.pow(2, n));
 }, true);
 /** the covers of the student's level load in the background, one after another, before the list is opened */
 function rsWarm() {
@@ -9067,19 +9108,27 @@ function rsMine() {
 function rsDoor() {
   const lv = rsMine(), list = rsList(lv), h = rdHere(), un = h && h.lv === lv ? h.un : 1; if (!list.length) return "";
   const i = Math.max(0, list.findIndex(x => x.u === un)), x = list.slice(i).concat(list.slice(0, i)).filter(y => !rsBest(y))[0] || list[i];
-  return '<button type="button" class="vz-mode vz-row rs-door" data-act="tab" data-tab="read">' + rsImg(x, 104, 74) + '<span><b>' + L("Чтение") + '</b><small>' + L("Истории по юнитам") + '</small></span><i>' + esc(LV[lv].n) + ' · ' + list.filter(rsDone).length + ' / ' + list.length + '</i></button>';
+  return '<button type="button" class="vz-mode vz-row rs-door" data-act="tab" data-tab="read">' + rsImg(x, 104, 74) + '<span><b>' + L("Чтение") + '</b><small>' + (CUD.length ? L("Истории по юнитам и Curious") : L("Истории по юнитам")) + '</small></span><i>' + esc(LV[lv].n) + ' · ' + list.filter(rsDone).length + ' / ' + list.length + '</i></button>';
 }
+/** the photo card of the newest article, and the smaller ones of the others */
+const cuMeta = x => L("{m} мин · {n} новых слов").replace("{m}", x.m).replace("{n}", x.w.length);
+const cuTop = x => '<button type="button" class="cu-top" data-act="rs-cu" data-id="' + esc(x.id) + '">' + rsImg(x, 500, 333) + '<span><small lang="en">' + esc(x.k) + '</small><b lang="en">' + esc(x.t) + '</b><em lang="en">' + esc(x.s) + '</em>' +
+  '<i>' + esc(LV[x.lv].n) + ' · ' + cuMeta(x) + '</i><i class="cu-st' + (rsFin(x) ? " ok" : "") + '">' + rsLine(x) + '</i></span></button>';
+const cuCard = x => '<button type="button" class="rs-card" data-act="rs-cu" data-id="' + esc(x.id) + '">' + rsImg(x, 112, 92) + '<span><small lang="en">' + esc(LV[x.lv].n) + ' · ' + esc(x.k) + '</small><b lang="en">' + esc(x.t) + '</b><i' + (rsFin(x) ? ' class="ok"' : "") + '>' + rsLine(x) + '</i></span></button>';
 function renderRead() {
-  const el = $("#v-read"), lv = rsMine(), list = rsList(lv);
-  if (!list.length) { el.innerHTML = ""; return; }
+  const el = $("#v-read"), lv = rsMine(), list = rsList(lv), cu = RS.part === "cu" && !!CUD.length;
+  if (!list.length && !cu) { el.innerHTML = ""; return; }
   if (FXV["read.enter"]) el.classList.remove("fx-in");
-  el.innerHTML = '<section><h2 class="rs-h">' + L("Чтение") + '</h2><p class="rs-sub">' + L("Истории по юнитам: сначала слова уроков A, B и C, потом чтение.") + '</p>' +
+  const part = (v, t, en) => '<button type="button" data-act="rs-part" data-v="' + v + '" aria-pressed="' + ((RS.part || "") === v) + '"' + (en ? ' lang="en"' : "") + '>' + t + '</button>';
+  const head = '<section><h2 class="rs-h">' + L("Чтение") + '</h2>' + (CUD.length ? '<div class="rs-parts" role="group" aria-label="' + L("Чтение") + '">' + part("", L("Истории")) + part("cu", "Curious", true) + '</div>' : "");
+  if (cu) el.innerHTML = head + '<p class="rs-sub">' + L("Статьи о науке. Новые слова из них вернутся в умном повторении.") + '</p></section><section class="rs-list cu-list">' + cuTop(CUD[0]) + CUD.slice(1).map(cuCard).join("") + '</section>';
+  else el.innerHTML = head + '<p class="rs-sub">' + L("Истории по юнитам: сначала слова уроков A, B и C, потом чтение.") + '</p>' +
     '<div class="rd-lvs rs-lvs" role="group" aria-label="' + L("Уровень") + '">' + rdLvBtns("rs-lv", lv, rsLevels()) + '</div></section><section class="rs-list">' +
     list.map(x => '<button type="button" class="rs-card"' + rsOpenAct(x) + '>' + rsImg(x, 112, 92) + '<span><small lang="en">Unit ' + x.u + ' · ' + esc(x.k) + '</small><b lang="en">' + esc(x.t) + '</b><i' + (rsDone(x) ? ' class="ok"' : "") + '>' + rsLine(x) + '</i></span></button>').join("") + '</section>';
   fxEnter(el, "read.enter");
 }
 
-/* ---- the open story ---- */
+/* ---- the open story or article ---- */
 /** the app's colours under the names that the story pages use (review/readings/_source/style.css) */
 const RS_VAR = { "--paper": "--paper", "--surface": "--surface", "--ink": "--ink", "--muted": "--muted", "--line": "--line", "--accent": "--lapis", "--on": "--on-lapis", "--bad": "--danger", "--h2": "--hero-2", "--h3": "--hero-3", "--onh": "--on-hero" };
 function rsLook() {
@@ -9093,8 +9142,9 @@ function rsSwipes(on) {
   try { if (inTG && (!TG.isVersionAtLeast || TG.isVersionAtLeast("7.7"))) { if (on) TG.enableVerticalSwipes(); else TG.disableVerticalSwipes(); } } catch (e) {}
 }
 const rsWin = () => { try { return RS.open && RS.open.ok ? RS.open.box.querySelector("iframe").contentWindow.STORY || null : null; } catch (e) { return null; } };
-function rsOpen(lv, un) {
-  const x = rsGet(lv, un); if (!x) return;
+const rsOpen = (lv, un) => rsShow(rsGet(lv, un));
+function rsShow(x) {
+  if (!x) return;
   const was = RS.open, look = rsLook(), box = document.createElement("div");
   if (was) rsDrop();
   try { if (hasTTS) speechSynthesis.cancel(); if (netAudio) netAudio.pause(); } catch (e) {}
@@ -9106,14 +9156,15 @@ function rsOpen(lv, un) {
     },
     save: p => rsSave(m => { if (p) m.p[x.id] = p; else delete m.p[x.id]; }),
     done: r => rsEnd(me, r),
+    words: r => cuWords(me, r),
     close: () => { if (RS.open === me) rsShut(); },
     buzz: haptic,
     link: u => { try { if (inTG && TG.openLink) { TG.openLink(u); return true; } } catch (e) {} return false; } };
-  box.id = "story"; box.className = "rs-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", x.t);
-  box.innerHTML = '<div class="rs-wait" style="--c1:' + esc(x.c[0]) + '">' + rsImg(x, 480, 270) + '<div><b lang="en">' + esc(x.t) + '</b><p role="status">' + L("Загружаем историю…") + '</p><div class="pbar indet"><span></span></div>' +
+  box.id = "story"; box.className = "rs-box" + (x.cu ? " cu" : ""); box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", x.t);
+  box.innerHTML = '<div class="rs-wait" style="--c1:' + esc(x.c[0]) + '">' + rsImg(x, 480, 270) + '<div><b lang="en">' + esc(x.t) + '</b><p role="status">' + (x.cu ? L("Загружаем статью…") : L("Загружаем историю…")) + '</p><div class="pbar indet"><span></span></div>' +
     '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="rs-again">' + L("Повторить") + '</button><button type="button" class="btn btn-ghost" data-act="rs-shut">' + L("Закрыть") + '</button></div></div></div>' +
-    '<iframe title="' + esc(x.t) + '" src="stories/' + x.id + '.html"></iframe><button type="button" class="rs-x" data-act="rs-shut" aria-label="' + L("Закрыть") + '">' + ICON.x + '</button>';
-  const fail = () => { if (RS.open === me && !me.ok) { box.classList.add("err"); box.querySelector("[role=status]").textContent = L("Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз."); } };
+    '<iframe title="' + esc(x.t) + '" src="' + (x.cu ? "curious/" : "stories/") + x.id + '.html"></iframe><button type="button" class="rs-x" data-act="rs-shut" aria-label="' + L("Закрыть") + '">' + ICON.x + '</button>';
+  const fail = () => { if (RS.open === me && !me.ok) { box.classList.add("err"); box.querySelector("[role=status]").textContent = x.cu ? L("Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.") : L("Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз."); } };
   box.querySelector("iframe").addEventListener("load", fail); me.t = setTimeout(fail, 25000);
   document.body.appendChild(box);
   document.documentElement.classList.add("rs-lock"); document.getElementById("app").inert = true;
@@ -9131,7 +9182,7 @@ function rsShut() {
   rsDrop();
   document.documentElement.classList.remove("rs-lock"); document.getElementById("app").inert = false; rsSwipes(true);
   renderView(); window.scrollTo(0, o.y);
-  const b = document.querySelector('[data-act="rs-open"][data-lv="' + o.x.lv + '"][data-un="' + o.x.u + '"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
+  const b = document.querySelector(o.x.cu ? '[data-act="rs-cu"][data-id="' + o.x.id + '"]' : '[data-act="rs-open"][data-lv="' + o.x.lv + '"][data-un="' + o.x.u + '"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
   navSync();
 }
 /** Back while a story is open: first a photo, a word card, the menu or the whole text closes, then the story */
@@ -9141,14 +9192,27 @@ function rsEnd(me, r) {
   const x = me.x, had = rsBest(x), n = Math.max(0, Math.min(x.q, r.right | 0)), xp = Math.max(0, rsXp(x, n) - rsXp(x, had));
   rsSave(m => { m.b[x.key] = Math.max(n, m.b[x.key] || 0); delete m.p[x.id]; });
   if (n > 0) addPoints(n);
-  logEvent({ type: "reading", level: x.lv, unit: x.u, lesson: x.u + "R", dir: "", total: x.q, answered: x.q, correct: n, pct: Math.round(n * 100 / x.q), seconds: Math.max(0, Math.round(r.sec || 0)) });
+  logEvent({ type: "reading", level: x.lv, unit: x.cu ? "" : x.u, lesson: x.cu ? x.code : x.u + "R", dir: "", total: x.q, answered: x.q, correct: n, pct: Math.round(n * 100 / x.q), seconds: Math.max(0, Math.round(r.sec || 0)) });
   haptic(rsOk(x, n) ? "success" : "warning");
   setTimeout(() => xpPop(xp), 700);
   if (n === x.q) confetti(true);
   return { xp: xp, sum: rsXp(x, rsBest(x)), max: rsXp(x, x.q), next: rsNext(me) };
 }
+/** the end of an article's word practice: like a round of word practice in the Zone, so its words are in the smart review from now on. r = { ok, bad: words, fmt: { word: format }, sec } */
+function cuWords(me, r) {
+  const x = me.x, id = {}, fmt = {}; x.w.forEach(e => { id[e[4]] = e[0]; fmt[e[0]] = r.fmt[e[4]]; });
+  const ok = r.ok.map(k => id[k]).filter(Boolean), bad = r.bad.map(k => id[k]).filter(Boolean), n = ok.length + bad.length; if (!n) return { xp: 0 };
+  wsApply(ok, bad, fmt);
+  logEvent({ type: "practice", level: x.lv, unit: "", lesson: x.code, dir: "curious", total: n, answered: n, correct: ok.length, pct: Math.round(ok.length * 100 / n), seconds: Math.max(0, r.sec || 0), hw: "", review: 0,
+    wrong: bad.map(i => byId[i].e[4]), ok: ok, bad: bad, fmt: ok.map(i => i + ":" + fmt[i]) });
+  const xp = pxAdd(ok, fmt, false);
+  if (ok.length) addPoints(ok.length);
+  setTimeout(() => xpPop(xp), 700);
+  return { xp: xp, next: rsNext(me) };
+}
 /** the card at the end: { a: small line, b: title, p: text, c: colours, go } — on the road the next step of the unit, from the list the next story not read yet */
 function rsNext(me) {
+  if (me.x.cu) { const y = CUD.filter(z => z !== me.x && !rsBest(z))[0]; return y ? { a: L("Следующая статья"), b: esc(y.t), p: esc(y.s), c: y.c, go: () => rsShow(y) } : null; }
   const x = me.x, leave = f => () => { rsShut(); f(); };
   if (me.list) {
     const l = rsList(x.lv), i = l.indexOf(x), y = l.slice(i + 1).concat(l.slice(0, i)).filter(z => !rsBest(z))[0];
@@ -9161,11 +9225,13 @@ function rsNext(me) {
 }
 function rsAct(a, b) {
   if (a === "rs-open") rsOpen(b.dataset.lv, b.dataset.un);
+  else if (a === "rs-cu") rsShow(CUD.filter(x => x.id === b.dataset.id)[0]);
   else if (a === "rs-lv") { RS.lv = b.dataset.lv; renderRead(); }
+  else if (a === "rs-part") { RS.part = b.dataset.v; renderRead(); }
   else if (a === "rs-shut") rsShut();
-  else if (a === "rs-again" && RS.open) rsOpen(RS.open.x.lv, RS.open.x.u);
+  else if (a === "rs-again" && RS.open) rsShow(RS.open.x);
 }
-if (/[?&]debug\b/.test(location.search)) window.__rs = { RS: RS, RSD: RSD, rsGet: rsGet, rsBest: rsBest, rsDone: rsDone, rsMem: rsMem, rsMine: rsMine, rsNext: rsNext, rsLook: rsLook, points: () => todayPts() };
+if (/[?&]debug\b/.test(location.search)) window.__rs = { RS: RS, RSD: RSD, CUD: CUD, WX: WX, rsShow: rsShow, rsGet: rsGet, rsBest: rsBest, rsDone: rsDone, rsMem: rsMem, rsMine: rsMine, rsNext: rsNext, rsLook: rsLook, points: () => todayPts() };
 
 /* ================= Back: Telegram's button, Android's Back and «‹» all go one step back =================
    On the road itself Telegram's button is hidden, so Back closes the app there and nowhere else. */
@@ -9474,7 +9540,7 @@ document.addEventListener("click", ev => {
   else if (a === "cel-ok") closeCel();
   else if (a === "me-mistakes") {
     const set = {}; ((GM.data && GM.data.wrong) || []).forEach(w => { set[w[0]] = 1; });
-    const ids = W.filter(it => set[it.e[4]]).map(it => it.e[0]);
+    const ids = WX.filter(it => set[it.e[4]]).map(it => it.e[0]);
     if (ids.length) { S.hw = null; fcNew(ids); setTab("flash"); window.scrollTo(0, 0); }
   }
   else if (a === "hw-exit") { S.hw = null; S.qz = null; S.fc = null; setTab("tasks"); }
