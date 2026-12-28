@@ -1348,33 +1348,45 @@ button.contact{cursor:pointer}
 .vz-mode.vz-row{width:100%;flex-direction:row;align-items:center;gap:13px;min-height:68px;padding:11px 14px;border:0;border-radius:0;background:none;box-shadow:none}
 .vz-row+.vz-row{border-top:1px solid var(--line)!important}
 .vz-row .vz-ic{width:52px;height:44px;border-radius:12px}
-/* the reading card on top of Practice. --c1 = the colour of the story; darkened to 62% white stands on every one of them with 5:1 (tests/story-test.html, part 6) */
-.rs-hero{--h:148px;position:relative;margin:12px 0 0;border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--c1) 62%,black);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--c1) 34%,transparent)}
-.rs-hero button{font:inherit;cursor:pointer}
-.rs-hero-go{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left}
-.rs-cov{display:block;position:relative;height:var(--h);overflow:hidden}
+/* the reading card on top of Practice (two halves: Readings, Articles) and the next story, large, on top of its list.
+   --c1 = the colour of the picture; darkened to 62% white stands on every one of them with 5:1 (tests/story-test.html, part 6) */
+.rs-hero,.rs-next{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px color-mix(in srgb,var(--c1) 34%,transparent)}
+.rs-hero{--h:138px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin:12px 0 0}
+.rs-half,.rs-next{display:flex;flex-direction:column;margin:0;padding:0;border:0;background:color-mix(in srgb,var(--c1) 62%,black);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.rs-next{--h:148px;grid-column:1/-1;width:100%}
+.rs-cov{display:block;flex:none;position:relative;height:var(--h);overflow:hidden}
 .rs-cov img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 /* the labels stand low: the faces are in the upper half of the covers */
-.rs-tag{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:99px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:800;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.rs-tag{position:absolute;z-index:1;display:flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:99px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:800;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
 .rs-tag i{font-style:normal}
-.rs-new{position:absolute;right:12px;top:calc(var(--h) - 48px);display:grid;place-items:center;min-height:44px;margin:0;padding:0 12px;border:0;background:none;color:var(--on-saffron);font-size:12.5px!important;font-weight:800!important;letter-spacing:.02em;white-space:nowrap;isolation:isolate}
-.rs-new::before{content:"";position:absolute;inset:7px 0;z-index:-1;border-radius:99px;background:var(--saffron);box-shadow:0 2px 8px rgba(0,0,0,.22)}
-.rs-bt{display:flex;align-items:center;gap:12px;padding:12px 14px 13px 16px}
-.rs-bt>span{flex:1;min-width:0}
-.rs-bt small{display:block;margin-bottom:2px;font-size:13px;font-weight:600}
-.rs-bt em{display:inline-block;margin-left:5px;padding:1px 8px;border-radius:99px;background:#FFD43B;color:color-mix(in srgb,var(--c1) 34%,black);font-style:normal;font-weight:800}
-.rs-bt b{display:block;font-family:var(--font-dict);font-size:21px;line-height:1.15}
+/* most pictures have the heads at the top: the name stands between the halves, and low on the large picture */
+.rs-hero .rs-tag{left:50%;top:10px;transform:translateX(-50%)}
+.rs-hero.one .rs-tag{left:12px;top:calc(var(--h) - 46px);transform:none}
+.rs-next .rs-tag{left:12px;bottom:10px;padding:7px 13px;font-size:14px}
+.rs-xp{padding:1px 8px;border-radius:99px;background:#FFD43B;color:color-mix(in srgb,var(--c1) 34%,black);font-style:normal;font-weight:800;white-space:nowrap}
+.rs-half .rs-xp{position:absolute;right:10px;bottom:10px;padding:5px 11px;font-size:12.5px;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.rs-half .rs-xp.new{background:var(--saffron);color:var(--on-saffron);letter-spacing:.02em}
+.rs-half .rs-bt{padding:11px 13px 13px 14px}
+.rs-half b{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-dict);font-size:23px;line-height:1.1}
+.rs-half b::after{content:"›";font-family:var(--font-ui);font-size:25px;line-height:.8;transition:transform .15s ease}
+.rs-half:active b::after{transform:translateX(4px)}
+.rs-half small{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:700;line-height:1.3}
+.rs-half small>span{white-space:nowrap}
+.rs-half .rs-name{white-space:normal}
+.rs-next .rs-bt{display:flex;align-items:center;gap:12px;padding:12px 14px 13px 16px}
+.rs-next .rs-bt>span{flex:1;min-width:0}
+.rs-next small{display:block;margin-bottom:2px;font-size:13px;font-weight:600}
+.rs-next .rs-xp{display:inline-block;margin-left:5px}
+.rs-next b{display:block;font-family:var(--font-dict);font-size:21px;line-height:1.15}
 .rs-go{flex:none;padding:12px 18px;border-radius:14px;background:#fff;color:color-mix(in srgb,var(--c1) 62%,black);font-size:15.5px;font-style:normal;font-weight:800;line-height:1.2}
-.rs-hero-go:active .rs-go{transform:scale(.95)}
-.rs-door{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:0 14px 0 16px;border:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.14);color:inherit;font-size:13.5px!important;font-weight:700!important;text-align:left}
-.rs-door>span{white-space:nowrap}
+.rs-next:active .rs-go{transform:scale(.95)}
 .rs-dots{flex:1;display:flex;gap:3px;min-width:0}
 .rs-dots i{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.3)}
 .rs-dots i.ok{background:#FFD43B}
 .rs-dots i.mid{background:color-mix(in srgb,#FFD43B 45%,transparent)}
-.rs-hero button:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:18px}
-@media (min-width:560px){.rs-hero{--h:230px}}
-@media (max-width:350px){.rs-dots{display:none}.rs-cnt{flex:1}.rs-bt{padding-left:14px}.rs-go{padding:12px 14px}}
+.rs-half:focus-visible,.rs-next:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:18px}
+@media (min-width:560px){.rs-hero{--h:210px}.rs-half b{font-size:26px}.rs-next{--h:230px}}
+@media (max-width:350px){.rs-dots{display:none}.rs-cnt{margin-left:auto}.rs-half .rs-bt{padding:10px 11px 12px 12px}.rs-half b{font-size:21px}.rs-next .rs-bt{padding-left:14px}.rs-go{padding:12px 14px}}
 .vz-row>span:not(.vz-ic){flex:1;min-width:0}
 .vz-row b,.vz-row small{display:block}
 .vz-mode.vz-row i{margin:0;padding:0;white-space:nowrap}
@@ -1391,7 +1403,7 @@ button.contact{cursor:pointer}
 .rs-card b{display:block;margin-top:1px;font-size:16.5px;line-height:1.22}
 .rs-card i{display:block;margin-top:4px;color:var(--muted);font-size:13px;font-style:normal;font-weight:600}
 .rs-card .ok{color:var(--turq);font-weight:700}
-/* Curious: the switch on the reading page, the photo card of the newest article */
+/* the switch on the reading page (Readings, Articles), the photo card of the article on top */
 .rs-parts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 10px;padding:4px;border-radius:16px;background:var(--line)}
 .rs-parts button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .rs-parts button[aria-pressed="true"]{background:var(--surface);font-weight:700;box-shadow:0 1px 3px color-mix(in srgb,var(--ink) 20%,transparent)}
@@ -1435,7 +1447,9 @@ html.rs-lock,html.rs-lock body{overflow:hidden}
   .ch-dots i.fx-just{animation:fxpulse .7s ease-out 2}
   .fx-in .rs-cov img{animation:rszoom 1.3s cubic-bezier(.2,.7,.3,1) backwards}
   .fx-in .rs-cov::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%);animation:rsshine .9s .45s ease-in-out}
-  .fx-in .rs-new{animation:fxpop .5s cubic-bezier(.2,1.6,.4,1) .55s backwards}
+  .fx-in .rs-half+.rs-half .rs-cov::after{animation-delay:.6s}
+  .fx-in .rs-half .rs-xp{animation:fxpop .5s cubic-bezier(.2,1.6,.4,1) .55s backwards}
+  .fx-in .rs-half b::after{animation:rsarr .55s 1s ease-out}
   .fx-in .rs-go{animation:rsgo .5s .95s ease-out}
   .fx-in .rs-dots i{animation:rsdot .4s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(.25s + var(--i,0) * .06s)}
 }
@@ -1448,6 +1462,7 @@ html.rs-lock,html.rs-lock body{overflow:hidden}
 @keyframes rszoom{from{transform:scale(1.14)}}
 @keyframes rsshine{to{transform:translateX(330%)}}
 @keyframes rsgo{40%{transform:scale(1.07)}}
+@keyframes rsarr{40%{transform:translateX(5px)}}
 @keyframes rsdot{from{opacity:0;transform:scaleX(.2)}}
 </style>
 <script src="themes.js"></script>
@@ -2052,22 +2067,22 @@ Object.assign(I18N.uz, {
   "Грамматика и полезные фразы": "Grammatika va foydali iboralar",
   "Набор слов": "So'zlar to'plami", "Загружаем слова…": "So'zlar yuklanmoqda…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "So'zlarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.", "Читать": "O'qish", "История": "Hikoya", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitlar bo'yicha hikoyalar: avval A, B va C darslarining so'zlari, keyin o'qish.",
-  "Истории": "Hikoyalar", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Fan haqida maqolalar. Ulardagi yangi so'zlar aqlli takrorlashda qaytadi.", "{m} мин · {n} новых слов": "{m} daqiqa · {n} ta yangi so'z",
+  "Следующая для вас": "Siz uchun keyingisi", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Fan haqida maqolalar. Ulardagi yangi so'zlar aqlli takrorlashda qaytadi.", "{m} мин · {n} новых слов": "{m} daqiqa · {n} ta yangi so'z",
   "Следующая статья": "Keyingi maqola", "Загружаем статью…": "Maqola yuklanmoqda…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqolani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
   "Загружаем историю…": "Hikoya yuklanmoqda…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Hikoyani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
-  "История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi yoki Curious maqolasi: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
+  "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi yoki maqola: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
 });
 Object.assign(I18N.kaa, {
   "Грамматика и полезные фразы": "Grammatika hám paydalı sóz dizbekleri",
   "Набор слов": "Sózler toplamı", "Загружаем слова…": "Sózler júklenip atır…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "Sózlerdi júklep bolmadı. Internetti tekserip, qayta urınıp kóriń.", "Читать": "Oqıw", "История": "Gúrriń", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitler boyınsha gúrrińler: aldın A, B hám C sabaqlarınıń sózleri, keyin oqıw.",
-  "Истории": "Gúrrińler", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Ilim haqqında maqalalar. Olardaǵı jańa sózler aqıllı tákirarlawda qaytadı.", "{m} мин · {n} новых слов": "{m} minut · {n} jańa sóz",
+  "Следующая для вас": "Siz ushın keyingisi", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Ilim haqqında maqalalar. Olardaǵı jańa sózler aqıllı tákirarlawda qaytadı.", "{m} мин · {n} новых слов": "{m} minut · {n} jańa sóz",
   "Следующая статья": "Keyingi maqala", "Загружаем статью…": "Maqala júklenbekte…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqalanı ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "Загружаем историю…": "Gúrriń júklenbekte…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Gúrrińdi ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
-  "История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi yamasa Curious maqalası: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
+  "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi yamasa maqala: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
 });
 /* the study sections have English names in every language (the teacher's decision, 2026-12-28) */
-const SEC = { read: "Reading", gram: "Grammar", func: "Functions" }, secName = k => '<span lang="en">' + SEC[k] + '</span>';
+const SEC = { read: "Reading", reads: "Readings", arts: "Articles", gram: "Grammar", func: "Functions" }, secName = k => '<span lang="en">' + SEC[k] + '</span>';
 const MONTHS_L = {
   uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
   kaa: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
@@ -2207,7 +2222,7 @@ async function wRest() {
   if (S.vz || S.fc || S.qz || S.boss || GZS.s || RS.open) return;               // never redraw an exercise
   if (S.tab === "me") renderMe(); else if (S.tab === "zone") { renderFilters(); renderZone(); } else if (S.tab === "tasks") { RD.html = ""; renderTasks(); } else if (S.tab === "dict" && S.q) renderDict();
 }
-/* Curious (docs/CURIOUS.md): the science articles, the newest first, each with its new words (CUW). They come with curious.js, not with the levels, and are in no unit
+/* Articles (docs/CURIOUS.md; their name was Curious until 2026-12-28, and the code and the sheet keep it: students' results hang on "Curious 1"): the science articles, the newest first, each with its new words (CUW). They come with curious.js, not with the levels, and are in no unit
    and in no word set. A student gets them by finishing the article (then they are in the smart review), and the search finds them. wEvery() = every word of the app */
 const CUD = Array.isArray(window.ROADMAP_CURIOUS) ? window.ROADMAP_CURIOUS.filter(x => LV[x.lv] && Array.isArray(x.w)) : [], CUW = [];
 CUD.forEach(x => {
@@ -2833,7 +2848,7 @@ function renderFilters() {
 /* ---------- render: dictionary ---------- */
 function srcLine(e) {
   const k = skillOf(e), c = k ? null : cuBy(e[3]); if (!k && !c) return "";
-  return '<p class="src"><span aria-hidden="true">' + (k ? SKILL[k][0] : "🔎") + '</span><span class="sr">' + L("Источник слова") + ': </span><span lang="en">' + esc(k ? srcName(e[3]) : "Curious: " + c.t) + '</span></p>';
+  return '<p class="src"><span aria-hidden="true">' + (k ? SKILL[k][0] : "🔎") + '</span><span class="sr">' + L("Источник слова") + ': </span><span lang="en">' + esc(k ? srcName(e[3]) : "Article: " + c.t) + '</span></p>';
 }
 function entryHtml(it) {
   const e = it.e, l = LV[e[1]] || ALL_LEVELS[0];
@@ -4394,7 +4409,7 @@ function renderMe() {
   const TY = { quiz: L("Тест слов"), grammar: SEC.gram, gpractice: L("Практика грамматики"), function: SEC.func, cards: L("Карточки"), boss: L("Босс юнита"), practice: L("Практика слов"), reading: SEC.read };
   if ((d.recent || []).length) {
     h += '<section class="gcard"><div class="gc-head"><h3>' + L("Последняя активность") + '</h3></div><ul class="rec">' + d.recent.slice(0, 8).map(x => {
-      const sy = x[1] === "reading" && rsGet(x[2], parseInt(x[3], 10)) || cuBy(x[3]);      // a story or an article: its name instead of the code "5R" or "Curious 1"
+      const sy = x[1] === "reading" && rsGet(x[2], parseInt(x[3], 10)) || cuBy(x[3]);      // a story or an article: its title instead of the code "5R" or "Curious 1"
       return '<li><span class="rec-t"><b>' + esc(TY[x[1]] || x[1]) + '</b> <small>' + esc([x[2], sy ? sy.t : x[3]].filter(Boolean).join(" · ")) + '</small><small>' + (x[0] ? fmtDate(x[0]) : "") + '</small></span><span class="rec-s">' +
         (x[1] === "cards" ? x[5] + " " + L("карт.") : x[4] + "/" + x[5]) + '</span><span class="rec-x' + (x[6] ? "" : " zero") + '">+' + (x[6] || 0) + ' XP</span></li>';
     }).join("") + '</ul></section>';
@@ -4412,7 +4427,7 @@ function xpRules() {
     '<li>' + L("+5 XP — тест без ошибок (от 10 вопросов).") + '</li>' +
     '<li>' + L("2 XP — каждый правильный ответ в упражнении по грамматике или функциям, но только если вы улучшили свой лучший результат.") + '</li>' +
     '<li>' + L("+10 XP — упражнение впервые выполнено на 80%+.") + '</li>' +
-    '<li>' + L("История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.") + '</li>' +
+    '<li>' + L("История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.") + '</li>' +
     '<li>' + L("+2 XP — за каждое выученное слово (верно в 3 разных дня).") + '</li>' +
     '<li>' + L("+25 XP — тест по всему юниту на 80%+ (от 20 вопросов).") + '</li>' +
     '<li>' + L("+50 XP — первая победа над Боссом юнита (не больше 2 ошибок).") + '</li>' +
@@ -5485,12 +5500,12 @@ function chalCard() {
    A story opens from the road (the stop after lesson C) or from the list in Practice. A result is an Activity row of type "Reading" with the
    lesson code "5R". The pages, their covers (.svg) and stories.js are built by review/readings/_source: never edit them by hand.
    Docs: docs/UNIT-STORIES.md
-   The second part of the reading page is Curious: science articles for B1 and B2 (curious.js, curious/<id>.html; docs/CURIOUS.md). An article opens in the same
+   The reading page has two parts, Readings (the stories) and Articles: science articles for B1 and B2 (curious.js, curious/<id>.html; docs/CURIOUS.md). An article opens in the same
    frame. Its five answers are a "Reading" row with the lesson code "Curious 1", its word practice is a "Practice" row, which puts its new words into the smart review. */
 const RSD = window.ROADMAP_STORIES && typeof window.ROADMAP_STORIES === "object" ? window.ROADMAP_STORIES : {};
 Object.keys(RSD).forEach(lv => (RSD[lv] = Array.isArray(RSD[lv]) ? RSD[lv] : []).forEach(x => { x.lv = lv; x.id = lv + "-" + x.u; x.key = lv + "|" + x.u + "R"; }));
 const K_READ = "rmr-read-v1";
-const RS = { part: "", lv: "", open: null };             // part of the reading page ("" stories, "cu" Curious) and level of its list; the story or article on the screen
+const RS = { part: "", lv: "", open: null };             // part of the reading page ("" Readings, "cu" Articles) and level of its list; the story or article on the screen
 const rsList = lv => RSD[lv] || [];
 const rsGet = (lv, un) => rsList(lv).filter(x => x.u === +un)[0] || null;
 const rsLevels = () => LEVELS.filter(l => rsList(l.k).length);
@@ -5538,26 +5553,32 @@ function rsMine() {
 }
 /** the newest article, until the student has opened it (on this phone) or finished it (anywhere) */
 const cuNew = () => { const x = CUD[0]; return x && !(rsMem().o || {})[x.id] && !rsBest(x) ? x : null; };
-/** stories that never stand on the big card (the teacher's choice, 2026-12-28); they stay in the list and on the road */
+/** stories that never stand on a big picture (the teacher's choice, 2026-12-28); they stay in the list and on the road */
 const RS_OFF = ["A1-3"], rsOff = x => RS_OFF.indexOf(x.id) >= 0;
-/** what to read next: a story left in the middle, the one of the student's unit, the next one not read yet, then an article of the student's level.
-    When the story of the student's unit is not for the card, the unit before comes first: its words are known already */
-function rsPick(lv, list) {
-  const h = rdHere(), n = Math.max(0, list.findIndex(x => x.u === (h && h.lv === lv ? h.un : 1))), i = n && rsOff(list[n]) ? n - 1 : n, l = list.slice(i).concat(list.slice(0, i)).filter(x => !rsOff(x)), p = rsMem().p;
-  return l.filter(x => p[x.id] && !rsBest(x))[0] || l.filter(x => !rsBest(x))[0] || CUD.filter(x => LV[x.lv].i <= LV[lv].i && !rsFin(x))[0] || l[0];
+/** the stories of a level in the order in which they are offered: from the student's unit to the last one, then the units before it.
+    When the story of the student's unit is not for a big picture, the unit before comes first: its words are known already */
+function rsTurn(lv) {
+  const l = rsList(lv), h = rdHere(), n = Math.max(0, l.findIndex(x => x.u === (h && h.lv === lv ? h.un : 1))), i = n && rsOff(l[n]) ? n - 1 : n;
+  return l.slice(i).concat(l.slice(0, i)).filter(x => !rsOff(x));
 }
-/** the reading card on top of Practice: the picture and the name of the next story (they open it), "NEW" while an article has not been opened, and a line that leads to the reading page */
+/** what to read next: one left in the middle, else the first one not read yet; null when all are read */
+const rsTodo = x => !rsBest(x) || rsHalf(x), rsFirst = l => { const p = rsMem().p; return l.filter(x => p[x.id] && rsTodo(x))[0] || l.filter(rsTodo)[0] || null; };
+/** … and which article: a new one comes first */
+const cuFirst = () => cuNew() || rsFirst(CUD) || CUD[0];
+/** the reading card on top of Practice: Readings on the left, Articles on the right (the teacher's choice, 2026-12-28). A half shows the picture of what comes next there and its XP or "NEW".
+    It opens that part of the reading page, never the text itself */
 function rsHero() {
-  const lv = rsMine(), list = rsList(lv); if (!list.length) return "";
-  const x = rsPick(lv, list), n = list.filter(rsDone).length, fin = rsFin(x), go = fin ? L("Ещё раз") : rsMem().p[x.id] ? L("Продолжить") : L("Читать");
-  return '<section class="rs-hero" style="--c1:' + esc(x.c[0]) + '" aria-label="' + SEC.read + '"><button type="button" class="rs-hero-go"' + (x.cu ? ' data-act="rs-cu" data-id="' + esc(x.id) + '"' : rsOpenAct(x)) + '>' +
-    '<span class="rs-cov">' + rsImg(x, 480, 270) + '<span class="rs-tag"><i aria-hidden="true">📖</i>' + secName("read") + '</span></span>' +
-    '<span class="rs-bt"><span><small>' + (x.cu ? "Curious · " + esc(LV[x.lv].n) : "Unit " + x.u) + (fin ? " · " + rsLine(x) : ' <em>+' + (rsXp(x, x.q) - rsXp(x, rsBest(x))) + ' XP</em>') + '</small><b lang="en">' + esc(x.t) + '</b></span><i class="rs-go">' + go + '</i></span></button>' +
-    (cuNew() ? '<button type="button" class="rs-new" lang="en" data-act="rs-new">NEW · Curious</button>' : "") +
-    '<button type="button" class="rs-door" data-act="tab" data-tab="read"><span class="rs-dots" aria-hidden="true" data-fxs="zone.rs.' + esc(lv) + '" data-v="' + n + '" data-fxb="1">' + list.map((y, k) => '<i style="--i:' + k + '"' + (rsDone(y) ? ' class="ok"' : rsBest(y) ? ' class="mid"' : "") + '></i>').join("") + '</span>' +
-    '<span class="rs-cnt">' + esc(LV[lv].n) + ' · ' + n + ' / ' + list.length + '</span><span class="rs-all">' + L("Истории") + (CUD.length ? ' · <span lang="en">Curious</span>' : "") + ' ›</span></button></section>';
+  const lv = rsMine(), list = rsList(lv), n = list.filter(rsDone).length, l = rsTurn(lv), x = rsFirst(l) || l[0], a = CUD.length ? cuFirst() : null; if (!x && !a) return "";
+  const half = (v, y, name, sub) => '<button type="button" class="rs-half" data-act="rs-part" data-v="' + v + '" style="--c1:' + esc(y.c[0]) + '"><span class="rs-cov">' + rsImg(y, 240, 138) +
+    (y === cuNew() ? '<em class="rs-xp new" lang="en">NEW</em>' : rsBest(y) ? "" : '<em class="rs-xp">+' + rsXp(y, y.q) + ' XP</em>') + '</span> <span class="rs-bt"><b>' + secName(name) + '</b> <small>' + sub + '</small></span></button>';
+  return '<section class="rs-hero' + (x && a ? "" : " one") + '" style="--c1:' + esc((x || a).c[0]) + '" aria-label="' + SEC.read + '"><span class="rs-tag"><i aria-hidden="true">📖</i>' + secName("read") + '</span>' +
+    (x ? half("", x, "reads", '<span>' + esc(LV[lv].n) + '</span> <span class="rs-dots" aria-hidden="true" data-fxs="zone.rs.' + esc(lv) + '" data-v="' + n + '" data-fxb="1">' + list.map((y, k) => '<i style="--i:' + k + '"' + (rsDone(y) ? ' class="ok"' : rsBest(y) ? ' class="mid"' : "") + '></i>').join("") + '</span> <span class="rs-cnt">' + n + ' / ' + list.length + '</span>') : "") +
+    (a ? half("cu", a, "arts", (rsFin(a) ? "✓ " : "") + '<span lang="en" class="rs-name">' + esc(a.t) + '</span>') : "") + '</section>';
 }
-/** the photo card of the newest article, and the smaller ones of the others */
+/** the next story, large, on top of its list */
+const rsTop = x => '<button type="button" class="rs-next"' + rsOpenAct(x) + ' style="--c1:' + esc(x.c[0]) + '"><span class="rs-cov">' + rsImg(x, 480, 270) + '<span class="rs-tag">' + L("Следующая для вас") + '</span></span>' +
+  '<span class="rs-bt"><span><small>Unit ' + x.u + ' <em class="rs-xp">+' + rsXp(x, x.q) + ' XP</em></small><b lang="en">' + esc(x.t) + '</b></span><i class="rs-go">' + (rsMem().p[x.id] ? L("Продолжить") : L("Читать")) + '</i></span></button>';
+/** the photo card of the article on top, and the smaller ones of the others */
 const cuMeta = x => L("{m} мин · {n} новых слов").replace("{m}", x.m).replace("{n}", x.w.length);
 const cuTop = x => '<button type="button" class="cu-top" data-act="rs-cu" data-id="' + esc(x.id) + '">' + rsImg(x, 500, 333) + '<span><small lang="en">' + esc(x.k) + '</small><b lang="en">' + esc(x.t) + '</b><em lang="en">' + esc(x.s) + '</em>' +
   '<i>' + esc(LV[x.lv].n) + ' · ' + cuMeta(x) + '</i><i class="cu-st' + (rsFin(x) ? " ok" : "") + '">' + rsLine(x) + '</i></span></button>';
@@ -5566,12 +5587,12 @@ function renderRead() {
   const el = $("#v-read"), lv = rsMine(), list = rsList(lv), cu = RS.part === "cu" && !!CUD.length;
   if (!list.length && !cu) { el.innerHTML = ""; return; }
   if (FXV["read.enter"]) el.classList.remove("fx-in");
-  const part = (v, t, en) => '<button type="button" data-act="rs-part" data-v="' + v + '" aria-pressed="' + ((RS.part || "") === v) + '"' + (en ? ' lang="en"' : "") + '>' + t + '</button>';
-  const head = '<section><h2 class="rs-h">' + secName("read") + '</h2>' + (CUD.length ? '<div class="rs-parts" role="group" aria-label="' + SEC.read + '">' + part("", L("Истории")) + part("cu", "Curious", true) + '</div>' : "");
-  if (cu) el.innerHTML = head + '<p class="rs-sub">' + L("Статьи о науке. Новые слова из них вернутся в умном повторении.") + '</p></section><section class="rs-list cu-list">' + cuTop(CUD[0]) + CUD.slice(1).map(cuCard).join("") + '</section>';
+  const part = (v, name) => '<button type="button" data-act="rs-part" data-v="' + v + '" aria-pressed="' + ((RS.part || "") === v) + '">' + secName(name) + '</button>', top = cu ? cuFirst() : rsFirst(rsTurn(lv)), rest = (cu ? CUD : list).filter(x => x !== top);
+  const head = '<section><h2 class="rs-h">' + secName("read") + '</h2>' + (CUD.length ? '<div class="rs-parts" role="group" aria-label="' + SEC.read + '">' + part("", "reads") + part("cu", "arts") + '</div>' : "");
+  if (cu) el.innerHTML = head + '<p class="rs-sub">' + L("Статьи о науке. Новые слова из них вернутся в умном повторении.") + '</p></section><section class="rs-list cu-list">' + cuTop(top) + rest.map(cuCard).join("") + '</section>';
   else el.innerHTML = head + '<p class="rs-sub">' + L("Истории по юнитам: сначала слова уроков A, B и C, потом чтение.") + '</p>' +
-    '<div class="rd-lvs rs-lvs" role="group" aria-label="' + L("Уровень") + '">' + rdLvBtns("rs-lv", lv, rsLevels()) + '</div></section><section class="rs-list">' +
-    list.map(x => '<button type="button" class="rs-card"' + rsOpenAct(x) + '>' + rsImg(x, 112, 92) + '<span><small lang="en">Unit ' + x.u + ' · ' + esc(x.k) + '</small><b lang="en">' + esc(x.t) + '</b><i' + (rsDone(x) ? ' class="ok"' : "") + '>' + rsLine(x) + '</i></span></button>').join("") + '</section>';
+    '<div class="rd-lvs rs-lvs" role="group" aria-label="' + L("Уровень") + '">' + rdLvBtns("rs-lv", lv, rsLevels()) + '</div></section><section class="rs-list">' + (top ? rsTop(top) : "") +
+    rest.map(x => '<button type="button" class="rs-card"' + rsOpenAct(x) + '>' + rsImg(x, 112, 92) + '<span><small lang="en">Unit ' + x.u + ' · ' + esc(x.k) + '</small><b lang="en">' + esc(x.t) + '</b><i' + (rsDone(x) ? ' class="ok"' : "") + '>' + rsLine(x) + '</i></span></button>').join("") + '</section>';
   fxEnter(el, "read.enter");
 }
 
@@ -5675,8 +5696,7 @@ function rsAct(a, b) {
   if (a === "rs-open") rsOpen(b.dataset.lv, b.dataset.un);
   else if (a === "rs-cu") rsShow(CUD.filter(x => x.id === b.dataset.id)[0]);
   else if (a === "rs-lv") { RS.lv = b.dataset.lv; renderRead(); }
-  else if (a === "rs-part") { RS.part = b.dataset.v; renderRead(); }
-  else if (a === "rs-new") { RS.part = "cu"; setTab("read"); window.scrollTo(0, 0); }
+  else if (a === "rs-part") { RS.part = b.dataset.v; if (S.tab === "read") renderRead(); else { setTab("read"); window.scrollTo(0, 0); } }
   else if (a === "rs-shut") rsShut();
   else if (a === "rs-again" && RS.open) rsShow(RS.open.x);
 }

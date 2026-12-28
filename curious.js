@@ -1,4 +1,4 @@
-/* Curious: the science articles in «Чтение», the newest first. Built by review/curious/_source/app.js, never edited by hand. Docs: docs/CURIOUS.md
+/* Articles: the science articles in «Reading», the newest first. Built by review/curious/_source/app.js, never edited by hand. Docs: docs/CURIOUS.md
    n = number (never changes: results are saved as "Curious <n>"), t = title, k = topic, s = subtitle, m = minutes, q = questions, c = colours, p = cover photo (its author stands on the page), o = the part of it that is seen,
    w = its new words, rows like in the word list: id, level, unit (0 = none), lesson, word, part of speech, IPA, Russian, meaning, sentence, Uzbek, Karakalpak */
 window.ROADMAP_CURIOUS = [

@@ -525,7 +525,7 @@ window.ROADMAP_EN = {
   "Читать историю юнита": "Read the unit story",
   "Следующая история: Unit {n}": "Next story: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "One story for each unit: first the words of lessons A, B and C, then the story.",
-  "Истории": "Stories",
+  "Следующая для вас": "Next for you",
   "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Articles about science. Their new words come back in your smart review.",
   "{m} мин · {n} новых слов": "{m} min · {n} new words",
   "Следующая статья": "Next article",
@@ -533,6 +533,6 @@ window.ROADMAP_EN = {
   "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Could not open the article. Check your internet connection and try again.",
   "Загружаем историю…": "Loading the story…",
   "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Could not open the story. Check your internet connection and try again.",
-  "История юнита или статья Curious: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "A unit story or a Curious article: 2 XP for each correct answer, but only if you beat your best result; +10 XP the first time you get 4 of 5 right.",
+  "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "A unit story or an article: 2 XP for each correct answer, but only if you beat your best result; +10 XP the first time you get 4 of 5 right.",
   "Грамматика и полезные фразы": "Grammar and useful phrases"
 };
