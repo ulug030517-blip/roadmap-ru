@@ -4,7 +4,7 @@
    - Not touched: the server (another address), the PDFs, audio and video.
    To switch it off for everybody, publish a sw.js that deletes the cache and calls registration.unregister(). */
 const CACHE = "rmr-app-v1", WAIT = 3000;
-const SHELL = ["./", "config.js", "grammar.js", "gx_A1.js", "gx_A2.js", "gx_B1.js", "gx_B2.js", "gz_A1.js", "stories.js", "themes.js"];
+const SHELL = ["./", "config.js", "curious.js", "grammar.js", "gx_A1.js", "gx_A2.js", "gx_B1.js", "gx_B2.js", "gz_A1.js", "stories.js", "themes.js"];
 const ROOT = new URL("./", self.location).href;
 
 self.addEventListener("install", e => {
