@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 6 of 10: XP, missions, review queue, Unit Boss, profile, rating (docs/GAMIFICATION.md).
+/* Roadmap Dictionary, part 7 of 11: XP, missions, review queue, Unit Boss, profile, rating (docs/GAMIFICATION.md).
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -287,7 +287,7 @@ function bossStart() {
   const gx = shuffle(bossGx(b.lv, b.un)).slice(0, BOSS.GX), ws = shuffle(bossWords(b.lv, b.un).slice()).slice(0, BOSS.N - gx.length);
   const qs = ws.map((it, i) => ({ k: "w", id: it.e[0], dir: i % 2 ? "ru" : "en", pick: -1, opts: null }))
     .concat(gx.map(g => { const it = gxItem("C", g.s, g.seed); return { k: "g", pre: it.pre, post: it.post, opts: it.opts, right: it.right, pick: -1 }; }));
-  Object.assign(b, { phase: "run", qs: shuffle(qs), i: 0, hearts: BOSS.HEARTS, score: 0, t0: Date.now(), logged: false, won: false, first: !bossBeaten(b.lv, b.un) });
+  Object.assign(b, { phase: "run", qs: shuffle(qs), i: 0, hearts: BOSS.HEARTS, score: 0, pts: 0, pod: null, t0: Date.now(), logged: false, won: false, first: !bossBeaten(b.lv, b.un) });
 }
 const bossOk = q => q.k === "w" ? q.opts[q.pick] === q.id : q.pick === q.right;
 function bossPick(i) {
@@ -295,6 +295,7 @@ function bossPick(i) {
   const q = b.qs[b.i]; if (!q || q.pick >= 0 || b.hearts <= 0) return;
   q.pick = i;
   const ok = bossOk(q);
+  tsPoints(b, q, ok);
   if (ok) { b.score++; addPoints(1); } else b.hearts--;
   haptic(ok ? "success" : "error");
   renderBoss(!ok);
@@ -325,62 +326,47 @@ function renderBoss(hit) {
   const el = $("#v-quiz"), b = S.boss, l = LV[b.lv] || ALL_LEVELS[0];
   const title = bossName(b.un);
   if (b.phase === "intro") {
-    el.innerHTML = '<div class="done boss-intro"><div class="boss-face" aria-hidden="true">👾</div><p class="cel-kicker">' + esc(l.n) + ' · Unit ' + b.un + '</p><h2>' + esc(title) + '</h2>' +
-      '<ul><li><span aria-hidden="true">📚</span><span>' + L("{n} вопросов: слова, грамматика и функции этого юнита.").replace("{n}", bossSize(b.lv, b.un)) + '</span></li>' +
+    tsStart(el, { x: "boss-exit", sub: esc(l.n) + ' · Unit ' + b.un, face: "👾", title: esc(title), act: "boss-go", go: L("В бой!"),
+      text: '<ul class="ts-rules"><li><span aria-hidden="true">📚</span><span>' + L("{n} вопросов: слова, грамматика и функции этого юнита.").replace("{n}", bossSize(b.lv, b.un)) + '</span></li>' +
       '<li><span aria-hidden="true">❤️</span><span>' + L("3 жизни. Каждая ошибка отнимает одну, третья ошибка — бой проигран.") + '</span></li>' +
-      '<li><span aria-hidden="true">🏆</span><span>' + (b.first ? L("Первая победа: +{n} XP и корона на юните.").replace("{n}", BOSS.XP) : L("Вы уже победили этого Босса. Можно сразиться ещё раз — для тренировки.")) + '</span></li></ul>' +
-      '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="boss-go">' + L("В бой!") + '</button><button type="button" class="btn btn-ghost" data-act="boss-exit">' + L("Назад") + '</button></div></div>';
+      '<li><span aria-hidden="true">🏆</span><span>' + (b.first ? L("Первая победа: +{n} XP и корона на юните.").replace("{n}", BOSS.XP) : L("Вы уже победили этого Босса. Можно сразиться ещё раз — для тренировки.")) + '</span></li></ul>' });
     return;
   }
   if (b.phase === "done") {
     const missW = b.qs.filter(q => q.pick >= 0 && q.k === "w" && !bossOk(q)).map(q => byId[q.id]).filter(Boolean);
     const missG = b.qs.filter(q => q.pick >= 0 && q.k === "g" && !bossOk(q));
     const tot = b.qs.length;
-    el.innerHTML = '<div class="done"><p class="boss-end" aria-hidden="true">' + (b.won ? "🏆" : "💥") + '</p><h2>' + (b.won ? L("Босс побеждён!") : L("Босс оказался сильнее")) + '</h2>' +
-      '<p>' + L("Правильных ответов:") + ' <b>' + b.score + ' / ' + tot + '</b></p>' +
-      (b.won ? (b.first ? '<p class="cel-xp">+' + BOSS.XP + ' XP</p><p>' + L("Корона юнита {u} — ваша!").replace("{u}", b.un) + '</p>' : '<p>' + L("Отличная тренировка! XP за этого Босса уже получен.") + '</p>')
-        : '<p>' + L("Повторите слова и грамматику юнита и попробуйте снова.") + '</p>') +
+    tsDone(el, { run: b, key: "boss|" + b.lv + "|" + b.un, x: "boss-exit", title: (b.won ? "🏆 " + L("Босс побеждён!") : "💥 " + L("Босс оказался сильнее")), right: b.score, total: tot, xp: b.won && b.first ? BOSS.XP : 0, html:
+      (b.won ? '<p class="ts-sub">' + (b.first ? L("Корона юнита {u} — ваша!").replace("{u}", b.un) : L("Отличная тренировка! XP за этого Босса уже получен.")) + '</p>'
+        : '<p class="ts-sub">' + L("Повторите слова и грамматику юнита и попробуйте снова.") + '</p>') +
       (missW.length ? '<p class="missed-title">' + L("Слова с ошибками") + '</p><ul class="missed">' + missW.map(it => '<li><span lang="en">' + esc(it.e[4]) + '</span><span lang="' + TR + '">' + esc(it.e[7]) + '</span></li>').join("") + '</ul>' : "") +
       (missG.length ? '<p class="missed-title">' + L("Грамматика с ошибками") + '</p><ul class="missed">' + missG.map(q => '<li><span lang="en">' + esc(q.pre) + '<b>' + esc(q.opts[q.right]) + '</b>' + esc(q.post) + '</span></li>').join("") + '</ul>' : "") +
       '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="boss-again">' + L("Сразиться ещё раз") + '</button>' +
       (missW.length ? '<button type="button" class="btn btn-ghost" data-act="boss-cards">' + L("Повторить ошибки на карточках") + '</button>' : "") +
-      '<button type="button" class="btn btn-ghost" data-act="boss-exit">' + L("Готово") + '</button></div></div>';
+      '<button type="button" class="btn btn-ghost" data-act="boss-exit">' + L("Готово") + '</button></div>' });
     return;
   }
   const q = b.qs[b.i], n = b.qs.length, done = q.pick >= 0;
   const hp = Math.round((n - b.score) * 100 / n);
-  let h = '<div class="study-head"><p class="study-count">⚔️ ' + esc(title) + ' · <b>' + (b.i + 1) + '</b> / ' + n + '</p>' +
-    '<div class="study-tools"><span class="boss-hearts" aria-label="' + L("Жизни:") + ' ' + b.hearts + '">' +
-    Array.from({ length: BOSS.HEARTS }, (_, k) => '<span' + (k < b.hearts ? "" : ' class="lost"') + '>❤️</span>').join("") + '</span>' +
-    '<button type="button" class="btn btn-small" data-act="boss-quit">' + L("Сдаться") + '</button></div></div>' +
-    '<div class="boss-bar"><span aria-hidden="true">👾</span><span class="boss-hp" role="progressbar" aria-label="' + L("Здоровье Босса") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + hp + '"><i style="width:' + hp + '%"></i></span></div>';
+  const ok = done && bossOk(q), ms = ok ? TS_STAY.ok : TS_STAY.bad, shake = hit ? "boss-shake" : "";
+  const extra = '<div class="boss-bar"><span aria-hidden="true">👾</span><span class="boss-hp" role="progressbar" aria-label="' + L("Здоровье Босса") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + hp + '"><i style="width:' + hp + '%"></i></span>' +
+    '<span class="boss-hearts" role="img" aria-label="' + L("Жизни:") + ' ' + b.hearts + '">' + Array.from({ length: BOSS.HEARTS }, (_, k) => '<span' + (k < b.hearts ? "" : ' class="lost"') + '>❤️</span>').join("") + '</span></div>';
+  const head = ok ? L("Верно!") : b.hearts > 0 ? L("Ошибка! Осталось жизней: {n}").replace("{n}", b.hearts) : L("Жизни закончились!");
+  let card, body, bar = "";
   if (q.k === "w") {
     const it = byId[q.id]; if (!it) { b.qs.splice(b.i, 1); if (b.i >= b.qs.length) b.phase = "done"; renderBoss(); return; }
     if (!q.opts) q.opts = qzOpts(it, q.dir);
     const e = it.e;
-    h += '<div class="qz-card' + (hit ? " boss-shake" : "") + '" style="--c:var(' + l.c + ')"><span class="boss-tag">' + L("Слово") + '</span>' +
-      (q.dir === "en" ? '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + sayBtn(e[0], "btn btn-round") : '<p class="qz-word qz-uz" lang="' + TR + '">' + esc(e[7]) + '</p>') + '</div>' +
-      '<p class="qz-ask">' + (q.dir === "en" ? L("Выберите перевод на русский:") : L("Выберите английский вариант:")) + '</p><div class="opts">';
-    q.opts.forEach((id, i) => {
-      const o = byId[id]; if (!o) return;
-      const cls = done ? (id === q.id ? " correct" : i === q.pick ? " wrong" : " dim") : "";
-      h += '<button type="button" class="opt' + cls + '" data-act="boss-pick" data-i="' + i + '"' + (done ? " disabled" : "") + '><span class="optk">' + "ABCD"[i] + '</span><span lang="' + (q.dir === "en" ? TR : "en") + '">' + esc(q.dir === "en" ? o.e[7] : o.e[4]) + '</span></button>';
-    });
+    card = tsCard(q.dir === "en" ? L("Выберите перевод на русский:") : L("Выберите английский вариант:"), q.dir === "en" ? '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + sayBtn(e[0], "btn btn-round") : '<p class="qz-word qz-uz" lang="' + TR + '">' + esc(e[7]) + '</p>', shake);
+    body = qzTiles(q, q.dir, done, "boss-pick");
+    if (done) bar = qzBar(q, ok ? "ok" : "bad", ms, "boss-next", head);
   } else {
-    h += '<div class="qz-card' + (hit ? " boss-shake" : "") + '" style="--c:var(' + l.c + ')"><span class="boss-tag">' + secName("gram") + '</span><p class="boss-q" lang="en">' + esc(q.pre) + '<span class="bq-gap">' + (done ? esc(q.opts[q.right]) : "") + '</span>' + esc(q.post) + '</p></div>' +
-      '<p class="qz-ask">' + L("Выберите правильный вариант:") + '</p><div class="opts">';
-    q.opts.forEach((o, i) => {
-      const cls = done ? (i === q.right ? " correct" : i === q.pick ? " wrong" : " dim") : "";
-      h += '<button type="button" class="opt' + cls + '" data-act="boss-pick" data-i="' + i + '"' + (done ? " disabled" : "") + '><span class="optk">' + ABC[i].toUpperCase() + '</span><span lang="en">' + esc(o) + '</span></button>';
-    });
+    card = tsCard(L("Выберите правильный вариант:"), '<p class="boss-q" lang="en">' + esc(q.pre) + '<span class="bq-gap">' + (done ? esc(q.opts[q.right]) : "") + '</span>' + esc(q.post) + '</p>', shake);
+    body = tsOpts(q.opts) + q.opts.map((o, i) => '<button type="button" class="opt' + (done ? (i === q.right ? " correct" : i === q.pick ? " wrong" : " dim") : "") + '" data-act="boss-pick" data-i="' + i + '"' + (done ? " disabled" : "") + '>' + tsKey(i) + '<span lang="en">' + esc(o) + '</span></button>').join("") + '</div>';
+    if (done) bar = tsBar({ kind: ok ? "ok" : "bad", ms: ms, act: "boss-next", got: q.won, head: head, body: '<p class="ts-a" lang="en">' + esc(q.pre) + '<b>' + esc(q.opts[q.right]) + '</b>' + esc(q.post) + '</p>' });
   }
-  h += '</div>';
-  if (done) {
-    const ok = bossOk(q), last = b.hearts <= 0 || b.i + 1 >= n;
-    h += '<p class="fb ' + (ok ? "ok" : "bad") + '" role="status">' + (ok ? L("Верно!") : (b.hearts > 0 ? L("Ошибка! Осталось жизней: {n}").replace("{n}", b.hearts) : L("Жизни закончились!"))) + '</p>' +
-      '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="boss-next">' + (last ? L("Посмотреть результат") : L("Следующий вопрос")) + '</button></div>';
-  }
-  el.innerHTML = h;
+  el.innerHTML = tsPage({ card: card, body: body, extra: extra, bar: bar, top: tsTop({ x: "boss-quit", xl: L("Сдаться"), pct: Math.round((b.i + (done ? 1 : 0)) * 100 / n), n: b.i + 1, of: n, pts: b.pts || 0 }) });
+  tsAfter(el, { run: b, q: q, done: done, ms: ms, next: bossNext });
 }
 function bossExit() {
   S.boss = null;

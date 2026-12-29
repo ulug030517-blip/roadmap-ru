@@ -19,7 +19,7 @@ var TOKENS = {
   paper: "--paper", surface: "--surface", ink: "--ink", muted: "--muted", line: "--line", line2: "--line-strong",
   acc: "--lapis", onAcc: "--on-lapis", acc2: "--saffron", onAcc2: "--on-saffron", soft2: "--saffron-soft",
   ok: "--turq", onOk: "--on-turq", bad: "--danger", onBad: "--on-danger", warn: "--warn", onWarn: "--on-warn",
-  info: "--info", vio: "--violet", onSt: "--on-st", h1: "--hero-1", h2: "--hero-2", h3: "--hero-3", onHero: "--on-hero",
+  info: "--info", vio: "--violet", onSt: "--on-st", h1: "--hero-1", h2: "--hero-2", h3: "--hero-3", onHero: "--on-hero", st1: "--stage-1", st2: "--stage-2", os: "--on-stage", artW: "--art-w", artG: "--art-g", artS: "--art-s",
   lv0: "--lv-a1", lv1: "--lv-a2", lv2: "--lv-a2p", lv3: "--lv-b1", lv4: "--lv-b1p", lv5: "--lv-b2", lv6: "--lv-b2p", lv7: "--lv-c", onLv: "--on-lv"
 };
 /* English-level colours (A1 … C) are a ramp between two colours of the theme ("lv": [from, to]).
@@ -169,6 +169,21 @@ function palette(skin, mode) {
     out["lv" + i] = ensure(c, out.onLv, 4.5, mode === "dark" ? "#FFFFFF" : "#000000");
   }
   delete out.lv;
+  /* the full screen of a test: light pastel or deep dark, both from the theme (st1, st2), the text on it (os), and the drawing
+     behind it, whose colour tells the kind of test: words (the theme's own tone), grammar, speed round */
+  if (mode === "dark") {
+    out.os = "#FFFFFF";
+    out.st1 = ensure(mix(out.h2, "#000000", .38), out.os, 8, "#000000");
+    out.st2 = ensure(mix(out.h3, "#000000", .45), out.os, 8, "#000000");
+    out.artW = ensure(mix(out.st1, "#FFFFFF", .13), out.os, 5.5, "#000000");
+    out.artG = mix("#0B6B60", out.st1, .2); out.artS = mix("#8A5A00", out.st1, .2);
+  } else {
+    out.os = out.ink;
+    out.st1 = ensure(mix(out.h2, "#FFFFFF", .9), out.os, 9, "#FFFFFF");
+    out.st2 = ensure(mix(out.h2, "#FFFFFF", .82), out.os, 9, "#FFFFFF");
+    out.artW = ensure(mix(out.h2, "#FFFFFF", .68), out.os, 7, "#FFFFFF");
+    out.artG = "#A5E0CF"; out.artS = "#FFD98F";
+  }
   return out;
 }
 function varsCss(pal, mode) {
@@ -179,6 +194,9 @@ function varsCss(pal, mode) {
 }
 
 /* ---------- apply ---------- */
+/* .ts-l: the question card of a test is light in both modes; in the dark one a little softer than white */
+var BOSS_BG = ["#4B1F48", "#120D24"];      /* the same colours stand in app.css: html.tst-boss */
+var CARD_DARK = "#F1F4F9";
 var styleEl = document.createElement("style");
 styleEl.id = "theme-css";
 (document.head || root).appendChild(styleEl);
@@ -186,6 +204,7 @@ styleEl.id = "theme-css";
   var css = "";
   ORDER.forEach(function (id) {
     ["light", "dark"].forEach(function (m) { css += ':root[data-skin="' + id + '"][data-theme="' + m + '"]{' + varsCss(palette(id, m), m) + "}\n"; });
+    css += ':root[data-skin="' + id + '"] .ts-l{' + varsCss(palette(id, "light"), "light") + "}\n" + ':root[data-skin="' + id + '"][data-theme="dark"] .ts-l{--surface:' + CARD_DARK + "}\n";
   });
   styleEl.textContent = css;
 })();
@@ -197,7 +216,7 @@ var cur = load(), shown = null, subs = [];
 function apply(pref, opt) {
   pref = norm(pref); opt = opt || {};
   var mode = resolved(pref), pal = palette(pref.skin, mode);
-  if (pref.skin === "telegram") tgStyle.textContent = ':root[data-skin="telegram"]{' + varsCss(pal, mode) + "}";
+  if (pref.skin === "telegram") tgStyle.textContent = ':root[data-skin="telegram"]{' + varsCss(pal, mode) + '}:root[data-skin="telegram"] .ts-l{' + varsCss(mode === "light" ? pal : palette("classic", "light"), "light") + (mode === "dark" ? "--surface:" + CARD_DARK : "") + "}";
   if (opt.animate && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     root.classList.add("theme-fade");
     clearTimeout(apply.t); apply.t = setTimeout(function () { root.classList.remove("theme-fade"); }, 450);
@@ -205,17 +224,22 @@ function apply(pref, opt) {
   root.dataset.skin = pref.skin;
   root.dataset.theme = mode;
   shown = { skin: pref.skin, mode: pref.mode, resolved: mode };
-  /* browser bar + Telegram header / background / bottom bar follow the page */
+  bars(pal);
+  subs.forEach(function (f) { try { f(shown); } catch (e) {} });
+}
+/* browser bar + Telegram header / background / bottom bar follow the page; during a test (stage) they take its colours */
+var stage = "";
+function bars(pal) {
+  var top = stage === "boss" ? BOSS_BG[0] : stage ? pal.st1 : pal.paper, low = stage === "boss" ? BOSS_BG[1] : stage ? pal.st2 : pal.surface;
   var meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; (document.head || root).appendChild(meta); }
-  meta.content = pal.paper;
+  meta.content = top;
   if (TG) {
     var ok = function (v) { try { return !TG.isVersionAtLeast || TG.isVersionAtLeast(v); } catch (e) { return false; } };
-    try { if (ok("6.1") && TG.setHeaderColor) TG.setHeaderColor(pal.paper); } catch (e) {}
-    try { if (ok("6.1") && TG.setBackgroundColor) TG.setBackgroundColor(pal.paper); } catch (e) {}
-    try { if (ok("7.10") && TG.setBottomBarColor) TG.setBottomBarColor(pal.surface); } catch (e) {}
+    try { if (ok("6.1") && TG.setHeaderColor) TG.setHeaderColor(top); } catch (e) {}
+    try { if (ok("6.1") && TG.setBackgroundColor) TG.setBackgroundColor(stage ? low : pal.paper); } catch (e) {}
+    try { if (ok("7.10") && TG.setBottomBarColor) TG.setBottomBarColor(low); } catch (e) {}
   }
-  subs.forEach(function (f) { try { f(shown); } catch (e) {} });
 }
 function save(pref) {
   pref = norm(pref); pref.t = Date.now(); cur = pref;
@@ -259,6 +283,8 @@ window.RMR_THEME = {
   save: function (pref) { window.RMR_THEME.previewing = false; save(pref); },
   onChange: function (f) { subs.push(f); },
   contrast: contrast, mix: mix, lum: lum,
+  /* "" = an ordinary page, "test" or "boss" = the full screen of a test */
+  stage: function (kind) { if (kind === stage) return; stage = kind; bars(palette(shown.skin, shown.resolved)); },
   previewing: false
 };
 })();

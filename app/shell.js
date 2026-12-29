@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 10 of 10: Back, dialogs, clicks and keys, themes, start of the app. Always the last file.
+/* Roadmap Dictionary, part 11 of 11: Back, dialogs, clicks and keys, themes, start of the app. Always the last file.
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -55,9 +55,10 @@ function navBack() {
 }
 /** after every step: the «‹» button above a screen, Telegram's Back button, and a question before the app closes in the middle of an exercise */
 function navSync() {
+  tsSync();
   const b = $("#vz-back"); if (!b) return;
   const ex = exState(), gx = (S.tab === "gram" || S.tab === "func") && !!GS.open[grTab()], c = gx && GS.open[grTab()].cur;
-  const show = S.tab === "dict" ? !!S.from : S.tab === "flash" || S.tab === "quiz" ? !S.hw && !S.boss : S.tab === "func" ? !gx || (!!S.from && !!c && c.done) : S.tab === "gram" ? !gx && !GZS.s && !GZS.topic : S.tab === "read";
+  const show = S.tab === "dict" ? !!S.from : S.tab === "flash" || S.tab === "quiz" ? !S.hw && !S.boss : S.tab === "func" ? !gx || (!!S.from && !!c && c.done) : S.tab === "gram" && !gx && !GZS.s && !GZS.topic;
   b.hidden = !show; b.textContent = "‹ " + rdRetTxt();
   if (!inTG) return;
   try {
@@ -110,6 +111,7 @@ const TAB_ICON = {
   quiz: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><path d="M12 17.5h.01"/></svg>',
   gram: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18 7.5 6 12 18M4.8 13.5h5.4M15 9h6M15 13h6M15 17h4"/></svg>',
   func: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h0A1.5 1.5 0 0 1 4 11.5z"/><path d="M19 9h.5A1.5 1.5 0 0 1 21 10.5v6a1.5 1.5 0 0 1-1.5 1.5H19v3l-3.5-3H12a1.5 1.5 0 0 1-1.5-1.5V16"/></svg>',
+  read: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-1.7-5-2.2-9-2v13c4-.2 7 .3 9 2 2-1.7 5-2.2 9-2V5c-4-.2-7 .3-9 2zM12 7v13"/></svg>',
   zone: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/><path d="M5 21h14"/></svg>',
   rank: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>',
 };
@@ -120,11 +122,11 @@ function mountShell() {
   app.innerHTML =
     '<header class="masthead"><h1 class="sr">' + esc(SET.title) + '</h1><button type="button" class="hd-me" id="h-lvl" data-act="me"></button><button type="button" class="hd-st" id="h-total" data-act="streak"></button>' +
     '<button type="button" class="th-open" data-act="theme" aria-label="' + L("Оформление и язык") + '" title="' + L("Оформление и язык") + '">' + ICON.palette + '</button></header>' +
-    ('<nav class="tabs" id="tabs" aria-label="' + L("Разделы") + '">') + tabBtn("tasks", L("Дорога")) + tabBtn("dict", L("Словарь")) + tabBtn("zone", L("Практика")) + tabBtn("rank", L("Рейтинг")) + '</nav>' +
+    ('<nav class="tabs" id="tabs" aria-label="' + L("Разделы") + '">') + tabBtn("tasks", L("Дорога")) + tabBtn("dict", L("Словарь")) + tabBtn("read", secName("read")) + tabBtn("zone", L("Практика")) + tabBtn("rank", L("Рейтинг")) + '</nav>' +
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
     ('<button type="button" class="clear" id="q-clear" aria-label="' + L("Очистить поиск") + '" hidden>') + ICON.x + '</button></div></div>' +
-    ('<div id="zone-top" hidden></div><div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="fl-fold" hidden></button><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
+    ('<div id="zone-top" hidden></div><div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="zn-change" hidden></button><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
     '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="nav-back" hidden></button><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-read" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
     '<footer class="foot" id="foot"></footer>';
   const extra = document.createElement("div");
@@ -153,13 +155,13 @@ function setTab(t) {
   if ((t === "flash" || t === "quiz") && S.hw) setUse(S.hw.level, S.hw.unit, S.hw.lesson);      // a homework uses its own word set
   else if (!S.from && !(t === "flash" && S.fc && S.fc.custom)) setBack();                       // … and the student's filters come back after it
   setDefault(t);
-  S.flOpen = false;
+  S.step = 0;
   if (t === "tasks") RD.html = "";        // the road is drawn (and animated) again on every visit
   S.tab = t;
   fxReset(t);                             // this tab's bars and numbers animate again on the new visit
   renderTabs();
   $("#searchbar").hidden = t !== "dict" || !!S.from;
-  renderFilters(); renderView();
+  renderFilters(); renderView(); tsSync();
   if (t === "tasks" && !HW.loading) loadTasks();
   if (t === "rank") loadRating();
   if (t === "tasks" || t === "me" || t === "zone" || t === "read") loadGame();
@@ -171,11 +173,13 @@ function keepTop() {
   if (top < bot) window.scrollBy(0, top - bot - 4);
 }
 /** the student changed the level, unit or lesson filter: from now on it is their own choice */
-function resetSets() {
+function setNew() {
   S.own = true; S.keep = null; S.from = null;
   S.shown = PAGE; S.fc = null; S.hw = null; S.boss = null; S.vz = null;
   if (S.qz && S.qz.phase !== "setup") S.qz = null;
-  savePrefs(); renderFilters(); renderView(); keepTop();
+}
+function resetSets() {
+  setNew(); savePrefs(); renderFilters(); renderView(); keepTop();
 }
 
 /* ---------- events ---------- */
@@ -194,6 +198,8 @@ function onAct(b) {
   if (!b || b.disabled) return;
   const a = b.dataset.act;
   if (wGate(a, b)) return;
+  if (/^(vz|qz|boss|gz)-quit$/.test(a) && exState() === 1) { navBack(); return; }      // the cross before the first answer: nothing to finish, just go back
+  if (a === "say" && !TS.held && b.closest("#ts-bar")) tsHold();      // listening to the word stops the bar
   if (a === "lang") {
     if (b.dataset.v !== LANG) setLang(b.dataset.v);
     else if (!lsGet(K_LANG, "")) { lsSet(K_LANG, LANG); if (S.tab === "tasks") renderTasks(); }      // "this one is right": the first-visit switch goes away
@@ -217,7 +223,7 @@ function onAct(b) {
     }
   }
   else if (a === "nav-back") navBack();
-  else if (a === "fl-fold") { S.flOpen = !S.flOpen; renderFilters(); keepTop(); }
+  else if (a.slice(0, 3) === "zn-") znAct(a, b);
   else if (a.slice(0, 3) === "rd-") rdAct(a, b);
   else if (a.slice(0, 3) === "rs-") rsAct(a, b);
   else if (a === "lv") { S.lv = b.dataset.lv; S.un = 0; S.les = ""; resetSets(); }
@@ -321,6 +327,7 @@ function onAct(b) {
   else if (a === "hw-exit") { S.hw = null; S.qz = null; S.fc = null; setTab("tasks"); }
   else if (a === "prof") openProfile(false);
   else if (a.slice(0, 3) === "gz-") gzAct(a, b);
+  else if (a.slice(0, 3) === "ts-") tsAct(a, b);
   else if (a === "pf-save") saveProfile();
   else if (a === "pf-cancel") closeDlg("#dlg-prof");
 }
@@ -375,7 +382,7 @@ document.addEventListener("keydown", ev => {
     const q = S.qz.qs[S.qz.i], map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
     const k = String(ev.key).toLowerCase();
     if (q && q.pick < 0 && Object.prototype.hasOwnProperty.call(map, k)) { ev.preventDefault(); qzPick(map[k]); }
-    else if (q && q.pick >= 0 && ev.key === "Enter" && !(t && t.tagName === "BUTTON")) { ev.preventDefault(); qzNext(); }
+    else if (q && (q.pick >= 0 || q.out) && ev.key === "Enter" && !(t && t.tagName === "BUTTON")) { ev.preventDefault(); qzNext(); }
   }
 });
 document.addEventListener("change", ev => {

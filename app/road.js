@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 8 of 10: the home tab: road map and lesson pages (docs/ROAD-MAP.md).
+/* Roadmap Dictionary, part 9 of 11: the home tab: road map and lesson pages (docs/ROAD-MAP.md).
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -281,7 +281,7 @@ function rdAct(a, b) {
   else if (a === "rd-pkx") closeDlg("#dlg-road");
   else if (a === "rd-level") {
     lsSet(K_ROAD, { uid: P.uid, lv: b.dataset.lv, un: rdUnits(b.dataset.lv)[0] });
-    RD.lv = ""; RD.un = 0; setDefault(S.tab); renderFilters(); renderView();
+    RD.lv = ""; RD.un = 0; setDefault(S.tab); renderFilters(); renderView(); if (S.tab === "zone") znOpen(2);
   }
   else if (a === "rd-share") rdShare();
   else if (a === "rd-words") {

@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 7 of 10: the Practice tab: word exercises (docs/VOCABULARY-ZONE.md).
+/* Roadmap Dictionary, part 8 of 11: the Practice tab: word exercises (docs/VOCABULARY-ZONE.md).
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -270,8 +270,8 @@ function vzStart(mode, ids, set) {
     });
   }
   if (!items.length) return false;
-  S.vz = { mode: mode, ids: ids || null, items: items, i: 0, t0: Date.now(), phase: "run", res: {}, fmt: {}, before: before, retried: {}, logged: false,
-    set: set ? set : ids ? { lv: "", un: "", les: "" } : mode === "review" ? { lv: "", un: "", les: "" } : { lv: S.lv, un: S.un || "", les: S.les } };
+  S.vz = { mode: mode, ids: ids || null, items: items, i: 0, t0: Date.now(), phase: "ready", res: {}, fmt: {}, before: before, retried: {}, logged: false,
+    set: set ? set : ids ? { lv: "", un: "", les: "" } : mode === "review" ? { lv: "", un: "", les: "" } : { lv: S.lv, un: S.un || "", les: S.les, sk: S.les ? "" : S.sk } };
   S.hw = null; S.boss = null;
   if (S.tab !== "zone") setTab("zone"); else { renderFilters(); renderZone(); }
   window.scrollTo(0, 0);
@@ -290,6 +290,8 @@ function vzGrade(q, grade) {
     if (right && q.hints >= 2) v.res[q.id] = -1;
     else { v.res[q.id] = right ? 1 : 0; if (right) v.fmt[q.id] = q.f; }
   }
+  if (q.again && v.res[q.id] == null) v.res[q.id] = right ? -1 : 0;       // the answer was shown when the time ran out: right now proves nothing, wrong is a mistake
+  tsPoints(v, q, right, q.retry);
   if (right) addPoints(1);
   fxAnswer(right, $("#v-zone"));     // effects run after the caller's render
   haptic(right ? "success" : "error");
@@ -299,7 +301,17 @@ function vzGrade(q, grade) {
     const it = byId[q.id], f = vzChoose(it, "tmgc", q.f, true) || "t";
     v.items.push(vzItem(it, f, { retry: true }));
   }
-  if (v.speed) { const tok = VZS.tok; setTimeout(() => { if (VZS.tok === tok && S.vz === v && v.phase === "run") vzNext(); }, right ? 450 : 1300); }
+}
+/** the student's own timer ran out: the answer is shown, it is no mistake, the question comes back once at the end */
+function vzLate() {
+  const v = S.vz, q = vzCur(); if (!q || q.done) return;
+  const inp = $("#vz-in"); if (inp) q.typed = inp.value;
+  q.done = true; q.ok = 0; q.late = 1;
+  if (!q.retry) {
+    if (q.f === "p") v.items.push(Object.assign(pairsItem(q.ids.map(id => byId[id])), { retry: true, again: true }));
+    else { const it = byId[q.id]; v.items.push(vzItem(it, vzChoose(it, "tmgc", q.f, true) || "t", { retry: true, again: true })); }
+  }
+  renderZone();
 }
 function vzPick(i) {
   const q = vzCur(); if (!q || q.done || !q.opts || q.intro) return;
@@ -331,8 +343,8 @@ function vzPair(side, id) {
   if (!q.sel) return;
   if (q.sel === id) {
     q.got[id] = 1; q.sel = ""; q.bad = ""; addPoints(1); haptic("light");
-    if (v.res[id] == null) { v.res[id] = q.miss[id] ? 0 : 1; if (!q.miss[id]) v.fmt[id] = "p"; }
-    if (Object.keys(q.got).length === q.ids.length) { q.done = true; haptic("success"); }
+    if (v.res[id] == null) { v.res[id] = q.miss[id] ? 0 : q.again ? -1 : 1; if (v.res[id] === 1) v.fmt[id] = "p"; }
+    if (Object.keys(q.got).length === q.ids.length) { q.done = true; const m = Object.keys(q.miss).length; q.ok = m ? 1 : 2; tsPoints(v, q, true, q.retry || m > 0); haptic("success"); }
   } else {
     q.miss[q.sel] = 1; q.bad = id; haptic("error");
     try { if (inTG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred("error"); } catch (e) {}
@@ -353,20 +365,25 @@ function spStart(mode) {
   let pool = setItems().filter(it => vzFits(it, "tg"));
   if (pool.length < 4) return false;
   pool = shuffle(pool.slice()).sort((a, b) => ST_RANK[wStatus(a.e[0])] - ST_RANK[wStatus(b.e[0])]).slice(0, 80).map(it => it.e[0]);
-  S.vz = { mode: mode, speed: true, sec: M.sec, end: Date.now() + M.sec * 1000, pool: shuffle(pool), pi: 0, items: [], i: -1, t0: Date.now(), phase: "run",
-    res: {}, fmt: {}, before: {}, retried: {}, logged: false, right: 0, answered: 0, set: { lv: S.lv, un: S.un || "", les: S.les } };
-  spNext();
+  S.vz = { mode: mode, speed: true, sec: M.sec, end: 0, pool: shuffle(pool), pi: 0, items: [], i: -1, t0: Date.now(), phase: "ready",
+    res: {}, fmt: {}, before: {}, retried: {}, logged: false, right: 0, answered: 0, set: { lv: S.lv, un: S.un || "", les: S.les, sk: S.les ? "" : S.sk } };
   S.hw = null; S.boss = null;
   if (S.tab !== "zone") setTab("zone"); else { renderFilters(); renderZone(); }
+  return true;
+}
+/** the start button of a speed round: only now the clock runs */
+function spGo() {
+  const v = S.vz;
+  v.end = Date.now() + v.sec * 1000; spNext();
+  vzStop();
   const tok = VZS.tok;
   VZS.timer = setInterval(() => {
     const v = S.vz;
     if (VZS.tok !== tok || !v || !v.speed || v.phase !== "run") { clearInterval(VZS.timer); return; }
-    const left = Math.max(0, v.end - Date.now()), bar = $("#vz-time");
-    if (bar) { bar.style.width = (left * 100 / (v.sec * 1000)) + "%"; const t = $("#vz-sec"); if (t) t.textContent = Math.ceil(left / 1000); }
+    const left = Math.max(0, v.end - Date.now());
+    tsRingSet(left / (v.sec * 1000), Math.ceil(left / 1000));
     if (!left) { vzStop(); v.phase = "done"; renderZone(); }
   }, 200);
-  return true;
 }
 function spNext() {
   const v = S.vz, prev = v.items[v.i];
@@ -428,120 +445,218 @@ function wordPanel(it, extra) {
     (e[9] ? '<p class="ex" lang="en">' + hl(e[9], e[4]) + '</p>' : "") + (extra || "") + '</div>';
 }
 const blank = '<span class="vz-blank">_____</span>';
-function optsHtml(q, label) {
+function optsHtml(q) {
   const it = byId[q.id], co = q.f === "o" ? vzInfo(it).coll : null;
-  return '<div class="opts">' + q.opts.map((o, i) => {
-    const x = co ? null : byId[o], right = co ? o === co.v : o === q.id;
-    const txt = co ? o : q.f === "t" ? x.e[7] : q.f === "m" ? x.e[8] : x.e[4];
+  const text = o => { const x = co ? null : byId[o]; return co ? o : q.f === "t" ? x.e[7] : q.f === "m" ? x.e[8] : x.e[4]; };
+  return tsOpts(q.opts.map(text)) + q.opts.map((o, i) => {
+    const right = co ? o === co.v : o === q.id, txt = text(o);
     let cls = "";
     if (q.done) cls = right ? " correct" : (i === q.pick ? " wrong" : " dim");
-    return '<button type="button" class="opt' + cls + '" data-act="vz-pick" data-i="' + i + '"' + (q.done ? " disabled" : "") + '><span class="optk">' + "ABCD"[i] + '</span><span lang="' + (q.f === "t" ? TR : "en") + '">' + esc(txt) + '</span></button>';
+    return '<button type="button" class="opt' + cls + '" data-act="vz-pick" data-i="' + i + '"' + (q.done ? " disabled" : "") + '>' + tsKey(i) + '<span lang="' + (q.f === "t" ? TR : "en") + '">' + esc(txt) + '</span></button>';
   }).join("") + '</div>';
 }
 function typeBox(q, ph) {
   const it = byId[q.id];
-  let h = '<div class="vz-type"><input id="vz-in" class="vz-in' + (q.done ? (q.ok ? " ok" : " bad") : "") + '" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="' + esc(ph) + '" value="' + esc(q.typed) + '"' + (q.done ? " disabled" : "") + '>';
-  if (!q.done) h += '<button type="button" class="btn btn-primary" data-act="vz-check">' + L("Проверить") + '</button>';
+  let h = '<div class="vz-type ts-l"><input id="vz-in" class="vz-in' + (q.done ? (q.ok ? " ok" : " bad") : "") + '" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="' + esc(ph) + '" value="' + esc(q.typed) + '"' + (q.done ? " disabled" : "") + '>';
+  if (!q.done) h += '<button type="button" class="ts-go" data-act="vz-check">' + L("Проверить") + '</button>';
   h += '</div>';
   if (!q.done) h += '<div class="btnrow center">' + (q.f === "r" && q.hints < 3 ? '<button type="button" class="btn btn-small" data-act="vz-hint">💡 ' + L("Подсказка") + '</button>' : "") +
     '<button type="button" class="btn btn-small btn-ghost" data-act="vz-giveup">' + L("Не знаю") + '</button></div>';
   return h;
 }
-function feedbackHtml(q) {
-  const it = byId[q.id], v = S.vz;
-  if (!q.done || v.speed) return q.done ? '<p class="fb ' + (q.ok ? "ok" : "bad") + '" role="status">' + (q.ok ? L("Верно!") : L("Правильный ответ: ") + '<span lang="en">' + esc(q.f === "t" ? it.e[7] : it.e[4]) + '</span>') + '</p>' : "";
-  let msg;
-  if (q.ok === 2) msg = q.hints >= 2 ? L("Верно, но с подсказками — это слово повторим ещё.") : L("Верно!");
-  else if (q.ok === 1) msg = q.f === "s" ? L("Почти! В этом предложении нужна форма:") + ' <b lang="en">' + esc(vzInfo(it).gap.ans) + '</b>' : L("Почти! Проверьте написание:") + ' <b lang="en">' + esc(it.e[4]) + '</b>';
-  else msg = L("Правильный ответ: ") + '<b lang="en">' + esc(q.f === "o" ? vzInfo(it).coll.v + " " + vzInfo(it).coll.rest : q.f === "s" ? vzInfo(it).gap.ans : q.f === "t" ? it.e[7] : it.e[4]) + '</b>';
-  const rule = q.f === "o" ? '<p class="vz-rule" lang="en">💡 ' + esc(CO_RULE[vzInfo(it).coll.v]) + '</p>' : "";
-  const last = v.i + 1 >= v.items.length;
-  return '<p class="fb ' + (q.ok ? "ok" : "bad") + '" role="status">' + msg + '</p>' + wordPanel(it, rule) +
-    '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="vz-next">' + (last ? L("Посмотреть результат") : L("Дальше")) + '</button></div>';
-}
-function qHtml(q) {
-  const it = byId[q.id], e = it ? it.e : null, l = e ? (LV[e[1]] || ALL_LEVELS[0]) : ALL_LEVELS[0];
-  const card = (inner, cls) => '<div class="qz-card vz-card' + (cls ? " " + cls : "") + '" style="--c:var(' + l.c + ')">' + inner + '</div>';
-  const ask = t => '<p class="qz-ask">' + t + '</p>';
+/** the bar after an answer: the right word, its translation and example; the whole word card when the student stops the bar */
+function vzBar(q) {
+  const v = S.vz, quick = !!v.speed;
   if (q.f === "p") {
-    let h = ask(L("Найдите пары: слово и перевод")) + '<div class="vz-pairs"><div>';
-    h += q.left.map(id => '<button type="button" class="vz-pc' + (q.got[id] ? " got" : q.sel === id ? " sel" : "") + '" data-act="vz-pl" data-id="' + id + '"' + (q.got[id] ? " disabled" : "") + ' lang="en">' + esc(byId[id].e[4]) + '</button>').join("");
-    h += '</div><div>' + q.right.map(id => '<button type="button" class="vz-pc' + (q.got[id] ? " got" : q.bad === id ? " bad" : "") + '" data-act="vz-pr" data-id="' + id + '"' + (q.got[id] ? " disabled" : "") + ' lang="' + TR + '">' + esc(byId[id].e[7]) + '</button>').join("") + '</div></div>';
-    if (q.done) {
-      const miss = Object.keys(q.miss).length;
-      h += '<p class="fb ' + (miss ? "bad" : "ok") + '" role="status">' + (miss ? L("Готово! Ошибок: ") + miss : L("Все пары без ошибок!")) + '</p>' +
-        '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="vz-next">' + (S.vz.i + 1 >= S.vz.items.length ? L("Посмотреть результат") : L("Дальше")) + '</button></div>';
-    }
-    return h;
+    const miss = Object.keys(q.miss).length, k = q.late ? "late" : miss ? "bad" : "ok";
+    return tsBar({ kind: k, ms: vzStay(q), got: q.won, act: "vz-next", head: q.late ? L("Время вышло!") : miss ? L("Готово! Ошибок: ") + miss : L("Все пары без ошибок!"),
+      body: q.late && !q.retry ? '<p class="ts-e">' + L("Это не ошибка: вопрос вернётся позже.") + '</p>' : "",
+      more: '<ul class="ts-list">' + q.ids.map(id => '<li><b lang="en">' + esc(byId[id].e[4]) + '</b><span lang="' + TR + '">' + esc(byId[id].e[7]) + '</span></li>').join("") + '</ul>' });
   }
-  if (q.intro) {
-    return '<p class="vz-new">✨ ' + L("Новое слово") + '</p>' + wordPanel(it) +
-      '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="vz-intro">' + L("Понятно, проверить себя") + '</button></div>';
+  const it = byId[q.id], e = it.e, info = vzInfo(it);
+  let note = "";
+  if (q.late) note = q.retry ? "" : L("Это не ошибка: вопрос вернётся позже.");
+  else if (q.ok === 2 && q.hints >= 2) note = L("Верно, но с подсказками — это слово повторим ещё.");
+  else if (q.ok === 1) note = q.f === "s" ? L("Почти! В этом предложении нужна форма:") + ' <b lang="en">' + esc(info.gap.ans) + '</b>' : L("Почти! Проверьте написание:") + ' <b lang="en">' + esc(e[4]) + '</b>';
+  const word = q.f === "o" ? info.coll.v + " " + info.coll.rest : q.f === "s" && !q.ok ? info.gap.ans : e[4];
+  return tsBar({ kind: q.late ? "late" : q.ok ? "ok" : "bad", ms: vzStay(q), got: q.won, act: "vz-next", quick: quick, head: q.late ? L("Время вышло!") : q.ok ? L("Верно!") : L("Неверно."),
+    body: '<p class="ts-a' + (word === e[4] ? " rep" : "") + '"><b lang="en">' + esc(word) + '</b>' + (e[7] ? ' = <span lang="' + TR + '">' + esc(e[7]) + '</span>' : "") + '</p>' + (e[9] && !quick ? '<p class="ts-e rep" lang="en">' + hl(e[9], e[4]) + '</p>' : "") + (note ? '<p class="ts-e">' + note + '</p>' : ""),
+    more: quick ? "" : wordPanel(it, q.f === "o" ? '<p class="vz-rule" lang="en">💡 ' + esc(CO_RULE[info.coll.v]) + '</p>' : "") });
+}
+/** a plain right answer needs a moment, everything else has something to read */
+const vzStay = q => S.vz.speed ? (q.ok ? TS_STAY.speedOk : TS_STAY.speedBad) : q.ok === 2 && q.hints < 2 || q.f === "p" && q.ok === 2 ? TS_STAY.ok : TS_STAY.bad;
+const vzSec = q => q.opts ? TS_SEC.pick : TS_SEC.make;
+/** the question: { card, body, kb (the student types) } */
+function qHtml(q) {
+  const it = byId[q.id], e = it ? it.e : null;
+  if (q.f === "p") {
+    const nr = id => q.left.indexOf(id) % 4, off = id => q.got[id] || q.done ? " disabled" : "";
+    return { card: tsCard(L("Найдите пары: слово и перевод"), "", "small"), body: '<div class="vz-pairs"><div>' +
+      q.left.map(id => '<button type="button" class="vz-pc c' + nr(id) + (q.got[id] ? " got" : q.sel === id ? " sel" : "") + '" data-act="vz-pl" data-id="' + id + '"' + off(id) + ' lang="en">' + tsKey(nr(id)) + '<span>' + esc(byId[id].e[4]) + '</span></button>').join("") +
+      '</div><div>' + q.right.map(id => '<button type="button" class="vz-pc' + (q.got[id] ? " got c" + nr(id) : " w" + (q.bad === id ? " bad" : "")) + '" data-act="vz-pr" data-id="' + id + '"' + off(id) + ' lang="' + TR + '">' + (q.got[id] ? tsKey(nr(id)) : "") + '<span>' + esc(byId[id].e[7]) + '</span></button>').join("") + '</div></div>' };
   }
-  const meta = [e[5], e[6]].filter(Boolean).map(esc).join("&nbsp;&nbsp;");
-  let h = "";
-  if (q.f === "t" || q.f === "m") {
-    h = card('<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + (meta ? '<p class="qz-sub">' + meta + '</p>' : "") + sayBtn(e[0], "btn btn-round")) +
-      ask(q.f === "t" ? L("Выберите перевод:") : L("Выберите значение слова:")) + optsHtml(q);
-  } else if (q.f === "g") {
-    h = card('<p class="vz-def" lang="en">' + esc(e[8]) + '</p>' + (e[5] ? '<p class="qz-sub">' + esc(e[5]) + '</p>' : "")) + ask(L("Какое слово подходит к определению?")) + optsHtml(q);
-  } else if (q.f === "c") {
+  if (q.intro) return { card: '<p class="vz-new">✨ ' + L("Новое слово") + '</p><div class="ts-l ts-new">' + wordPanel(it) + '</div>', body: '<button type="button" class="ts-go" data-act="vz-intro">' + L("Понятно, проверить себя") + '</button>' };
+  const meta = [e[5], e[6]].filter(Boolean).map(esc).join("&nbsp;&nbsp;"), tr = e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : "";
+  const pos = e[5] ? '<p class="qz-sub">' + esc(e[5]) + '</p>' : "";
+  if (q.f === "t" || q.f === "m") return { body: optsHtml(q), card: tsCard(q.f === "t" ? L("Выберите перевод:") : L("Выберите значение слова:"), '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + (meta ? '<p class="qz-sub">' + meta + '</p>' : "") + sayBtn(e[0], "btn btn-round")) };
+  if (q.f === "g") return { body: optsHtml(q), card: tsCard(L("Какое слово подходит к определению?"), '<p class="vz-def" lang="en">' + esc(e[8]) + '</p>' + pos) };
+  if (q.f === "c") {
     const g = vzInfo(it).gap;
     // the meaning is shown as a clue: without it several options could fit the sentence ("The film was ___": boring / exciting)
-    h = card('<p class="vz-sent" lang="en">' + esc(g.pre) + (q.done ? '<b>' + esc(g.ans) + '</b>' : blank) + esc(g.post) + '</p>' +
-      (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : e[8] ? '<p class="qz-sub" lang="en">' + esc(e[8]) + '</p>' : "")) + ask(L("Какое слово пропущено?")) + optsHtml(q);
-  } else if (q.f === "o") {
+    return { body: optsHtml(q), card: tsCard(L("Какое слово пропущено?"), '<p class="vz-sent" lang="en">' + esc(g.pre) + (q.done ? '<b>' + esc(g.ans) + '</b>' : blank) + esc(g.post) + '</p>' + (tr || (e[8] ? '<p class="qz-sub" lang="en">' + esc(e[8]) + '</p>' : ""))) };
+  }
+  if (q.f === "o") {
     const co = vzInfo(it).coll;
-    h = card('<p class="vz-sent big" lang="en">' + (q.done ? '<b>' + esc(co.v) + '</b>' : blank) + ' ' + esc(co.rest) + '</p>' + (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) +
-      ask(L("Какой глагол образует устойчивое сочетание?")) + optsHtml(q);
-  } else if (q.f === "u") {
+    return { body: optsHtml(q), card: tsCard(L("Какой глагол образует устойчивое сочетание?"), '<p class="vz-sent big" lang="en">' + (q.done ? '<b>' + esc(co.v) + '</b>' : blank) + ' ' + esc(co.rest) + '</p>' + tr) };
+  }
+  if (q.f === "u") {
     const hw = String(e[4]), slots = [];
     let k = 0;
     hw.split("").forEach(ch => {
-      if (/[a-z]/i.test(ch)) { const p = k++; slots.push(q.put[p] != null ? '<button type="button" class="vz-slot full" data-act="vz-untile" data-p="' + p + '"' + (q.done ? " disabled" : "") + '>' + esc(q.tiles[q.put[p]]) + '</button>' : '<span class="vz-slot"></span>'); }
+      if (/[a-z]/i.test(ch)) { const p = k++; slots.push(q.put[p] != null ? '<button type="button" class="vz-slot full c' + q.put[p] % 4 + '" data-act="vz-untile" data-p="' + p + '"' + (q.done ? " disabled" : "") + '>' + esc(q.tiles[q.put[p]]) + '</button>' : '<span class="vz-slot"></span>'); }
       else slots.push(ch === " " ? "</span><span class=\"vz-wgrp\">" : '<span class="vz-gapch">' + esc(ch) + '</span>');      // each word wraps as a whole
     });
-    h = card('<p class="vz-def" lang="en">' + esc(e[8] || "") + '</p>' + (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) +
-      ask(L("Соберите слово из букв:")) + '<div class="vz-slots' + (q.done ? (q.ok ? " ok" : " bad") : "") + '" lang="en"><span class="vz-wgrp">' + slots.join("") + '</span></div>' +
-      (q.done ? "" : '<div class="vz-tiles">' + q.tiles.map((c, i) => '<button type="button" class="vz-tile" data-act="vz-tile" data-k="' + i + '"' + (q.put.indexOf(i) >= 0 ? " disabled" : "") + '>' + esc(c) + '</button>').join("") + '</div>' +
-        '<div class="btnrow center"><button type="button" class="btn btn-small btn-ghost" data-act="vz-giveup">' + L("Не знаю") + '</button></div>');
-  } else if (q.f === "r") {
+    return { card: tsCard(L("Соберите слово из букв:"), '<p class="vz-def" lang="en">' + esc(e[8] || "") + '</p>' + tr),
+      body: '<div class="vz-slots' + (q.done ? (q.ok ? " ok" : " bad") : "") + '" lang="en"><span class="vz-wgrp">' + slots.join("") + '</span></div>' +
+        (q.done ? "" : '<div class="vz-tiles">' + q.tiles.map((c, i) => '<button type="button" class="vz-tile c' + i % 4 + '" data-act="vz-tile" data-k="' + i + '"' + (q.put.indexOf(i) >= 0 ? " disabled" : "") + '>' + esc(c) + '</button>').join("") + '</div>' +
+          '<div class="btnrow center"><button type="button" class="btn btn-small btn-ghost" data-act="vz-giveup">' + L("Не знаю") + '</button></div>') };
+  }
+  if (q.f === "r") {
     const hw = String(e[4]), n = hw.replace(/[^a-z]/gi, "").length;
     const shown = hw.split("").map((ch, i) => /[a-z]/i.test(ch) ? ((q.hints >= 1 && i === 0) || (q.hints >= 3 && i % 2 === 0) ? ch : "_") : ch === " " ? "&nbsp;&nbsp;" : ch).join(" ");
-    h = card('<p class="vz-def" lang="en">' + esc(e[8]) + '</p>' + (e[5] ? '<p class="qz-sub">' + esc(e[5]) + ' · ' + n + ' ' + L("букв") + '</p>' : "") +
-      '<p class="vz-pattern" lang="en">' + shown + '</p>' + (q.hints >= 2 && e[7] ? '<p class="qz-sub" lang="' + TR + '">💡 ' + esc(e[7]) + '</p>' : "")) +
-      ask(L("Напишите слово по определению:")) + typeBox(q, L("Ваш ответ"));
-  } else if (q.f === "l") {
-    h = card('<button type="button" class="btn vz-play" data-act="say" data-id="' + e[0] + '" aria-label="' + L("Прослушать") + '">🔊</button><p class="qz-sub">' + L("Нажмите, чтобы послушать ещё раз") + '</p>' +
-      (e[7] ? '<p class="vz-clue" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) + ask(L("Послушайте и напишите слово:")) + typeBox(q, L("Что вы услышали?"));
-  } else if (q.f === "s") {
-    const g = vzInfo(it).gap;
-    h = card('<p class="vz-sent" lang="en">' + esc(g.pre) + (q.done ? '<b>' + esc(g.ans) + '</b>' : '<span class="vz-blank">' + esc(g.ans.charAt(0)) + "_____" + '</span>') + esc(g.post) + '</p>' +
-      (e[7] ? '<p class="qz-sub" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) + ask(L("Впишите слово в нужной форме:")) + typeBox(q, L("Ваш ответ"));
+    return { kb: true, body: typeBox(q, L("Ваш ответ")), card: tsCard(L("Напишите слово по определению:"), '<p class="vz-def" lang="en">' + esc(e[8]) + '</p>' + (e[5] ? '<p class="qz-sub">' + esc(e[5]) + ' · ' + n + ' ' + L("букв") + '</p>' : "") +
+      '<p class="vz-pattern" lang="en">' + shown + '</p>' + (q.hints >= 2 && e[7] ? '<p class="qz-sub" lang="' + TR + '">💡 ' + esc(e[7]) + '</p>' : "")) };
   }
-  return h + feedbackHtml(q);
+  if (q.f === "l") return { kb: true, body: typeBox(q, L("Что вы услышали?")), card: tsCard(L("Послушайте и напишите слово:"), '<div class="ts-listen"><button type="button" class="btn vz-play" data-act="say" data-id="' + e[0] + '" aria-label="' + L("Прослушать") + '">🔊</button><p class="qz-sub">' + L("Нажмите, чтобы послушать ещё раз") + '</p></div>' +
+    (e[7] ? '<p class="vz-clue" lang="' + TR + '">' + esc(e[7]) + '</p>' : "")) };
+  const g = vzInfo(it).gap;
+  return { kb: true, body: typeBox(q, L("Ваш ответ")), card: tsCard(L("Впишите слово в нужной форме:"), '<p class="vz-sent" lang="en">' + esc(g.pre) + (q.done ? '<b>' + esc(g.ans) + '</b>' : '<span class="vz-blank">' + esc(g.ans.charAt(0)) + "_____" + '</span>') + esc(g.post) + '</p>' + tr) };
 }
-const VZ_CARDS = [["recall", "🧠", "Угадай слово", "Определение → слово: выбрать или написать"], ["context", "📝", "Слова в контексте", "Предложения и устойчивые сочетания"],
-  ["puzzle", "🧩", "Головоломки", "Собрать слово из букв и найти пары"], ["listen", "🎧", "Слушай и пиши", "Услышать слово и написать его"]];
-function setName() { const l = LV[S.lv]; return S.lv ? (l ? l.n : S.lv) + (S.un ? " · Unit " + S.un : "") + (S.les ? " · " + lesLabel(S.les) : S.sk ? " · " + SK_ALL : "") : L("Все уровни"); }
+const VZ_CARDS = [["recall", "Угадай слово", "Определение → слово: выбрать или написать"], ["context", "Слова в контексте", "Предложения и устойчивые сочетания"],
+  ["puzzle", "Головоломки", "Собрать слово из букв и найти пары"], ["listen", "Слушай и пиши", "Услышать слово и написать его"]];
+function setName() { const l = LV[S.lv]; return S.lv ? (l ? l.n : S.lv) + (S.un ? " · Unit " + S.un : "") + (S.les ? " · " + lesLabel(S.les) : S.sk ? " · " + (S.sk === "wb" ? "Workbook" : SK_ALL) : "") : L("Все уровни"); }
 /** practice has no level yet: "load" or "ask" (see rdGap) */
 const zoneGap = () => S.own || S.lv ? "" : rdGap();
-/** grammar and functions: doors at the bottom of the practice tab (reading has its card on top: rsHero) */
+/* ---- the three steps of the word practice: level, unit (one at a time), exercise. See docs/VOCABULARY-ZONE.md ---- */
+/* What a unit is about: a short name for lessons A, B, C (D), our own words, English in every language. From review/practice-page/topics.txt */
+const UNIT_TOPICS = {
+  "A1": ["Countries / Jobs / Nationalities", "Family / Things / Numbers", "Places in town / At home / Describing places", "Appearance / My things / Going out", "Daily routine / Travel / Food and drink", "Times of day / Housework / Making things", "Nature / Dates / Adjectives", "Everyday verbs / Past verbs / Free time", "Where things are / Activities / Studying", "Plans / Party time / Seasons"],
+  "A2": ["Countries / Questions / Everyday things", "Family / My things / Describing things", "Free time / Work and routine / Hobbies", "Places in town / At home / Useful things", "Colours and looks / Going out / Skills", "Where things are / Past verbs / Verbs and prepositions", "Food / Cooking / Adjectives", "Nature / Weather / Travel", "Health / Plans / Activities", "Housework / Clothes / Technology"],
+  "A2+": ["Questions / Good habits / Daily routine", "Feelings / Time phrases / Food", "Places / Hotels / Experiences", "Celebrations / Planning a party / Feelings and sport", "Jobs / Appearance / Shopping", "Life goals / Make and do / Free time", "City life / Nature / My home", "Everyday actions / Public transport / Holidays", "Friends / Films and TV / Skills and study", "Money / Time phrases / Interests"],
+  "B1": ["Work and study / Character / Trends", "Feelings / Memories / Describing", "Dreams / Friends / In the city", "Personality / Products / Films", "Clothes / Home / Food", "Everyday actions / Right and wrong / Environment", "Skills / Life events / Travel things", "Phrasal verbs / Adverbs / Nature", "Money / Strong adjectives / Art", "School / Promises and advice / Work"],
+  "B2": ["Verbs and prepositions / Strong feelings / Character / Helping others", "Common phrases / Problems / Complaints", "Memory / Character / Arguments / Food", "Describing things / Job skills / Modern words", "Money / Crime / Nouns / Phrases with leave", "Idioms / Relationships / Reporting verbs", "Society / Phrases with make, do, take / People / Meetings", "Stories and films / Hiding and finding / Art", "Mystery / Thinking / Phrasal verbs / Delays", "Purpose in life / Fame / Rules"]
+};
+const ZN_IC = {
+  mix: '<path d="M4 7h3c5 0 5 10 10 10h3M17 14l3 3-3 3M4 17h3c1.6 0 2.7-1 3.6-2.3M13.4 9.3C14.3 8 15.4 7 17 7h3M17 4l3 3-3 3"/>',
+  recall: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.7M12 17h.01"/>',
+  context: '<path d="M4 6h16M4 12h4M16 12h4M4 18h11"/><rect x="9.5" y="9.8" width="5" height="4.4" rx="1"/>',
+  puzzle: '<path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/>',
+  listen: '<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z"/>',
+  flash: '<rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 4h9a2 2 0 0 1 2 2v11"/>',
+  quiz: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 5-6"/>',
+  speed: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+  gram: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>',
+  func: '<path d="M4 5h16v11H11l-4 4v-4H4z"/>'
+};
+/** o: act (attributes), ic, t (title), s (small text), c (colour 0-3, "" = the accent), w (wide), off */
+const znTile = o => '<button type="button" class="zn-t' + (o.c === "" ? "" : " c" + o.c) + (o.w ? " w" : "") + '" ' + o.act + (o.off ? " disabled" : "") + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ZN_IC[o.ic] + '</svg><span><b>' + o.t + '</b>' +
+  (o.off || o.s ? ' <small>' + (o.off ? L("мало слов в наборе") : o.s) + '</small>' : "") + '</span></button>';
+/** grammar and functions, below the words */
 function zoneDoors() {
   if (!GR_LEVELS.length) return "";
   const lv = GR[GZS.lv] ? GZS.lv : GR_LEVELS[0].k, tops = gzTopics(lv), st = tops.reduce((n, x) => n + gzStars(lv, x.l), 0);
-  const door = (t, ic, title, sub, foot) => '<button type="button" class="vz-mode vz-row" data-act="tab" data-tab="' + t + '"><span class="vz-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b><small>' + sub + '</small></span><i>' + foot + '</i></button>';
-  return '<h2 class="fl-label vz-h">' + L("Грамматика и полезные фразы") + '</h2><div class="rd-doors">' + door("gram", "✏️", secName("gram"), L("Правило, практика и проверка"), esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3) +
-    door("func", "💬", secName("func"), L("Полезные фразы и упражнения"), "") + '</div>';
+  return '<h2 class="zn-h">' + L("Грамматика и полезные фразы") + '</h2><div class="rd-doors">' + znTile({ act: 'data-act="tab" data-tab="gram"', ic: "gram", t: secName("gram"), s: esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3, c: 3, w: 1 }) +
+    znTile({ act: 'data-act="tab" data-tab="func"', ic: "func", t: secName("func"), c: 1, w: 1 }) + '</div>';
 }
-/** the top of the practice page, above the word set: "smart review", which takes words from every level, and the reading card */
+const znUnits = () => S.lv ? unitsOf(S.lv) : [];
+/** "Clothes, home, food" */
+const znTopic = (lv, un) => ((UNIT_TOPICS[lv] || [])[un - 1] || "").split(" / ").map((t, i) => i ? t.charAt(0).toLowerCase() + t.slice(1) : t).join(", ");
+/** the unit that opens first: the class's one, else the first of the level */
+const znFirst = () => { const h = rdHere(), us = znUnits(); return h && h.lv === S.lv && us.indexOf(h.un) >= 0 ? h.un : us[0] || 0; };
+/** which step is open: S.step, or the exercises when a word set is known */
+const znStep = gap => gap || S.step === 1 ? 1 : S.step === 2 && S.lv ? 2 : 3;
+function znLevels(gap) {
+  const b = (k, n, c, x) => '<button type="button" data-act="' + (gap && k ? "rd-level" : "zn-lv") + '" data-lv="' + esc(k) + '" style="--c:var(' + c + ')" aria-pressed="' + (!gap && S.lv === k) + '"><b>' + esc(n) + '</b> <small>' + words(x) + '</small></button>', c = levelCounts();
+  return (gap ? '<p class="zn-p">' + L("По какому учебнику вы занимаетесь?") + '</p>' : "") + '<div class="zn-lv">' + LEVELS.map(l => b(l.k, l.n, l.c, c[l.k])).join("") + b("", L("Все"), "--ink", LEVELS.reduce((s, l) => s + c[l.k], 0)) + '</div>' +
+    (gap ? '<p class="zn-p small">' + L("Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.") + '</p>' : "");
+}
+function znUnit() {
+  const us = znUnits(), i = us.indexOf(S.un), un = S.un, n = {}, ls = lessonsOf(S.lv, un), names = ((UNIT_TOPICS[S.lv] || [])[un - 1] || "").split(" / ");
+  W.forEach(it => { if (it.e[1] === S.lv && it.e[2] === un) { const c = / VB$/.test(it.e[3]) ? it.e[3].slice(0, -3) : /^WB /.test(it.e[3]) ? "WB" : it.e[3]; n[c] = (n[c] || 0) + 1; } });
+  const chip = (les, sk, t, sub, wide) => '<button type="button" data-act="zn-les" data-les="' + esc(les) + '" data-sk="' + sk + '"' + (wide ? ' class="f"' : "") + ' aria-pressed="' + (S.les === les && S.sk === sk) + '"><b>' + t + '</b> <small>' + sub + '</small></button>';
+  const main = ls.filter(x => !SK_RE.test(x) && !/ VB$/.test(x)), dev = ls.filter(x => / D[RLW]$/.test(x)), en = t => '<span lang="en">' + esc(t) + '</span>';
+  const arrow = (d, ic, t) => '<button type="button" data-act="zn-go" data-d="' + d + '"' + (us[i + d] ? "" : " disabled") + ' aria-label="' + t + '">' + ic + '</button>';
+  return '<div class="zn-pg">' + arrow(-1, RD_IC.back, L("Предыдущий юнит")) + '<p aria-live="polite"><small>' + L("Unit {n} из {m}").replace("{n}", un).replace("{m}", us.length) + '</small> <b lang="en">' + esc(znTopic(S.lv, un)) + '</b></p>' + arrow(1, RD_IC.next, L("Следующий юнит")) + '</div>' +
+    '<div class="zn-dots" aria-hidden="true">' + us.map(u => '<i' + (u === un ? ' class="on"' : "") + '></i>').join("") + '</div>' +
+    '<div class="zn-ch">' + chip("", "", L("Весь юнит"), words(unitCount(S.lv, un)), main.length % 2 === 0) + main.map((x, k) => chip(x, "", en(x + " " + (names[k] || "")), words(n[x]))).join("") + '</div>' +
+    (dev.length || n.WB ? '<h4 class="zn-sk" lang="en">Develop your skills</h4><div class="zn-ch">' + dev.map((x, k) => { const m = SK_RE.exec(x), s = SKILL[m[2]][1]; return chip(x, "all", en(s.charAt(0).toUpperCase() + s.slice(1)), en(m[1]) + ' · ' + words(n[x]), !n.WB && dev.length % 2 && k === dev.length - 1); }).join("") +
+      (n.WB ? chip("", "wb", en("Workbook"), words(n.WB), dev.length % 2 === 0) : "") + '</div>' : "") +
+    '<button type="button" class="btn btn-primary zn-next" data-act="zn-step" data-n="3">' + L("Дальше: выбрать упражнение") + '</button><button type="button" class="zn-all" data-act="zn-all">' + L("Все юниты {n}").replace("{n}", esc(LV[S.lv].n)) + ' · ' + words(WX[S.lv][1]) + '</button>';
+}
+function znExercises() {
+  const set = setItems(), cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 }, tot = set.length || 1, few = f => set.filter(it => vzFits(it, f)).length < 4;
+  set.forEach(it => { cnt[wStatus(it.e[0])]++; });
+  let h = '<div class="zn-ex">' + znTile({ act: 'data-act="vz-go" data-m="mix"', ic: "mix", t: L("Учить этот набор"), s: L("Все упражнения вперемешку"), c: "", w: 1, off: !set.length }) +
+    VZ_CARDS.map((c, i) => znTile({ act: 'data-act="vz-go" data-m="' + c[0] + '" title="' + esc(L(c[2])) + '"', ic: c[0], t: esc(L(c[1])), c: i, off: few(c[0] === "puzzle" ? "up" : VZ_MODES[c[0]].f) })).join("") +
+    znTile({ act: 'data-act="tab" data-tab="flash"', ic: "flash", t: LANG === "uz" || LANG === "kaa" ? "Kartalar" : L("Карточки"), c: 0 }) + znTile({ act: 'data-act="tab" data-tab="quiz"', ic: "quiz", t: L("Тест"), c: 1 }) +
+    znTile({ act: 'data-act="vz-go" data-m="speed30"', ic: "speed", t: L("Скоростной раунд"), s: spBest(30) || spBest(60) ? L("Рекорд:") + ' ' + spBest(30) + ' · ' + spBest(60) : L("Как можно больше слов за 30 или 60 секунд"), c: 2, w: 1, off: few("tg") }) + '</div>';
+  h += '<div class="zn-st"><div class="vz-stbar" role="img" aria-label="' + esc(VZ_ST.map(s => stName(s[0]) + ": " + cnt[s[0]]).join(", ")) + '">' + VZ_ST.map(s => cnt[s[0]] ? '<i class="st-' + s[0] + '" style="width:' + (cnt[s[0]] * 100 / tot) + '%"></i>' : "").join("") + '</div>' +
+    '<ul class="vz-legend">' + VZ_ST.filter(s => cnt[s[0]]).map(s => '<li><span class="dot st-' + s[0] + '"></span>' + esc(stName(s[0])) + ' <b>' + cnt[s[0]] + '</b></li>').join("") + '</ul>' +
+    (cnt.fam || cnt.mast ? '<p class="vz-note">' + L("«Освоено» — слово верно вспомнили в 4 разных дня подряд и хотя бы раз написали сами.") + '</p>' : "");
+  const st = GM.data && GM.data.stats;
+  if (st && st.pracCap) h += '<p class="vz-note">' + L("XP за практику сегодня:") + ' <b>' + Math.max(st.pracToday || 0, (lsGet(K_PX, {}).day === dkey() ? lsGet(K_PX, {}).xp : 0)) + '</b> / ' + st.pracCap + '</p>';
+  return h + '</div>';
+}
+function znHtml(gap) {
+  const now = znStep(gap);
+  const part = S.les ? lesLabel(S.les) : S.sk ? (S.sk === "wb" ? "Workbook" : SK_ALL) : "", n = words(gap ? 0 : setItems().length);
+  /* open = the step with its content; done = a line with the choice and "Change"; wait = only the name */
+  const step = (k, ask, sum, sub, body) => {
+    const st = k === now ? "now" : gap || k === 3 ? "wait" : "done", tap = st === "done" || (st === "wait" && !gap), tag = tap ? "button" : "div";
+    return '<section class="zn-s zn-' + st + '" id="zn-' + k + '"><' + tag + ' class="zn-sh"' + (tap ? ' type="button" data-act="zn-step" data-n="' + k + '"' : "") + '><i aria-hidden="true">' + (st === "done" ? "✓" : k) + '</i><span><b>' + (st === "done" ? sum : ask) + '</b>' + (st === "done" && sub ? ' <small>' + sub + '</small>' : "") + '</span>' + (st === "done" ? ' <em>' + L("Изменить") + '</em>' : "") + '</' + tag + '>' +
+      (st === "now" ? '<div class="zn-b">' + body() + '</div>' : "") + '</section>';
+  };
+  return '<h2 class="zn-h">' + L("Слова") + '</h2>' +
+    step(1, L("Выберите уровень"), S.lv ? L("Уровень {n}").replace("{n}", esc(LV[S.lv].n)) : L("Все уровни"), S.lv ? "" : n, () => znLevels(gap)) +
+    (S.lv || gap ? step(2, L("Выберите юнит"), S.un ? '<span lang="en">Unit ' + S.un + ' · ' + esc(znTopic(S.lv, S.un)) + '</span>' : L("Все юниты {n}").replace("{n}", S.lv ? esc(LV[S.lv].n) : ""), (part ? '<span lang="en">' + esc(part) + '</span> · ' : S.un ? L("Весь юнит") + ' · ' : "") + n, znUnit) : "") +
+    step(3, L("Выберите упражнение"), "", "", znExercises);
+}
+/** draws only the steps again; f = what keeps the focus */
+function znDraw(f) {
+  const el = $("#zn"); if (!el || S.tab !== "zone" || S.vz) return;
+  el.innerHTML = znHtml(zoneGap());
+  const b = f && el.querySelector(f + ":not(:disabled)"); if (b) b.focus({ preventScroll: true });
+}
+/** opens a step and brings it to the top of the screen */
+function znOpen(n) {
+  if (n === 2 && znUnits().indexOf(S.un) < 0) znSet(znFirst(), "", "");       // "all units" before: the steps show one
+  S.step = n; znDraw("#zn-" + n + " .zn-b button");
+  const el = $("#zn-" + znStep(zoneGap())); if (!el) return; el.querySelector(".zn-b").classList.add("opened");      // moves in only when it opens, not at every tap
+  const y = el.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .4) window.scrollBy(0, y - 12);
+}
+/** the student chose words. The unit of their own class is no choice of their own: practice goes on following the class */
+function znSet(un, les, sk) {
+  S.un = un; S.les = les; S.sk = sk; setNew();
+  if (P.cls && P.cls.un && P.cls.lv === S.lv && P.cls.un === un && !les && !sk) S.own = false;
+  savePrefs();
+}
+function znAct(a, b) {
+  const d = b.dataset;
+  if (a === "zn-step") znOpen(+d.n);
+  else if (a === "zn-change") { setTab("zone"); znOpen(S.lv ? 2 : 1); }
+  else if (a === "zn-lv") { const same = S.lv === d.lv && !zoneGap(); S.lv = d.lv; if (!same) znSet(S.lv ? znFirst() : 0, "", ""); znOpen(S.lv ? 2 : 3); }
+  else if (a === "zn-go") { const us = znUnits(), u = us[us.indexOf(S.un) + +d.d]; if (!u) return; znSet(u, "", ""); znDraw('[data-act="zn-go"][data-d="' + d.d + '"]'); }
+  else if (a === "zn-les") { znSet(S.un, d.les, d.sk); znDraw('[data-act="zn-les"][data-les="' + d.les + '"][data-sk="' + d.sk + '"]'); }
+  else if (a === "zn-all") { znSet(0, "", ""); znOpen(3); }
+}
+/** the top of the practice page, above the word set: "smart review", which takes words from every level */
 let zoneTopHtml = "";
 function zoneTop() {
   const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !zoneGap(), due = show ? reviewIds().length : 0;
   el.hidden = !show;
-  const h = !show ? "" : (due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
+  const h = !show ? "" : '<h2 class="zn-h">' + L("Сегодня") + '</h2>' + (due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
     '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button></section>'
-    : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>') + rsHero();
+    : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>');
   if (h === zoneTopHtml) return;                             // the page is drawn twice when it opens: the entrance must not start again
   if (FXV["zone.enter"]) el.classList.remove("fx-in");
   el.innerHTML = zoneTopHtml = h;
@@ -550,38 +665,31 @@ function zoneTop() {
 function renderZoneHome(el) {
   wsPrune();
   const gap = zoneGap();
-  if (gap) { el.innerHTML = (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : rdAsk(true)) + rsHero() + zoneDoors(); return; }
-  const set = setItems(), cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 };
-  set.forEach(it => { cnt[wStatus(it.e[0])]++; });
-  const tot = set.length || 1;
   zoneTop();
-  let h = '<section class="gcard vz-set">' +
-    '<div class="vz-stbar" role="img" aria-label="' + esc(VZ_ST.map(s => stName(s[0]) + ": " + cnt[s[0]]).join(", ")) + '">' + VZ_ST.map(s => cnt[s[0]] ? '<i class="st-' + s[0] + '" style="width:' + (cnt[s[0]] * 100 / tot) + '%"></i>' : "").join("") + '</div>' +
-    '<ul class="vz-legend">' + VZ_ST.filter(s => cnt[s[0]]).map(s => '<li><span class="dot st-' + s[0] + '"></span>' + esc(stName(s[0])) + ' <b>' + cnt[s[0]] + '</b></li>').join("") + '</ul>' +
-    '<button type="button" class="btn btn-primary vz-learn" data-act="vz-go" data-m="mix"' + (set.length ? "" : " disabled") + '>' + L("Учить этот набор") + '</button>' +
-    (cnt.fam || cnt.mast ? '<p class="vz-note">' + L("«Освоено» — слово верно вспомнили в 4 разных дня подряд и хотя бы раз написали сами.") + '</p>' : "") + '</section>';
-  const tile = (attr, ic, title, off) => '<button type="button" class="vz-mode" ' + attr + (off ? " disabled" : "") + '><span class="vz-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b>' + (off ? '<small>' + L("мало слов в наборе") + '</small>' : "") + '</span></button>';
-  h += '<div class="vz-grid vz-tl">' + VZ_CARDS.map(c => tile('data-act="vz-go" data-m="' + c[0] + '" title="' + esc(L(c[3])) + '"', c[1], esc(L(c[2])),
-    set.filter(it => c[0] === "puzzle" ? vzFits(it, "up") : vzFits(it, VZ_MODES[c[0]].f)).length < 4)).join("") +
-    tile('data-act="tab" data-tab="flash"', "🃏", LANG === "uz" || LANG === "kaa" ? "Kartalar" : L("Карточки")) + tile('data-act="tab" data-tab="quiz"', "✅", L("Тест")) + '</div>';
-  const spN = set.filter(it => vzFits(it, "tg")).length, spB = n => '<button type="button" class="btn btn-small" data-act="vz-go" data-m="speed' + n + '"' + (spN >= 4 ? "" : " disabled") + '>' + n + ' ' + L("с") + '</button>';
-  h += '<section class="gcard vz-speed"><span class="vz-ic" aria-hidden="true">⚡</span><div class="vz-sp-tx"><h3>' + L("Скоростной раунд") + '</h3>' +
-    (spBest(30) || spBest(60) ? '<p>' + L("Рекорд:") + ' <b>' + spBest(30) + '</b> · <b>' + spBest(60) + '</b></p>' : "") + '</div><div class="vz-sp-btn">' + spB(30) + spB(60) + '</div></section>';
-  const st = GM.data && GM.data.stats;
-  if (st && st.pracCap) h += '<p class="vz-note center">' + L("XP за практику сегодня:") + ' <b>' + Math.max(st.pracToday || 0, (lsGet(K_PX, {}).day === dkey() ? lsGet(K_PX, {}).xp : 0)) + '</b> / ' + st.pracCap + '</p>';
-  el.innerHTML = h + zoneDoors();
+  el.innerHTML = '<div id="zn">' + (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : znHtml(gap)) + '</div>' + zoneDoors();
+}
+/** the name of an exercise on its start page */
+function vzName(v) {
+  const c = VZ_CARDS.filter(x => x[0] === v.mode)[0];
+  return v.speed ? "⚡ " + L("Скоростной раунд") : v.mode === "review" ? L("Умное повторение") : c ? L(c[1]) : L("Практика слов");
+}
+const vzSet = v => v.set.lv ? ((LV[v.set.lv] || {}).n || v.set.lv) + (v.set.les ? " · " + lesLabel(v.set.les) : (v.set.un ? " · Unit " + v.set.un : "") + (v.set.sk ? " · " + (v.set.sk === "wb" ? "Workbook" : SK_ALL) : "")) : "";
+/** which attempts stand on one podium: the same exercise on the same words */
+const vzKey = v => v.ids && !v.set.lv ? "" : ["vz", v.mode, v.mode === "review" ? "" : [v.set.lv, v.set.un, v.set.les || v.set.sk].join(".")].join("|");
+function renderZoneReady(el) {
+  const v = S.vz, n = v.items.length;
+  tsStart(el, { x: "nav-back", sub: esc(vzSet(v)), title: esc(vzName(v)), timer: v.speed ? "" : "word",
+    text: (v.speed ? '<div class="ts-secs"><b>' + L("Сколько времени?") + '</b>' + seg("ts-sec", [30, 60].map(n => [n, n + " " + L("с")]), v.sec) + '</div>' : "") + '<p>' + (v.speed ? L("Сколько слов вы успеете за {n} секунд?").replace("{n}", v.sec) : L("Вопросов: {n}").replace("{n}", n)) + '</p>' + (v.speed && spBest(v.sec) ? '<p>' + L("Рекорд:") + ' <b>' + spBest(v.sec) + '</b></p>' : "") });
 }
 function renderZoneDone(el) {
   const v = S.vz, first = !v.fin;
   if (first) v.fin = vzFinish() || { n: 0, ok: [], bad: [] };
   const fin = v.fin;
   if (v.speed) {
-    const best = spBest(v.sec);
     if (first && fin.best) { confetti(true); haptic("success"); }
-    el.innerHTML = '<div class="done"><p class="score-big">⚡ ' + v.right + '</p><h2>' + (fin.best ? L("Новый рекорд!") : L("Время вышло!")) + '</h2><p>' +
-      L("Правильно: {a} из {b}").replace("{a}", v.right).replace("{b}", v.answered) + ' · ' + L("Рекорд:") + ' ' + best + '</p>' +
-      (fin.n ? '<p class="vz-xp">+' + fin.n + ' XP</p>' : "") + '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="vz-again">' + L("Ещё раунд") + '</button>' +
-      '<button type="button" class="btn btn-ghost" data-act="vz-home">' + L("К практике") + '</button></div></div>';
+    tsDone(el, { run: v, key: vzKey(v), x: "vz-home", title: fin.best ? L("Новый рекорд!") : L("Время вышло!"), right: v.right, total: v.answered, xp: fin.n,
+      html: '<p class="ts-sub">' + L("Рекорд:") + ' <b>' + spBest(v.sec) + '</b></p><div class="btnrow center"><button type="button" class="btn btn-primary" data-act="vz-again">' + L("Ещё раунд") + '</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="vz-home">' + L("К практике") + '</button></div>' });
     return;
   }
   const ids = Object.keys(v.before).filter(id => byId[id]), right = ids.filter(id => v.res[id] === 1 || v.res[id] === -1).length;
@@ -589,8 +697,7 @@ function renderZoneDone(el) {
   if (first && pct === 100 && ids.length >= 5) { confetti(false); haptic("success"); }
   const grade = pct >= 90 ? L("Отличный результат!") : pct >= 70 ? L("Хороший результат!") : pct >= 50 ? L("Неплохо") : L("Давайте ещё потренируемся");
   const missed = ids.filter(id => v.res[id] === 0);
-  let h = '<div class="done"><p class="score-big">' + right + '/' + ids.length + '</p><h2>' + grade + '</h2>' + (fin.n ? '<p class="vz-xp">+' + fin.n + ' XP</p>' : "") + '</div>';
-  h += '<section class="gcard vz-res"><div class="gc-head"><h3>' + L("Ваши слова") + '</h3></div><ul>' + ids.map(id => {
+  let h = '<section class="vz-res"><div class="gc-head"><h3>' + L("Ваши слова") + '</h3></div><ul>' + ids.map(id => {
     const r = v.res[id], b = v.before[id], a = wStatus(id);
     return '<li><span class="vz-mark ' + (r === 1 ? "ok" : r === 0 ? "bad" : "mid") + '">' + (r === 1 ? "✓" : r === 0 ? "✗" : r === -1 ? "~" : "–") + '</span><b lang="en">' + esc(byId[id].e[4]) + '</b><span class="vz-st">' +
       (a !== b ? stChip(b) + '<span aria-hidden="true">→</span>' : "") + stChip(a) + '</span></li>';
@@ -598,29 +705,24 @@ function renderZoneDone(el) {
   h += '<div class="btnrow center">' + (missed.length ? '<button type="button" class="btn btn-primary" data-act="vz-missed">' + L("Повторить ошибки") + '</button>' : "") +
     (S.from ? '<button type="button" class="btn' + (missed.length ? "" : " btn-primary") + '" data-act="rd-ret">' + rdRetTxt() + '</button>' : "") +
     '<button type="button" class="btn btn-ghost" data-act="vz-again">' + L("Ещё раз") + '</button>' + (S.from ? "" : '<button type="button" class="btn btn-ghost" data-act="vz-home">' + L("К практике") + '</button>') + '</div>';
-  el.innerHTML = h;
+  tsDone(el, { run: v, key: vzKey(v), x: S.from ? "rd-ret" : "vz-home", title: grade, right: right, total: ids.length, xp: fin.n, html: h });
 }
 function renderZone() {
   const el = $("#v-zone"); if (!el) return;
   setTimeout(navSync, 0);
   const v = S.vz;
-  if (!v) { renderZoneHome(el); return; }
+  if (!v) { tsSync(); renderZoneHome(el); return; }
+  if (v.phase === "ready") { renderZoneReady(el); return; }
   if (v.phase === "done") { renderZoneDone(el); return; }
   const q = v.items[v.i];
   if (!q) { v.phase = "done"; renderZoneDone(el); return; }
-  let head;
-  if (v.speed) {
-    const left = Math.max(0, v.end - Date.now());
-    head = '<div class="study-head"><p class="study-count">⚡ <b id="vz-sec">' + Math.ceil(left / 1000) + '</b> ' + L("с") + '</p><div class="study-tools"><span class="score">' + L("Верно:") + ' <b>' + (v.right + (q.done && q.ok ? 1 : 0)) + '</b></span>' +
-      '<button type="button" class="btn btn-small" data-act="vz-quit">' + L("Завершить") + '</button></div></div><div class="pbar vz-timebar"><span id="vz-time" style="width:' + (left * 100 / (v.sec * 1000)) + '%"></span></div>';
-  } else {
-    const n = v.items.filter(x => !x.retry).length, pos = Math.min(v.i + 1, v.items.length);
-    head = '<div class="study-head"><p class="study-count">' + (q.retry ? '🔁 ' + L("Ещё раз") : L("Задание") + ' <b>' + Math.min(pos, n) + '</b> / ' + n) + '</p><div class="study-tools">' +
-      '<button type="button" class="btn btn-small" data-act="vz-quit">' + L("Завершить") + '</button></div></div><div class="pbar"><span style="width:' + Math.round(v.i * 100 / v.items.length) + '%"></span></div>';
-  }
-  el.innerHTML = head + '<div class="vz-q">' + qHtml(q) + '</div>';
-  const inp = $("#vz-in");
-  if (inp && !q.done) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+  const p = qHtml(q), sec = vzSec(q), n = v.items.filter(x => !x.retry).length, left = Math.max(0, v.end - Date.now());
+  const clock = v.speed ? tsRing(left / (v.sec * 1000), Math.ceil(left / 1000)) : tsClock(v, q, sec);
+  el.innerHTML = tsPage({ kb: p.kb, card: p.card, body: p.body, clock: !v.speed && tsLow(p) ? "" : clock, bar: q.done ? vzBar(q) : "",
+    top: tsTop(v.speed ? { x: "vz-quit", title: L("Верно:") + ' <b>' + (v.right + (q.done && q.ok ? 1 : 0)) + '</b>', pts: v.pts || 0 }
+      : { x: "vz-quit", pct: Math.round((v.i + (q.done ? 1 : 0)) * 100 / v.items.length), n: q.retry ? "🔁 " + L("Ещё раз") : v.i + 1, of: q.retry ? 0 : n, clock: !v.speed && tsLow(p) ? clock : "", pts: v.pts || 0 }) });
+  tsAfter(el, { run: v, q: q, done: q.done, sec: sec, late: vzLate, ms: vzStay(q), next: vzNext });
+  if (!q.done) tsFocus($("#vz-in"));
   if (q.f === "l" && !q.done && !q.said) { q.said = 1; speak(byId[q.id].e[4]); }
 }
 

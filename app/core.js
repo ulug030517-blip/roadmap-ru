@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 2 of 10: helpers, word data, state, the student, the server, daily goal, motion, homework.
+/* Roadmap Dictionary, part 2 of 11: helpers, word data, state, the student, the server, daily goal, motion, homework.
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -96,7 +96,7 @@ function wNeed(a, b) {
   if (a === "rv-go" || a === "me-mistakes" || (a === "vz-go" && b.dataset.m === "review") || (a === "mis-go" && b.dataset.v === "review")) return "*";
   if (a === "hw-start") return (HW.list.filter(t => String(t.id) === b.dataset.id)[0] || {}).level || "";
   if (a === "tab" || a === "mis-go") { const t = b.dataset.tab || b.dataset.v; return ["dict", "zone", "flash", "quiz"].indexOf(t) < 0 || (t !== "dict" && zoneGap()) ? "" : set(); }
-  if (a === "lv") return b.dataset.lv || "*";
+  if (a === "lv" || a === "zn-lv") return b.dataset.lv || "*";
   return /^(rd-(les|go|words|level|pklv)|g-words|boss|boss-lv)$/.test(a) ? b.dataset.lv || "" : "";
 }
 let wTok = 0;
@@ -135,7 +135,7 @@ function skillOf(e) { const m = SK_RE.exec(e[3] || ""); return m ? (m[2] || m[3]
 function srcName(code) { const m = SK_RE.exec(code || ""); return !m ? "" : m[1] ? "Develop your " + SKILL[m[2]][1] : "Workbook " + SKILL[m[3]][1]; }
 function lesLabel(code) { const m = SK_RE.exec(code || ""); return !m ? code : m[1] ? m[1] + " " + srcName(code) : srcName(code); }
 function lesBase(e) { const m = SK_RE.exec(e[3] || ""); return m ? (m[1] || "Unit " + e[2]) : e[3]; }
-const skMatch = it => !S.sk || !!skillOf(it.e);
+const skMatch = it => !S.sk || (S.sk === "wb" ? /^WB /.test(it.e[3] || "") : !!skillOf(it.e));      // sk: "all" = Develop & Workbook, "wb" = Workbook only
 const skAny = (lv, un) => W.some(it => (!lv || it.e[1] === lv) && (!un || it.e[2] === un) && skillOf(it.e));
 /* the source filter only makes sense where such words exist: drop it elsewhere */
 function skFix() { if (S.sk && !skAny(S.lv, S.un)) S.sk = ""; if (S.les && !!S.sk !== SK_RE.test(S.les)) S.les = ""; }
@@ -152,7 +152,7 @@ function loadPrefs() {
   if (p.qzDir === "ru" || p.qzDir === "en") S.qzDir = p.qzDir;
   if (p.lv && LV[p.lv]) { S.own = true; S.lv = p.lv; if (p.un) S.un = parseInt(p.un, 10) || 0; if (p.les) S.les = str(p.les, 12); }
   if (p.own) S.own = true;                    // "All" chosen on purpose
-  if (p.sk === "all") S.sk = "all";
+  if (p.sk === "all" || p.sk === "wb") S.sk = p.sk;
   skFix();
 }
 function savePrefs() {

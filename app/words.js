@@ -1,9 +1,11 @@
-/* Roadmap Dictionary, part 3 of 10: search, speech, head and tabs, dictionary, flashcards, word test.
+/* Roadmap Dictionary, part 3 of 11: search, speech, head and tabs, dictionary, flashcards, word test.
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
 /* ---------- filtering & search ---------- */
-const inSet = it => (!S.lv || it.e[1] === S.lv) && (!S.un || it.e[2] === S.un) && (!S.les || it.e[3] === S.les) && skMatch(it);
+const inSet = it => (!S.lv || it.e[1] === S.lv) && (!S.un || it.e[2] === S.un) && (!S.les || it.e[3] === S.les || (vbToo() && it.e[3] === S.les + " VB")) && skMatch(it);
+/** in practice a lesson the student chose takes its Vocabulary bank with it (the dictionary, a lesson page and a homework keep them apart) */
+const vbToo = () => !S.keep && S.tab !== "dict";
 const bookSort = (a, b) => LV[a.e[1]].i - LV[b.e[1]].i || a.e[2] - b.e[2] || a.o - b.o;
 const azSort = (a, b) => (a.h < b.h ? -1 : a.h > b.h ? 1 : bookSort(a, b));
 function score(it, q) {
@@ -105,14 +107,14 @@ function renderHead() {
   renderLvl();
   document.title = SET.title || L("Словарь");
 }
-/** the bottom tab a screen belongs to: grammar, functions, cards and the quiz live in Practice, everything opened from the road stays with it */
+/** the bottom tab a screen belongs to: grammar, functions, cards and the quiz live in Practice, reading has its own, everything opened from the road stays with it */
 function navTab() {
   if (S.tab === "me") return "";
   const ex = S.tab === "flash" || S.tab === "quiz";
   if (S.from || (S.hw && ex) || (S.boss && S.tab === "quiz" && BS.back === "tasks")) return "tasks";
   return PRACTICE.indexOf(S.tab) >= 0 ? "zone" : S.tab;
 }
-const PRACTICE = ["zone", "flash", "quiz", "gram", "func", "read"];
+const PRACTICE = ["zone", "flash", "quiz", "gram", "func"];
 function renderTabs() {
   const cur = navTab();
   document.querySelectorAll("#tabs .tab").forEach(b => {
@@ -135,18 +137,14 @@ function lessonsOf(lv, un) {
 }
 function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un) n++; }); return n; }
 function renderFilters() {
-  const show = !S.from && (S.tab === "dict" || ((S.tab === "flash" || S.tab === "quiz") && !S.hw && !S.boss) || (S.tab === "zone" && !S.vz && !zoneGap()));   // a Boss fight and a practice session are full-screen; a lesson's words and a homework need no filters
+  const show = !S.from && (S.tab === "dict" || ((S.tab === "flash" || S.tab === "quiz") && !S.hw && !S.boss));   // Practice has its own steps (znHtml), a Boss fight is full-screen, a lesson's words and a homework need no filters
   $("#filters").hidden = !show;
   zoneTop();
   if (!show) return;
-  const zone = S.tab === "zone", bar = $("#fl-bar");      // practice: one line with the word set, the filters open on demand
-  $("#filters").classList.toggle("shut", zone && !S.flOpen);
-  $("#filters").classList.toggle("zn", zone);
-  bar.hidden = !zone;
-  if (zone) {
-    bar.setAttribute("aria-expanded", String(!!S.flOpen));
-    bar.innerHTML = '<span><small>' + L("Набор слов") + '</small><b>' + esc(setName()) + '</b></span><i>' + (S.flOpen ? L("Готово") : L("Изменить")) + '</i>';
-  }
+  const line = S.tab !== "dict", bar = $("#fl-bar");      // cards and the test: one line with the word set; "Change" leads back to the steps in Practice
+  $("#filters").classList.toggle("shut", line);
+  bar.hidden = !line;
+  if (line) { bar.innerHTML = '<span><small>' + L("Набор слов") + '</small><b>' + esc(setName()) + '</b></span><i>' + L("Изменить") + '</i>'; return; }
   const route = $("#route"), keep = route.scrollLeft, counts = levelCounts();
   let h = ('<p class="fl-label">' + L("Уровень") + '</p><div class="lv-row" role="group" aria-label="' + L("Уровни") + '">') +
     '<button type="button" class="lvcard lv-all" data-act="lv" data-lv="" aria-pressed="' + (!S.lv) + ('"><b>' + L("Все") + '</b><small>') + nf(LEVELS.reduce((s, l) => s + WX[l.k][1], 0)) + '</small></button>';
@@ -170,15 +168,16 @@ function renderFilters() {
   const skEl = $("#skills");
   let sh = "";
   if (skAny(S.lv, S.un)) {
-    const kb = (k, label) => '<button type="button" class="chip" data-act="sk" data-sk="' + k + '" aria-pressed="' + (S.sk === k) + '">' + label + '</button>';
+    const kb = (k, label) => '<button type="button" class="chip" data-act="sk" data-sk="' + k + '" aria-pressed="' + (k ? !!S.sk : !S.sk) + '">' + label + '</button>';
     sh = '<p class="fl-label">' + L("Источник слов") + '</p><div class="les-row">' + kb("", L("Все слова")) + '<span lang="en">' + kb("all", esc(SK_ALL)) + '</span></div>';
   }
   skEl.innerHTML = sh; skEl.hidden = !sh;
   let lh = "";
   if (S.lv && S.un) {
     const ls = lessonsOf(S.lv, S.un).filter(x => !!S.sk === SK_RE.test(x));   // book lessons, or (with the source switch) Develop/Workbook lessons
-    if (ls.length > 1) lh = ('<p class="fl-label">' + L("Уроки") + '</p><div class="les-row"><button type="button" class="chip" data-act="les" data-les="" aria-pressed="') + (!S.les) + ('">' + L("Весь юнит") + '</button>') +
-      ls.map(x => '<button type="button" class="chip" data-act="les" data-les="' + esc(x) + '" aria-pressed="' + (S.les === x) + '">' + esc(lesLabel(x)) + '</button>').join("") + '</div>';
+    if (ls.length > 1) lh = ('<p class="fl-label">' + L("Уроки") + '</p><div class="les-row"><button type="button" class="chip" data-act="les" data-les="" aria-pressed="') + (!S.les && S.sk !== "wb") + ('">' + L("Весь юнит") + '</button>') +
+      ls.map(x => '<button type="button" class="chip" data-act="les" data-les="' + esc(x) + '" aria-pressed="' + (S.les === x) + '">' + esc(lesLabel(x)) + '</button>').join("") +
+      (S.sk && ls.some(x => /^WB /.test(x)) ? '<button type="button" class="chip" lang="en" data-act="sk" data-sk="wb" aria-pressed="' + (S.sk === "wb" && !S.les) + '">Workbook</button>' : "") + '</div>';
   }
   les.innerHTML = lh; les.hidden = !lh;
   const sel = route.querySelector('[aria-pressed="true"]');
@@ -346,24 +345,26 @@ function qzStart(ids, len) {
   pool = pool.slice(); shuffle(pool);
   const L = len != null ? len : S.qzLen;
   const n = L === 0 ? pool.length : Math.min(L, pool.length);
-  S.qz = { dir: S.qzDir, phase: "run", i: 0, score: 0, t0: Date.now(), review: !!ids, logged: false,
+  S.qz = { dir: S.qzDir, phase: ids ? "ready" : "run", timer: !ids && !S.hw && !!lsGet(K_TIMER, 0), i: 0, score: 0, t0: Date.now(), review: !!ids, logged: false,
     qs: pool.slice(0, n).map(it => ({ id: it.e[0], pick: -1, opts: null })) };
 }
+/** the questions that count: one whose time ran out is replaced by the one that came back */
+const qzAll = () => S.qz.qs.filter(q => !q.back);
 function qzFinished() {
   const qz = S.qz;
   if (qz.logged) return null;
   qz.logged = true;
-  const total = qz.qs.length, answered = qz.qs.filter(q => q.pick >= 0).length;
+  const total = qzAll().length, answered = qz.qs.filter(q => q.pick >= 0).length;
   if (!answered) return null;
   const pct = total ? Math.round(qz.score * 100 / total) : 0;
   const wrong = qz.qs.filter(q => q.pick >= 0 && q.opts && q.opts[q.pick] !== q.id).map(q => byId[q.id] && byId[q.id].e[4]).filter(Boolean);
   const hwOk = finishTask("quiz", pct);
-  const picked = qz.qs.filter(q => q.pick >= 0 && q.opts);
+  const picked = qz.qs.filter(q => q.pick >= 0 && q.opts);        // a question that came back after the time was over: its answer had been shown, so a right one says nothing about the memory
   const dir = qz.dir === "en" ? "EN→" + LG.code : LG.code + "→EN";
   logEvent({ type: "quiz", level: S.lv, unit: S.un || "", lesson: S.les, dir: dir,
     total: total, answered: answered, correct: qz.score, pct: pct, seconds: Math.round((Date.now() - qz.t0) / 1000),
     hw: S.hw ? S.hw.id : "", wrong: wrong, review: qz.review ? 1 : 0,
-    ok: picked.filter(q => q.opts[q.pick] === q.id).map(q => q.id), bad: picked.filter(q => q.opts[q.pick] !== q.id).map(q => q.id) });
+    ok: picked.filter(q => q.opts[q.pick] === q.id && !q.again).map(q => q.id), bad: picked.filter(q => q.opts[q.pick] !== q.id).map(q => q.id) });
   // instant XP estimate: same rules as the server (Code.gs → playEvent)
   if (quizAttempt([S.lv, S.un || "", S.les, dir, qz.review ? "r" : ""].join("|")) <= 3) xpPop(qz.score + (pct === 100 && total >= 10 ? 5 : 0));
   return { pct: pct, hwOk: hwOk };
@@ -372,19 +373,21 @@ function renderQuiz() {
   if (S.boss) { renderBoss(); return; }
   const el = $("#v-quiz"), qz = S.qz;
   if (!qz || qz.phase === "setup") {
+    tsSync();
     const pool = qzPool();
     if (W.filter(it => it.e[7]).length < 4) { el.innerHTML = emptyBlock(L("Недостаточно слов для теста"), L("Нужно минимум 4 слова с переводом.")); return; }
     if (!pool.length) { el.innerHTML = emptyBlock(L("В этом наборе нет слов с переводом"), L("Выберите другой уровень или юнит.")); return; }
     el.innerHTML = ('<div class="done"><h2>' + L("Проверьте себя") + '</h2><p>' + L("В выбранном наборе") + ' ') + words(pool.length) + (L(". К каждому вопросу — 4 варианта ответа.") + '</p>') +
       ('<div class="setup"><div class="setup-row"><span class="seg-label">' + L("В вопросе:") + '</span>') + seg("qzdir", [["en", "English"], ["ru", LG.n]], S.qzDir) + '</div>' +
-      '</div>' +
+      '</div>' + '<div class="ts-set">' + tsSwitch() + '</div>' +
       ('<button type="button" class="btn btn-primary" data-act="qz-start">' + L("Начать тест") + '</button></div>') + bossQuizHint();
     return;
   }
+  if (qz.phase === "ready") { tsStart(el, { x: "nav-back", title: L("Тест"), timer: "word", text: '<p>' + L("Вопросов: {n}").replace("{n}", qz.qs.length) + '</p>' }); return; }
   if (qz.phase === "done") {
     const fin = qzFinished();
     if (fin && (fin.pct === 100 || fin.hwOk)) { confetti(fin.pct === 100); haptic("success"); }
-    const ans = qz.qs.filter(q => q.pick >= 0), tot = qz.qs.length, pct = tot ? Math.round(qz.score * 100 / tot) : 0;
+    const ans = qz.qs.filter(q => q.pick >= 0), tot = qzAll().length, pct = tot ? Math.round(qz.score * 100 / tot) : 0;
     const missed = ans.filter(q => q.opts && q.opts[q.pick] !== q.id).map(q => byId[q.id]).filter(Boolean);
     const grade = pct >= 90 ? L("Отличный результат!") : pct >= 70 ? L("Хороший результат!") : pct >= 50 ? L("Неплохо") : L("Давайте ещё потренируемся");
     let hwMsg = "";
@@ -394,45 +397,53 @@ function renderQuiz() {
         : ('<p class="task-state bad">' + L("Для задания нужно не меньше") + ' ') + min + (L("%. Попробуйте ещё раз!") + '</p>');
       if (fin && fin.hwOk) renderTabs();
     }
-    el.innerHTML = hwBanner() + '<div class="done"><p class="score-big">' + qz.score + "/" + tot + '</p><h2>' + grade + '</h2><p>' + pct + L("% правильных ответов") + (ans.length < tot ? L(" (отвечено ") + ans.length + L(" из ") + tot + ")" : "") + '.</p>' + hwMsg +
+    const key = qz.review ? "" : ["qz", S.lv, S.un || "", S.les, S.sk, qz.dir, tot].join("|");
+    tsDone(el, { run: qz, key: key, x: S.hw ? "hw-exit" : S.from ? "nav-back" : "vz-home", title: grade, right: qz.score, total: tot, xp: 0, html: '<p class="ts-sub">' + pct + L("% правильных ответов") + (ans.length < tot ? L(" (отвечено ") + ans.length + L(" из ") + tot + ")" : "") + '.</p>' + hwMsg +
       (missed.length ? ('<p class="missed-title">' + L("Слова с ошибками") + '</p><ul class="missed">') + missed.map(it =>
         '<li><span lang="en">' + esc(it.e[4]) + '</span><span lang="' + TR + '">' + esc(it.e[7]) + '</span></li>').join("") + '</ul>' : "") +
       '<div class="btnrow center">' + (missed.length ? ('<button type="button" class="btn btn-primary" data-act="qz-review">' + L("Повторить ошибки на карточках") + '</button>') : "") +
-      '<button type="button" class="btn btn-ghost" data-act="qz-new">' + (S.hw ? L("Пройти ещё раз") : L("Новый тест")) + '</button></div></div>';
+      '<button type="button" class="btn btn-ghost" data-act="qz-new">' + (S.hw ? L("Пройти ещё раз") : L("Новый тест")) + '</button>' + (S.hw ? '<button type="button" class="btn btn-ghost" data-act="hw-exit">' + L("Выйти") + '</button>' : "") + '</div>' });
     return;
   }
   const q = qz.qs[qz.i];
   if (!q || !byId[q.id]) { qz.qs.splice(qz.i, 1); if (!qz.qs.length || qz.i >= qz.qs.length) { qz.phase = "done"; } renderQuiz(); return; }
   if (!q.opts) q.opts = qzOpts(byId[q.id]);
-  const it = byId[q.id], e = it.e, l = LV[e[1]] || ALL_LEVELS[0], done = q.pick >= 0;
-  const meta = [e[5], e[6]].filter(Boolean).map(esc).join("&nbsp;&nbsp;");
-  let h = hwBanner() + ('<div class="study-head"><p class="study-count">' + L("Вопрос") + ' <b>') + (qz.i + 1) + '</b> / ' + qz.qs.length + '</p>' +
-    ('<div class="study-tools"><span class="score">' + L("Верно:") + ' <b>') + qz.score + ('</b></span><button type="button" class="btn btn-small" data-act="qz-quit">' + L("Завершить") + '</button></div></div>') +
-    '<div class="pbar"><span style="width:' + Math.round(qz.i * 100 / qz.qs.length) + '%"></span></div>' +
-    '<div class="qz-card" style="--c:var(' + l.c + ')">' +
-    (qz.dir === "en" ? '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + (meta ? '<p class="qz-sub">' + meta + '</p>' : "") + sayBtn(e[0], "btn btn-round")
-      : '<p class="qz-word qz-uz" lang="' + TR + '">' + esc(e[7]) + '</p>') + '</div>' +
-    '<p class="qz-ask">' + (qz.dir === "en" ? L("Выберите перевод на русский:") : L("Выберите английский вариант:")) + '</p><div class="opts">';
-  q.opts.forEach((id, i) => {
-    const o = byId[id]; if (!o) return;
-    const txt = qz.dir === "en" ? o.e[7] : o.e[4];
-    let cls = "";
-    if (done) cls = id === q.id ? " correct" : (i === q.pick ? " wrong" : " dim");
-    h += '<button type="button" class="opt' + cls + '" data-act="qz-pick" data-i="' + i + '"' + (done ? " disabled" : "") + '>' +
-      '<span class="optk">' + "ABCD"[i] + '</span><span' + (qz.dir === "ru" ? ' lang="en"' : ' lang="' + TR + '"') + '>' + esc(txt) + '</span></button>';
-  });
-  h += '</div>';
-  if (done) {
-    const ok = q.opts[q.pick] === q.id;
-    h += '<p class="fb ' + (ok ? "ok" : "bad") + '" role="status">' + (ok ? L("Верно!") : L("Правильный ответ: ") + esc(qz.dir === "en" ? e[7] : e[4])) + '</p>' +
-      '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="qz-next">' + (qz.i + 1 < qz.qs.length ? L("Следующий вопрос") : L("Посмотреть результат")) + '</button></div>';
-  }
-  el.innerHTML = h;
+  const it = byId[q.id], e = it.e, done = q.pick >= 0 || !!q.out, ok = done && !q.out && q.opts[q.pick] === q.id, en = qz.dir === "en";
+  const meta = [e[5], e[6]].filter(Boolean).map(esc).join("&nbsp;&nbsp;"), ms = ok ? TS_STAY.ok : TS_STAY.bad;
+  const card = tsCard(en ? L("Выберите перевод на русский:") : L("Выберите английский вариант:"), en ? '<p class="qz-word" lang="en">' + esc(e[4]) + '</p>' + (meta ? '<p class="qz-sub">' + meta + '</p>' : "") + sayBtn(e[0], "btn btn-round") : '<p class="qz-word qz-uz" lang="' + TR + '">' + esc(e[7]) + '</p>');
+  const body = qzTiles(q, qz.dir, done, "qz-pick"), low = tsLow({ body: body }), clock = tsClock(qz, q, TS_SEC.pick);
+  el.innerHTML = tsPage({ extra: S.hw ? '<p class="ts-from"><b>' + L("Задание:") + '</b> ' + esc(S.hw.title || setLabel(S.hw)) + '</p>' : "", card: card, body: body, clock: low ? "" : clock, bar: done ? qzBar(q, q.out ? "late" : ok ? "ok" : "bad", ms, "qz-next") : "",
+    top: tsTop({ x: "qz-quit", pct: Math.round((qz.i + (done ? 1 : 0)) * 100 / qz.qs.length), n: q.again ? "🔁 " + L("Ещё раз") : qz.i + 1, of: q.again ? 0 : qzAll().length, clock: low ? clock : "", pts: qz.pts || 0 }) });
+  tsAfter(el, { run: qz, q: q, done: done, sec: TS_SEC.pick, late: qzLate, ms: ms, next: qzNext });
+}
+/** four words to choose from (word test and Boss) */
+function qzTiles(q, dir, done, act) {
+  const list = q.opts.map(id => byId[id]).filter(Boolean), text = o => dir === "en" ? o.e[7] : o.e[4];
+  return tsOpts(list.map(text)) + q.opts.map((id, i) => {
+    const o = byId[id]; if (!o) return "";
+    const cls = !done ? "" : id === q.id ? " correct" : i === q.pick ? " wrong" : " dim";
+    return '<button type="button" class="opt' + cls + '" data-act="' + act + '" data-i="' + i + '"' + (done ? " disabled" : "") + '>' + tsKey(i) + '<span lang="' + (dir === "en" ? TR : "en") + '">' + esc(text(o)) + '</span></button>';
+  }).join("") + '</div>';
+}
+/** the bar after a word: head = another first line (Boss) */
+function qzBar(q, kind, ms, act, head) {
+  const it = byId[q.id], e = it.e;
+  return tsBar({ kind: kind, ms: ms, act: act, got: q.won, head: head || (kind === "late" ? L("Время вышло!") : kind === "ok" ? L("Верно!") : L("Неверно.")),
+    body: '<p class="ts-a rep"><b lang="en">' + esc(e[4]) + '</b> = <span lang="' + TR + '">' + esc(e[7]) + '</span></p>' + (e[9] ? '<p class="ts-e rep" lang="en">' + hl(e[9], e[4]) + '</p>' : "") + (kind === "late" && !q.again ? '<p class="ts-e">' + L("Это не ошибка: вопрос вернётся позже.") + '</p>' : ""),
+    more: wordPanel(it) });
+}
+/** the student's own timer ran out: the answer is shown, the question comes back once at the end */
+function qzLate() {
+  const qz = S.qz, q = qz && qz.phase === "run" ? qz.qs[qz.i] : null; if (!q || q.pick >= 0 || q.out) return;
+  q.out = 1;
+  if (!q.again) { q.back = 1; qz.qs.push({ id: q.id, pick: -1, opts: null, again: true }); }
+  renderQuiz();
 }
 function qzPick(i) {
   const qz = S.qz; if (!qz || qz.phase !== "run") return;
-  const q = qz.qs[qz.i]; if (!q || q.pick >= 0) return;
+  const q = qz.qs[qz.i]; if (!q || q.pick >= 0 || q.out) return;
   q.pick = i;
+  tsPoints(qz, q, q.opts[i] === q.id, q.again);
   if (q.opts[i] === q.id) { qz.score++; addPoints(1); }
   try { if (inTG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred(q.opts[i] === q.id ? "success" : "error"); } catch (e) {}
   renderQuiz();

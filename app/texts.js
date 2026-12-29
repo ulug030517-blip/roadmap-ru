@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 1 of 10: settings, constants, the languages (I18N, L) and the icons.
+/* Roadmap Dictionary, part 1 of 11: settings, constants, the languages (I18N, L) and the icons.
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -59,7 +59,7 @@ const I18N = {
     ". К каждому вопросу — 4 варианта ответа.": ". Har bir savolga 4 ta javob varianti.",
     "В вопросе:": "Savolda:", "В выбранном наборе": "Tanlangan to'plamda", "В этом наборе нет слов": "Bu to'plamda so'z yo'q",
     "В этом наборе нет слов с переводом": "Bu to'plamda tarjimali so'z yo'q", "Верно!": "To'g'ri!", "Верно:": "To'g'ri:",
-    "Весь юнит": "Butun unit", "Вопрос": "Savol", "Вопросов:": "Savollar:", "Все": "Hammasi",
+    "Весь юнит": "Butun unit", "Вопросов:": "Savollar:", "Все": "Hammasi",
  "Вы просмотрели все": "Hammasini ko'rib chiqdingiz:",
     "Выберите английский вариант:": "Inglizcha variantni tanlang:", "Выберите другой уровень или юнит.": "Boshqa daraja yoki unitni tanlang.",
     "Выберите перевод на русский:": "O'zbekcha tarjimasini tanlang:", "Выберите свою группу из списка": "Ro'yxatdan guruhingizni tanlang",
@@ -83,9 +83,9 @@ const I18N = {
     "Поиск слова": "So'z qidirish", "Поиск: по-английски или по-русски": "Qidiruv: inglizcha yoki o'zbekcha",
     "Показать все": "Hammasini ko'rsatish", "Показать ещё": "Yana ko'rsatish",
     "Попробуйте написать иначе или выберите другой уровень.": "Boshqacha yozib ko'ring yoki boshqa darajani tanlang.",
-    "Посмотреть результат": "Natijani ko'rish", "Правильный ответ: ": "To'g'ri javob: ", "Проверьте себя": "O'zingizni sinang",
+    "Проверьте себя": "O'zingizni sinang",
     "Пройти ещё раз": "Yana bir bor topshirish", "Прослушать": "Tinglash", "Разделы": "Bo'limlar",
-    "Следующий вопрос": "Keyingi savol", "Слова с ошибками": "Xato qilingan so'zlar", "Словарь": "Lug'at", "Сначала:": "Avval:",
+    "Слова с ошибками": "Xato qilingan so'zlar", "Словарь": "Lug'at", "Сначала:": "Avval:",
     "Сохранить": "Saqlash", "Срок:": "Muddat:",
     "Тест": "Test", "Уровень": "Daraja", "Уровни": "Darajalar", "Уроки": "Darslar", "Ученик": "O'quvchi",
     "Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.": "O'qituvchi qaysi topshiriqlarni bajarganingizni ko'radi. Haqiqiy ismingizni yozing.",
@@ -140,7 +140,7 @@ const I18N = {
     ". К каждому вопросу — 4 варианта ответа.": ". Hár bir sorawǵa 4 juwap variantı.",
     "В вопросе:": "Sorawda:", "В выбранном наборе": "Tańlanǵan toplamda", "В этом наборе нет слов": "Bul toplamda sóz joq",
     "В этом наборе нет слов с переводом": "Bul toplamda awdarması bar sóz joq", "Верно!": "Durıs!", "Верно:": "Durıs:",
-    "Весь юнит": "Pútkil unit", "Вопрос": "Soraw", "Вопросов:": "Sorawlar:", "Все": "Barlıǵı",
+    "Весь юнит": "Pútkil unit", "Вопросов:": "Sorawlar:", "Все": "Barlıǵı",
  "Вы просмотрели все": "Barlıǵın kórip shıqtıńız:",
     "Выберите английский вариант:": "Inglisshe variantın tańlań:", "Выберите другой уровень или юнит.": "Basqa dárejeni yamasa unitti tańlań.",
     "Выберите перевод на русский:": "Qaraqalpaqsha awdarmasın tańlań:", "Выберите свою группу из списка": "Dizimnen toparıńızdı tańlań",
@@ -164,9 +164,9 @@ const I18N = {
     "Поиск слова": "Sóz izlew", "Поиск: по-английски или по-русски": "Izlew: inglisshe yamasa qaraqalpaqsha",
     "Показать все": "Barlıǵın kórsetiw", "Показать ещё": "Jáne kórsetiw",
     "Попробуйте написать иначе или выберите другой уровень.": "Basqasha jazıp kóriń yamasa basqa dárejeni tańlań.",
-    "Посмотреть результат": "Nátiyjeni kóriw", "Правильный ответ: ": "Durıs juwap: ", "Проверьте себя": "Ózińizdi sınap kóriń",
+    "Проверьте себя": "Ózińizdi sınap kóriń",
     "Пройти ещё раз": "Jáne bir ret tapsırıw", "Прослушать": "Tıńlaw", "Разделы": "Bólimler",
-    "Следующий вопрос": "Keyingi soraw", "Слова с ошибками": "Qáte jiberilgen sózler", "Словарь": "Sózlik", "Сначала:": "Aldın:",
+    "Слова с ошибками": "Qáte jiberilgen sózler", "Словарь": "Sózlik", "Сначала:": "Aldın:",
     "Сохранить": "Saqlaw", "Срок:": "Múddet:",
     "Тест": "Test", "Уровень": "Dáreje", "Уровни": "Dárejeler", "Уроки": "Sabaqlar", "Ученик": "Oqıwshı",
     "Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.": "Muǵallim qaysı tapsırmalardı orınlaǵanıńızdı kóredi. Haqıyqıy atıńızdı jazıń.",
@@ -394,11 +394,11 @@ Object.assign(I18N.uz, {
   "3 жизни. Каждая ошибка отнимает одну, третья ошибка — бой проигран.": "3 ta jon. Har bir xato bittasini oladi, uchinchi xato — jang yutqazildi.",
   "Первая победа: +{n} XP и корона на юните.": "Birinchi g'alaba: +{n} XP va unitda toj.",
   "Вы уже победили этого Босса. Можно сразиться ещё раз — для тренировки.": "Siz bu Bossni allaqachon yenggansiz. Mashq uchun yana jang qilish mumkin.",
-  "В бой!": "Jangga!", "Босс побеждён!": "Boss yengildi!", "Босс оказался сильнее": "Boss kuchliroq chiqdi", "Правильных ответов:": "To'g'ri javoblar:",
+  "В бой!": "Jangga!", "Босс побеждён!": "Boss yengildi!", "Босс оказался сильнее": "Boss kuchliroq chiqdi",
   "Корона юнита {u} — ваша!": "{u}-unit toji — sizniki!", "Отличная тренировка! XP за этого Босса уже получен.": "Ajoyib mashq! Bu Boss uchun XP allaqachon olingan.",
   "Повторите слова и грамматику юнита и попробуйте снова.": "Unit so'zlari va grammatikasini takrorlang va yana urinib ko'ring.",
   "Грамматика с ошибками": "Xato qilingan grammatika", "Сразиться ещё раз": "Yana jang qilish", "Жизни:": "Jonlar:", "Сдаться": "Taslim bo'lish",
-  "Здоровье Босса": "Boss sog'lig'i", "Слово": "So'z", "Ошибка! Осталось жизней: {n}": "Xato! Qolgan jonlar: {n}", "Жизни закончились!": "Jonlar tugadi!",
+  "Здоровье Босса": "Boss sog'lig'i", "Ошибка! Осталось жизней: {n}": "Xato! Qolgan jonlar: {n}", "Жизни закончились!": "Jonlar tugadi!",
   "Победа над Боссом юнита (каждый юнит считается один раз).": "Unit bossini yengish (har bir unit bir marta hisoblanadi).",
   "+50 XP — первая победа над Боссом юнита (не больше 2 ошибок).": "+50 XP — unit bossini birinchi yengish (ko'pi bilan 2 ta xato)."
 });
@@ -414,11 +414,11 @@ Object.assign(I18N.kaa, {
   "3 жизни. Каждая ошибка отнимает одну, третья ошибка — бой проигран.": "3 jan. Hár bir qáte birewin aladı, úshinshi qáte — gúreste utılasız.",
   "Первая победа: +{n} XP и корона на юните.": "Birinshi jeńis: +{n} XP hám unitte taj.",
   "Вы уже победили этого Босса. Можно сразиться ещё раз — для тренировки.": "Siz bul Bosstı aldın jeńgensiz. Shınıǵıw ushın jáne gúresiwge boladı.",
-  "В бой!": "Gúreske!", "Босс побеждён!": "Boss jeńildi!", "Босс оказался сильнее": "Boss kúshlirek shıqtı", "Правильных ответов:": "Durıs juwaplar:",
+  "В бой!": "Gúreske!", "Босс побеждён!": "Boss jeńildi!", "Босс оказался сильнее": "Boss kúshlirek shıqtı",
   "Корона юнита {u} — ваша!": "{u}-unit tajı — sizdiki!", "Отличная тренировка! XP за этого Босса уже получен.": "Ájayıp shınıǵıw! Bul Boss ushın XP aldın alınǵan.",
   "Повторите слова и грамматику юнита и попробуйте снова.": "Unit sózleri hám grammatikasın tákirarlap, qaytadan urınıp kóriń.",
   "Грамматика с ошибками": "Qáte islengen grammatika", "Сразиться ещё раз": "Jáne gúresiw", "Жизни:": "Janlar:", "Сдаться": "Berilip qalıw",
-  "Здоровье Босса": "Bosstıń densawlıǵı", "Слово": "Sóz", "Ошибка! Осталось жизней: {n}": "Qáte! Qalǵan janlar: {n}", "Жизни закончились!": "Janlar tawsıldı!",
+  "Здоровье Босса": "Bosstıń densawlıǵı", "Ошибка! Осталось жизней: {n}": "Qáte! Qalǵan janlar: {n}", "Жизни закончились!": "Janlar tawsıldı!",
   "Победа над Боссом юнита (каждый юнит считается один раз).": "Unit bossın jeńiw (hár bir unit bir ret esaplanadı).",
   "+50 XP — первая победа над Боссом юнита (не больше 2 ошибок).": "+50 XP — unit bossın birinshi jeńiw (eń kóbi 2 qáte)."
 });
@@ -432,7 +432,7 @@ Object.assign(I18N.kaa, {
 /* Vocabulary Zone */
 Object.assign(I18N.uz, {
   "Практика": "Amaliyot", "Практика слов": "So'z amaliyoti", "Новые": "Yangi", "Изучаю": "O'rganilmoqda", "На повтор": "Takrorlash kerak", "Знакомые": "Tanish", "Освоено": "O'zlashtirildi",
-  "Подсказка": "Ishora", "Не знаю": "Bilmayman", "Дальше": "Keyingisi", "Ваш ответ": "Javobingiz", "Задание": "Topshiriq", "с": "s",
+  "Подсказка": "Ishora", "Не знаю": "Bilmayman", "Дальше": "Keyingisi", "Ваш ответ": "Javobingiz", "с": "s",
   "Верно, но с подсказками — это слово повторим ещё.": "To'g'ri, lekin ishora bilan — bu so'zni yana takrorlaymiz.",
   "Почти! В этом предложении нужна форма:": "Deyarli! Bu gapda shu shakl kerak:", "Почти! Проверьте написание:": "Deyarli! Yozilishini tekshiring:",
   "Найдите пары: слово и перевод": "Juftlarni toping: so'z va tarjima", "Готово! Ошибок: ": "Tayyor! Xatolar: ", "Все пары без ошибок!": "Barcha juftlar xatosiz!",
@@ -449,7 +449,22 @@ Object.assign(I18N.uz, {
   "Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.": "Hozir takrorlaydigan so'z yo'q. Yangi so'zlarni o'rganing — vaqti kelganda ular shu yerga qaytadi.",
   "Учить этот набор": "Shu to'plamni o'rganish", "«Освоено» — слово верно вспомнили в 4 разных дня подряд и хотя бы раз написали сами.": "«O'zlashtirildi» — so'z ketma-ket 4 xil kunda to'g'ri eslandi va kamida bir marta o'zingiz yozdingiz.",
   "мало слов в наборе": "to'plamda so'z kam", "Скоростной раунд": "Tezkor raund", "Рекорд:": "Rekord:", "XP за практику сегодня:": "Bugun amaliyotdan XP:",
-  "Новый рекорд!": "Yangi rekord!", "Время вышло!": "Vaqt tugadi!", "Правильно: {a} из {b}": "To'g'ri: {b} tadan {a} ta", "Ещё раунд": "Yana bir raund", "К практике": "Amaliyotga",
+  "Это не ошибка: вопрос вернётся позже.": "Bu xato emas: savol keyinroq qaytadi.",
+  "Вопросов: {n}": "Savollar: {n}",
+  "Без таймера. Ответы вы увидите в конце.": "Taymersiz. Javoblarni oxirida ko'rasiz.",
+  "Сколько слов вы успеете за {n} секунд?": "{n} soniyada nechta so'zga ulgurasiz?",
+  "Очки": "Ochko",
+  "Нажмите, чтобы остановить": "To'xtatish uchun bosing",
+  "Нажмите, чтобы продолжить": "Davom etish uchun bosing",
+  "Вы": "Siz",
+  "сейчас": "hozir",
+  "Ваши лучшие попытки": "Eng yaxshi natijalaringiz",
+  "Верно": "To'g'ri",
+  "Таймер": "Taymer",
+  "25 секунд на вопрос, 40 — чтобы написать или собрать.": "Savolga 25 soniya, yozish yoki tuzish uchun 40 soniya.",
+  "15 секунд на вопрос, 40 — чтобы написать или собрать.": "Savolga 15 soniya, yozish yoki tuzish uchun 40 soniya.",
+  "Чем быстрее ответ, тем больше очков.": "Javob qancha tez bo'lsa, ochko shuncha ko'p.",
+  "Новый рекорд!": "Yangi rekord!", "Время вышло!": "Vaqt tugadi!", "Ещё раунд": "Yana bir raund", "К практике": "Amaliyotga",
   "Ваши слова": "Sizning so'zlaringiz", "Повторить ошибки": "Xatolarni takrorlash", "Сейчас повторять нечего.": "Hozir takrorlaydigan so'z yo'q.",
   "В этом наборе мало подходящих слов. Выберите другой уровень или юнит.": "Bu to'plamda mos so'zlar kam. Boshqa daraja yoki unitni tanlang.",
   "Практика слов: 1 XP за слово, 2 XP — если вы написали или собрали его сами (каждое слово — раз в день, до 60 XP в день); +10 XP за умное повторение от 10 слов; +3 XP за каждое освоенное слово.":
@@ -473,7 +488,7 @@ Object.assign(I18N.kaa, {
 });
 Object.assign(I18N.kaa, {
   "Практика": "Ámeliyat", "Практика слов": "Sóz ámeliyatı", "Новые": "Jańa", "Изучаю": "Úyrenilmekte", "На повтор": "Tákirarlaw kerek", "Знакомые": "Tanıs", "Освоено": "Ózlestirildi",
-  "Подсказка": "Járdem", "Не знаю": "Bilmeymen", "Дальше": "Keyingisi", "Ваш ответ": "Juwabıńız", "Задание": "Tapsırma", "с": "s",
+  "Подсказка": "Járdem", "Не знаю": "Bilmeymen", "Дальше": "Keyingisi", "Ваш ответ": "Juwabıńız", "с": "s",
   "Верно, но с подсказками — это слово повторим ещё.": "Durıs, biraq járdem menen — bul sózdi jáne tákirarlaymız.",
   "Почти! В этом предложении нужна форма:": "Derlik! Bul gápte usı forma kerek:", "Почти! Проверьте написание:": "Derlik! Jazılıwın tekseriń:",
   "Найдите пары: слово и перевод": "Juplıqlardı tabıń: sóz hám awdarma", "Готово! Ошибок: ": "Tayın! Qáteler: ", "Все пары без ошибок!": "Barlıq juplıqlar qátesiz!",
@@ -490,7 +505,22 @@ Object.assign(I18N.kaa, {
   "Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.": "Házir tákirarlaytuǵın sóz joq. Jańa sózlerdi úyreniń — waqtı kelgende olar usı jerge qaytadı.",
   "Учить этот набор": "Usı toplamdı úyreniw", "«Освоено» — слово верно вспомнили в 4 разных дня подряд и хотя бы раз написали сами.": "«Ózlestirildi» — sóz izbe-iz 4 túrli kúni durıs eske túsirildi hám keminde bir ret ózińiz jazdıńız.",
   "мало слов в наборе": "toplamda sóz az", "Скоростной раунд": "Tezlik raundı", "Рекорд:": "Rekord:", "XP за практику сегодня:": "Búgin ámeliyattan XP:",
-  "Новый рекорд!": "Jańa rekord!", "Время вышло!": "Waqıt tawsıldı!", "Правильно: {a} из {b}": "Durıs: {b} dan {a}", "Ещё раунд": "Jáne bir raund", "К практике": "Ámeliyatqa",
+  "Это не ошибка: вопрос вернётся позже.": "Bul qáte emes: soraw keyinirek qaytadı.",
+  "Вопросов: {n}": "Sorawlar: {n}",
+  "Без таймера. Ответы вы увидите в конце.": "Taymersiz. Juwaplardı aqırında kóresiz.",
+  "Сколько слов вы успеете за {n} секунд?": "{n} sekundta neshe sózge úlgeresiz?",
+  "Очки": "Ochko",
+  "Нажмите, чтобы остановить": "Toqtatıw ushın basıń",
+  "Нажмите, чтобы продолжить": "Dawam etiw ushın basıń",
+  "Вы": "Siz",
+  "сейчас": "házir",
+  "Ваши лучшие попытки": "Eń jaqsı nátiyjelerińiz",
+  "Верно": "Durıs",
+  "Таймер": "Taymer",
+  "25 секунд на вопрос, 40 — чтобы написать или собрать.": "Sorawǵa 25 sekund, jazıw yamasa dúziw ushın 40 sekund.",
+  "15 секунд на вопрос, 40 — чтобы написать или собрать.": "Sorawǵa 15 sekund, jazıw yamasa dúziw ushın 40 sekund.",
+  "Чем быстрее ответ, тем больше очков.": "Juwap qansha tez bolsa, ochko sonsha kóp.",
+  "Новый рекорд!": "Jańa rekord!", "Время вышло!": "Waqıt tawsıldı!", "Ещё раунд": "Jáne bir raund", "К практике": "Ámeliyatqa",
   "Ваши слова": "Sizdiń sózlerińiz", "Повторить ошибки": "Qátelerdi tákirarlaw", "Сейчас повторять нечего.": "Házir tákirarlaytuǵın sóz joq.",
   "В этом наборе мало подходящих слов. Выберите другой уровень или юнит.": "Bul toplamda sáykes sózler az. Basqa dáreje yamasa unitti tańlań.",
   "Практика слов: 1 XP за слово, 2 XP — если вы написали или собрали его сами (каждое слово — раз в день, до 60 XP в день); +10 XP за умное повторение от 10 слов; +3 XP за каждое освоенное слово.":
@@ -515,8 +545,8 @@ Object.assign(I18N.uz, {
   "Подсказка — в скобках.": "Ishora — qavs ichida.", "Поиск темы": "Mavzu qidirish", "Попробуйте другое слово.": "Boshqa so'zni sinab ko'ring.",
   "Попробуйте получить ★★★ — проверку без ошибок.": "★★★ olishga harakat qiling — xatosiz tekshiruv.", "Порядок тем": "Mavzular tartibi",
   "Правило → практика → проверка. Ваши ошибки вернутся для повторения.": "Qoida → amaliyot → tekshiruv. Xatolaringiz takrorlash uchun qaytadi.",
-  "Правильно:": "To'g'risi:", "Практика грамматики": "Grammatika amaliyoti", "Прилагательные и наречия": "Sifatlar va ravishlar", "Проверка": "Tekshiruv",
-  "Пропуск": "Bo'sh joy", "Прочитайте ниже": "Quyida o'qing", "Слабые темы": "Zaif mavzular", "Сложность": "Qiyinlik", "Сложные предложения": "Qo'shma gaplar",
+  "Практика грамматики": "Grammatika amaliyoti", "Прилагательные и наречия": "Sifatlar va ravishlar", "Проверка": "Tekshiruv",
+  "Пропуск": "Bo'sh joy", "Прочитайте ниже": "Quyida o'qing", "Слабые темы": "Zaif mavzular", "Сложные предложения": "Qo'shma gaplar",
   "Составьте предложение из слов.": "So'zlardan gap tuzing.", "Существительные и местоимения": "Otlar va olmoshlar",
   "Темы грамматики на ★★★: проверка без единой ошибки.": "★★★ dagi grammatika mavzulari: birorta ham xatosiz tekshiruv.",
   "Конспект и упражнения (PDF в Telegram)": "Konspekt va mashqlar (PDF Telegramga)", "Конспект и упражнения (PDF)": "Konspekt va mashqlar (PDF)", "Отправляем конспект…": "Konspekt yuborilmoqda…",
@@ -542,8 +572,8 @@ Object.assign(I18N.kaa, {
   "Подсказка — в скобках.": "Járdem — qawsırmada.", "Поиск темы": "Tema izlew", "Попробуйте другое слово.": "Basqa sózdi sınap kóriń.",
   "Попробуйте получить ★★★ — проверку без ошибок.": "★★★ alıwǵa háreket etiń — qáteliksiz tekseriw.", "Порядок тем": "Temalar tártibi",
   "Правило → практика → проверка. Ваши ошибки вернутся для повторения.": "Qaǵıyda → ámeliyat → tekseriw. Qáteliklerińiz tákirarlaw ushın qaytadı.",
-  "Правильно:": "Durısı:", "Практика грамматики": "Grammatika ámeliyatı", "Прилагательные и наречия": "Kelbetlikler hám ráwishler", "Проверка": "Tekseriw",
-  "Пропуск": "Bos orın", "Прочитайте ниже": "Tómende oqıń", "Слабые темы": "Ázzi temalar", "Сложность": "Qıyınlıq", "Сложные предложения": "Qospa gápler",
+  "Практика грамматики": "Grammatika ámeliyatı", "Прилагательные и наречия": "Kelbetlikler hám ráwishler", "Проверка": "Tekseriw",
+  "Пропуск": "Bos orın", "Прочитайте ниже": "Tómende oqıń", "Слабые темы": "Ázzi temalar", "Сложные предложения": "Qospa gápler",
   "Составьте предложение из слов.": "Sózlerden gáp dúziń.", "Существительные и местоимения": "Atlıqlar hám almasıqlar",
   "Темы грамматики на ★★★: проверка без единой ошибки.": "★★★ daǵı grammatika temaları: birde-bir qáteliksiz tekseriw.",
   "Конспект и упражнения (PDF в Telegram)": "Konspekt hám shınıǵıwlar (PDF Telegramǵa)", "Конспект и упражнения (PDF)": "Konspekt hám shınıǵıwlar (PDF)", "Отправляем конспект…": "Konspekt jiberilmekte…",
@@ -608,6 +638,35 @@ Object.assign(I18N.kaa, {
   "Следующая статья": "Keyingi maqala", "Загружаем статью…": "Maqala júklenbekte…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqalanı ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "Загружаем историю…": "Gúrriń júklenbekte…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Gúrrińdi ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi yamasa maqala: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
+});
+/* the three steps of the word practice (2026-12-29) */
+Object.assign(I18N.uz, {
+  "Сегодня": "Bugun",
+  "Слова": "So'zlar",
+  "Выберите уровень": "Darajani tanlang",
+  "Выберите юнит": "Unitni tanlang",
+  "Выберите упражнение": "Mashqni tanlang",
+  "Уровень {n}": "{n} darajasi",
+  "Unit {n} из {m}": "Unit {n} / {m}",
+  "Все юниты {n}": "{n}: barcha unitlar",
+  "Дальше: выбрать упражнение": "Keyingisi: mashq tanlash",
+  "Все упражнения вперемешку": "Barcha mashqlar aralash",
+  "Как можно больше слов за 30 или 60 секунд": "30 yoki 60 soniyada iloji boricha ko'p so'z",
+  "Сколько времени?": "Qancha vaqt?"
+});
+Object.assign(I18N.kaa, {
+  "Сегодня": "Búgin",
+  "Слова": "Sózler",
+  "Выберите уровень": "Dárejeni tańlań",
+  "Выберите юнит": "Unitti tańlań",
+  "Выберите упражнение": "Shınıǵıwdı tańlań",
+  "Уровень {n}": "{n} dárejesi",
+  "Unit {n} из {m}": "Unit {n} / {m}",
+  "Все юниты {n}": "{n}: barlıq unitler",
+  "Дальше: выбрать упражнение": "Keyingisi: shınıǵıw tańlaw",
+  "Все упражнения вперемешку": "Barlıq shınıǵıwlar aralas",
+  "Как можно больше слов за 30 или 60 секунд": "30 yamasa 60 sekundta múmkin bolǵanınsha kóp sóz",
+  "Сколько времени?": "Qansha waqıt?"
 });
 /* the study sections have English names in every language (the teacher's decision, 2026-12-28) */
 const SEC = { read: "Reading", reads: "Readings", arts: "Articles", gram: "Grammar", func: "Functions" }, secName = k => '<span lang="en">' + SEC[k] + '</span>';

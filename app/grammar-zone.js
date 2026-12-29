@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 5 of 10: the Grammar tab (docs/GRAMMAR-ZONE.md).
+/* Roadmap Dictionary, part 6 of 11: the Grammar tab (docs/GRAMMAR-ZONE.md).
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -200,7 +200,7 @@ function gzStart(mode, a) {
   else if (mode === "redo") items = (a.ids || []).map(gzItemById).filter(Boolean);
   if (!items.length) return false;
   if (mode === "mis" && l) un = parseInt(l, 10) || "";
-  GZS.s = { mode: mode, args: a, lv: lv, l: l, un: un, items: items.map(it => gzMake(it)), i: 0, phase: "run", res: {}, retried: {}, t0: Date.now(), fin: null };
+  GZS.s = { mode: mode, args: a, lv: lv, l: l, un: un, items: items.map(it => gzMake(it)), i: 0, phase: "ready", res: {}, retried: {}, t0: Date.now(), fin: null };
   renderGram(); window.scrollTo(0, 0);
   return true;
 }
@@ -211,10 +211,20 @@ function gzGrade(q) {
   const s = GZS.s, ok = gzOk(q);
   q.done = true; q.ok = ok;
   if (!q.retry && s.res[q.id] == null) { s.res[q.id] = ok ? 1 : 0; if (ok) addPoints(1); }
+  if (q.again && !ok && s.res[q.id] == null) s.res[q.id] = 0;      // the answer was shown when the time ran out: a wrong one now is a mistake, a right one counts for nothing
+  tsPoints(s, q, ok, q.retry);
   haptic(ok ? "success" : "error");
   try { if (inTG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred(ok ? "success" : "error"); } catch (e) {}
   if (!ok && !q.retry && !s.retried[q.id]) { s.retried[q.id] = 1; s.items.push(gzMake(q.it, true)); }   // a missed question comes back once at the end
   fxAnswer(ok, $("#v-gram"));        // effects run after the caller's render
+}
+/** the student's own timer ran out: the answer is shown, it is no mistake, the question comes back once at the end */
+function gzLate() {
+  const s = GZS.s, q = gzCur(); if (!q || q.done) return;
+  if (q.t === "W") gzReadInputs(q);
+  q.done = true; q.ok = false; q.late = 1;
+  if (!q.retry) s.items.push(Object.assign(gzMake(q.it, true), { again: true }));
+  renderGz();
 }
 function gzChoose(i) {
   const q = gzCur(); if (!q || q.done) return;
@@ -264,7 +274,7 @@ function gzFinish() {
   const s = GZS.s; if (!s) return null;
   if (s.fin) return s.fin;
   const check = s.mode === "check";
-  if (check) s.items.forEach(q => { q.ok = gzOk(q); q.done = true; s.res[q.id] = q.ok ? 1 : 0; });
+  if (check) s.items.forEach(q => { q.ok = gzOk(q); q.done = true; s.res[q.id] = q.ok ? 1 : 0; tsPoints(s, q, q.ok); });
   const ids = Object.keys(s.res), ok = ids.filter(id => s.res[id] === 1), bad = ids.filter(id => s.res[id] === 0);
   const total = check ? s.items.length : ids.length, answered = check ? s.items.filter(gzAnswered).length : ids.length;
   const correct = ok.length, pct = total ? Math.round(correct * 100 / total) : 0;
@@ -369,36 +379,36 @@ function gzTopicView(el) {
   el.innerHTML = h;
 }
 function gzOpts(q, check) {
-  return '<div class="opts">' + q.opts.map((o, i) => {
+  return tsOpts(q.opts) + q.opts.map((o, i) => {
     let cls = "";
     if (q.done && !check) cls = i === q.right ? " correct" : i === q.ans ? " wrong" : " dim";
     else if (q.ans === i) cls = " sel";
-    return '<button type="button" class="opt' + cls + '" data-act="gz-pick" data-i="' + i + '" aria-pressed="' + (q.ans === i) + '"' + (q.done ? " disabled" : "") + '><span class="optk">' + "ABCD"[i] + '</span><span lang="en">' + esc(o) + '</span></button>';
+    return '<button type="button" class="opt' + cls + '" data-act="gz-pick" data-i="' + i + '" aria-pressed="' + (q.ans === i) + '"' + (q.done ? " disabled" : "") + '>' + tsKey(i) + '<span lang="en">' + esc(o) + '</span></button>';
   }).join("") + '</div>';
 }
-function gzFb(q) {
-  const x = gzTopic(q.it.lv, q.it.l), why = gzWhy(q.it), rules = x ? grTxt(x.r) : null, last = GZS.s.i + 1 >= GZS.s.items.length;
-  return '<div class="gz-fb ' + (q.ok ? "ok" : "bad") + '" role="status"><p class="gz-fb-h">' + (q.ok ? "✓ " + L("Верно!") : "✗ " + L("Неверно.")) + '</p>' +
-    (q.ok ? "" : '<p class="gz-right"><span>' + L("Правильно:") + '</span> <b lang="en">' + esc(gzRight(q)) + '</b></p>') +
-    (why ? '<p class="gz-why" lang="' + TR + '">💡 ' + esc(why) + '</p>' : "") +
-    (rules && rules.length ? '<details class="gz-rule"' + (!why && !q.ok ? " open" : "") + '><summary>' + L("Правило") + ' · <span lang="en">' + esc(x.t) + '</span></summary><ul class="grules" lang="' + TR + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></details>' : "") + '</div>' +
-    '<div class="btnrow center"><button type="button" class="btn btn-primary" data-act="gz-next" id="gz-nx">' + (last ? L("Посмотреть результат") : L("Дальше")) + '</button></div>';
+/** the bar after an answer: the right sentence and why; the whole rule when the student stops the bar */
+function gzBar(q) {
+  const x = gzTopic(q.it.lv, q.it.l), why = gzWhy(q.it), rules = x ? grTxt(x.r) : null;
+  return tsBar({ kind: q.late ? "late" : q.ok ? "ok" : "bad", ms: q.ok ? TS_STAY.ok : TS_STAY.bad, got: q.won, act: "gz-next", id: "gz-nx", head: q.late ? L("Время вышло!") : q.ok ? L("Верно!") : L("Неверно."),
+    body: '<p class="ts-a" lang="en">' + esc(gzRight(q)) + '</p>' + (why ? '<p class="ts-e" lang="' + TR + '">' + esc(why) + '</p>' : "") + (q.late && !q.retry ? '<p class="ts-e">' + L("Это не ошибка: вопрос вернётся позже.") + '</p>' : ""),
+    more: rules && rules.length ? '<div class="ts-rule"><p><b>' + L("Правило") + '</b> · <span lang="en">' + esc(x.t) + '</span></p><ul class="grules" lang="' + TR + '">' + [].concat(rules).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div>' : "" });
 }
+/** the question: { card, body, kb (the student types) }. In a check there is no bar: the student can change the answer and goes on with a button */
 function gzQHtml(q) {
-  const check = gzIsCheck(), card = inner => '<div class="qz-card vz-card gz-card">' + inner + '</div>', ask = t => '<p class="qz-ask">' + t + '</p>';
-  const s = GZS.s, last = s.i + 1 >= s.items.length;
-  let h = "", act = "";
+  const check = gzIsCheck(), s = GZS.s, last = s.i + 1 >= s.items.length;
+  const giveup = '<button type="button" class="btn btn-ghost btn-small" data-act="gz-giveup">' + L("Не знаю") + '</button>', submit = '<button type="button" class="ts-go" data-act="gz-submit">' + L("Проверить") + '</button>';
+  let card, body = "", act = "", kb = false;
   if (q.t === "C") {
     const fill = q.ans != null ? '<span class="gz-fill' + (q.done && !check ? (q.ok ? " ok" : " bad") : "") + '">' + esc(q.opts[q.ans]) + '</span>' : '<span class="vz-blank">_____</span>';
-    h = card('<p class="vz-sent" lang="en">' + esc(q.pre) + fill + esc(q.post) + '</p>') + ask(L("Выберите правильный вариант:")) + gzOpts(q, check);
+    card = tsCard(L("Выберите правильный вариант:"), '<p class="vz-sent" lang="en">' + esc(q.pre) + fill + esc(q.post) + '</p>'); body = gzOpts(q, check);
   } else if (q.t === "S") {
-    h = ask(L("Какое предложение правильное?")) + gzOpts(q, check);
+    card = tsCard(L("Какое предложение правильное?"), "", "small"); body = gzOpts(q, check);
   } else if (q.t === "F") {
-    h = card('<p class="gz-toks" lang="en">' + q.toks.map((w, i) => {
+    card = tsCard(L("Найдите ошибку: нажмите на неправильное слово."), '<p class="gz-toks" lang="en">' + q.toks.map((w, i) => {
       let cls = "gz-tok";
       if (q.done && !check) { if (i === q.bad) cls += " bad"; else if (i === q.ans) cls += " miss"; } else if (q.ans === i) cls += " sel";
       return '<span class="gz-tw"><button type="button" class="' + cls + '" data-act="gz-tap" data-i="' + i + '" aria-pressed="' + (q.ans === i) + '"' + (q.done ? " disabled" : "") + '>' + esc(w) + '</button>' + (i === q.bad ? esc(q.punct) : "") + '</span>';
-    }).join(" ") + '</p>' + (q.done && !check ? '<p class="gz-fix" lang="en">' + esc(q.toks[q.bad]) + ' → <b>' + esc(q.fix) + '</b></p>' : "")) + ask(L("Найдите ошибку: нажмите на неправильное слово."));
+    }).join(" ") + '</p>' + (q.done && !check ? '<p class="gz-fix" lang="en">' + esc(q.toks[q.bad]) + ' → <b>' + esc(q.fix) + '</b></p>' : ""));
   } else if (q.t === "W") {
     let p = '<p class="vz-sent gz-w" lang="en">';
     q.parts.forEach((part, i) => {
@@ -407,34 +417,34 @@ function gzQHtml(q) {
       const v = String(q.ans[i] || ""), gOk = q.gaps[i].some(x => gxNorm(x) === gxNorm(v));
       p += '<input class="gz-in' + (q.done && !check ? (gOk && !q.gave ? " ok" : " bad") : "") + '" data-gz="' + i + '" value="' + esc(v) + '" aria-label="' + L("Пропуск") + ' ' + (i + 1) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="' + (i + 1 < q.gaps.length ? "next" : "done") + '" size="' + Math.max(4, Math.min(22, q.gaps[i][0].length + 1)) + '"' + (q.done ? " disabled" : "") + '>';
     });
-    h = (q.it.ins ? '<p class="gz-ins" lang="en">' + esc(q.it.ins) + '</p>' : "") + card(p + '</p>') + ask(L("Впишите пропущенные слова.") + (/\(/.test(q.it.s) ? " " + L("Подсказка — в скобках.") : ""));
-    if (!q.done && !check) act = '<button type="button" class="btn btn-primary" data-act="gz-submit">' + L("Проверить") + '</button><button type="button" class="btn btn-ghost btn-small" data-act="gz-giveup">' + L("Не знаю") + '</button>';
+    kb = true;
+    card = tsCard(L("Впишите пропущенные слова.") + (/\(/.test(q.it.s) ? " " + L("Подсказка — в скобках.") : ""), (q.it.ins ? '<p class="gz-ins" lang="en">' + esc(q.it.ins) + '</p>' : "") + p + '</p>');
+    if (!q.done && !check) act = submit + giveup;
   } else {
     const all = q.put.length === q.words.length;
-    const line = q.put.map((j, p) => '<button type="button" class="gx-w in" data-act="gz-untile" data-p="' + p + '"' + (q.done ? " disabled" : "") + ' aria-label="' + esc(q.words[j]) + ' — ' + L("убрать") + '">' + esc(oWord(q.words[j], j)) + '</button>').join("");
-    h = card('<div class="gx-line gz-line' + (q.done && !check ? (q.ok ? " ok" : " bad") : "") + '" lang="en">' + (line || '<span class="gx-ph">' + L("Нажимайте на слова по порядку") + '</span>') + (all ? '<span class="gx-fin">' + esc(q.fin) + '</span>' : "") + '</div>') + ask(L("Составьте предложение из слов.")) +
-      (q.done ? "" : '<div class="gx-pool gz-pool" lang="en">' + q.order.map(j => q.put.indexOf(j) >= 0 ? "" : '<button type="button" class="gx-w" data-act="gz-tile" data-j="' + j + '">' + esc(oWord(q.words[j], j)) + '</button>').join("") + '</div>');
-    if (!q.done && !check) act = (all ? '<button type="button" class="btn btn-primary" data-act="gz-submit">' + L("Проверить") + '</button>' : "") + '<button type="button" class="btn btn-ghost btn-small" data-act="gz-giveup">' + L("Не знаю") + '</button>';
+    const line = q.put.map((j, p) => '<button type="button" class="gx-w in c' + j % 4 + '" data-act="gz-untile" data-p="' + p + '"' + (q.done ? " disabled" : "") + ' aria-label="' + esc(q.words[j]) + ' — ' + L("убрать") + '">' + esc(oWord(q.words[j], j)) + '</button>').join("");
+    card = tsCard(L("Составьте предложение из слов."), "", "small");
+    body = '<div class="gx-line gz-line' + (q.done && !check ? (q.ok ? " ok" : " bad") : "") + '" lang="en">' + (line || '<span class="gx-ph">' + L("Нажимайте на слова по порядку") + '</span>') + (all ? '<span class="gx-fin">' + esc(q.fin) + '</span>' : "") + '</div>' +
+      (q.done ? "" : '<div class="gx-pool gz-pool" lang="en">' + q.order.map(j => q.put.indexOf(j) >= 0 ? "" : '<button type="button" class="gx-w c' + j % 4 + '" data-act="gz-tile" data-j="' + j + '">' + esc(oWord(q.words[j], j)) + '</button>').join("") + '</div>');
+    if (!q.done && !check) act = (all ? submit : "") + giveup;
   }
-  if (check) act = '<button type="button" class="btn btn-primary" data-act="gz-next" id="gz-nx">' + (last ? L("Закончить проверку") : L("Дальше")) + ' →</button>';
-  if (act) h += '<div class="btnrow center">' + act + '</div>';
-  if (q.done && !check) h += gzFb(q);
-  return h;
+  if (check) act = '<button type="button" class="ts-go" data-act="gz-next" id="gz-nx">' + (last ? L("Закончить проверку") : L("Дальше")) + ' →</button>';
+  return { card: card, kb: kb, body: body + (act ? '<div class="btnrow center">' + act + '</div>' : "") };
+}
+const gzName = s => s.mode === "check" ? "✅ " + L("Проверка") : s.mode === "unit" ? "🔀 Unit " + s.un : s.mode === "mis" || s.mode === "redo" ? "🔁 " + L("Мои ошибки") : "🎯 " + L("Практика");
+function gzReady(el) {
+  const s = GZS.s, x = s.l ? gzTopic(s.lv, s.l) : null, check = s.mode === "check";
+  tsStart(el, { x: "nav-back", sub: s.lv ? esc((LV[s.lv] || {}).n || s.lv) + (s.l ? " · " + esc(s.l) : "") : secName("gram"), title: gzName(s), timer: check ? "" : "gram",
+    text: (x ? '<p lang="en"><b>' + esc(x.t) + '</b></p>' : "") + '<p>' + L("Вопросов: {n}").replace("{n}", s.items.length) + '</p>' + (check ? '<p>' + L("Без таймера. Ответы вы увидите в конце.") + '</p>' : "") });
 }
 function gzRun(el) {
-  const s = GZS.s, q = s.items[s.i], n = s.items.filter(x => !x.retry).length, pos = Math.min(s.i + 1, n), lvo = LV[q.it.lv] || ALL_LEVELS[0];
-  const title = s.mode === "check" ? "✅ " + L("Проверка") : s.mode === "unit" ? "🔀 Unit " + s.un : s.mode === "mis" ? "🔁 " + L("Мои ошибки") : "🎯 " + L("Практика");
-  const x = gzTopic(q.it.lv, q.it.l);
-  let h = '<div class="study-head"><p class="study-count">' + title + ' · ' + (q.retry ? "🔁 " + L("Ещё раз") : '<b>' + pos + '</b> / ' + n) + '</p><div class="study-tools"><span class="gz-diff" style="--c:var(' + lvo.c + ')" role="img" aria-label="' + L("Сложность") + ' ' + q.it.d + '/3">' + "●".repeat(q.it.d) + "○".repeat(3 - q.it.d) + '</span>' +
-    '<button type="button" class="btn btn-small" data-act="gz-quit">' + L("Завершить") + '</button></div></div><div class="pbar"><span style="width:' + Math.round(s.i * 100 / s.items.length) + '%"></span></div>';
-  h += '<div class="vz-q gz-q" style="--c:var(' + lvo.c + ')">' + (x && (!s.l || s.mode === "redo") ? '<p class="gz-from"><span class="gles">' + esc(x.l) + '</span><span lang="en">' + esc(x.t) + '</span></p>' : "") + gzQHtml(q) + '</div>';
-  el.innerHTML = h;
-  if (!q.done && q.t === "W") { const e = [].slice.call(el.querySelectorAll(".gz-in")).filter(i => !i.value)[0]; if (e) { try { e.focus({ preventScroll: true }); } catch (err) {} } }
-  if (q.done && !gzIsCheck()) {
-    const fb = el.querySelector(".gz-fb"), nx = $("#gz-nx");
-    if (nx) { try { nx.focus({ preventScroll: true }); } catch (err) {} }
-    if (fb) fb.scrollIntoView({ block: "nearest", behavior: gzReduced() ? "auto" : "smooth" });
-  }
+  const s = GZS.s, q = s.items[s.i], n = s.items.filter(x => !x.retry).length, check = s.mode === "check", x = gzTopic(q.it.lv, q.it.l), done = q.done && !check;
+  const p = gzQHtml(q), sec = q.opts || q.t === "F" ? TS_SEC.gram : TS_SEC.make, clock = tsClock(s, q, sec);
+  el.innerHTML = tsPage({ kb: p.kb, card: p.card, body: p.body, clock: tsLow(p) ? "" : clock, bar: done ? gzBar(q) : "",
+    top: tsTop({ x: "gz-quit", pct: Math.round((s.i + (done ? 1 : 0)) * 100 / s.items.length), n: q.retry ? "🔁 " + L("Ещё раз") : Math.min(s.i + 1, n), of: q.retry ? 0 : n, clock: tsLow(p) ? clock : "", pts: check ? null : s.pts || 0 }),
+    extra: x && (!s.l || s.mode === "redo") ? '<p class="ts-from"><b>' + esc(x.l) + '</b> <span lang="en">' + esc(x.t) + '</span></p>' : "" });
+  tsAfter(el, { run: s, q: q, done: done, sec: sec, late: gzLate, ms: q.ok ? TS_STAY.ok : TS_STAY.bad, next: gzNext });
+  if (!q.done && q.t === "W") tsFocus([].slice.call(el.querySelectorAll(".gz-in")).filter(i => !i.value)[0]);
 }
 function gzDone(el) {
   const s = GZS.s, first = !s.shown, fin = gzFinish(), check = s.mode === "check";
@@ -443,15 +453,14 @@ function gzDone(el) {
   if (!fin.answered) { GZS.s = null; if (s.l) GZS.topic = { lv: s.lv, l: s.l }; renderGz(); return; }
   if (first) { if (fin.pct === 100 && fin.total >= 5) confetti(true); else if (fin.pct >= 80) confetti(false); haptic(fin.pct >= 60 ? "success" : "warning"); }
   const grade = fin.pct === 100 ? L("Отлично! Всё верно!") : fin.pct >= 80 ? L("Очень хорошо!") : fin.pct >= 60 ? L("Хорошо! Посмотрите на ошибки.") : L("Повторите правило и попробуйте ещё раз.");
-  let h = '<div class="done gz-done"><p class="score-big">' + fin.correct + '/' + fin.total + '</p><h2>' + grade + '</h2>';
+  let h = '<div class="ts-note">';
   if (check && s.l) {
     const after = gzStars(s.lv, s.l);
     h += '<p class="gz-starline">' + gzStarHtml(after) + (after > fin.before ? ' <b>' + L("Новая звезда!") + '</b>' : "") + '</p><p class="gz-note">' + L("★★ — проверка на 80%+, ★★★ — проверка без ошибок.") + '</p>';
   }
-  if (fin.xp) h += '<p class="vz-xp">+' + fin.xp + ' XP</p>';
   if (fin.fixed) h += '<p class="gz-note">🔁 ' + L("Исправлено ошибок:") + ' <b>' + fin.fixed + '</b></p>';
   if (wrong.length) h += '<p class="gz-note">' + L("Ошибки вернутся для повторения завтра.") + '</p>';
-  h += '</div><section class="gcard vz-res gz-res"><div class="gc-head"><h3>' + L("Ваши ответы") + '</h3></div><ol>' + qs.map(q => {
+  h += '</div><section class="vz-res gz-res"><div class="gc-head"><h3>' + L("Ваши ответы") + '</h3></div><ol>' + qs.map(q => {
     const ok = s.res[q.id] === 1, mine = gzMine(q), why = gzWhy(q.it);
     return '<li><span class="vz-mark ' + (ok ? "ok" : "bad") + '" role="img" aria-label="' + (ok ? L("Верно!") : L("Неверно.")) + '">' + (ok ? "✓" : "✗") + '</span><div><p lang="en">' + esc(gzRight(q)) + '</p>' +
       (!ok ? '<p class="gz-mine">' + (!mine ? L("Нет ответа") : q.t === "F" ? L("Вы отметили:") + ' <s lang="en">' + esc(mine) + '</s>' : '<s lang="en">' + esc(mine) + '</s>') + '</p>' + (why ? '<p class="gz-why" lang="' + TR + '">💡 ' + esc(why) + '</p>' : "") : "") + '</div></li>';
@@ -463,13 +472,16 @@ function gzDone(el) {
     (s.mode !== "redo" ? '<button type="button" class="btn btn-ghost" data-act="gz-again">' + L("Ещё раз") + '</button>' : "") +
     (s.l && !check ? '<button type="button" class="btn btn-ghost" data-act="gz-check">✅ ' + L("Проверка") + '</button>' : "") +
     '<button type="button" class="btn btn-ghost" data-act="gz-back">' + (s.l ? L("К теме") : L("К темам")) + '</button></div>';
-  el.innerHTML = h;
+  const key = s.mode === "mis" || s.mode === "redo" ? "" : ["gz", s.mode, s.lv, s.l || s.un].join("|");
+  tsDone(el, { run: s, key: key, x: "gz-back", title: grade, right: fin.correct, total: fin.total, xp: fin.xp, html: h });
 }
 function renderGz() {
   const el = $("#v-gram"); if (!el) return;
   gzPrune();
   const s = GZS.s;
+  if (!s) tsSync();
   if (s) {
+    if (s.phase === "ready") { gzReady(el); return; }
     if (s.phase === "done" || !s.items[s.i]) { s.phase = "done"; gzDone(el); return; }
     gzRun(el); return;
   }

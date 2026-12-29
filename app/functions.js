@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 4 of 10: the Functions tab (frozen: docs/GRAMMAR-ZONE.md).
+/* Roadmap Dictionary, part 5 of 11: the Functions tab (frozen: docs/GRAMMAR-ZONE.md).
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 

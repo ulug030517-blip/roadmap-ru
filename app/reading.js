@@ -1,4 +1,4 @@
-/* Roadmap Dictionary, part 9 of 10: unit stories and articles (docs/UNIT-STORIES.md, docs/CURIOUS.md).
+/* Roadmap Dictionary, part 10 of 11: unit stories and articles (docs/UNIT-STORIES.md, docs/CURIOUS.md).
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
@@ -74,16 +74,6 @@ function rsTurn(lv) {
 const rsTodo = x => !rsBest(x) || rsHalf(x), rsFirst = l => { const p = rsMem().p; return l.filter(x => p[x.id] && rsTodo(x))[0] || l.filter(rsTodo)[0] || null; };
 /** … and which article: a new one comes first */
 const cuFirst = () => cuNew() || rsFirst(CUD) || CUD[0];
-/** the reading card on top of Practice: Readings on the left, Articles on the right (the teacher's choice, 2026-12-28). A half shows the picture of what comes next there and its XP or "NEW".
-    It opens that part of the reading page, never the text itself */
-function rsHero() {
-  const lv = rsMine(), list = rsList(lv), n = list.filter(rsDone).length, l = rsTurn(lv), x = rsFirst(l) || l[0], a = CUD.length ? cuFirst() : null; if (!x && !a) return "";
-  const half = (v, y, name, sub) => '<button type="button" class="rs-half" data-act="rs-part" data-v="' + v + '" style="--c1:' + esc(y.c[0]) + '"><span class="rs-cov">' + rsImg(y, 240, 138) +
-    (y === cuNew() ? '<em class="rs-xp new" lang="en">NEW</em>' : rsBest(y) ? "" : '<em class="rs-xp">+' + rsXp(y, y.q) + ' XP</em>') + '</span> <span class="rs-bt"><b>' + secName(name) + '</b> <small>' + sub + '</small></span></button>';
-  return '<section class="rs-hero' + (x && a ? "" : " one") + '" style="--c1:' + esc((x || a).c[0]) + '" aria-label="' + SEC.read + '"><span class="rs-tag"><i aria-hidden="true">📖</i>' + secName("read") + '</span>' +
-    (x ? half("", x, "reads", '<span>' + esc(LV[lv].n) + '</span> <span class="rs-dots" aria-hidden="true" data-fxs="zone.rs.' + esc(lv) + '" data-v="' + n + '" data-fxb="1">' + list.map((y, k) => '<i style="--i:' + k + '"' + (rsDone(y) ? ' class="ok"' : rsBest(y) ? ' class="mid"' : "") + '></i>').join("") + '</span> <span class="rs-cnt">' + n + ' / ' + list.length + '</span>') : "") +
-    (a ? half("cu", a, "arts", (rsFin(a) ? "✓ " : "") + '<span lang="en" class="rs-name">' + esc(a.t) + '</span>') : "") + '</section>';
-}
 /** the next story, large, on top of its list */
 const rsTop = x => '<button type="button" class="rs-next"' + rsOpenAct(x) + ' style="--c1:' + esc(x.c[0]) + '"><span class="rs-cov">' + rsImg(x, 480, 270) + '<span class="rs-tag">' + L("Следующая для вас") + '</span></span>' +
   '<span class="rs-bt"><span><small>Unit ' + x.u + ' <em class="rs-xp">+' + rsXp(x, x.q) + ' XP</em></small><b lang="en">' + esc(x.t) + '</b></span><i class="rs-go">' + (rsMem().p[x.id] ? L("Продолжить") : L("Читать")) + '</i></span></button>';
@@ -96,7 +86,7 @@ function renderRead() {
   const el = $("#v-read"), lv = rsMine(), list = rsList(lv), cu = RS.part === "cu" && !!CUD.length;
   if (!list.length && !cu) { el.innerHTML = ""; return; }
   if (FXV["read.enter"]) el.classList.remove("fx-in");
-  const part = (v, name) => '<button type="button" data-act="rs-part" data-v="' + v + '" aria-pressed="' + ((RS.part || "") === v) + '">' + secName(name) + '</button>', top = cu ? cuFirst() : rsFirst(rsTurn(lv)), rest = (cu ? CUD : list).filter(x => x !== top);
+  const part = (v, name) => '<button type="button" data-act="rs-part" data-v="' + v + '" aria-pressed="' + ((RS.part || "") === v) + '">' + secName(name) + (v && cuNew() ? ' <em class="rs-new" lang="en">NEW</em>' : ' <small>' + (v ? CUD.filter(rsFin) : list.filter(rsDone)).length + ' / ' + (v ? CUD : list).length + '</small>') + '</button>', top = cu ? cuFirst() : rsFirst(rsTurn(lv)), rest = (cu ? CUD : list).filter(x => x !== top);
   const head = '<section><h2 class="rs-h">' + secName("read") + '</h2>' + (CUD.length ? '<div class="rs-parts" role="group" aria-label="' + SEC.read + '">' + part("", "reads") + part("cu", "arts") + '</div>' : "");
   if (cu) el.innerHTML = head + '<p class="rs-sub">' + L("Статьи о науке. Новые слова из них вернутся в умном повторении.") + '</p></section><section class="rs-list cu-list">' + cuTop(top) + rest.map(cuCard).join("") + '</section>';
   else el.innerHTML = head + '<p class="rs-sub">' + L("Истории по юнитам: сначала слова уроков A, B и C, потом чтение.") + '</p>' +
@@ -205,7 +195,7 @@ function rsAct(a, b) {
   if (a === "rs-open") rsOpen(b.dataset.lv, b.dataset.un);
   else if (a === "rs-cu") rsShow(CUD.filter(x => x.id === b.dataset.id)[0]);
   else if (a === "rs-lv") { RS.lv = b.dataset.lv; renderRead(); }
-  else if (a === "rs-part") { RS.part = b.dataset.v; if (S.tab === "read") renderRead(); else { setTab("read"); window.scrollTo(0, 0); } }
+  else if (a === "rs-part") { RS.part = b.dataset.v; renderRead(); }
   else if (a === "rs-shut") rsShut();
   else if (a === "rs-again" && RS.open) rsShow(RS.open.x);
 }
