@@ -3,12 +3,9 @@
    Simple British English, as in the course books. Translations of words and grammar rules are not here: they stay in Russian, Uzbek or Karakalpak, as the student chooses. */
 window.ROADMAP_EN = {
   "Неверно": "Wrong",
-  "{n} вопросов, ответы в конце": "{n} questions, answers at the end",
   "Юниты {a}–{b}": "Units {a}–{b}",
   "Всё вперемешку": "Mixed",
-  "Все виды упражнений": "All kinds of exercises",
   "Конспект и упражнения": "Notes and exercises",
-  "Большие тесты": "Big tests",
   "Правильные слова стоят в тексте.": "The right words are in the text.",
   "Верно: {a} из {b}": "{a} of {b} correct",
   "Как правильно?": "What is correct?",
@@ -445,7 +442,6 @@ window.ROADMAP_EN = {
   "Нет ответа": "No answer",
   "Новая звезда!": "New star!",
   "Ошибки вернутся для повторения завтра.": "Your mistakes will come back for review tomorrow.",
-  "Ошибок пока нет. Так держать!": "No mistakes yet. Keep it up!",
   "Ошибок: {n}. Они вернутся завтра.": "Mistakes: {n}. They will come back tomorrow.",
   "Подсказка — в скобках.": "The hint is in brackets.",
   "Практика грамматики": "Grammar practice",
@@ -541,12 +537,8 @@ window.ROADMAP_EN = {
   "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Could not open the story. Check your internet connection and try again.",
   "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "A unit story or an article: 2 XP for each correct answer, but only if you beat your best result; +10 XP the first time you get 4 of 5 right.",
   "Выберите уровень": "Choose your level",
-  "Выберите юнит": "Choose a unit",
-  "Выберите упражнение": "Choose an exercise",
-  "Уровень {n}": "Level {n}",
-  "Unit {n} из {m}": "Unit {n} of {m}",
   "Все юниты {n}": "All units of {n}",
-  "Дальше: выбрать упражнение": "Next: choose an exercise",
   "Или выберите упражнение": "Or choose an exercise",
+  "Тесты": "Tests",
   "Сколько времени?": "How long?"
 };

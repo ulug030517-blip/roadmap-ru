@@ -929,11 +929,6 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 /* ---- Vocabulary Zone ---- */
 .vz-back{margin:14px 0 0}
 #v-zone{padding-top:12px}
-.vz-hero{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:16px;border-radius:var(--radius,18px);color:var(--on-hero);background:linear-gradient(135deg,var(--hero-1),var(--hero-3));box-shadow:0 8px 22px color-mix(in srgb,var(--hero-2) 28%,transparent)}
-.vz-hero-tx{flex:1;min-width:0}
-.vz-hero h2{margin:0 0 4px;font-size:18px}
-.vz-hero p{margin:0;font-size:14px;line-height:1.4;opacity:.95}
-.vz-hero-btn{flex:none;background:var(--on-hero);color:var(--hero-2);font-weight:800;padding:10px 16px}
 .vz-stbar{display:flex;height:10px;margin:10px 0 8px;border-radius:99px;overflow:hidden;background:var(--line)}
 .vz-stbar i{display:block;height:100%}
 .st-new{background:var(--line-strong)}.st-learn{background:var(--info)}.st-rev{background:var(--warn)}.st-fam{background:var(--violet)}.st-mast{background:var(--turq)}
@@ -1710,18 +1705,11 @@ html.calm .ts-line{animation-duration:0s!important}
 @media (max-width:340px){.tab{font-size:11.5px}.tab-ic{width:50px}}
 /* ---- Practice: three steps (level, unit, exercise) and bright tiles, the colours of the tests (--ts-0..3) ---- */
 .zn-h{margin:22px 2px 9px;font-size:17px;line-height:1.25}
-#zone-top .vz-rest{margin-top:0}
 #zn>.zn-h:first-child{margin-top:4px}
 .zn-s{margin:0 0 10px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius,18px);background:var(--surface);box-shadow:var(--shadow)}
 .zn-sh{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;margin:0;padding:10px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left}
-button.zn-sh{cursor:pointer}
-.zn-sh>i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:15px;font-style:normal;font-weight:800}
 .zn-sh>span{flex:1;min-width:0;line-height:1.25}
 .zn-sh b{font-size:16px}
-.zn-sh small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
-.zn-sh em{flex:none;color:var(--lapis);font-size:15px;font-style:normal;font-weight:700}
-.zn-done .zn-sh>i{background:var(--ts-3);color:#fff}
-.zn-wait b{color:var(--muted)}.zn-wait .zn-sh>i{background:var(--line);color:var(--ink)}
 .zn-b{display:flex;flex-direction:column;gap:9px;padding:2px 14px 14px}
 .zn-p{margin:0;font-size:15px;line-height:1.4}.zn-p.small{font-size:13.5px;color:var(--muted)}
 .zn-lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
@@ -1729,21 +1717,12 @@ button.zn-sh{cursor:pointer}
 .zn-lv b{display:block;font-size:20px;line-height:1.2}.zn-lv small{font-size:13px;color:var(--muted)}
 .zn-lv [aria-pressed="true"]{background:var(--c);color:var(--on-lv)}.zn-lv [aria-pressed="true"] small{color:inherit}
 .zn-lv [data-lv=""][aria-pressed="true"]{color:var(--surface)}
-.zn-pg{display:flex;align-items:center;gap:10px}
-.zn-pg>button{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--line-strong);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}
-.zn-pg>button:disabled{opacity:.35;cursor:default}
-.zn-pg svg{width:24px;height:24px}
-.zn-pg p{flex:1;display:grid;align-content:center;min-width:0;min-height:62px;margin:0;text-align:center;line-height:1.25}      /* two lines: the arrows must not jump from unit to unit */
-.zn-pg small{font-size:14px;color:var(--muted)}.zn-pg b{font-size:17.5px}
-.zn-dots{display:flex;justify-content:center;gap:6px}
-.zn-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}.zn-dots .on{background:var(--lapis)}
 .zn-ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .zn-ch button{min-height:56px;padding:7px 11px;border:1.5px solid var(--line-strong);border-radius:13px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.2;text-align:left;cursor:pointer}
 .zn-ch .f{grid-column:1/-1}
 .zn-ch b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.zn-ch small{font-size:13px;color:var(--muted)}
 .zn-ch [aria-pressed="true"]{border-color:var(--lapis);background:var(--saffron-soft);box-shadow:inset 0 0 0 1px var(--lapis)}.zn-ch [aria-pressed="true"] small{color:var(--ink)}
 .zn-sk{margin:5px 0 -1px;font-size:14px;font-weight:700;color:var(--muted)}
-.zn-next{width:100%;min-height:52px;margin-top:4px;font-size:16.5px}
 .zn-all{min-height:44px;margin:-4px 0 -8px;border:0;background:none;color:var(--lapis);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .zn-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .zn-t{--t:var(--lapis);display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;min-height:100px;padding:12px 2px 15px;border:0;border-radius:16px;background:var(--t);color:#fff;font:inherit;text-align:center;line-height:1.18;box-shadow:inset 0 -5px 0 rgba(0,0,0,.22);cursor:pointer}
@@ -1774,13 +1753,11 @@ button.zn-sh{cursor:pointer}
 .zn-bd em{display:inline-block;margin-top:11px;padding:6px 12px;border-radius:11px;background:var(--ts-sun);color:var(--ts-sun-ink);font-size:14.5px;font-style:normal;font-weight:700}
 .zn-bd:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
 @media (min-width:640px){.zn-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.zn-s:focus-visible,.zn-sh:focus-visible{outline-offset:-3px}
 .ts-secs{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 16px;border-radius:20px;background:var(--surface);color:var(--ink);text-align:left}
 .ts-secs .seg button{min-height:44px;padding:0 16px;font-size:16px}
-@media (max-width:350px){.zn-ex{grid-template-columns:repeat(2,minmax(0,1fr))}.zn-t{min-height:88px}.zn-t.w{gap:9px;padding-inline:11px}.zn-t.w b{font-size:15px}.zn-ch button{padding-inline:9px}.zn-ch b{font-size:14.5px}.zn-pg{gap:6px}.zn-pg>button{width:44px}}
-@media (prefers-reduced-motion:no-preference){.zn-b.opened{animation:zn-in .22s ease-out}@keyframes zn-in{from{opacity:0;transform:translateY(-5px)}}}
-/* the page Vocabulary: a small row for the review, the orange card (.rd-band), the exercises in two columns */
-#zone-top .zn-h{margin:-32px 4px 16px;text-align:right;line-height:1.2;pointer-events:none}      /* beside the button "‹ Practice" */
+@media (max-width:350px){.zn-ex{grid-template-columns:repeat(2,minmax(0,1fr))}.zn-t{min-height:88px}.zn-t.w{gap:9px;padding-inline:11px}.zn-t.w b{font-size:15px}.zn-ch button{padding-inline:9px}.zn-ch b{font-size:14.5px}}
+/* the pages Vocabulary and Grammar: a small row for the review, the orange card (.rd-band), the exercises in two columns */
+#zone-top .zn-h,.gz-title{margin:-32px 4px 16px;font-size:22px;text-align:right;line-height:1.2;pointer-events:none}      /* beside the button "‹ Practice" */
 .vc-rv{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;margin:0 0 -4px;padding:7px 8px 7px 14px;border:0;border-radius:17px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .vc-rv i{flex:none;font-size:21px;font-style:normal}
 .vc-rv span{flex:1;min-width:0;line-height:1.25}.vc-rv b{display:block;font-size:15px}.vc-rv small{font-size:13.5px;color:var(--muted)}
@@ -1801,14 +1778,22 @@ button.zn-sh{cursor:pointer}
 .vc-ex+.zn-st{margin-top:12px;padding:6px 16px 14px;border-radius:var(--radius,18px);background:var(--surface);box-shadow:var(--shadow)}
 .vc-sh{display:grid;gap:10px}
 @media (max-width:350px){.vc-n{font-size:20px}.vc-ex .zn-t:not(.w){gap:6px;padding-left:8px}.vc-ex .zn-t:not(.w) svg{width:20px}.vc-ex .zn-t:not(.w) b{font-size:13px}}
-/* the grammar page: the steps with "Change" (.zn-s), tiles in two columns, tiles in two columns, and the exercises with pieces */
-.gz-title{margin-top:4px;font-size:22px}
-.gz-mist{margin:0 0 12px}
+/* the page Grammar: its tests as round badges, PDF and Functions small, and the exercises with pieces */
+.gz-home>.vc-rv,.gz-home>.vz-rest{margin:0 0 10px}
+.gz-ts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 5px 12px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+.gz-ts button{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.gz-ts b{max-width:100%;font-size:12.5px;line-height:1.2}.gz-ts small{max-width:100%;margin-top:-4px;font-size:12px;line-height:1.2;color:var(--muted)}
+.gz-md{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:conic-gradient(var(--saffron) calc(var(--p) * 1%),var(--line-strong) 0);font-size:15px;font-style:normal;font-weight:800}
+.gz-md::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+.gz-md>*{position:relative}
+.gz-md svg,.gz-more svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--lapis);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gz-ts button:active .gz-md{transform:scale(.95)}
+.gz-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.gz-more button{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:8px 12px;border:0;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gz-more span{min-width:0}.gz-more b{display:block;font-size:14.5px}.gz-more small{display:block;font-size:12.5px;line-height:1.2;color:var(--muted)}
+.zn-ch .gz-stars{margin-top:3px}
+@media (max-width:350px){.gz-md{width:54px;height:54px}.gz-ts b,.gz-ts small{padding:0 3px;font-size:11.5px}.gz-more button{gap:8px;padding-inline:9px}}
 .gz-lv{grid-template-columns:repeat(4,minmax(0,1fr))}
-.gz-ex{grid-template-columns:repeat(2,minmax(0,1fr))}
-.gz-ex .zn-t:not(.w){flex-direction:row;gap:10px;min-height:68px;padding:9px 10px 13px;text-align:left}
-.gz-ex .zn-t:not(.w) b{font-size:15px}
-.gz-home .zn-ch .gz-stars{margin-top:3px}
 .gz-pdfs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .gz-pdfs button{flex:1;min-height:48px;border:2px solid var(--ts-1);border-radius:13px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .gz-txt{white-space:pre-line}
@@ -1826,4 +1811,3 @@ button.zn-sh{cursor:pointer}
 .gz-pr+.gz-pr{margin-top:3px}
 .ts-bar .gz-pr{font-size:17px}
 .ts-top .ts-clock .m{font-size:13px}.ts-mid>.ts-clock .m{font-size:21px}
-@media (max-width:350px){.gz-ex .zn-t:not(.w){gap:7px;padding-inline:8px}.gz-ex .zn-t:not(.w) svg{width:26px}.gz-ex .zn-t:not(.w) b{font-size:14px}}

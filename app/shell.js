@@ -216,7 +216,7 @@ function onAct(b) {
       if (t === "tasks") { if (S.tab === "tasks" && !RD.les) { RD.lv = ""; RD.un = 0; } RD.les = null; }
       setTab(t); window.scrollTo(0, 0);
     } else {
-      if (t === "gram") { GS.open.g = null; GZS.step = 0; }
+      if (t === "gram") GS.open.g = null;
       if (t === "func" && S.tab === "gram" && GR[GZS.lv] && GS.lv !== GZS.lv) { GS.lv = GZS.lv; GS.un = 0; GS.open.f = null; }      // the level of the page Grammar
       setTab(t); if (t === "gram" || t === "func") window.scrollTo(0, 0);
     }

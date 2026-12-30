@@ -56,12 +56,9 @@ const I18N = {
   uz: {
     "Неверно": "Noto'g'ri",
     "Верно": "To'g'ri",
-    "{n} вопросов, ответы в конце": "{n} ta savol, javoblar oxirida",
     "Юниты {a}–{b}": "{a}–{b}-unitlar",
     "Всё вперемешку": "Hammasi aralash",
-    "Все виды упражнений": "Barcha turdagi mashqlar",
     "Конспект и упражнения": "Konspekt va mashqlar",
-    "Большие тесты": "Katta testlar",
     "Правильные слова стоят в тексте.": "To'g'ri so'zlar matnda ko'rsatilgan.",
     "Верно: {a} из {b}": "To'g'ri: {b} tadan {a} ta",
     "Как правильно?": "Qanday to'g'ri bo'ladi?",
@@ -170,12 +167,9 @@ const I18N = {
   kaa: {
     "Неверно": "Nadurıs",
     "Верно": "Durıs",
-    "{n} вопросов, ответы в конце": "{n} soraw, juwaplar aqırında",
     "Юниты {a}–{b}": "{a}–{b}-unitler",
     "Всё вперемешку": "Hámmesi aralas",
-    "Все виды упражнений": "Barlıq túrdegi shınıǵıwlar",
     "Конспект и упражнения": "Konspekt hám shınıǵıwlar",
-    "Большие тесты": "Úlken testler",
     "Правильные слова стоят в тексте.": "Durıs sózler tekstte kórsetilgen.",
     "Верно: {a} из {b}": "Durıs: {b} den {a}",
     "Как правильно?": "Qalay durıs boladı?",
@@ -606,7 +600,7 @@ Object.assign(I18N.uz, {
  "Мои ошибки": "Xatolarim", "Найдите ошибку: нажмите на неправильное слово.": "Xatoni toping: noto'g'ri so'zni bosing.",
  "Неверно.": "Noto'g'ri.", "Нет ответа": "Javob yo'q", "Новая звезда!": "Yangi yulduz!", 
   "Ошибки вернутся для повторения завтра.": "Xatolar ertaga takrorlash uchun qaytadi.", 
-  "Ошибок пока нет. Так держать!": "Hozircha xato yo'q. Shunday davom eting!", "Ошибок: {n}. Они вернутся завтра.": "Xatolar: {n}. Ular ertaga qaytadi.",
+  "Ошибок: {n}. Они вернутся завтра.": "Xatolar: {n}. Ular ertaga qaytadi.",
   "Подсказка — в скобках.": "Ishora — qavs ichida.", 
   "Практика грамматики": "Grammatika amaliyoti", "Проверка": "Tekshiruv",
   "Пропуск": "Bo'sh joy", 
@@ -630,7 +624,7 @@ Object.assign(I18N.kaa, {
  "Мои ошибки": "Qáteliklerim", "Найдите ошибку: нажмите на неправильное слово.": "Qátelikti tabıń: nadurıs sózdi basıń.",
  "Неверно.": "Nadurıs.", "Нет ответа": "Juwap joq", "Новая звезда!": "Jańa juldız!", 
   "Ошибки вернутся для повторения завтра.": "Qátelikler erteń tákirarlaw ushın qaytadı.", 
-  "Ошибок пока нет. Так держать!": "Házirshe qátelik joq. Usılay dawam etiń!", "Ошибок: {n}. Они вернутся завтра.": "Qátelikler: {n}. Olar erteń qaytadı.",
+  "Ошибок: {n}. Они вернутся завтра.": "Qátelikler: {n}. Olar erteń qaytadı.",
   "Подсказка — в скобках.": "Járdem — qawsırmada.", 
   "Практика грамматики": "Grammatika ámeliyatı", "Проверка": "Tekseriw",
   "Пропуск": "Bos orın", 
@@ -704,13 +698,8 @@ Object.assign(I18N.uz, {
   "Настройки карточек": "Kartochka sozlamalari", "Знали сразу": "Darrov bildingiz", "Повторите ещё раз": "Yana bir takrorlang",
   "До {n} места: {x} XP": "{n}-o'ringacha: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP oldindasiz", "Осталось дней: {n}": "Qolgan kunlar: {n}",
   "Выберите уровень": "Darajani tanlang",
-  "Выберите юнит": "Unitni tanlang",
-  "Выберите упражнение": "Mashqni tanlang",
-  "Уровень {n}": "{n} darajasi",
-  "Unit {n} из {m}": "Unit {n} / {m}",
   "Все юниты {n}": "{n}: barcha unitlar",
-  "Дальше: выбрать упражнение": "Keyingisi: mashq tanlash",
-  "Или выберите упражнение": "Yoki mashq tanlang",
+  "Или выберите упражнение": "Yoki mashq tanlang", "Тесты": "Testlar",
   "Сколько времени?": "Qancha vaqt?"
 });
 Object.assign(I18N.kaa, {
@@ -719,13 +708,8 @@ Object.assign(I18N.kaa, {
   "Настройки карточек": "Kartochka sazlawları", "Знали сразу": "Birden bildińiz", "Повторите ещё раз": "Jáne bir tákirarlań",
   "До {n} места: {x} XP": "{n}-orınǵa shekem: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP aldasız", "Осталось дней: {n}": "Qalǵan kúnler: {n}",
   "Выберите уровень": "Dárejeni tańlań",
-  "Выберите юнит": "Unitti tańlań",
-  "Выберите упражнение": "Shınıǵıwdı tańlań",
-  "Уровень {n}": "{n} dárejesi",
-  "Unit {n} из {m}": "Unit {n} / {m}",
   "Все юниты {n}": "{n}: barlıq unitler",
-  "Дальше: выбрать упражнение": "Keyingisi: shınıǵıw tańlaw",
-  "Или выберите упражнение": "Yamasa shınıǵıw tańlań",
+  "Или выберите упражнение": "Yamasa shınıǵıw tańlań", "Тесты": "Testler",
   "Сколько времени?": "Qansha waqıt?"
 });
 /* the study sections have English names in every language (the teacher's decision, 2026-12-28) */

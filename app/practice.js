@@ -612,24 +612,33 @@ function znLessons() {
       (n.WB ? chip("", "wb", en("Workbook"), words(n.WB), dev.length % 2 === 0) : "") + '</div>' : "") +
     '<button type="button" class="zn-all" data-act="zn-all">' + L("Все юниты {n}").replace("{n}", esc(LV[S.lv].n)) + ' · ' + words(WX[S.lv][1]) + '</button>';
 }
-/** the two sheets of the card: "lv" = the level, "les" = the words of the unit. They stand in the profile's #dlg-me */
+/** the sheets of the cards, texts by name; they stand in the profile's #dlg-me. Words: "lv" = the level, "les" = the words of the unit */
 const VC = { html: {} };
 function znSheet(k) {
   if (k === "les" && !S.un) k = "lv";
   VC.html["vc-" + k] = '<h3 class="fn-h"' + (k === "les" ? ' lang="en">Unit ' + S.un + ' · ' + esc(znTopic(S.lv, S.un)) : '>' + L("Выберите уровень")) + '</h3><div class="vc-sh">' + (k === "les" ? znLessons() : znLevels("")) + '</div>';
   meOpen("vc-" + k, k === "les" ? ".vc-s" : ".rd-lvb");
 }
-/** the card: level, unit, its topic, which words, how many are done, and the button that mixes all exercises */
+/** the small row over the card: what waits to be repeated */
+const vcReview = (act, name, n) => '<button type="button" class="vc-rv" ' + act + '><i aria-hidden="true">🔁</i><span><b>' + name + '</b> <small>' + L("Пора повторить: {n}").replace("{n}", n) + '</small></span> <em>' + L("Начать") + '</em></button>';
+/** the orange card on top of the pages Vocabulary and Grammar. o: part ("zn" / "gz", the start of its actions), lv, un ("" / 0 = all), us (the units), topic (html),
+    set (html: which words or lesson), num and say (the progress in signs and in words), pct, act and btn (the big button), off */
+function vcCard(o) {
+  const i = o.us.indexOf(o.un), lv = o.lv ? 'Roadmap ' + esc(LV[o.lv].n) : L("Все уровни"), pick = k => 'data-act="' + o.part + '-sheet" data-k="' + k + '" aria-haspopup="dialog"';
+  const arrow = (d, ic, t) => '<button type="button" data-act="' + o.part + '-go" data-d="' + d + '"' + (o.us[i + d] ? "" : " disabled") + ' aria-label="' + t + '">' + ic + '</button>';
+  return '<section class="rd-band vc-band"><div class="rd-bt"><button type="button" class="rd-lvb" ' + pick("lv") + ' aria-label="' + lv + '. ' + L("Выбрать другой уровень") + '">' + (o.lv ? '<span lang="en"><i>Roadmap </i>' + esc(LV[o.lv].n) + '</span>' : '<span>' + lv + '</span>') + RD_IC.down + '</button>' +
+    '<h3>' + (o.un ? '<span lang="en">Unit ' + o.un + '</span>' : "") + '</h3>' + (o.lv ? '<div class="rd-arr">' + arrow(-1, RD_IC.back, L("Предыдущий юнит")) + arrow(1, RD_IC.next, L("Следующий юнит")) + '</div>' : "") + '</div>' +
+    '<p class="vc-n" aria-live="polite">' + o.topic + '</p>' +
+    '<div class="vc-r">' + (o.un ? '<button type="button" class="vc-s" ' + pick("les") + '><span>' + o.set + '</span>' + RD_IC.down + '</button>' : '<span>' + o.set + '</span>') + '<b role="img" aria-label="' + o.say + '">' + o.num + '</b></div>' +
+    '<span class="mi-bar"><i data-fxw="' + fk("card") + '" style="width:' + Math.round(o.pct) + '%"></i></span>' +
+    '<button type="button" class="rd-start" ' + o.act + (o.off ? " disabled" : "") + '>' + o.btn + '</button></section>';
+}
+/** … for the words: how many are done, and the button that mixes all exercises */
 function znCard(set) {
-  const us = znUnits(), i = us.indexOf(S.un), k = set.filter(it => rdKnown(it.e[0])).length, part = S.les ? lesLabel(S.les) : S.sk ? (S.sk === "wb" ? "Workbook" : SK_ALL) : "", n = words(set.length);
-  const arrow = (d, ic, t) => '<button type="button" data-act="zn-go" data-d="' + d + '"' + (us[i + d] ? "" : " disabled") + ' aria-label="' + t + '">' + ic + '</button>', lv = S.lv ? 'Roadmap ' + esc(LV[S.lv].n) : L("Все уровни");
-  return '<section class="rd-band vc-band"><div class="rd-bt"><button type="button" class="rd-lvb" data-act="zn-pick" data-k="lv" aria-haspopup="dialog" aria-label="' + lv + '. ' + L("Выбрать другой уровень") + '">' + (S.lv ? '<span lang="en"><i>Roadmap </i>' + esc(LV[S.lv].n) + '</span>' : '<span>' + lv + '</span>') + RD_IC.down + '</button>' +
-    '<h3>' + (S.un ? '<span lang="en">Unit ' + S.un + '</span>' : "") + '</h3>' + (S.lv ? '<div class="rd-arr">' + arrow(-1, RD_IC.back, L("Предыдущий юнит")) + arrow(1, RD_IC.next, L("Следующий юнит")) + '</div>' : "") + '</div>' +
-    '<p class="vc-n" aria-live="polite">' + (S.un ? '<span lang="en">' + esc(znTopic(S.lv, S.un)) + '</span>' : S.lv ? L("Все юниты {n}").replace("{n}", esc(LV[S.lv].n)) : L("Все уровни")) + '</p>' +
-    '<div class="vc-r">' + (S.un ? '<button type="button" class="vc-s" data-act="zn-pick" data-k="les" aria-haspopup="dialog"><span>' + (part ? '<span lang="en">' + esc(part) + '</span>' : L("Весь юнит")) + ' · ' + n + '</span>' + RD_IC.down + '</button>' : '<span>' + n + '</span>') +
-    '<b role="img" aria-label="' + L("Пройдено {a} из {b}").replace("{a}", nf(k)).replace("{b}", nf(set.length)) + '">' + nf(k) + ' / ' + nf(set.length) + ' ✓</b></div>' +
-    '<span class="mi-bar"><i data-fxw="' + fk("card") + '" style="width:' + (set.length ? Math.round(k * 100 / set.length) : 0) + '%"></i></span>' +
-    '<button type="button" class="rd-start" data-act="vz-go" data-m="mix"' + (set.length ? "" : " disabled") + '>' + L("Учить этот набор") + '</button></section>';
+  const k = set.filter(it => rdKnown(it.e[0])).length, part = S.les ? lesLabel(S.les) : S.sk ? (S.sk === "wb" ? "Workbook" : SK_ALL) : "", n = words(set.length);
+  return vcCard({ part: "zn", lv: S.lv, un: S.un, us: znUnits(), topic: S.un ? '<span lang="en">' + esc(znTopic(S.lv, S.un)) + '</span>' : S.lv ? L("Все юниты {n}").replace("{n}", esc(LV[S.lv].n)) : L("Все уровни"),
+    set: S.un ? (part ? '<span lang="en">' + esc(part) + '</span>' : L("Весь юнит")) + ' · ' + n : n, num: nf(k) + ' / ' + nf(set.length) + ' ✓', say: L("Пройдено {a} из {b}").replace("{a}", nf(k)).replace("{b}", nf(set.length)),
+    pct: set.length ? k * 100 / set.length : 0, act: 'data-act="vz-go" data-m="mix"', btn: L("Учить этот набор"), off: !set.length });
 }
 function znExercises(set) {
   const cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 }, tot = set.length || 1, few = f => set.filter(it => vzFits(it, f)).length < 4;
@@ -664,7 +673,7 @@ function znSet(un, les, sk) {
 }
 function znAct(a, b) {
   const d = b.dataset;
-  if (a === "zn-pick") znSheet(d.k);
+  if (a === "zn-sheet") znSheet(d.k);
   else if (a === "zn-words") { S.zp = "w"; setTab("zone"); window.scrollTo(0, 0); }
   else if (a === "zn-change") { S.zp = "w"; setTab("zone"); window.scrollTo(0, 0); if (!zoneGap()) znSheet("les"); }
   else if (a === "zn-lv") { const same = S.lv === d.lv && !zoneGap(); S.lv = d.lv; if (!same) znSet(S.lv ? znFirst() : 0, "", ""); meClose(); znDraw(); }
@@ -677,7 +686,7 @@ let zoneTopHtml = "";
 function zoneTop() {
   const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !!S.zp, gap = show && zoneGap(), due = show && !gap ? reviewIds().length : 0;
   el.hidden = !show;
-  const h = !show ? "" : '<h2 class="zn-h gz-title">' + secName("voc") + '</h2>' + (gap ? "" : due ? '<button type="button" class="vc-rv" data-act="vz-go" data-m="review"><i aria-hidden="true">🔁</i><span><b>' + L("Умное повторение") + '</b> <small>' + L("Пора повторить: {n}").replace("{n}", words(due)) + '</small></span> <em>' + L("Начать") + '</em></button>'
+  const h = !show ? "" : '<h2 class="zn-h gz-title">' + secName("voc") + '</h2>' + (gap ? "" : due ? vcReview('data-act="vz-go" data-m="review"', L("Умное повторение"), words(due))
     : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>');
   if (h === zoneTopHtml) return;                             // the page is drawn twice when it opens: the entrance must not start again
   if (FXV["zone.enter"]) el.classList.remove("fx-in");

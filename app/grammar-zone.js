@@ -22,7 +22,7 @@ let GZL = lsGet(K_GZ, null);                                                    
 if (!GZL || typeof GZL !== "object" || Array.isArray(GZL)) GZL = {};
 if (!GZL.m || typeof GZL.m !== "object") GZL.m = {};                               // mistakes: id → [right answers since, day, time]
 if (!GZL.t || typeof GZL.t !== "object") GZL.t = {};                               // topics: "lv|l" → [practice answers, best check %, answers, right, time]
-const GZS = { lv: "", un: 0, l: "", step: 0, pdf: false, s: null, srv: null, srvMap: {} };       // the choice on the page: level, unit, lesson ("" = whole unit), open step
+const GZS = { lv: "", un: 0, l: "", s: null, srv: null, srvMap: {} };       // the choice on the page: level, unit, lesson ("" = whole unit)
 const GZC = {};
 /* A1 comes with index.html, the other levels after the first screen (gzRest, after the words) or when the student opens the level.
    Until then a level has only the exercises of gx_*.js. */
@@ -441,18 +441,18 @@ function gzFinish() {
 function gzStarHtml(n) {
   return '<span class="gz-stars" role="img" aria-label="' + L("Звёзды:") + ' ' + n + '/3">' + [1, 2, 3].map(i => '<i' + (i <= n ? ' class="on"' : "") + ' aria-hidden="true">★</i>').join("") + '</span>';
 }
-/* ---- the page: my mistakes, then the same three steps as the words (level, unit with its lessons, exercise), then the big tests ---- */
+/* ---- the page: my mistakes, the same card as the words (vcCard), eight exercises, the tests as round badges, PDF and Functions small ---- */
 /** the unit that opens first: the class's one, else the first */
 const gzFirst = lv => { const h = rdHere(), us = gzUnits(lv); return h && h.lv === lv && us.indexOf(h.un) >= 0 ? h.un : us[0] || 0; };
-function gzGoto(lv, un, l) { GZS.lv = lv; GZS.un = un || gzFirst(lv); GZS.l = l || ""; GZS.step = 3; GZS.pdf = false; }
+function gzGoto(lv, un, l) { GZS.lv = lv; GZS.un = un || gzFirst(lv); GZS.l = l || ""; }
 /** forgets the choice, e.g. after a lesson page: the page follows the class again */
-function gzReset() { GZS.un = 0; GZS.l = ""; GZS.step = 0; GZS.pdf = false; }
+function gzReset() { GZS.un = 0; GZS.l = ""; }
 /** one choice for both parts of Practice: Grammar opens at the unit of the words … (a lesson page and a homework have a unit of their own; there is no grammar for A2+) */
 function gzSame() {
   if (S.from || S.keep || GZS.s || !GR[S.lv] || !GR[S.lv].length) return;
   const un = gzUnits(S.lv).indexOf(S.un) >= 0 ? S.un : 0;
   if (GZS.lv === S.lv && (!un || GZS.un === un)) return;
-  GZS.lv = S.lv; GZS.un = un; GZS.l = ""; GZS.pdf = false;
+  GZS.lv = S.lv; GZS.un = un; GZS.l = "";
 }
 /** … and the words follow a unit that was chosen in Grammar */
 function gzTell() {
@@ -472,60 +472,60 @@ function gzFix() {
   if (GZS.l && !gzLessons(GZS.lv, GZS.un, GZS.l).length) GZS.l = "";
   return true;
 }
+/** a row only when there are mistakes: to repeat today, or waiting for tomorrow */
 function gzMistakes() {
-  const open = gzOpenIds(), due = gzItems(gzDue()).length;
-  return due ? '<section class="vz-hero gz-mist"><div class="vz-hero-tx"><h2>🔁 ' + L("Мои ошибки") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + due + "</b>") + '</p></div><button type="button" class="btn vz-hero-btn" data-act="gz-mis">' + L("Начать") + '</button></section>'
-    : '<p class="vz-rest gz-mist"><span aria-hidden="true">✓</span><b>' + L("Мои ошибки") + '.</b> ' + (open.length ? L("Ошибок: {n}. Они вернутся завтра.").replace("{n}", gzItems(open).length) : L("Ошибок пока нет. Так держать!")) + '</p>';
+  const due = gzItems(gzDue()).length, open = gzItems(gzOpenIds()).length;
+  return due ? vcReview('data-act="gz-mis"', L("Мои ошибки"), due) : open ? '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Ошибок: {n}. Они вернутся завтра.").replace("{n}", open) + '</p>' : "";
 }
 function gzLevels() {
   return '<div class="zn-lv gz-lv">' + GR_LEVELS.map(l => '<button type="button" data-act="gz-lv" data-lv="' + esc(l.k) + '" style="--c:var(' + l.c + ')" aria-pressed="' + (GZS.lv === l.k) + '"><b>' + esc(l.n) + '</b></button>').join("") + '</div>';
 }
-function gzUnitHtml() {
-  const lv = GZS.lv, us = gzUnits(lv), i = us.indexOf(GZS.un), ls = gzLessons(lv, GZS.un);
-  const arrow = (d, ic, t) => '<button type="button" data-act="gz-go" data-d="' + d + '"' + (us[i + d] ? "" : " disabled") + ' aria-label="' + t + '">' + ic + '</button>';
-  const chip = (l, t, sub, wide) => '<button type="button" data-act="gz-les" data-l="' + esc(l) + '"' + (wide ? ' class="f"' : "") + ' aria-pressed="' + (GZS.l === l) + '"><b>' + t + '</b> ' + sub + '</button>';
-  return '<div class="zn-pg">' + arrow(-1, RD_IC.back, L("Предыдущий юнит")) + '<p aria-live="polite"><small>' + L("Unit {n} из {m}").replace("{n}", GZS.un).replace("{m}", us.length) + '</small> <b lang="en">' + esc(znTopic(lv, GZS.un)) + '</b></p>' + arrow(1, RD_IC.next, L("Следующий юнит")) + '</div>' +
-    '<div class="zn-dots" aria-hidden="true">' + us.map(u => '<i' + (u === GZS.un ? ' class="on"' : "") + '></i>').join("") + '</div>' +
-    '<div class="zn-ch">' + chip("", L("Весь юнит"), "", ls.length % 2 === 0) + ls.map(x => chip(x.l, '<span lang="en">' + esc(x.l + " " + x.t) + '</span>', gzStarHtml(gzStars(lv, x.l)))).join("") + '</div>' +
-    '<button type="button" class="btn btn-primary zn-next" data-act="gz-step" data-n="3">' + L("Дальше: выбрать упражнение") + '</button>';
+/** the sheets of the card: "lv" = the level, "les" = the lessons of the unit with their stars, "pdf" = the PDFs of the unit */
+function gzSheet(k) {
+  const lv = GZS.lv, ls = gzLessons(lv, GZS.un), chip = (l, t, sub, wide) => '<button type="button" data-act="gz-les" data-l="' + esc(l) + '"' + (wide ? ' class="f"' : "") + ' aria-pressed="' + (GZS.l === l) + '"><b>' + t + '</b> ' + sub + '</button>';
+  const h = k === "lv" ? L("Выберите уровень") : k === "pdf" ? "PDF" : '<span lang="en">Unit ' + GZS.un + ' · ' + esc(znTopic(lv, GZS.un)) + '</span>';
+  VC.html["gz-" + k] = '<h3 class="fn-h">' + h + '</h3><div class="vc-sh">' + (k === "lv" ? gzLevels() : k === "pdf" ?
+    '<div class="gz-pdfs">' + ls.filter(x => gzHasPdf(lv, x.l)).map(x => '<button type="button" data-act="gz-pdf" data-l="' + esc(x.l) + '">' + esc(x.l) + '</button>').join("") + '</div>' :
+    '<div class="zn-ch">' + chip("", L("Весь юнит"), "", ls.length % 2 === 0) + ls.map(x => chip(x.l, '<span lang="en">' + esc(x.l + " " + x.t) + '</span>', gzStarHtml(gzStars(lv, x.l)))).join("") + '</div>') + '</div>';
+  meOpen("gz-" + k, k === "lv" ? ".rd-lvb" : k === "les" ? ".vc-s" : '[data-act="gz-pdf"]');
+}
+function gzCard() {
+  const lv = GZS.lv, l = GZS.l, ls = gzLessons(lv, GZS.un, l), st = ls.reduce((n, x) => n + gzStars(lv, x.l), 0), max = ls.length * 3, x = l ? gzTopic(lv, l) : null;
+  return vcCard({ part: "gz", lv: lv, un: GZS.un, us: gzUnits(lv), topic: '<span lang="en">' + esc(znTopic(lv, GZS.un)) + '</span>', set: x ? '<span lang="en">' + esc(x.l + " " + x.t) + '</span>' : L("Весь юнит"),
+    num: '★ ' + st + ' / ' + max, say: L("Звёзды:") + ' ' + st + ' / ' + max, pct: max ? st * 100 / max : 0, act: 'data-act="gz-play" data-k="mix"', btn: L("Всё вперемешку"), off: !gzSet(lv, GZS.un, l).length });
 }
 const gzBest = (lv, code, txt) => { const b = gzT(lv, code).best; return b ? L("Лучший результат:") + " " + b + "%" : txt; };
-const gzTestTile = (t, c) => znTile({ act: 'data-act="gz-test" data-n="' + esc(t.name) + '"', ic: "gT", t: '<span lang="en">' + esc(t.name) + '</span>', c: c, w: 1,
-  s: gzBest(GZS.lv, t.name, t.k === "unit" ? L("{n} вопросов, ответы в конце").replace("{n}", GZ_TEST.unit) : L("Юниты {a}–{b}").replace("{a}", t.us[0]).replace("{b}", t.us[t.us.length - 1])) });
+/** the exercises that have enough questions; for one lesson also its check */
 function gzExercises() {
-  const lv = GZS.lv, un = GZS.un, l = GZS.l, pool = gzSet(lv, un, l), min = l ? 3 : 4, test = gzTests(lv).filter(t => t.k === "unit" && t.un === un)[0];
-  const pdf = gzLessons(lv, un, l).map(x => x.l).filter(x => gzHasPdf(lv, x));
-  return '<div class="zn-ex gz-ex">' + znTile({ act: 'data-act="gz-play" data-k="mix"', ic: "mix", t: L("Всё вперемешку"), s: L("Все виды упражнений"), c: "", w: 1, off: !pool.length }) +
-    GZ_KINDS.filter(k => gzCount(pool, k) >= min).map(k => znTile({ act: 'data-act="gz-play" data-k="' + k[0] + '"', ic: k[2], t: L(k[3]), c: k[4] })).join("") +
-    (l ? znTile({ act: 'data-act="gz-check"', ic: "gT", t: L("Проверка") + " " + esc(l), s: gzBest(lv, l, L("12 вопросов без подсказок")), c: 3, w: 1, off: !gzHas(lv, l) }) : test ? gzTestTile(test, 3) : "") +
-    (pdf.length ? znTile({ act: 'data-act="gz-pdf"' + (l ? "" : ' aria-expanded="' + GZS.pdf + '"'), ic: "gP", t: "PDF", s: inTG && API ? L("Бот пришлёт файл вам в чат") : L("Конспект и упражнения"), c: 1, w: 1 }) : "") +
-    (pdf.length && !l && GZS.pdf ? '<div class="gz-pdfs" role="group" aria-label="PDF">' + pdf.map(x => '<button type="button" data-act="gz-pdf" data-l="' + esc(x) + '">' + esc(x) + '</button>').join("") + '</div>' : "") + '</div>';
+  const lv = GZS.lv, l = GZS.l, pool = gzSet(lv, GZS.un, l), min = l ? 3 : 4;
+  return '<div class="zn-ex vc-ex">' + GZ_KINDS.filter(k => gzCount(pool, k) >= min).map(k => znTile({ act: 'data-act="gz-play" data-k="' + k[0] + '"', ic: k[2], t: L(k[3]), c: k[4] })).join("") +
+    (l ? znTile({ act: 'data-act="gz-check"', ic: "gT", t: L("Проверка") + " " + esc(l), s: gzBest(lv, l, L("12 вопросов без подсказок")), c: 3, w: 1, off: !gzHas(lv, l) }) : "") + '</div>';
+}
+/** the tests of this unit and the big ones: round badges, the ring and the number = the best result */
+function gzBadges() {
+  const lv = GZS.lv, ts = gzTests(lv).filter(t => t.k === "unit" ? t.un === GZS.un : t.k !== "check" || t.us.indexOf(GZS.un) >= 0);
+  return !ts.length ? "" : '<h3 class="vc-h">' + L("Тесты") + '</h3><div class="gz-ts">' + ts.map(t => { const b = Math.round(gzT(lv, t.name).best || 0);
+    return '<button type="button" data-act="gz-test" data-n="' + esc(t.name) + '"><i class="gz-md" style="--p:' + b + '">' + (b ? '<span>' + b + '%</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true">' + ZN_IC.gT + '</svg>') + '</i><b lang="en">' + esc(t.name) + '</b>' +
+      (t.k === "unit" ? "" : ' <small>' + L("Юниты {a}–{b}").replace("{a}", t.us[0]).replace("{b}", t.us[t.us.length - 1]) + '</small>') + '</button>'; }).join("") + '</div>';
+}
+/** small and white: the PDF and, not on the way from a lesson, Functions */
+function gzMore() {
+  const b = (act, ic, t, s) => '<button type="button" ' + act + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ZN_IC[ic] + '</svg><span><b>' + t + '</b> <small>' + s + '</small></span></button>';
+  const pdf = gzLessons(GZS.lv, GZS.un, GZS.l).some(x => gzHasPdf(GZS.lv, x.l)) ? b('data-act="gz-pdf"', "gP", "PDF", inTG && API ? L("Бот пришлёт файл вам в чат") : L("Конспект и упражнения")) : "", fn = S.from ? "" : b('data-act="tab" data-tab="func"', "func", secName("func"), L("Полезные фразы"));
+  return pdf || fn ? '<div class="gz-more">' + pdf + fn + '</div>' : "";
 }
 function gzHub(el) {
   if (!GR_LEVELS.length) { el.innerHTML = emptyBlock(L("Темы пока не добавлены"), L("Для этого уровня пока нет тем.")); return; }
   const ok = gzFix(); gzLoad(GZS.lv);
-  const lv = GZS.lv, now = !ok ? 1 : GZS.step || 3, x = GZS.l ? gzTopic(lv, GZS.l) : null;
-  const step = (k, ask, sum, sub, body) => {
-    const st = k === now ? "now" : !ok || k === 3 ? "wait" : "done", tap = st === "done" || (st === "wait" && ok), tag = tap ? "button" : "div";
-    return '<section class="zn-s zn-' + st + '" id="gz-' + k + '"><' + tag + ' class="zn-sh"' + (tap ? ' type="button" data-act="gz-step" data-n="' + k + '"' : "") + '><i aria-hidden="true">' + (st === "done" ? "✓" : k) + '</i><span><b>' + (st === "done" ? sum : ask) + '</b>' + (st === "done" && sub ? ' <small>' + sub + '</small>' : "") + '</span>' + (st === "done" ? ' <em>' + L("Изменить") + '</em>' : "") + '</' + tag + '>' +
-      (st === "now" ? '<div class="zn-b">' + body() + '</div>' : "") + '</section>';
-  };
-  let h = '<div class="gz-home"><h2 class="zn-h gz-title">' + secName("gram") + '</h2>' + gzMistakes() +
-    step(1, L("Выберите уровень"), ok ? L("Уровень {n}").replace("{n}", esc(LV[lv].n)) : "", "", gzLevels) +
-    step(2, L("Выберите юнит"), ok ? '<span lang="en">Unit ' + GZS.un + ' · ' + esc(znTopic(lv, GZS.un)) + '</span>' : "", x ? '<span lang="en">' + esc(x.l + " " + x.t) + '</span>' : L("Весь юнит"), gzUnitHtml) +
-    step(3, L("Выберите упражнение"), "", "", gzExercises);
-  const big = ok ? gzTests(lv).filter(t => t.k !== "unit" && (t.k !== "check" || t.us.indexOf(GZS.un) >= 0)) : [];
-  if (big.length) h += '<h2 class="zn-h">' + L("Большие тесты") + '</h2><div class="zn-ex gz-ex">' + big.map((t, i) => gzTestTile(t, i)).join("") + '</div>';
-  if (!S.from) h += '<h2 class="zn-h">' + L("Полезные фразы") + '</h2><div class="zn-ex gz-ex">' + znTile({ act: 'data-act="tab" data-tab="func"', ic: "func", t: secName("func"), s: L("Полезные фразы и упражнения"), c: 1, w: 1 }) + '</div>';
-  el.innerHTML = h + '</div>';
+  el.innerHTML = '<div class="gz-home"><h2 class="zn-h gz-title">' + secName("gram") + '</h2>' + gzMistakes() + (!ok ?
+    '<section class="zn-s" id="gz-ask"><div class="zn-sh"><span><b>' + L("Выберите уровень") + '</b></span></div><div class="zn-b">' + gzLevels() + '</div></section>' :
+    gzCard() + '<h3 class="vc-h">' + L("Или выберите упражнение") + '</h3>' + gzExercises() + gzBadges() + gzMore()) + '</div>';
 }
-/** draws the page again; f = what keeps the focus; top = a step was opened: it comes to the top of the screen */
-function gzDraw(f, top) {
+/** draws the page again; f = what keeps the focus */
+function gzDraw(f) {
   const el = $("#v-gram"); if (!el || GZS.s) return;
   gzHub(el);
   const b = f && el.querySelector(f + ":not(:disabled)"); if (b) b.focus({ preventScroll: true });
-  const e = top && el.querySelector(".zn-now"); if (!e) return; e.querySelector(".zn-b").classList.add("opened");
-  const y = e.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .4) window.scrollBy(0, y - 12);
 }
 function gzOpts(q, check) {
   return tsOpts(q.opts) + q.opts.map((o, i) => {
@@ -669,10 +669,10 @@ function renderGz() {
 }
 function gzAct(a, b) {
   const s = GZS.s, d = b.dataset, none = () => toast(L("Для этой темы пока нет вопросов."), 3500), here = { lv: GZS.lv, un: GZS.un, l: GZS.l };
-  if (a === "gz-step") { GZS.step = +d.n; gzDraw("#gz-" + d.n + " .zn-b button", true); }
-  else if (a === "gz-lv") { if (GZS.lv !== d.lv) { GZS.lv = d.lv; GZS.un = gzFirst(d.lv); GZS.l = ""; } GZS.step = 2; gzTell(); gzDraw("#gz-2 .zn-b button", true); }
+  if (a === "gz-sheet") gzSheet(d.k);
+  else if (a === "gz-lv") { if (GZS.lv !== d.lv) { GZS.lv = d.lv; GZS.un = gzFirst(d.lv); GZS.l = ""; } gzTell(); meClose(); gzDraw(); }
   else if (a === "gz-go") { const us = gzUnits(GZS.lv), u = us[us.indexOf(GZS.un) + +d.d]; if (!u) return; GZS.un = u; GZS.l = ""; gzTell(); gzDraw('[data-act="gz-go"][data-d="' + d.d + '"]'); }
-  else if (a === "gz-les") { GZS.l = d.l; gzDraw('[data-act="gz-les"][data-l="' + d.l + '"]'); }
+  else if (a === "gz-les") { GZS.l = d.l; meClose(); gzDraw(); }
   else if (a === "gz-lesson") { GZS.s = null; gzGoto(s ? s.lv : GZS.lv, parseInt(d.l, 10), d.l); gzTell(); renderGz(); window.scrollTo(0, 0); }
   else if (a === "gz-play") { if (!gzStart("practice", Object.assign(here, { k: d.k }))) none(); }
   else if (a === "gz-check") { if (!gzStart("check", here)) none(); }
@@ -690,8 +690,8 @@ function gzAct(a, b) {
   else if (a === "gz-redo" && s) { const ids = s.items.filter(q => !q.retry && gzRes(s, q) === 0).map(q => q.id); GZS.s = null; if (!gzStart("redo", { lv: s.lv, l: s.l, un: s.un, ids: ids })) renderGz(); }
   else if (a === "gz-back") { GZS.s = null; renderGz(); window.scrollTo(0, 0); }
   else if (a === "gz-pdf") {                                                        // a PDF belongs to a lesson: for a whole unit the student taps one
-    const l = d.l || GZS.l; if (l) { gzPdf(GZS.lv, l); return; }
-    GZS.pdf = !GZS.pdf; gzDraw('[data-act="gz-pdf"]');
+    const l = d.l || GZS.l; if (l) { meClose(); gzPdf(GZS.lv, l); return; }
+    gzSheet("pdf");
   }
 }
 /* Grammar sheets: PDFs in sheets/<level>/<lesson>.pdf (grammar sheet + lesson handout, merged by Lesson_Handouts/_source/merge.py). In Telegram the bot sends the file to the student's chat (Code.gs → sendGrammarSheet). */
