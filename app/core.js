@@ -447,8 +447,8 @@ async function loadTasks() {
   renderTabs();
   if (S.tab === "tasks") renderTasks(); else zoneFresh();
 }
-/** the class's level or the profile has just arrived: the practice page follows */
-function zoneFresh() { if (S.tab === "zone" && !S.vz) { setDefault("zone"); renderFilters(); renderZone(); } }
+/** the class's level or the profile has just arrived: the practice page and the dictionary follow */
+function zoneFresh() { dictFresh(); if (S.tab === "zone" && !S.vz) { setDefault("zone"); renderFilters(); renderZone(); } }
 const taskDone = t => !!(t.done || DONE[t.id]);
 function taskBest(t) {
   const a = DONE[t.id] && DONE[t.id].pct, b = t.best;

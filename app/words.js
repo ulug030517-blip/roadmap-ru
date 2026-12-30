@@ -246,7 +246,7 @@ function shOut(sel) {
 /** the list shows where the student was */
 function wdClosed() {
   const d = wdDlg(); if (d.open) return;
-  const id = WD.ids[WD.i]; WD.out = false; WD.drag = null; d.style.transform = ""; rsSwipes(true); navSync();
+  const id = WD.ids[WD.i]; WD.out = false; WD.drag = null; d.style.transform = ""; rsSwipes(true); navSync(); dictFresh();
   if (S.tab !== "dict" || !id) return;
   if (WD.i >= S.shown && results().list[WD.i]) { S.shown = Math.ceil((WD.i + 1) / PAGE) * PAGE; renderDict(); }
   document.querySelectorAll("#v-dict .entry.on").forEach(x => x.classList.remove("on"));
@@ -290,8 +290,17 @@ document.addEventListener("click", ev => {      // a tap beside the card (the da
   const d = wdDlg(); if (!d || !d.open || ev.target !== d || WD.moved || !ev.detail) return;
   const r = d.getBoundingClientRect(); if (ev.clientY < r.top || ev.clientX < r.left || ev.clientX > r.right) wdClose();
 });
+let dictLv = "";                                             // the level the list on the screen was drawn with
+/** the student's level became known while the dictionary was already open: the list follows. Never during a search or under an open card (they call this when they end) */
+function dictFresh() {
+  const h = rdHere();
+  if (S.tab !== "dict" || S.q || S.from || wdDlg().open || !h || !wHas(h.lv)) return;
+  setDefault("dict");
+  if (S.lv !== dictLv) { S.shown = PAGE; renderFilters(); renderDict(); }
+}
 function renderDict() {
   const el = $("#v-dict"), r = results(), list = r.list;
+  dictLv = S.lv;
   let h = S.from ? rdSetCard() : '<div class="resbar"><p>' + (r.q ? nf(list.length) + " " + plural(list.length, L("результат"), L("результата"), L("результатов")) : words(list.length)) + '</p>' +
     (r.q ? "" : seg("sort", [["book", L("Как в учебнике")], ["az", "A–Z"]], S.sort)) + '</div>';
   if (!list.length) {

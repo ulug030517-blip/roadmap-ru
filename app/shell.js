@@ -71,7 +71,7 @@ function navSync() {
   } catch (e) {}
 }
 
-if (/[?&]debug\b/.test(location.search)) window.__rd = { S: S, RD: RD, GM: GM, gzHasPdf: gzHasPdf, HW: HW, LEVELS: LEVELS, W: W, L: L, I18N: I18N, TXT: TXT, TR: TR, words: words, profile: () => P, rdUnits: rdUnits, rdLessons: rdLessons, rdLesson: rdLesson, rdProg: rdProg, rdTitle: rdTitle, rdIdx: rdIdx, rdHere: rdHere, rdGap: rdGap, rdClass: rdClass,
+if (/[?&]debug\b/.test(location.search)) window.__rd = { S: S, RD: RD, GM: GM, gzHasPdf: gzHasPdf, HW: HW, LEVELS: LEVELS, W: W, L: L, I18N: I18N, TXT: TXT, TR: TR, words: words, profile: () => P, rdUnits: rdUnits, rdLessons: rdLessons, rdLesson: rdLesson, rdProg: rdProg, rdTitle: rdTitle, rdIdx: rdIdx, rdHere: rdHere, rdGap: rdGap, rdClass: rdClass, zoneFresh: zoneFresh,
   rdCode: rdCode, rdParse: rdParse, rdGo: rdGo, rdOpen: rdOpen, exState: exState, navBack: navBack, setTab: setTab, bossSize: bossSize, renderTasks: renderTasks, WS: () => WSL, ACH_UI: ACH_UI, ACH_RULE: ACH_RULE };
 function renderAll() { renderHead(); renderTabs(); renderFilters(); renderView(); renderFoot(); }
 
@@ -404,11 +404,11 @@ document.addEventListener("input", ev => {
   if (ev.target.id === "q") {
     S.q = ev.target.value; S.shown = PAGE;
     $("#q-clear").hidden = !S.q;
-    renderDict(); keepTop();
+    renderDict(); dictFresh(); keepTop();
   }
 });
 document.addEventListener("click", ev => {
-  if (ev.target.closest && ev.target.closest("#q-clear")) { S.q = ""; $("#q").value = ""; $("#q-clear").hidden = true; renderDict(); $("#q").focus(); }
+  if (ev.target.closest && ev.target.closest("#q-clear")) { S.q = ""; $("#q").value = ""; $("#q-clear").hidden = true; renderDict(); dictFresh(); $("#q").focus(); }
 });
 /* the Back button follows every step */
 ["click", "keyup"].forEach(k => document.addEventListener(k, () => setTimeout(navSync, 0)));
