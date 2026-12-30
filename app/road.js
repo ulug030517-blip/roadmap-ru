@@ -168,12 +168,10 @@ function rdBand(lv, un, here) {
     code = boss ? "👑" : "✓"; name = boss ? L("Босс юнита") : "Unit " + un;
     if (boss) { act = ' data-act="boss"' + to + un + '"'; btn = bossTxt(un); } else if (nu) { act = ' data-act="rd-go"' + to + nu + '"'; btn = L("Дальше: Unit {n}").replace("{n}", nu); }
   }
-  const C = 2 * Math.PI * 30, en = x ? ' lang="en"' : "";
   return '<section class="rd-band"><div class="rd-bt"><button type="button" class="rd-lvb" data-act="rd-pick" aria-haspopup="dialog" aria-label="Roadmap ' + esc(LV[lv].n) + '. ' + L("Выбрать другой уровень") + '"><span lang="en"><i>Roadmap </i>' + esc(LV[lv].n) + '</span>' + RD_IC.down + '</button>' +
     '<h2><button type="button" class="rd-pick" data-act="rd-pick" aria-haspopup="dialog" aria-label="Unit ' + un + '. ' + L("Уроков пройдено: {a} из {b}").replace("{a}", les.filter(s => s.done).length).replace("{b}", les.length) + '. ' + L("Выбрать другой юнит") + '"><span lang="en">Unit ' + un + '</span>' + RD_IC.down + '</button></h2>' +
     '<div class="rd-arr">' + arrow(us[i - 1], RD_IC.back, L("Предыдущий юнит")) + arrow(nu, RD_IC.next, L("Следующий юнит")) + '</div></div>' +
-    '<div class="rd-do"><div class="rd-dr" role="img" aria-label="' + pct + '%"><svg viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="30"/>' + (pct ? '<circle class="v" cx="33" cy="33" r="30" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"/>' : "") + '</svg><span>' + code + '</span></div>' +
-    '<p><span class="rd-tag">' + tag + '</span><b' + en + '>' + esc(name) + '</b></p></div>' + (btn ? '<button type="button" class="rd-start"' + act + '>' + btn + '</button>' : "") + '</section>' +
+    '<div class="rd-do">' + rdRing(pct, code) + '<p><span class="rd-tag">' + tag + '</span>' + rdName(name, !!x) + '</p></div>' + (btn ? '<button type="button" class="rd-start"' + act + '>' + btn + '</button>' : "") + '</section>' +
     (here && !T.mine ? '<button type="button" class="btn btn-ghost btn-small rd-mine" data-act="rd-here">' + (here.l ? L("К уроку группы: {l}").replace("{l}", (here.lv !== lv ? LV[here.lv].n + " " : "") + here.l) : L("Вернуться в Unit {n}").replace("{n}", here.un)) + '</button>' : "");
 }
 /** three small tiles: the word review, the missions, the challenge; their full texts stand in sheets */
@@ -251,30 +249,27 @@ function rdClose() {
   RD.lv = x.lv; RD.un = parseInt(x.l, 10); RD.les = null; RD.html = "";
   fxReset("tasks"); renderView(); window.scrollTo(0, RD.y || 0); RD.y = 0;
 }
+/** the ring with the lesson's code, and a name in full (long ones in smaller letters): the orange card of the home page and of the lesson page */
+const rdRing = (pct, code) => { const C = 2 * Math.PI * 30; return '<div class="rd-dr" role="img" aria-label="' + pct + '%"><svg viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="30"/>' + (pct ? '<circle class="v" cx="33" cy="33" r="30" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"/>' : "") + '</svg><span>' + code + '</span></div>'; };
+const rdName = (t, en) => '<b' + (en ? ' lang="en"' : "") + (t.length > 34 ? ' class="lg"' : "") + '>' + esc(t) + '</b>';
+/** the lesson page: the orange card with the next thing to do, the steps of the lesson (words, then grammar or functions) as big numbered tiles, the extras small and white */
 function rdPageHtml() {
-  const o = rdLesson(RD.les.lv, RD.les.l), p = rdProg(o), c = P.cls, t = rdTitle(o), note = o.g ? grTxt(o.g.n) : o.f ? grTxt(o.f.n) : "", R = 2 * Math.PI * 35;
-  const left = [], star = 3 - p.st;
-  if (p.w < p.n) left.push(words(p.n - p.w));
-  if (p.st >= 0 && star) left.push(star + " " + plural(star, L("звезда"), L("звезды"), L("звёзд")));
-  if (p.fn >= 0 && p.fn < p.fm * 0.8) left.push(L("упражнения"));
+  const o = rdLesson(RD.les.lv, RD.les.l), p = rdProg(o), c = P.cls, note = o.g ? grTxt(o.g.n) : o.f ? grTxt(o.f.n) : "", nx = rdNext(o, p), st = [], K = o.lv + o.l;
+  const data = code => ' data-lv="' + esc(o.lv) + '" data-un="' + o.un + '" data-l="' + o.l + '" data-c="' + esc(code) + '"', cur = nx ? { "rd-learn": 0, "rd-gram": 1, "rd-check": 1, "rd-fx": 3 }[nx[0]] : -1;
+  if (o.core.length) st.push({ c: 0, act: "rd-words", d: data(o.l), ic: RD_IC.words, t: L("Слова урока"), s: L("Пройдено {a} из {b}").replace("{a}", p.w).replace("{b}", p.n), pct: p.w * 100 / p.n, ok: p.w >= p.n });
+  if (o.g) st.push({ c: 1, act: "rd-gram", ic: RD_IC.gram, t: secName("gram"), s: L("Упражнения и проверка"), pct: Math.max(0, p.st) * 100 / 3, ok: p.st >= 2, star: p.st >= 0 ? gzStarHtml(p.st) : "" });
+  if (o.f) st.push({ c: 3, act: "rd-func", ic: RD_IC.func, t: secName("func"), s: L("Полезные фразы и упражнения"), pct: p.fm ? p.fn * 100 / p.fm : 0, ok: p.fm > 0 && p.fn >= p.fm * 0.8 });
+  const many = st.length > 1;
   let h = '<div class="rd-top"><button type="button" class="rd-rb" data-act="rd-back" aria-label="' + L("Назад") + '">' + RD_IC.back + '</button><p lang="en">Roadmap ' + esc(LV[o.lv].n) + ', Unit ' + o.un + '</p>' +
     '<button type="button" class="rd-rb" data-act="rd-share" aria-label="' + L("Поделиться уроком") + '"' + (CFG.appLink ? "" : ' style="visibility:hidden"') + '>' + RD_IC.share + '</button></div>';
-  h += '<section class="rd-hero"><div>' + (c && c.lv === o.lv && c.l === o.l ? '<span class="rd-now">' + L("Сегодня в классе") + '</span>' : "") + '<h2>' + o.l + '</h2><p lang="en">' + esc(t) + '</p>' + (note ? '<small lang="' + TR + '">' + esc(note) + '</small>' : "") +
-    '<small class="rd-left">' + (left.length ? L("Осталось: {x}").replace("{x}", left.join(", ")) : "✓ " + L("Урок пройден!")) + '</small></div>' +
-    '<div class="rd-ring" role="img" aria-label="' + p.pct + '%"><svg width="82" height="82" viewBox="0 0 82 82"><circle cx="41" cy="41" r="35"/><circle class="v" cx="41" cy="41" r="35" stroke-dasharray="' + R.toFixed(1) + '" stroke-dashoffset="' + (R * (1 - p.pct / 100)).toFixed(1) + '" transform="rotate(-90 41 41)"' + (p.pct ? "" : ' style="visibility:hidden"') + '/></svg><b>' + p.pct + '%</b></div></section>';
-  const row = (act, ic, title, sub, data, bar) => '<button type="button" class="rd-row" data-act="' + act + '"' + (data || "") + '><span class="rd-ic" aria-hidden="true">' + ic + '</span><span><b>' + title + '</b><small>' + sub + '</small>' + (bar || "") + '</span><span class="rd-chev" aria-hidden="true">' + RD_IC.next + '</span></button>';
-  const list = (code, ids, ic, title) => {
-    const k = ids.filter(rdKnown).length;
-    return row("rd-words", ic, title, L("Пройдено {a} из {b}").replace("{a}", k).replace("{b}", ids.length), ' data-lv="' + esc(o.lv) + '" data-un="' + o.un + '" data-l="' + o.l + '" data-c="' + esc(code) + '"',
-      '<span class="mi-bar"><i data-fxw="tasks.w.' + o.lv + esc(code) + '" style="width:' + Math.round(k * 100 / ids.length) + '%"></i></span>');
-  };
-  h += '<div class="rd-steps">' + (o.core.length ? list(o.l, o.core, RD_IC.words, L("Слова урока")) : "") +
-    (o.g ? row("rd-gram", RD_IC.gram, secName("gram"), L("Упражнения и проверка"), "", p.st >= 0 ? gzStarHtml(p.st) : "") : "") +
-    (o.f ? row("rd-func", RD_IC.func, secName("func"), L("Полезные фразы и упражнения"), "", p.fm ? '<span class="mi-bar"><i data-fxw="tasks.f.' + o.lv + o.l + '" style="width:' + Math.round(p.fn * 100 / p.fm) + '%"></i></span>' : "") : "") +
-    o.extra.map(x => list(x.c, x.ids, RD_IC[x.k], '<span lang="en">' + (x.k === "VB" ? "Vocabulary bank" : esc(srcName(x.c))) + '</span>')).join("") +
-    (gzHasPdf(o.lv, o.l) ? row("rd-pdf", RD_IC.pdf, L("Конспект и упражнения (PDF)"), inTG && API ? L("Бот пришлёт файл вам в чат") : L("Откроется в новой вкладке")) : "") + '</div>';
-  const nx = rdNext(o, p);
-  return h + (nx ? '<div class="rd-cta"><button type="button" class="btn btn-primary" data-act="' + nx[0] + '" data-lv="' + esc(o.lv) + '" data-un="' + (nx[3] || o.un) + '" data-l="' + (nx[2] || o.l) + '">' + nx[1] + '</button></div>' : "");
+  h += '<section class="rd-band rd-lp"><div class="rd-do">' + rdRing(p.pct, o.l) + '<p><span class="rd-tag">' + (p.done ? "✓ " + L("Урок пройден!") : c && c.lv === o.lv && c.l === o.l ? L("Сегодня в классе") : L("Урок") + " " + o.l) + '</span>' + rdName(rdTitle(o), true) + (note ? '<small lang="' + TR + '">' + esc(note) + '</small>' : "") + '</p></div>' +
+    (many ? '<div class="rd-way" aria-hidden="true">' + st.map((x, i) => '<span><i data-fxw="tasks.y.' + K + i + '" style="width:' + (x.ok ? 100 : Math.round(x.pct)) + '%"></i></span><em' + (x.ok ? ' class="ok"' : "") + '>' + (x.ok ? "✓" : i + 1) + '</em>').join("") + '</div>' : "") +
+    (nx ? '<button type="button" class="rd-start" data-act="' + nx[0] + '" data-lv="' + esc(o.lv) + '" data-un="' + (nx[3] || o.un) + '" data-l="' + (nx[2] || o.l) + '">' + nx[1] + '</button>' : "") + '</section>';
+  h += '<ol class="rd-sts">' + st.map((x, i) => '<li><button type="button" class="rd-st c' + x.c + (x.ok ? " ok" : "") + (x.c === cur ? " cur" : "") + '" data-act="' + x.act + '"' + (x.d || "") + (x.c === cur ? ' aria-current="step"' : "") + '>' +
+    '<span class="rd-no" aria-hidden="true" data-fxs="tasks.o.' + K + x.c + '" data-v="' + (x.ok ? 1 : 0) + '" data-fxb="1">' + (x.ok ? "✓" : many ? i + 1 : x.ic) + '</span><span class="rd-sx"><b>' + x.t + '</b><small>' + x.s + '</small><span class="mi-bar"><i data-fxw="tasks.w.' + K + x.c + '" style="width:' + Math.round(x.pct) + '%"></i></span></span>' + (x.star || (many || x.ok ? x.ic : "")) + '</button></li>').join("") + '</ol>';
+  const ex = o.extra.map(x => { const n = x.ids.filter(rdKnown).length; return '<button type="button" class="rd-x" data-act="rd-words"' + data(x.c) + '>' + RD_IC[x.k] + '<span><b lang="en">' + (x.k === "VB" ? "Vocabulary bank" : esc(srcName(x.c))) + '</b><small>' + (n >= x.ids.length ? "✓ " : "") + n + "/" + x.ids.length + '</small></span></button>'; });
+  if (gzHasPdf(o.lv, o.l)) ex.push('<button type="button" class="rd-x" data-act="rd-pdf" aria-label="' + L("Конспект и упражнения (PDF)") + '">' + RD_IC.pdf + '<span><b>' + L("Конспект") + '</b><small>PDF</small></span></button>');
+  return h + (ex.length ? '<h3 class="rd-xh">' + L("Ещё к уроку") + '</h3><div class="rd-xs">' + ex.join("") + '</div>' : "");
 }
 /** the one thing to do next in this lesson, for the big button: [action, label, lesson, unit] */
 function rdNext(o, p) {
