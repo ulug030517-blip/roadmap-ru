@@ -152,7 +152,7 @@ function mountShell() {
 }
 function setTab(t) {
   if (t === "tasks" && !API) t = "dict";
-  if (t !== "me" && ME.open) closeDlg("#dlg-me");      // a button in the profile's sheet led to another screen
+  if (t !== S.tab && ME.open) closeDlg("#dlg-me");      // a button in a sheet led to another screen
   if ((t === "flash" || t === "quiz") && !S.hw && !S.boss && !(S.fc && S.fc.custom) && !(S.qz && S.qz.review) && zoneGap()) { t = "zone"; S.zp = "w"; }      // no level yet: the practice page asks for it
   if (t !== "gram" && GZS.s) gzLeave();   // leaving a grammar session: a practice is saved, an unfinished check is dropped
   if (t !== "zone" && S.vz) {             // leaving a practice session: a speed round ends, any session is saved
@@ -307,6 +307,7 @@ function onAct(b) {
   else if (a === "rk-period") { RK.period = ["week", "month", "all"].indexOf(b.dataset.v) >= 0 ? b.dataset.v : "week"; renderRank(); }
   else if (a === "rk-scope") { RK.scope = b.dataset.v === "group" ? "group" : "all"; renderRank(); }
   else if (a === "me") openMe();
+  else if (a === "rk-who") rkWho(+b.dataset.rn);
   else if (a === "me-open") meOpen(b.dataset.me);
   else if (a === "me-shut") meClose();
   else if (a === "theme") openThemes();

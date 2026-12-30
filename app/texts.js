@@ -135,7 +135,7 @@ const I18N = {
     "Напишите своё имя": "Ismingizni yozing", "Ваше имя": "Ismingiz", "Имя": "Ism",
     "Рейтинг": "Reyting", "Эта неделя": "Shu hafta", "Всё время": "Barcha vaqt",
     "Недельный рейтинг начинается заново каждый понедельник, но ваши очки не пропадают — все они сохраняются в рейтинге «Всё время».": "Haftalik reyting har dushanba qaytadan boshlanadi, lekin ochkolaringiz yo'qolmaydi — ularning hammasi «Barcha vaqt» reytingida saqlanadi.",
-    "У вас всего:": "Sizda jami:", "место": "o'rin", "Смотреть «Всё время»": "«Barcha vaqt»ni ko'rish",
+    "У вас всего:": "Sizda jami:", "Смотреть «Всё время»": "«Barcha vaqt»ni ko'rish",
     "⭐ Восходящая звезда": "⭐ Yangi yulduz",
     "🏅 Мастер слов": "🏅 So'z ustasi",
     "🎖 Знаток": "🎖 Bilimdon",
@@ -163,7 +163,7 @@ const I18N = {
     "Очки: 1 за каждый правильный ответ в тесте слов и 2 — в упражнениях по грамматике и функциям. Чем больше тренируетесь, тем выше место!": "Ochkolar: so'z testidagi har bir to'g'ri javob uchun 1, grammatika va funksiya mashqlarida esa 2. Qancha ko'p mashq qilsangiz, o'rningiz shuncha yuqori!",
     "Загружаем рейтинг…": "Reyting yuklanmoqda…", "Не удалось загрузить рейтинг. Проверьте интернет и попробуйте ещё раз.": "Reytingni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
     "Пока здесь пусто": "Hozircha bo'sh", "На этой неделе ещё никто не прошёл тест. Станьте первым!": "Bu hafta hali hech kim test topshirmadi. Birinchi bo'ling!",
-    "Пройдите тест — и вы появитесь в рейтинге.": "Test topshiring — va reytingda paydo bo'lasiz.", "вы": "siz", "очков": "ochko",
+    "Пройдите тест — и вы появитесь в рейтинге.": "Test topshiring — va reytingda paydo bo'lasiz.", "очков": "ochko",
     "Вас пока нет в рейтинге — пройдите тест, чтобы получить очки!": "Siz hali reytingda yo'qsiz — ochko olish uchun test topshiring!",
     "Roadmap — серия учебников издательства Pearson. Список слов составлен по этим учебникам; переводы, толкования и примеры подготовлены преподавателями.": "Roadmap — Pearson nashriyotining darsliklar turkumi. So'zlar ro'yxati shu darsliklar asosida tuzilgan; tarjimalar, izohlar va misollar o'qituvchilar tomonidan tayyorlangan."
   },
@@ -249,7 +249,7 @@ const I18N = {
     "Напишите своё имя": "Atıńızdı jazıń", "Ваше имя": "Atıńız", "Имя": "Atı",
     "Рейтинг": "Reyting", "Эта неделя": "Usı hápte", "Всё время": "Barlıq waqıt",
     "Недельный рейтинг начинается заново каждый понедельник, но ваши очки не пропадают — все они сохраняются в рейтинге «Всё время».": "Háptelik reyting hár dúyshembi qaytadan baslanadı, biraq upaylarıńız joǵalmaydı — olardıń hámmesi «Barlıq waqıt» reytinginde saqlanadı.",
-    "У вас всего:": "Sizde jámi:", "место": "orın", "Смотреть «Всё время»": "«Barlıq waqıt»tı kóriw",
+    "У вас всего:": "Sizde jámi:", "Смотреть «Всё время»": "«Barlıq waqıt»tı kóriw",
     "⭐ Восходящая звезда": "⭐ Jańa juldız",
     "🏅 Мастер слов": "🏅 Sóz sheberi",
     "🎖 Знаток": "🎖 Bilimpaz",
@@ -277,7 +277,7 @@ const I18N = {
     "Очки: 1 за каждый правильный ответ в тесте слов и 2 — в упражнениях по грамматике и функциям. Чем больше тренируетесь, тем выше место!": "Ochkolar: sóz testindegi hár bir durıs juwap ushın 1, grammatika hám funkciya shınıǵıwlarında bolsa 2. Qansha kóp shınıqsańız, ornıńız sonsha joqarı!",
     "Загружаем рейтинг…": "Reyting júklenbekte…", "Не удалось загрузить рейтинг. Проверьте интернет и попробуйте ещё раз.": "Reytingti júklew múmkin bolmadı. Internetti tekserip, qayta urınıp kóriń.",
     "Пока здесь пусто": "Házirshe bos", "На этой неделе ещё никто не прошёл тест. Станьте первым!": "Bul háptede ele hesh kim test tapsırmadı. Birinshi bolıń!",
-    "Пройдите тест — и вы появитесь в рейтинге.": "Test tapsırıń — hám reytingte payda bolasız.", "вы": "siz", "очков": "ochko",
+    "Пройдите тест — и вы появитесь в рейтинге.": "Test tapsırıń — hám reytingte payda bolasız.", "очков": "ochko",
     "Вас пока нет в рейтинге — пройдите тест, чтобы получить очки!": "Siz ele reytingte joqsız — ochko alıw ushın test tapsırıń!",
     "Roadmap — серия учебников издательства Pearson. Список слов составлен по этим учебникам; переводы, толкования и примеры подготовлены преподавателями.": "Roadmap — Pearson baspasınıń sabaqlıqlar seriyası. Sózler dizimi usı sabaqlıqlar tiykarında dúzilgen; awdarmalar, túsindirmeler hám mısallar muǵallimler tárepinen tayarlanǵan."
   }
@@ -374,7 +374,7 @@ Object.assign(I18N.uz, {
   "Это ваши настоящие знания, а не игровые очки.": "Bu o'yin ochkolari emas, haqiqiy bilimingiz.",
   "бриллиант": "olmos", "ещё {n} XP до уровня {l}": "{l}-darajagacha yana {n} XP", "ещё не начато": "hali boshlanmagan",
   "карт.": "kart.", "лучшая серия, дней": "eng yaxshi seriya, kun", "место за неделю": "haftalik o'rin",
-  "минут занятий": "mashg'ulot daqiqasi", "награда": "mukofot", "пока нет XP за этот период": "bu davrda hali XP yo'q", "сегодня": "bugun",
+  "минут занятий": "mashg'ulot daqiqasi", "награда": "mukofot", "сегодня": "bugun",
   "серия, дней": "seriya, kun", "слов в процессе": "o'rganilayotgan so'z", "слов выучено": "o'rganilgan so'z", "тестов": "test",
   "тестов без ошибок": "xatosiz test", "тесты слов": "so'z testlari", "точность": "aniqlik", "упражн.": "mashq", "уровень": "daraja",
   "юнитов сдано": "topshirilgan unit", "Уровень": "Daraja"
@@ -442,7 +442,7 @@ Object.assign(I18N.kaa, {
   "Это ваши настоящие знания, а не игровые очки.": "Bul oyın ochkoları emes, haqıyqıy bilimińiz.",
   "бриллиант": "almaz", "ещё {n} XP до уровня {l}": "{l}-dárejege shekem jáne {n} XP", "ещё не начато": "ele baslanbaǵan",
   "карт.": "kart.", "лучшая серия, дней": "eń jaqsı seriya, kún", "место за неделю": "háptelik orın",
-  "минут занятий": "shuǵıllanıw minutı", "награда": "sıylıq", "пока нет XP за этот период": "bul dáwirde ele XP joq", "сегодня": "búgin",
+  "минут занятий": "shuǵıllanıw minutı", "награда": "sıylıq", "сегодня": "búgin",
   "серия, дней": "seriya, kún", "слов в процессе": "úyrenilip atırǵan sóz", "слов выучено": "úyrenilgen sóz", "тестов": "test",
   "тестов без ошибок": "qátesiz test", "тесты слов": "sóz testleri", "точность": "anıqlıq", "упражн.": "shınıǵıw", "уровень": "dáreje",
   "юнитов сдано": "tapsırılǵan unit", "Уровень": "Dáreje"
@@ -699,6 +699,7 @@ Object.assign(I18N.kaa, {
 });
 /* the three steps of the word practice (2026-12-29) */
 Object.assign(I18N.uz, {
+  "До {n} места: {x} XP": "{n}-o'ringacha: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP oldindasiz", "Осталось дней: {n}": "Qolgan kunlar: {n}",
   "Выберите уровень": "Darajani tanlang",
   "Выберите юнит": "Unitni tanlang",
   "Выберите упражнение": "Mashqni tanlang",
@@ -711,6 +712,7 @@ Object.assign(I18N.uz, {
   "Сколько времени?": "Qancha vaqt?"
 });
 Object.assign(I18N.kaa, {
+  "До {n} места: {x} XP": "{n}-orınǵa shekem: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP aldasız", "Осталось дней: {n}": "Qalǵan kúnler: {n}",
   "Выберите уровень": "Dárejeni tańlań",
   "Выберите юнит": "Unitti tańlań",
   "Выберите упражнение": "Shınıǵıwdı tańlań",

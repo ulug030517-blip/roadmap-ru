@@ -500,7 +500,7 @@ function renderMe() {
         (x[1] === "cards" ? x[5] + " " + L("карт.") : x[4] + "/" + x[5]) + '</span><span class="rec-x' + (x[6] ? "" : " zero") + '">+' + (x[6] || 0) + ' XP</span></li>';
     }).join("") + '</ul></section>';
   }
-  H.rec = h; H.look = themeMeCard(); H.xp = '<section class="gcard xprules"><div class="gc-head"><h3>' + L("Как получить XP") + '</h3></div>' + xpList() + '</section>';
+  H.rec = h; H.look = themeMeCard(); H.xp = xpCard();
   const row = (k, name, tag) => H[k] ? '<button type="button" class="me-row" data-act="me-open" data-me="' + k + '" aria-haspopup="dialog">' + name + (tag ? ' <span class="gc-tag">' + tag + '</span>' : "") + '</button>' : "";
   el.innerHTML = top + meToday() + '<section class="me-grid">' + tiles.ach + tiles.eng + tiles.week + tiles.boss + tiles.best + '</section>' +
     '<section class="me-list">' + row("work", L("Над чем поработать"), wrong.length) + row("rec", L("Последняя активность")) + row("look", L("Оформление")) + row("xp", L("Как получить XP")) + '</section>' +
@@ -522,16 +522,19 @@ function meToday() {
 }
 
 /* ---------- the sheet of the profile: the full text of a tile ---------- */
-const ME = { html: {}, open: "", out: false, y: null, dy: 0 };
+const ME = { html: {}, open: "", from: "", out: false, y: null, dy: 0 };
+/** the sheets of the profile, and those of the rating */
+const meText = k => ME.html[k] || RK.html[k];
 function meFill() {
   const b = $(".me-body"), y = b.scrollTop, all = b.querySelector(".allach"), was = all && all.open;
-  if (!ME.html[ME.open]) { closeDlg("#dlg-me"); return; }
-  b.innerHTML = ME.html[ME.open]; b.scrollTop = y;
+  if (!meText(ME.open)) { closeDlg("#dlg-me"); return; }
+  b.innerHTML = meText(ME.open); b.scrollTop = y;
   if (was && b.querySelector(".allach")) b.querySelector(".allach").open = true;
 }
-function meOpen(k) {
-  const d = $("#dlg-me"); if (d.open || !ME.html[k]) return;
-  ME.open = k; ME.out = false; ME.y = null; d.style.transform = ""; $(".me-body").innerHTML = ""; meFill();
+/** `from`: what gets the focus back, when it is not the button of k */
+function meOpen(k, from) {
+  const d = $("#dlg-me"); if (d.open || !meText(k)) return;
+  ME.open = k; ME.from = "#v-" + S.tab + " " + (from || '[data-me="' + k + '"]'); ME.out = false; ME.y = null; d.style.transform = ""; $(".me-body").innerHTML = ""; meFill();
   d.setAttribute("aria-label", ($(".me-body h3") || {}).textContent || L("Мой профиль"));
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   $(".me-body").scrollTop = 0; d.focus({ preventScroll: true }); rsSwipes(false); navSync();
@@ -542,15 +545,15 @@ function meClose() {
 }
 function meClosed() {
   if ($("#dlg-me").open) return;
-  const b = $('#v-me [data-me="' + ME.open + '"]'); ME.open = ""; ME.out = false; $("#dlg-me").style.transform = ""; $(".me-body").innerHTML = ""; rsSwipes(true); navSync();
-  if (b && S.tab === "me") b.focus({ preventScroll: true });
+  const b = $(ME.from), here = ME.from.indexOf("#v-" + S.tab + " ") === 0; ME.open = ""; ME.out = false; $("#dlg-me").style.transform = ""; $(".me-body").innerHTML = ""; rsSwipes(true); navSync();
+  if (b && here) b.focus({ preventScroll: true });
 }
 document.addEventListener("close", ev => { if (ev.target && ev.target.id === "dlg-me") meClosed(); }, true);
 document.addEventListener("click", ev => {      // a tap beside the sheet
   const d = ev.target; if (!d || d.id !== "dlg-me" || !ev.detail) return;
   if (ev.clientY < d.getBoundingClientRect().top) meClose();
 });
-document.addEventListener("pointerdown", ev => { if (ME.open && !ME.out && !ev.button && ev.target.closest("#dlg-me .wd-bar,#dlg-me .gc-head")) { ME.y = ev.clientY; ME.dy = 0; ME.id = ev.pointerId; } });
+document.addEventListener("pointerdown", ev => { if (ME.open && !ME.out && !ev.button && ev.target.closest("#dlg-me .wd-bar,#dlg-me .gc-head,#dlg-me .rn-who")) { ME.y = ev.clientY; ME.dy = 0; ME.id = ev.pointerId; } });
 document.addEventListener("pointermove", ev => { if (ME.y === null || ev.pointerId !== ME.id) return; ME.dy = Math.max(0, ev.clientY - ME.y); $("#dlg-me").style.transform = "translateY(" + ME.dy + "px)"; });
 ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, ev => {
   if (ME.y === null || ev.pointerId !== ME.id) return;
@@ -559,7 +562,7 @@ document.addEventListener("pointermove", ev => { if (ME.y === null || ev.pointer
   const from = d.style.transform; d.style.transform = "";
   if (ME.dy && motionOK() && d.animate) d.animate([{ transform: from }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });
 }));
-function xpRules() { return '<details class="gcard xprules"><summary>' + L("Как получить XP") + '</summary>' + xpList() + '</details>'; }
+const xpCard = () => '<section class="gcard xprules"><div class="gc-head"><h3>' + L("Как получить XP") + '</h3></div>' + xpList() + '</section>';
 function xpList() {
   return '<ul>' +
     '<li>' + L("Рейтинг по XP. XP дают за правильные ответы, выученные слова, миссии дня и достижения. Повторять одно и то же без конца не выгодно — важен прогресс.") + '</li>' +
@@ -596,16 +599,16 @@ function openAch(id, from) {
 }
 
 /* ---------- rating (leaderboard) ---------- */
-const RK = { period: "week", scope: "all", loading: false, err: "", data: null, at: 0 };
+const RK = { period: "week", scope: "all", loading: false, err: "", data: null, at: 0, html: {}, rows: [], fresh: false, up: 0, climb: false };
 async function loadRating(force) {
   if (!API || RK.loading) return;
-  if (!force && RK.data && Date.now() - RK.at < 60000) { renderRank(); return; }
+  if (!force && RK.data && Date.now() - RK.at < 60000) return;      // setTab has just drawn it
   RK.loading = true; RK.err = "";
   if (S.tab === "rank") renderRank();
   try {
     const res = await apiGet({ action: "rating", uid: P.uid });
     if (!res || !res.ok) throw new Error("bad");
-    RK.data = res; RK.at = Date.now();
+    RK.data = res; RK.at = Date.now(); RK.fresh = true;
   } catch (e) { RK.err = L("Не удалось загрузить рейтинг. Проверьте интернет и попробуйте ещё раз."); }
   RK.loading = false;
   if (S.tab === "rank") renderRank();
@@ -613,55 +616,90 @@ async function loadRating(force) {
 /* dynamic titles: all-time top 3 (t.at), most weekly wins (t.d) + weekly medals (t.m) */
 const RK_AT = ["", "👑 Чемпион", "🌟 Серебряная звезда", "🔥 Бронзовый герой"];
 const RK_MD = ["🥇", "🥈", "🥉"];
-function rkBadges(t) {
-  if (!t) return "";
-  const b = [];
-  if (t.d) b.push('<span class="rk-b rk-dia">💎 ' + L("Алмаз") + '</span>');
-  if (t.at) b.push('<span class="rk-b rk-at">' + L(RK_AT[t.at]) + '</span>');
-  const m = (t.m || []).map((n, i) => n ? RK_MD[i] + (n > 1 ? "×" + n : "") : "").filter(Boolean).join(" ");
-  if (m) b.push('<span class="rk-b">' + m + '</span>');
-  return b.length ? '<span class="rk-badges">' + b.join("") + '</span>' : "";
+/** the signs of the titles beside a name; the words stand in the sheet of the student */
+const rkTitles = t => t ? (t.d ? ["💎 " + L("Алмаз")] : []).concat(t.at ? [L(RK_AT[t.at])] : []) : [];
+function rkSigns(t) {
+  const a = rkTitles(t);
+  return a.length ? '<span class="rn-s" role="img" aria-label="' + esc(a.map(x => x.replace(/^\S+ /, "")).join(", ")) + '">' + a.map(x => x.split(" ")[0]).join("") + '</span>' : "";
 }
-function rkMyCard(d) {
-  const g = GM.data, me = d && d.me, t = RK.data && RK.data.my, m = (t && t.m) || [0, 0, 0];
-  let h = '<button type="button" class="rk-mine" data-act="me">' + avatarHtml(P.name) + '<span class="rkm-main"><b>' + L("Мой прогресс") + '</b><small>' +
-    (me ? L("место") + ' ' + me.rank + ' · ' + nf(me.score) + ' XP' : L("пока нет XP за этот период")) + '</small>' +
-    '<span class="rkm-medals">' + RK_MD.map((x, i) => x + ' ' + m[i]).join("  ") + '</span></span>' + (g ? lvBadge(g.level, "sm") : "") + '<span class="chev" aria-hidden="true">›</span></button>';
-  return h;
+function rkMedals(t) {
+  const m = ((t && t.m) || []).map((n, i) => n ? RK_MD[i] + (n > 1 ? "×" + n : "") : "").filter(Boolean).join(" ");
+  return m ? '<span class="rn-b"><span class="rk-b">' + m + '</span></span>' : "";
+}
+const rkFace = n => '<span class="rn-a" aria-hidden="true">' + (esc(String(n || "").trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0)).join("").toUpperCase()) || "?") + '</span>';
+/** the day in Nukus as a UTC date: the week of the rating starts there on Monday */
+const rkDay = () => new Date(Date.now() + 18e6);
+const rkLeft = () => 8 - (rkDay().getUTCDay() || 7);
+/** Fresh numbers of the week: how many places up since the last visit? The place is kept on this phone, for this week and this student only. */
+function rkSeen() {
+  const d = rkDay(); d.setUTCDate(d.getUTCDate() + rkLeft() - 7);
+  const wk = d.toISOString().slice(0, 10), was = lsGet("rmr-rank-v1", null), me = ((RK.data || {}).week || {}).me;
+  RK.fresh = false; RK.up = me && was && was.uid === P.uid && was.wk === wk ? Math.max(0, was.rank - me.rank) : 0; RK.climb = RK.up > 0;
+  if (me) lsSet("rmr-rank-v1", { uid: P.uid, wk: wk, rank: me.rank });
+}
+/** the next place and the XP it takes; for the first: how far ahead */
+function rkGoal(top, me) {
+  if (!me) return '<button type="button" class="rn-goal" data-act="tab" data-tab="zone"><span>' + L("Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!") + '</span></button>';
+  const above = top.filter(r => !r.me && r.score > me.score), next = above[above.length - 1], other = top.filter(r => !r.me && r.score <= me.score)[0], lead = me.score - (other ? other.score : 0);
+  const text = next || !lead ? L("До {n} места: {x} XP").replace("{n}", next ? next.rank : 1).replace("{x}", nf(next ? next.score - me.score + 1 : 1)) : L("Вы впереди на {x} XP").replace("{x}", nf(lead));
+  return '<button type="button" class="rn-goal" data-act="tab" data-tab="zone"><span>' + text + '<b>#' + me.rank + '</b></span><i style="--w:' + (next ? Math.max(3, Math.min(97, Math.round(me.score * 100 / (next.score + 1)))) : 100) + '%"></i></button>';
 }
 function renderRank() {
   const el = $("#v-rank");
   if (!API) { el.innerHTML = ""; return; }
+  if (RK.fresh) rkSeen();
   const grp = RK.data && RK.data.group;
   if (!grp && RK.scope === "group") RK.scope = "all";
-  let h = '<div class="rk-head"><h2>' + L("Рейтинг") + '</h2>' +
-    seg("rk-period", [["week", L("Неделя")], ["month", L("Месяц")], ["all", L("Всё время")]], RK.period) +
-    (grp ? ' ' + seg("rk-scope", [["all", L("Все")], ["group", L("Моя группа")]], RK.scope) : "") + '</div>';
+  let h = '<div class="rn-head"><h2>' + L("Рейтинг") + '</h2>' + (grp ? seg("rk-scope", [["all", L("Все")], ["group", L("Моя группа")]], RK.scope) : "") + '</div><div class="rn-per">' +
+    seg("rk-period", [["week", L("Неделя")], ["month", L("Месяц")], ["all", L("Всё время")]], RK.period) + '</div>';
   if (RK.loading && !RK.data) { el.innerHTML = h + '<p class="hint center">' + L("Загружаем рейтинг…") + '</p>'; return; }
   if (RK.err && !RK.data) { el.innerHTML = h + emptyBlock(L("Нет связи"), RK.err, '<button type="button" class="btn btn-primary" data-act="rk-reload">' + L("Повторить") + '</button>'); return; }
-  const P0 = (RK.data && RK.data[RK.period]) || { top: [], me: null, g: [], gme: null };
-  const grpView = RK.scope === "group";
-  const d = { top: (grpView ? P0.g : P0.top) || [], me: grpView ? P0.gme : P0.me };
-  h += rkMyCard(d);
-  if (!d.top.length) {
+  const P0 = (RK.data && RK.data[RK.period]) || {}, grpView = RK.scope === "group", top = (grpView ? P0.g : P0.top) || [], me = grpView ? P0.gme : P0.me, week = RK.period === "week";
+  const far = me && !top.some(r => r.me), rows = RK.rows = far ? top.concat([me]) : top, name = r => esc(r.name || L("Ученик"));
+  if (!top.length) {
     el.innerHTML = h + emptyBlock(L("Пока здесь пусто"), RK.period === "all" ? L("Пройдите тест — и вы появитесь в рейтинге.") : L("За этот период ещё никто не получил XP. Станьте первым!"),
       '<button type="button" class="btn btn-primary" data-act="tab" data-tab="quiz">' + L("Начать тест") + '</button>');
     return;
   }
-  const medal = ["🥇", "🥈", "🥉"];
-  const row = r => '<li class="rk-row' + (r.me ? " is-me" : "") + (r.rank <= 3 ? " rk-top rk-" + r.rank : "") + '">' +
-    '<span class="rk-pos">' + (r.rank <= 3 ? medal[r.rank - 1] : r.rank) + '</span>' + (r.lv ? lvBadge(r.lv, "sm") : "") +
-    '<span class="rk-name"><b>' + esc(r.name || L("Ученик")) + (r.me ? ' <i>(' + L("вы") + ')</i>' : "") + '</b>' + rkBadges(r.t) + (r.group && !grpView ? '<small>' + esc(r.group) + '</small>' : "") + '</span>' +
-    '<span class="rk-score"><b>' + nf(r.score) + '</b><small>XP</small></span></li>';
-  h += '<ol class="rk-list">' + d.top.map(row).join("") + '</ol>';
-  if (d.me && !d.top.some(r => r.me)) h += '<p class="rk-sep">· · ·</p><ol class="rk-list">' + row(d.me) + '</ol>';
-  else if (!d.me) h += '<p class="hint center">' + L("Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!") + '</p>';
-  h += '<details class="gcard xprules"><summary>' + L("Медали и титулы") + '</summary><ul>' +
+  const at = r => (r.me ? " me" : "") + '" data-act="rk-who" data-rn="' + rows.indexOf(r) + '" aria-haspopup="dialog"' + (r.me ? ' aria-current="true"' : "");
+  h += '<section class="rn-pod">' + (week ? '<p class="rn-left">' + L("Осталось дней: {n}").replace("{n}", rkLeft()) + '</p>' : "") + '<div class="rn-3">' + top.slice(0, 3).map((r, i) =>
+    '<button type="button" class="rn-p p' + (i + 1) + at(r) + '><span class="rn-crown" aria-hidden="true">' + (r.rank === 1 ? "👑" : "") + '</span>' + rkFace(r.name) + '<span class="rn-nm"><b>' + name(r) + '</b>' + rkSigns(r.t) + '</span>' + rkMedals(r.t) +
+    '<span class="rn-xp">' + nf(r.score) + ' XP</span><span class="rn-st">' + r.rank + '</span></button>').join("") + '</div></section>' + rkGoal(top, me);
+  const row = r => '<li><button type="button" class="rn-r' + at(r) + '><span class="rn-k">' + r.rank + '</span>' + rkFace(r.name) + '<span class="rn-w"><span class="rn-n"><b>' + name(r) + '</b>' + rkSigns(r.t) + (r.me && RK.up && week && !grpView ? '<em>▲ ' + RK.up + '</em>' : "") + '</span>' + rkMedals(r.t) + '</span>' +
+    '<span class="rn-x">' + nf(r.score) + ' <small>XP</small></span></button></li>';
+  if (rows.length > 3) h += '<ol class="rn-l">' + top.slice(3).map(row).join("") + (far ? '<li class="rn-gap" aria-hidden="true">· · ·</li>' + row(me) : "") + '</ol>';
+  RK.html.rkm = '<section class="gcard xprules"><div class="gc-head"><h3>' + L("Медали и титулы") + '</h3></div><ul>' +
     '<li>' + L("Недельный рейтинг начинается заново каждый понедельник, но ваш XP не пропадает — он копится в рейтинге «Всё время» и в вашем уровне.") + '</li>' +
     '<li>🥇🥈🥉 ' + L("Медаль — за 1, 2 или 3 место в рейтинге недели. Медали остаются навсегда и открывают значки «Соревнование» в профиле.") + '</li>' +
     '<li>' + RK_AT.slice(1).map(n => L(n)).join(", ") + ' — ' + L("сейчас 1, 2 и 3 место в рейтинге за всё время.") + '</li>' +
-    '<li>💎 ' + L("Алмаз") + ' — ' + L("у кого больше всех побед (1 мест) за недели.") + '</li></ul></details>';
-  h += xpRules();
-  h += '<div class="btnrow center"><button type="button" class="btn btn-ghost btn-small" data-act="rk-reload">' + L("Обновить") + '</button></div>';
+    '<li>💎 ' + L("Алмаз") + ' — ' + L("у кого больше всех побед (1 мест) за недели.") + '</li></ul></section>';
+  RK.html.rkx = xpCard();
+  const more = (k, t) => '<button type="button" class="me-row" data-act="me-open" data-me="' + k + '" aria-haspopup="dialog">' + t + '</button>';
+  h += '<section class="me-list">' + more("rkm", L("Медали и титулы")) + more("rkx", L("Как получить XP")) + '</section><div class="btnrow center"><button type="button" class="btn btn-ghost btn-small" data-act="rk-reload">' + L("Обновить") + '</button></div>';
   el.innerHTML = h;
+  fxEnter(el, "rank.enter");
+  if (RK.climb && week && !grpView) { RK.climb = false; rkClimb(); }
+}
+/** the student's row climbs from its old place and the rows it passes make room; the page glides there first */
+function rkClimb() {
+  if (!motionOK()) return;
+  const me = $("#v-rank .rn-r.me");
+  if (!me) { setTimeout(() => { if (S.tab === "rank") fxBurst($("#v-rank .rn-p.me .rn-a")); }, 1000); return; }
+  if (!me.animate) return;
+  const all = [...document.querySelectorAll("#v-rank .rn-l .rn-r")], i = all.indexOf(me), n = Math.min(RK.up, all.length - 1 - i), box = me.getBoundingClientRect();
+  if (box.top < 90 || box.bottom > innerHeight - 110) setTimeout(() => { if (S.tab === "rank" && me.isConnected && !document.querySelector("dialog[open]")) scrollTo({ top: me.getBoundingClientRect().top + scrollY - innerHeight * .42, behavior: "smooth" }); }, 700);
+  if (n < 1) return;
+  const dy = all[i + n].getBoundingClientRect().bottom - box.bottom, o = { duration: 900, delay: 1300, easing: "cubic-bezier(.3,1.25,.5,1)", fill: "backwards" };
+  me.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "translateY(" + dy / 2 + "px) scale(1.03)" }, { transform: "none" }], o);
+  for (let k = 1; k <= n; k++) all[i + k].animate([{ transform: "translateY(" + -box.height + "px)" }, { transform: "none" }], Object.assign({}, o, { delay: 1300 + (n - k) * Math.min(180, 500 / n), duration: 420 }));
+}
+/** a tap on a student: only what the rating shows to everybody, with the titles in words */
+function rkWho(i) {
+  const r = (RK.rows || [])[i]; if (!r) return;
+  const m = (r.t && r.t.m) || [0, 0, 0], t = r.t || {};
+  RK.html.rkp = '<div class="rn-who">' + rkFace(r.name) + '<div><h3>' + esc(r.name || L("Ученик")) + '</h3><p>' + esc(r.group || "") + '</p></div>' + (r.lv ? lvBadge(r.lv, "lg") : "") + '</div>' +
+    '<div class="rn-md">' + RK_MD.map((x, k) => '<div' + (m[k] ? "" : ' class="no"') + '>' + x + '<b>' + m[k] + '</b></div>').join("") + '</div>' +
+    (rkTitles(t).length ? '<div class="rk-titles">' + (t.d ? '<span class="rk-b rk-dia">💎 ' + L("Алмаз") + '</span>' : "") + (t.at ? '<span class="rk-b rk-at">' + L(RK_AT[t.at]) + '</span>' : "") + '</div>' : "") +
+    '<p class="rn-sum"><b>#' + r.rank + '</b> · ' + nf(r.score) + ' XP</p>' + (r.me ? '<button type="button" class="btn btn-primary" data-act="me">' + L("Мой прогресс") + '</button>' : "");
+  meOpen("rkp", '[data-rn="' + i + '"]');
 }
