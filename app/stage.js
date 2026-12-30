@@ -4,9 +4,9 @@
    All parts share their names. After a change: node review/app-files.js */
 "use strict";
 
-const K_TIMER = "rmr-timer-v1", K_POD = "rmr-pod-v1", K_ART = "rmr-art-v1";
-const TS_SEC = { pick: 15, gram: 25, make: 40 };                              // seconds for a choice, a grammar choice, typing / building / pairs
-const TS_STAY = { ok: 1200, bad: 3500, speedOk: 600, speedBad: 1600 };        // how long the bar stays before the next question, ms
+const K_TIMER = "rmr-timer-v1", K_TCLOCK = "rmr-tclock-v1", K_POD = "rmr-pod-v1", K_ART = "rmr-art-v1";
+const TS_SEC = { pick: 15, gram: 25, make: 40, box: 120, pairs: 60 };                              // seconds for a choice, a grammar choice, typing / building / pairs
+const TS_STAY = { ok: 1200, bad: 3500, many: 7000, speedOk: 600, speedBad: 1600 };        // how long the bar stays before the next question, ms
 const TS = { iv: 0, at: 0, q: null, late: null, wait: 0, next: null, held: false, cur: null };
 const TS_SHAPES = ["M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.700l-6.400 3.500L7 14.100 1.700 9.100l7.200-.9z", "M12 1.500c4.400 5.400 7.500 9 7.500 13a7.500 7.500 0 0 1-15 0c0-4 3.100-7.600 7.500-13z",
   "M14.500 1.700A10.500 10.500 0 1 0 22.300 14.900 8.600 8.600 0 0 1 14.500 1.700z", "M21.500 2.500C10 2.500 3.500 7.500 3.500 14c0 1.900.6 3.500 1.500 4.700L2.500 21.500l1.600 1.400 2.700-3C8 20.700 9.500 21 11 21c7.500 0 10.500-7.500 10.500-18.500z"];
@@ -72,12 +72,13 @@ function tsTop(o) {
     (o.title != null ? '<p class="ts-t">' + o.title + '</p>' : '<div class="ts-prog"><i style="width:' + o.pct + '%"></i></div><p class="ts-n">' + (o.of ? '<b>' + o.n + '</b>/' + o.of : o.n) + '</p>') + (o.clock || "") +
     (o.pts != null ? '<span class="ts-pts" title="' + L("Очки") + '">' + nf(o.pts) + '</span>' : "") + '</div>';
 }
+const tsSec = n => n > 90 ? Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0") : n;       // the clock of a whole test: 9:58
 function tsRing(k, sec) {
-  return '<div class="ts-clock' + (sec <= 5 ? " low" : "") + '" id="ts-clock" role="timer"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" stroke-dasharray="207.400" stroke-dashoffset="' + (207.4 * (1 - k)).toFixed(1) + '"/></svg><span>' + sec + '</span></div>';
+  return '<div class="ts-clock' + (sec <= 5 ? " low" : "") + '" id="ts-clock" role="timer"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" stroke-dasharray="207.400" stroke-dashoffset="' + (207.4 * (1 - k)).toFixed(1) + '"/></svg><span' + (sec > 90 ? ' class="m"' : "") + '>' + tsSec(sec) + '</span></div>';
 }
 function tsRingSet(k, sec) {
   const c = $("#ts-clock"); if (!c) return;
-  c.lastChild.textContent = sec; c.querySelector("circle").style.strokeDashoffset = (207.4 * (1 - k)).toFixed(1); c.classList.toggle("low", sec <= 5);
+  c.lastChild.textContent = tsSec(sec); c.lastChild.className = sec > 90 ? "m" : ""; c.querySelector("circle").style.strokeDashoffset = (207.4 * (1 - k)).toFixed(1); c.classList.toggle("low", sec <= 5);
 }
 const tsClock = (run, q, sec) => !run.timer || q.intro ? "" : tsRing(q.tl == null ? 1 : q.tl / q.tf, Math.ceil(q.tl == null ? sec : q.tl / 1000));
 /** something covers the question (another app, a window, a new level): the clock and the bar wait */
@@ -98,15 +99,16 @@ function tsTick() {
 const tsLow = p => !!p.kb || p.body.indexOf('class="opts long"') >= 0;      // little room: the clock goes into the row on top
 const tsPage = o => '<div class="ts-in' + (o.kb ? " kb" : "") + '">' + o.top + (o.extra || "") + '<div class="ts-mid">' + o.card + (o.kb ? "" : o.clock || "") + '</div><div class="ts-body">' + o.body + '</div></div>' + (o.bar || "");
 const tsCard = (ask, inner, cls) => '<div class="qz-card ts-l' + (cls ? " " + cls : "") + '"><p class="qz-ask">' + ask + '</p>' + (inner || "") + '</div>';
-/** after a question is drawn. o: run, q, done, sec, late() = the time is over, ms = how long the bar stays, next() */
+/** after a question is drawn. o: run, q, tq (what the clock belongs to, when it is not the question: a whole test), done, sec, late() = the time is over, ms = how long the bar stays, next() */
 function tsAfter(el, o) {
   tsSync();
   if (TS.cur !== o.q) { TS.cur = o.q; TS.held = false; el.scrollTop = 0; }
   if (!o.done) {
     clearTimeout(TS.wait); TS.wait = 0; TS.next = null;
     if (!o.run.timer || o.q.intro) { clearInterval(TS.iv); TS.iv = 0; TS.q = null; return; }
-    if (o.q.tl == null) o.q.tl = o.q.tf = o.sec * 1000;
-    if (TS.q !== o.q) { TS.q = o.q; TS.at = Date.now(); }
+    const tq = o.tq || o.q;
+    if (tq.tl == null) tq.tl = tq.tf = o.sec * 1000;
+    if (TS.q !== tq) { TS.q = tq; TS.at = Date.now(); }
     TS.late = o.late;
     if (!TS.iv) TS.iv = setInterval(tsTick, 100);
     return;
@@ -175,25 +177,27 @@ function tsDone(el, o) {
 }
 
 /* ---- the page before a test ---- */
+/** the clock of a grammar test is a switch of its own: the time is for the whole test */
+const tsTestSwitch = min => '<button type="button" class="ts-sw ts-l" role="switch" aria-checked="' + !!lsGet(K_TCLOCK, 0) + '" data-act="ts-timer" data-k="test"><span><b>' + L("Таймер") + '</b>' + L("Минут на весь тест: {n}").replace("{n}", min) + '</span><i></i></button>';
 function tsSwitch(gram) {
   return '<button type="button" class="ts-sw ts-l" role="switch" aria-checked="' + !!lsGet(K_TIMER, 0) + '" data-act="ts-timer"><span><b>' + L("Таймер") + '</b>' +
     (gram ? L("25 секунд на вопрос, 40 — чтобы написать или собрать.") : L("15 секунд на вопрос, 40 — чтобы написать или собрать.")) + ' ' + L("Чем быстрее ответ, тем больше очков.") + '</span><i></i></button>';
 }
-/** o: x, xl, sub (level, lesson), title, text, timer "" / "word" / "gram", face, act, go */
+/** o: x, xl, sub (level, lesson), title, text, timer "" / "word" / "gram" / "test" (then min = minutes), face, act, go */
 function tsStart(el, o) {
   tsSync(); tsHalt();
   el.innerHTML = '<div class="ts-in">' + tsTop({ x: o.x, xl: L("Назад"), title: o.sub || "" }) + '<div class="ts-start">' +
     (o.face ? '<div class="ts-face" aria-hidden="true">' + o.face + '</div>' : '<div class="ts-shapes" aria-hidden="true">' + [0, 1, 2, 3].map(tsKey).join("") + '</div>') +
-    '<h2 class="ts-h2">' + o.title + '</h2>' + (o.text || "") + (o.timer ? tsSwitch(o.timer === "gram") : "") + '</div><button type="button" class="ts-go" data-act="' + (o.act || "ts-go") + '">' + (o.go || L("Начать")) + '</button></div>';
+    '<h2 class="ts-h2">' + o.title + '</h2>' + (o.text || "") + (o.timer === "test" ? tsTestSwitch(o.min) : o.timer ? tsSwitch(o.timer === "gram") : "") + '</div><button type="button" class="ts-go" data-act="' + (o.act || "ts-go") + '">' + (o.go || L("Начать")) + '</button></div>';
   el.scrollTop = 0;
 }
 function tsAct(a, b) {
   if (a === "ts-hold") tsHold();
-  else if (a === "ts-timer") { const on = !lsGet(K_TIMER, 0); lsSet(K_TIMER, on ? 1 : 0); b.setAttribute("aria-checked", on); haptic("light"); }
+  else if (a === "ts-timer") { const k = b.dataset.k === "test" ? K_TCLOCK : K_TIMER, on = !lsGet(k, 0); lsSet(k, on ? 1 : 0); b.setAttribute("aria-checked", on); haptic("light"); }
   else if (a === "ts-sec") { const r = S.vz; if (r && r.speed && r.phase === "ready") { r.sec = +b.dataset.v; r.mode = "speed" + r.sec; renderZone(); const c = $('.ts-secs [aria-pressed="true"]'); if (c) c.focus(); } }
   else if (a === "ts-go") {
     const r = tsRun(); if (!r || r.phase !== "ready") return;
-    r.phase = "run"; r.t0 = Date.now(); r.pts = 0; r.timer = !!lsGet(K_TIMER, 0) && !r.speed && !(r === GZS.s && r.mode === "check");
+    r.phase = "run"; r.t0 = Date.now(); r.pts = 0; r.timer = !!lsGet(r.test ? K_TCLOCK : K_TIMER, 0) && !r.speed && !(r === GZS.s && r.mode === "check");
     if (r.speed) spGo();
     if (S.tab === "zone") renderZone(); else if (S.tab === "quiz") renderQuiz(); else renderGz();
   }

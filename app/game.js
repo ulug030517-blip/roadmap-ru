@@ -204,6 +204,7 @@ function misGo(v) {
     toast(L("Пока нечего повторять: пройдите тесты слов, и завтра здесь появятся слова для повторения."), 5000);
     v = "quiz";
   }
+  if (v === "zone") S.zp = "w";                      // a mission is about words
   setTab(v); window.scrollTo(0, 0);
 }
 

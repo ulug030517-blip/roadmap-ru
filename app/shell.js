@@ -15,7 +15,7 @@ function exState() {
   if (S.tab === "gram" || S.tab === "func") {
     const op = GS.open[grTab()], c = op && op.cur, s = S.tab === "gram" ? GZS.s : null;
     if (c) return c.done ? 0 : Object.keys(c.ans).length ? 2 : 1;
-    return !s || s.phase !== "run" ? 0 : s.i > 0 || (s.items[s.i] && gzAnswered(s.items[s.i])) ? 2 : 1;
+    return !s || s.phase !== "run" ? 0 : s.i > 0 || (s.items[s.i] && gzTouched(s.items[s.i])) ? 2 : 1;
   }
   return 0;
 }
@@ -44,11 +44,14 @@ function navBack() {
     if (S.tab === "quiz" ? !ex : !(S.fc && S.fc.deck.length)) { S.hw = null; S.qz = null; S.fc = null; }
     setTab("tasks"); window.scrollTo(0, 0);
   }
-  else if (S.tab === "gram" && GZS.s) { const s = GZS.s; GZS.s = null; GZS.topic = s.l ? { lv: s.lv, l: s.l } : null; renderGz(); window.scrollTo(0, 0); }
+  else if (S.tab === "gram" && GZS.s) { GZS.s = null; renderGz(); window.scrollTo(0, 0); setTimeout(navSync, 0); }
   else if (S.from) rdRet();
-  else if (S.tab === "gram" && GZS.topic) { GZS.topic = null; renderGz(); window.scrollTo(0, 0); }
   else if (S.tab === "me") { setTab(GM.back && GM.back !== "me" ? GM.back : "tasks"); window.scrollTo(0, 0); }
-  else if (S.tab === "zone" ? S.vz : PRACTICE.indexOf(S.tab) >= 0) { vzStop(); S.vz = null; S.qz = null; S.fc = null; setTab("zone"); window.scrollTo(0, 0); }
+  else if (S.tab === "func") { setTab("gram"); window.scrollTo(0, 0); }
+  else if (S.tab === "zone" ? S.vz || S.zp : PRACTICE.indexOf(S.tab) >= 0) {      // cards and the test belong to Vocabulary; Vocabulary and Grammar lead back to the two badges
+    if (S.tab === "gram" || (S.tab === "zone" && !S.vz)) S.zp = ""; else if (S.tab !== "zone") S.zp = "w";
+    vzStop(); S.vz = null; S.qz = null; S.fc = null; setTab("zone"); window.scrollTo(0, 0);
+  }
   else if (S.tab !== "tasks") { setTab("tasks"); window.scrollTo(0, 0); }
   else if (RD.les) rdClose();
   else { RD.lv = ""; RD.un = 0; RD.html = ""; fxReset("tasks"); renderView(); }
@@ -58,7 +61,7 @@ function navSync() {
   tsSync();
   const b = $("#vz-back"); if (!b) return;
   const ex = exState(), gx = (S.tab === "gram" || S.tab === "func") && !!GS.open[grTab()], c = gx && GS.open[grTab()].cur;
-  const show = S.tab === "dict" ? !!S.from : S.tab === "flash" || S.tab === "quiz" ? !S.hw && !S.boss : S.tab === "func" ? !gx || (!!S.from && !!c && c.done) : S.tab === "gram" && !gx && !GZS.s && !GZS.topic;
+  const show = S.tab === "dict" ? !!S.from : S.tab === "zone" ? !S.vz && !!S.zp : S.tab === "flash" || S.tab === "quiz" ? !S.hw && !S.boss : S.tab === "func" ? !gx || (!!S.from && !!c && c.done) : S.tab === "gram" && !gx && !GZS.s;
   b.hidden = !show; b.textContent = "‹ " + rdRetTxt();
   if (!inTG) return;
   try {
@@ -126,8 +129,8 @@ function mountShell() {
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
     ('<button type="button" class="clear" id="q-clear" aria-label="' + L("Очистить поиск") + '" hidden>') + ICON.x + '</button></div></div>' +
-    ('<div id="zone-top" hidden></div><div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="zn-change" hidden></button><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
-    '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="nav-back" hidden></button><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-read" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
+    ('<div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="zn-change" hidden></button><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
+    '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="nav-back" hidden></button><div id="zone-top" hidden></div><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-read" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
     '<footer class="foot" id="foot"></footer>';
   const extra = document.createElement("div");
   extra.innerHTML =
@@ -145,7 +148,7 @@ function mountShell() {
 }
 function setTab(t) {
   if (t === "tasks" && !API) t = "dict";
-  if ((t === "flash" || t === "quiz") && !S.hw && !S.boss && !(S.fc && S.fc.custom) && !(S.qz && S.qz.review) && zoneGap()) t = "zone";      // no level yet: the practice page asks for it
+  if ((t === "flash" || t === "quiz") && !S.hw && !S.boss && !(S.fc && S.fc.custom) && !(S.qz && S.qz.review) && zoneGap()) { t = "zone"; S.zp = "w"; }      // no level yet: the practice page asks for it
   if (t !== "gram" && GZS.s) gzLeave();   // leaving a grammar session: a practice is saved, an unfinished check is dropped
   if (t !== "zone" && S.vz) {             // leaving a practice session: a speed round ends, any session is saved
     vzStop();
@@ -155,6 +158,7 @@ function setTab(t) {
   if ((t === "flash" || t === "quiz") && S.hw) setUse(S.hw.level, S.hw.unit, S.hw.lesson);      // a homework uses its own word set
   else if (!S.from && !(t === "flash" && S.fc && S.fc.custom)) setBack();                       // … and the student's filters come back after it
   setDefault(t);
+  if (t === "gram") gzSame();
   S.step = 0;
   if (t === "tasks") RD.html = "";        // the road is drawn (and animated) again on every visit
   S.tab = t;
@@ -211,14 +215,15 @@ function onAct(b) {
     return;
   }
   if (a === "tab") {
-    const t = b.dataset.tab;
+    const t = b.dataset.tab; if (t === "zone") S.zp = "";
     if (b.closest("#tabs")) {                 // the bottom bar leads to the main page of a section
       setBack();
       if (S.hw && (S.qz ? S.qz.phase === "done" : !!S.fc && !S.fc.deck.length)) { S.hw = null; S.qz = null; S.fc = null; }
       if (t === "tasks") { if (S.tab === "tasks" && !RD.les) { RD.lv = ""; RD.un = 0; } RD.les = null; }
       setTab(t); window.scrollTo(0, 0);
     } else {
-      if (t === "gram") { GZS.topic = null; GS.open.g = null; }
+      if (t === "gram") { GS.open.g = null; GZS.step = 0; }
+      if (t === "func" && S.tab === "gram" && GR[GZS.lv] && GS.lv !== GZS.lv) { GS.lv = GZS.lv; GS.un = 0; GS.open.f = null; }      // the level of the page Grammar
       setTab(t); if (t === "gram" || t === "func") window.scrollTo(0, 0);
     }
   }
@@ -392,8 +397,7 @@ document.addEventListener("change", ev => {
 document.addEventListener("input", ev => {
   if (ev.target.dataset && ev.target.dataset.gx != null) { if (GS.cur && !GS.cur.done) GS.cur.ans[ev.target.dataset.gx] = ev.target.value; return; }
   if (ev.target.id === "vz-in") { const q = vzCur(); if (q && !q.done) q.typed = ev.target.value; return; }
-  if (ev.target.classList && ev.target.classList.contains("gz-in")) { const q = gzCur(), i = +ev.target.dataset.gz; if (q && !q.done && q.t === "W" && i >= 0 && i < q.ans.length) q.ans[i] = ev.target.value; return; }
-  if (ev.target.id === "gz-q") { GZS.q = ev.target.value; const box = $("#gz-list"); if (box) box.innerHTML = gzListHtml(); return; }
+  if (ev.target.classList && ev.target.classList.contains("gz-in")) { const q = gzCur(), i = +ev.target.dataset.gz; if (q && !q.done && q.t === "F") { q.txt = ev.target.value; return; } if (q && !q.done && q.t === "W" && i >= 0 && i < q.ans.length) q.ans[i] = ev.target.value; return; }
   if (ev.target.id === "q") {
     S.q = ev.target.value; S.shown = PAGE;
     $("#q-clear").hidden = !S.q;
@@ -516,7 +520,7 @@ async function boot() {
   $("#searchbar").hidden = S.tab !== "dict";
   renderAll();
   setTimeout(rsWarm, 4000);
-  setTimeout(() => wRest().then(keepCopy), 600);
+  setTimeout(() => wRest().then(() => { gzRest(); return keepCopy(); }), 600);
   bootDone();
   if (!API) return;
   askWrite();

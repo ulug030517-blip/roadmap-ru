@@ -945,42 +945,9 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 .gx-box{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:4px;font-family:var(--font-dict);font-size:17px}
 .gx-rep{list-style:none;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line-strong);border-radius:8px;display:grid;gap:4px;font-family:var(--font-dict);font-size:16px;line-height:1.35}
 /* ---- Grammar Zone (Grammar tab: hub, topic, practice / check) ---- */
-.gz-hero{margin-top:14px}
-.gz-meter{height:8px;margin:10px 0 6px;border-radius:99px;background:color-mix(in srgb,var(--on-hero) 28%,transparent);overflow:hidden}
-.gz-meter i{display:block;height:100%;border-radius:inherit;background:var(--on-hero)}
-.vz-hero .gz-meta{font-size:13px;font-weight:700}
-.gz-acts .vz-mode{min-height:116px}
-.gz-acts small[lang="en"]{font-family:var(--font-dict);font-size:15px;color:var(--ink)}
-.gz-weak .gc-head{margin-bottom:4px}
-.gz-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.gz-chips .chip{line-height:1.25;text-align:left}
-.gz-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
-.gz-search{flex:1;min-width:150px;height:38px;padding:0 12px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
-.gz-search:focus-visible{outline:2px solid var(--lapis);outline-offset:1px}
-.gz-unit{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:12px 2px 0}
-.gz-unit .gr-unit{margin:0}
-.gz-ubar{flex:1;min-width:60px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.gz-ubar i{display:block;height:100%;border-radius:inherit;background:var(--turq)}
-.gz-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px 13px 18px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);cursor:pointer;overflow:hidden}
-.gz-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
-.gz-row:hover{border-color:var(--lapis)}
-.gz-row:active{transform:scale(.99)}
-.gz-rt{flex:none;display:grid;justify-items:end;gap:5px}
 .gz-stars{display:inline-flex;gap:1px;font-size:16px;line-height:1}
 .gz-stars i{font-style:normal;color:var(--line-strong)}
 .gz-stars i.on{color:var(--saffron)}
-.gz-tag{padding:3px 7px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
-.gz-tag.rev{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
-.gz-cat{margin-top:14px}
-.gz-steps{list-style:none;margin:14px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gz-step{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;height:100%;padding:10px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.gz-step b{font-size:13.5px;line-height:1.25}
-.gz-step small{font-size:12px;line-height:1.3;color:var(--muted)}
-.gz-step.now{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--surface));cursor:default}
-.gz-step.ok small{color:var(--turq);font-weight:700}
-.gz-step:hover:not(.now):not(:disabled){border-color:var(--lapis)}
-.gz-step:disabled{opacity:.55;cursor:not-allowed}
-.gz-due{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
 .gz-actions{justify-content:center;margin-top:16px}
 .gz-q .qz-card{text-align:left}
 .gz-q .gz-card{padding:20px 16px 16px}
@@ -1022,9 +989,6 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 .gz-right{margin:8px 0 0;line-height:1.4}
 .gz-right b{font-family:var(--font-dict);font-size:18px}
 .gz-why{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--saffron-soft);color:var(--ink);font-size:14.5px;line-height:1.45}
-.gz-rule{margin-top:10px;font-size:14px}
-.gz-rule summary{cursor:pointer;font-weight:700;color:var(--lapis)}
-.gz-rule .grules{margin-top:6px}
 .gz-done{margin-top:18px}
 .gz-starline{margin:8px 0 0;display:flex;align-items:center;justify-content:center;gap:10px}
 .gz-starline .gz-stars{font-size:30px}
@@ -1035,7 +999,6 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 .gz-res p{margin:0;font-family:var(--font-dict);font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}
 .gz-res .gz-mine{margin-top:2px;color:var(--danger);font-size:15px}
 .gz-res .gz-why{font-family:inherit;font-size:13.5px}
-@media (prefers-reduced-motion:reduce){.gz-row:active{transform:none}}
 .gx-rep i{font-style:normal;font-weight:700;margin-right:8px;color:var(--c)}
 .gx-items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .gx-it{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:10px;transition:background .2s}
@@ -1654,9 +1617,49 @@ button.zn-sh{cursor:pointer}
 .zn-t:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22)}
 .zn-t:disabled{background:var(--line);color:var(--muted);box-shadow:none;cursor:not-allowed}
 .zn-st .vz-legend{margin:0}
-.rd-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+/* the main page of Practice: two wide badges, Vocabulary and Grammar */
+.zn-two{display:grid;gap:14px}
+.zn-bd{--t:var(--ts-1);display:block;width:100%;min-width:0;padding:16px 18px 21px;border:0;border-radius:22px;background:var(--t);color:#fff;font:inherit;text-align:left;line-height:1.3;box-shadow:inset 0 -6px 0 rgba(0,0,0,.22);cursor:pointer}
+.zn-bd.c3{--t:var(--ts-3)}
+.zn-bd-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zn-bd-h b{min-width:0;font-size:25px;font-weight:800;line-height:1.15}
+.zn-bd svg{flex:none;width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zn-bd-u{display:block;margin-top:4px;font-size:16px;font-weight:700}
+.zn-bd-u small{display:block;margin-top:1px;font-size:14.5px;font-weight:500}
+.zn-bd-b{display:block;height:9px;margin-top:13px;border-radius:5px;background:rgba(0,0,0,.28);overflow:hidden}
+.zn-bd-b i{display:block;height:100%;border-radius:5px;background:var(--ts-sun)}
+.zn-bd-n{display:block;margin-top:6px;font-size:14.5px;font-weight:600}
+.zn-bd em{display:inline-block;margin-top:11px;padding:6px 12px;border-radius:11px;background:var(--ts-sun);color:var(--ts-sun-ink);font-size:14.5px;font-style:normal;font-weight:700}
+.zn-bd:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+@media (min-width:640px){.zn-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .zn-s:focus-visible,.zn-sh:focus-visible{outline-offset:-3px}
 .ts-secs{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 16px;border-radius:20px;background:var(--surface);color:var(--ink);text-align:left}
 .ts-secs .seg button{min-height:44px;padding:0 16px;font-size:16px}
 @media (max-width:350px){.zn-ex{grid-template-columns:repeat(2,minmax(0,1fr))}.zn-t{min-height:88px}.zn-t.w{gap:9px;padding-inline:11px}.zn-t.w b{font-size:15px}.zn-ch button{padding-inline:9px}.zn-ch b{font-size:14.5px}.zn-pg{gap:6px}.zn-pg>button{width:44px}}
 @media (prefers-reduced-motion:no-preference){.zn-b.opened{animation:zn-in .22s ease-out}@keyframes zn-in{from{opacity:0;transform:translateY(-5px)}}}
+/* the grammar page: the steps of the word practice, tiles in two columns, and the exercises with pieces */
+.gz-title{margin-top:4px;font-size:22px}
+.gz-mist{margin:0 0 12px}
+.gz-lv{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gz-ex{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gz-ex .zn-t:not(.w){flex-direction:row;gap:10px;min-height:68px;padding:9px 10px 13px;text-align:left}
+.gz-ex .zn-t:not(.w) b{font-size:15px}
+.gz-home .zn-ch .gz-stars{margin-top:3px}
+.gz-pdfs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.gz-pdfs button{flex:1;min-height:48px;border:2px solid var(--ts-1);border-radius:13px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.gz-txt{white-space:pre-line}
+.ts-in .gz-box{margin-top:10px;font-size:19px;line-height:2}
+.gz-gap{display:inline-block;min-width:74px;min-height:34px;margin:0 2px;padding:1px 10px;border:2px dashed var(--line-strong);border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:700;line-height:1.4;vertical-align:middle;cursor:pointer}
+.gz-gap:disabled{cursor:default}
+.gz-gap.on{border:2px solid var(--ts-1);background:var(--ts-1);color:#fff}
+.gz-gap.ok{border-color:var(--ts-3);background:var(--ts-3);color:#fff}
+.gz-gap.bad{border:2px solid var(--ts-0);background:none;color:var(--danger);text-decoration:line-through}
+.gz-ans{color:var(--turq)}
+.gz-pool .gx-w:disabled{opacity:.3;cursor:default}
+.ts-in .gz-yn .opt{align-items:center;justify-content:center;font-size:20px;text-align:center}
+.ts-in .gz-yn .opt:nth-child(1){--t:var(--ts-3)!important}.ts-in .gz-yn .opt:nth-child(2){--t:var(--ts-0)!important}
+.gz-rep{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.gz-pr+.gz-pr{margin-top:3px}
+.ts-bar .gz-pr{font-size:17px}
+.ts-top .ts-clock .m{font-size:13px}.ts-mid>.ts-clock .m{font-size:21px}
+@media (max-width:350px){.gz-ex .zn-t:not(.w){gap:7px;padding-inline:8px}.gz-ex .zn-t:not(.w) svg{width:26px}.gz-ex .zn-t:not(.w) b{font-size:14px}}

@@ -556,17 +556,40 @@ const ZN_IC = {
   quiz: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 5-6"/>',
   speed: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
   gram: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>',
-  func: '<path d="M4 5h16v11H11l-4 4v-4H4z"/>'
+  func: '<path d="M4 5h16v11H11l-4 4v-4H4z"/>',
+  gC: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M14 17l2 2 4-5"/>',
+  gW: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>',
+  gF: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8.5 8.5l4 4M12.5 8.5l-4 4"/>',
+  gO: '<rect x="3" y="5" width="7" height="5" rx="1.5"/><rect x="13" y="5" width="8" height="5" rx="1.5"/><path d="M4 17h14M15 14l3 3-3 3"/>',
+  gX: '<path d="M4 5h16M4 10h4M16 10h4"/><rect x="9.5" y="7.8" width="5" height="4.4" rx="1"/><rect x="4" y="15" width="16" height="6" rx="1.5"/>',
+  gM: '<path d="M4 7h5a5 5 0 0 1 0 10H4M20 7h-3M20 17h-3M9 12h6"/>',
+  gG: '<path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3"/>',
+  gR: '<path d="M3 12l3.5 3.5L12 9M15 9l6 6M21 9l-6 6"/>',
+  gT: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>',
+  gP: '<path d="M6 3h8l5 5v13H6zM14 3v5h5M12.5 11v6M10 14.5l2.5 2.5 2.5-2.5"/>'
 };
 /** o: act (attributes), ic, t (title), s (small text), c (colour 0-3, "" = the accent), w (wide), off */
 const znTile = o => '<button type="button" class="zn-t' + (o.c === "" ? "" : " c" + o.c) + (o.w ? " w" : "") + '" ' + o.act + (o.off ? " disabled" : "") + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ZN_IC[o.ic] + '</svg><span><b>' + o.t + '</b>' +
   (o.off || o.s ? ' <small>' + (o.off ? L("мало слов в наборе") : o.s) + '</small>' : "") + '</span></button>';
-/** grammar and functions, below the words */
-function zoneDoors() {
-  if (!GR_LEVELS.length) return "";
-  const lv = GR[GZS.lv] ? GZS.lv : GR_LEVELS[0].k, tops = gzTopics(lv), st = tops.reduce((n, x) => n + gzStars(lv, x.l), 0);
-  return '<h2 class="zn-h">' + L("Грамматика и полезные фразы") + '</h2><div class="rd-doors">' + znTile({ act: 'data-act="tab" data-tab="gram"', ic: "gram", t: secName("gram"), s: esc(LV[lv].n) + ' · ★ ' + st + ' / ' + tops.length * 3, c: 3, w: 1 }) +
-    znTile({ act: 'data-act="tab" data-tab="func"', ic: "func", t: secName("func"), c: 1, w: 1 }) + '</div>';
+/** one of the two big badges: name, ic, c (colour), where (level and unit), topic, pct (the bar), sum (under the bar), todo (what waits today) */
+const znBadge = o => '<button type="button" class="zn-bd c' + o.c + '" ' + o.act + '><span class="zn-bd-h"><b>' + o.name + '</b><svg viewBox="0 0 24 24" aria-hidden="true">' + ZN_IC[o.ic] + '</svg></span><span class="zn-bd-u">' + o.where + (o.topic ? ' <small lang="en">' + esc(o.topic) + '</small>' : "") + '</span>' +
+  (o.sum ? '<span class="zn-bd-b"><i data-fxw="' + fk("bd." + o.ic) + '" style="width:' + Math.round(o.pct) + '%"></i></span><span class="zn-bd-n">' + o.sum + '</span>' : "") + (o.todo ? '<em>🔁 ' + o.todo + '</em>' : "") + '</button>';
+/** the main page of Practice: Vocabulary and Grammar, both on the same unit */
+function znHub() {
+  const gap = zoneGap(), at = (lv, un) => '<span lang="en">' + esc(LV[lv].n) + (un ? " · Unit " + un : "") + '</span>', ask = gap === "load" ? L("Загружаем прогресс…") : L("Выберите уровень");
+  let v = { where: ask }, g = { where: ask };
+  if (!gap) {
+    const due = reviewIds().length, set = W.filter(it => (!S.lv || it.e[1] === S.lv) && (!S.un || it.e[2] === S.un)), k = set.filter(it => rdKnown(it.e[0])).length;
+    if (!wHas(S.lv || "*") && S.lv) wLoad(S.lv).then(() => { if (S.tab === "zone" && !S.vz && !S.zp) renderZone(); }, () => {});      // the unit was chosen in Grammar and its words are not here yet
+    v = { where: S.lv ? at(S.lv, S.un) : L("Все уровни"), topic: S.lv && S.un ? znTopic(S.lv, S.un) : "", pct: set.length ? k * 100 / set.length : 0, sum: set.length ? L("Пройдено {a} из {b}").replace("{a}", nf(k)).replace("{b}", nf(set.length)) : "", todo: due ? L("Пора повторить: {n}").replace("{n}", words(due)) : "" };
+  }
+  gzSame();
+  if (GR_LEVELS.length && gzFix()) {
+    const ls = gzLessons(GZS.lv, GZS.un), st = ls.reduce((n, x) => n + gzStars(GZS.lv, x.l), 0), due = gzItems(gzDue()).length;
+    g = { where: at(GZS.lv, GZS.un), topic: znTopic(GZS.lv, GZS.un), pct: ls.length ? st * 100 / (ls.length * 3) : 0, sum: '★ ' + st + ' / ' + ls.length * 3, todo: due ? L("Мои ошибки") + ": " + due : "" };
+  }
+  return '<h2 class="zn-h">' + L("Практика") + '</h2><div class="zn-two">' + znBadge(Object.assign(v, { act: 'data-act="zn-words"', name: secName("voc"), ic: "flash", c: 1 })) +
+    (GR_LEVELS.length ? znBadge(Object.assign(g, { act: 'data-act="tab" data-tab="gram"', name: secName("gram"), ic: "gram", c: 3 })) : "") + '</div>';
 }
 const znUnits = () => S.lv ? unitsOf(S.lv) : [];
 /** "Clothes, home, food" */
@@ -616,14 +639,13 @@ function znHtml(gap) {
     return '<section class="zn-s zn-' + st + '" id="zn-' + k + '"><' + tag + ' class="zn-sh"' + (tap ? ' type="button" data-act="zn-step" data-n="' + k + '"' : "") + '><i aria-hidden="true">' + (st === "done" ? "✓" : k) + '</i><span><b>' + (st === "done" ? sum : ask) + '</b>' + (st === "done" && sub ? ' <small>' + sub + '</small>' : "") + '</span>' + (st === "done" ? ' <em>' + L("Изменить") + '</em>' : "") + '</' + tag + '>' +
       (st === "now" ? '<div class="zn-b">' + body() + '</div>' : "") + '</section>';
   };
-  return '<h2 class="zn-h">' + L("Слова") + '</h2>' +
-    step(1, L("Выберите уровень"), S.lv ? L("Уровень {n}").replace("{n}", esc(LV[S.lv].n)) : L("Все уровни"), S.lv ? "" : n, () => znLevels(gap)) +
+  return step(1, L("Выберите уровень"), S.lv ? L("Уровень {n}").replace("{n}", esc(LV[S.lv].n)) : L("Все уровни"), S.lv ? "" : n, () => znLevels(gap)) +
     (S.lv || gap ? step(2, L("Выберите юнит"), S.un ? '<span lang="en">Unit ' + S.un + ' · ' + esc(znTopic(S.lv, S.un)) + '</span>' : L("Все юниты {n}").replace("{n}", S.lv ? esc(LV[S.lv].n) : ""), (part ? '<span lang="en">' + esc(part) + '</span> · ' : S.un ? L("Весь юнит") + ' · ' : "") + n, znUnit) : "") +
     step(3, L("Выберите упражнение"), "", "", znExercises);
 }
 /** draws only the steps again; f = what keeps the focus */
 function znDraw(f) {
-  const el = $("#zn"); if (!el || S.tab !== "zone" || S.vz) return;
+  const el = $("#zn"); if (!el || S.tab !== "zone" || S.vz || !S.zp) return;
   el.innerHTML = znHtml(zoneGap());
   const b = f && el.querySelector(f + ":not(:disabled)"); if (b) b.focus({ preventScroll: true });
 }
@@ -643,18 +665,19 @@ function znSet(un, les, sk) {
 function znAct(a, b) {
   const d = b.dataset;
   if (a === "zn-step") znOpen(+d.n);
-  else if (a === "zn-change") { setTab("zone"); znOpen(S.lv ? 2 : 1); }
+  else if (a === "zn-words") { S.zp = "w"; setTab("zone"); window.scrollTo(0, 0); }
+  else if (a === "zn-change") { S.zp = "w"; setTab("zone"); znOpen(S.lv ? 2 : 1); }
   else if (a === "zn-lv") { const same = S.lv === d.lv && !zoneGap(); S.lv = d.lv; if (!same) znSet(S.lv ? znFirst() : 0, "", ""); znOpen(S.lv ? 2 : 3); }
   else if (a === "zn-go") { const us = znUnits(), u = us[us.indexOf(S.un) + +d.d]; if (!u) return; znSet(u, "", ""); znDraw('[data-act="zn-go"][data-d="' + d.d + '"]'); }
   else if (a === "zn-les") { znSet(S.un, d.les, d.sk); znDraw('[data-act="zn-les"][data-les="' + d.les + '"][data-sk="' + d.sk + '"]'); }
   else if (a === "zn-all") { znSet(0, "", ""); znOpen(3); }
 }
-/** the top of the practice page, above the word set: "smart review", which takes words from every level */
+/** the top of the page Vocabulary: its name and "smart review", which takes words from every level */
 let zoneTopHtml = "";
 function zoneTop() {
-  const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !zoneGap(), due = show ? reviewIds().length : 0;
+  const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !!S.zp, gap = show && zoneGap(), due = show && !gap ? reviewIds().length : 0;
   el.hidden = !show;
-  const h = !show ? "" : '<h2 class="zn-h">' + L("Сегодня") + '</h2>' + (due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
+  const h = !show ? "" : '<h2 class="zn-h gz-title">' + secName("voc") + '</h2>' + (gap ? "" : due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
     '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button></section>'
     : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>');
   if (h === zoneTopHtml) return;                             // the page is drawn twice when it opens: the entrance must not start again
@@ -666,7 +689,8 @@ function renderZoneHome(el) {
   wsPrune();
   const gap = zoneGap();
   zoneTop();
-  el.innerHTML = '<div id="zn">' + (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : znHtml(gap)) + '</div>' + zoneDoors();
+  if (!S.zp) { el.innerHTML = znHub(); return; }
+  el.innerHTML = '<div id="zn">' + (gap === "load" ? '<p class="hint center">' + L("Загружаем прогресс…") + '</p>' : znHtml(gap)) + '</div>';
 }
 /** the name of an exercise on its start page */
 function vzName(v) {
@@ -728,4 +752,4 @@ function renderZone() {
 
 /* developers only: ?debug exposes the exercise engine for tests (tests/vocab-audit.html) */
 if (/[?&]debug\b/.test(location.search)) window.__vz = { W: W, byId: byId, vzInfo: vzInfo, gapOf: gapOf, collOf: collOf, typedGrade: typedGrade, vzOpts: vzOpts, SHOW: SHOW, wStatus: wStatus, ws: ws, vzStart: vzStart, S: S, GM: GM, fx: { motionOK: motionOK, fxAnswer: fxAnswer, fxBurst: fxBurst, FX: FX, FXV: FXV, FXS: FXS } };
-if (/[?&]debug\b/.test(location.search)) window.__gz = { GZS: GZS, GZD: GZD, GR: GR, GX: GX, GM: GM, S: S, gzPool: gzPool, gzMake: gzMake, gzOk: gzOk, gzRight: gzRight, gzCat: gzCat, gzTopics: gzTopics, gzItemById: gzItemById, gzStars: gzStars, gzT: gzT, gzDue: gzDue, gzOpenIds: gzOpenIds, gzApply: gzApply, gzStart: gzStart, local: () => GZL };
+if (/[?&]debug\b/.test(location.search)) window.__gz = { gzLoad: gzLoad, gzRest: gzRest, gzStart: gzStart, gzTests: gzTests, gzTestItems: gzTestItems, gzAnswered: gzAnswered, gzSet: gzSet, gzSpread: gzSpread, gzMixed: gzMixed, gzIds: gzIds, gzParts: gzParts, gzRes: gzRes, GZ_KINDS: GZ_KINDS, GZS: GZS, GZD: GZD, GR: GR, GX: GX, GM: GM, S: S, gzPool: gzPool, gzMake: gzMake, gzOk: gzOk, gzRight: gzRight, gzTopics: gzTopics, gzItemById: gzItemById, gzStars: gzStars, gzT: gzT, gzDue: gzDue, gzOpenIds: gzOpenIds, gzApply: gzApply, gzStart: gzStart, local: () => GZL };

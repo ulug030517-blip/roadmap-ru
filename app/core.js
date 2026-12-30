@@ -96,6 +96,7 @@ function wNeed(a, b) {
   if (a === "rv-go" || a === "me-mistakes" || (a === "vz-go" && b.dataset.m === "review") || (a === "mis-go" && b.dataset.v === "review")) return "*";
   if (a === "hw-start") return (HW.list.filter(t => String(t.id) === b.dataset.id)[0] || {}).level || "";
   if (a === "tab" || a === "mis-go") { const t = b.dataset.tab || b.dataset.v; return ["dict", "zone", "flash", "quiz"].indexOf(t) < 0 || (t !== "dict" && zoneGap()) ? "" : set(); }
+  if (a === "zn-words") return zoneGap() ? "" : set();
   if (a === "lv" || a === "zn-lv") return b.dataset.lv || "*";
   return /^(rd-(les|go|words|level|pklv)|g-words|boss|boss-lv)$/.test(a) ? b.dataset.lv || "" : "";
 }
@@ -142,9 +143,10 @@ function skFix() { if (S.sk && !skAny(S.lv, S.un)) S.sk = ""; if (S.les && !!S.s
 
 /* ---------- state ---------- */
 /* own: the student chose the level / unit filter themself; otherwise practice uses the unit they are on (setDefault).
+   zp: the page of Practice, "" = the two badges, "w" = Vocabulary;
    keep: the student's filters while a lesson or a homework uses its own word set (setUse / setBack).
    from: the lesson page of the road map that words, practice, grammar or functions were opened from (rdFrom / rdRet). */
-const S = { tab: API ? "tasks" : "dict", own: false, keep: null, from: null, q: "", lv: "", un: 0, les: "", sk: "", sort: "book", shown: PAGE, fcDir: "en", qzDir: "en", qzLen: 0, fc: null, qz: null, hw: null };
+const S = { tab: API ? "tasks" : "dict", zp: "", own: false, keep: null, from: null, q: "", lv: "", un: 0, les: "", sk: "", sort: "book", shown: PAGE, fcDir: "en", qzDir: "en", qzLen: 0, fc: null, qz: null, hw: null };
 function loadPrefs() {
   const p = lsGet(K_PREFS, {});
   if (p.sort === "az" || p.sort === "book") S.sort = p.sort;

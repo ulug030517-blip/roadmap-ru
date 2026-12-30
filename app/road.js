@@ -120,11 +120,11 @@ function setUse(lv, un, les) {
 }
 function setBack() {
   if (S.keep) { Object.assign(S, S.keep); S.keep = null; }
-  if (S.from) { S.from = null; GS.un = 0; GZS.topic = null; if (GS.open.f && GS.open.f.cur && GS.open.f.cur.done) GS.open.f = null; }
+  if (S.from) { S.from = null; GS.un = 0; gzReset(); if (GS.open.f && GS.open.f.cur && GS.open.f.cur.done) GS.open.f = null; }
 }
 /** something opened from a lesson page (or a unit's workbook words): «‹ К уроку 5C» leads back */
 function rdFrom(lv, un, l, code) { S.from = { lv: lv, un: un, l: l }; setUse(lv, un, code); }
-const rdRetTxt = () => S.from && S.from.l ? L("К уроку {l}").replace("{l}", S.from.l) : S.from ? L("К дороге") : L("Практика");
+const rdRetTxt = () => S.from && S.from.l ? L("К уроку {l}").replace("{l}", S.from.l) : S.from ? L("К дороге") : S.tab === "func" ? SEC.gram : S.tab === "flash" || S.tab === "quiz" ? SEC.voc : L("Практика");
 function rdRet() {
   const f = S.from;
   if (f) { RD.les = f.l ? { lv: f.lv, l: f.l } : null; RD.lv = f.lv; RD.un = f.un; }
@@ -247,7 +247,7 @@ function rdPageHtml() {
       '<span class="mi-bar"><i data-fxw="tasks.w.' + o.lv + esc(code) + '" style="width:' + Math.round(k * 100 / ids.length) + '%"></i></span>');
   };
   h += '<div class="rd-steps">' + (o.core.length ? list(o.l, o.core, RD_IC.words, L("Слова урока")) : "") +
-    (o.g ? row("rd-gram", RD_IC.gram, secName("gram"), L("Правило, практика и проверка"), "", p.st >= 0 ? gzStarHtml(p.st) : "") : "") +
+    (o.g ? row("rd-gram", RD_IC.gram, secName("gram"), L("Упражнения и проверка"), "", p.st >= 0 ? gzStarHtml(p.st) : "") : "") +
     (o.f ? row("rd-func", RD_IC.func, secName("func"), L("Полезные фразы и упражнения"), "", p.fm ? '<span class="mi-bar"><i data-fxw="tasks.f.' + o.lv + o.l + '" style="width:' + Math.round(p.fn * 100 / p.fm) + '%"></i></span>' : "") : "") +
     o.extra.map(x => list(x.c, x.ids, RD_IC[x.k], '<span lang="en">' + (x.k === "VB" ? "Vocabulary bank" : esc(srcName(x.c))) + '</span>')).join("") +
     (gzHasPdf(o.lv, o.l) ? row("rd-pdf", RD_IC.pdf, L("Конспект и упражнения (PDF)"), inTG && API ? L("Бот пришлёт файл вам в чат") : L("Откроется в новой вкладке")) : "") + '</div>';
@@ -296,7 +296,7 @@ function rdAct(a, b) {
   }
   else if (a === "rd-gram" || a === "rd-check") {
     rdFrom(o.lv, o.un, o.l, o.l);
-    GZS.lv = o.lv; GZS.topic = { lv: o.lv, l: o.l }; GZS.s = null; GS.open.g = null;
+    gzGoto(o.lv, o.un, o.l); GZS.s = null; GS.open.g = null;
     setTab("gram"); window.scrollTo(0, 0);
     if (a === "rd-check") gzStart("check", { lv: o.lv, l: o.l });
   }
