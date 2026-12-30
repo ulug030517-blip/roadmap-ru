@@ -164,7 +164,6 @@ function setTab(t) {
   else if (!S.from && !(t === "flash" && S.fc && S.fc.custom)) setBack();                       // … and the student's filters come back after it
   setDefault(t);
   if (t === "gram") gzSame();
-  S.step = 0;
   if (t === "tasks") RD.html = "";        // the road is drawn (and animated) again on every visit
   S.tab = t;
   fxReset(t);                             // this tab's bars and numbers animate again on the new visit

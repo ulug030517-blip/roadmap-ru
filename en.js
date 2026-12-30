@@ -547,7 +547,6 @@ window.ROADMAP_EN = {
   "Unit {n} из {m}": "Unit {n} of {m}",
   "Все юниты {n}": "All units of {n}",
   "Дальше: выбрать упражнение": "Next: choose an exercise",
-  "Все упражнения вперемешку": "A mix of all exercises",
-  "Как можно больше слов за 30 или 60 секунд": "As many words as you can in 30 or 60 seconds",
+  "Или выберите упражнение": "Or choose an exercise",
   "Сколько времени?": "How long?"
 };

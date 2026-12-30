@@ -537,7 +537,7 @@ const VZ_CARDS = [["recall", "Угадай слово", "Определение 
 function setName() { const l = LV[S.lv]; return S.lv ? (l ? l.n : S.lv) + (S.un ? " · Unit " + S.un : "") + (S.les ? " · " + lesLabel(S.les) : S.sk ? " · " + (S.sk === "wb" ? "Workbook" : SK_ALL) : "") : L("Все уровни"); }
 /** practice has no level yet: "load" or "ask" (see rdGap) */
 const zoneGap = () => S.own || S.lv ? "" : rdGap();
-/* ---- the three steps of the word practice: level, unit (one at a time), exercise. See docs/VOCABULARY-ZONE.md ---- */
+/* ---- the page Vocabulary: one card with the level, the unit (one at a time) and its words, the exercises under it. See docs/VOCABULARY-ZONE.md ---- */
 /* What a unit is about: a short name for lessons A, B, C (D), our own words, English in every language. From review/practice-page/topics.txt */
 const UNIT_TOPICS = {
   "A1": ["Countries / Jobs / Nationalities", "Family / Things / Numbers", "Places in town / At home / Describing places", "Appearance / My things / Going out", "Daily routine / Travel / Food and drink", "Times of day / Housework / Making things", "Nature / Dates / Adjectives", "Everyday verbs / Past verbs / Free time", "Where things are / Activities / Studying", "Plans / Party time / Seasons"],
@@ -596,33 +596,47 @@ const znUnits = () => S.lv ? unitsOf(S.lv) : [];
 const znTopic = (lv, un) => ((UNIT_TOPICS[lv] || [])[un - 1] || "").split(" / ").map((t, i) => i ? t.charAt(0).toLowerCase() + t.slice(1) : t).join(", ");
 /** the unit that opens first: the class's one, else the first of the level */
 const znFirst = () => { const h = rdHere(), us = znUnits(); return h && h.lv === S.lv && us.indexOf(h.un) >= 0 ? h.un : us[0] || 0; };
-/** which step is open: S.step, or the exercises when a word set is known */
-const znStep = gap => gap || S.step === 1 ? 1 : S.step === 2 && S.lv ? 2 : 3;
 function znLevels(gap) {
   const b = (k, n, c, x) => '<button type="button" data-act="' + (gap && k ? "rd-level" : "zn-lv") + '" data-lv="' + esc(k) + '" style="--c:var(' + c + ')" aria-pressed="' + (!gap && S.lv === k) + '"><b>' + esc(n) + '</b> <small>' + words(x) + '</small></button>', c = levelCounts();
   return (gap ? '<p class="zn-p">' + L("По какому учебнику вы занимаетесь?") + '</p>' : "") + '<div class="zn-lv">' + LEVELS.map(l => b(l.k, l.n, l.c, c[l.k])).join("") + b("", L("Все"), "--ink", LEVELS.reduce((s, l) => s + c[l.k], 0)) + '</div>' +
     (gap ? '<p class="zn-p small">' + L("Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.") + '</p>' : "");
 }
-function znUnit() {
-  const us = znUnits(), i = us.indexOf(S.un), un = S.un, n = {}, ls = lessonsOf(S.lv, un), names = ((UNIT_TOPICS[S.lv] || [])[un - 1] || "").split(" / ");
+/** the words of the unit to choose from: the whole unit, a lesson, a Develop lesson, the workbook */
+function znLessons() {
+  const un = S.un, n = {}, ls = lessonsOf(S.lv, un), names = ((UNIT_TOPICS[S.lv] || [])[un - 1] || "").split(" / ");
   W.forEach(it => { if (it.e[1] === S.lv && it.e[2] === un) { const c = / VB$/.test(it.e[3]) ? it.e[3].slice(0, -3) : /^WB /.test(it.e[3]) ? "WB" : it.e[3]; n[c] = (n[c] || 0) + 1; } });
   const chip = (les, sk, t, sub, wide) => '<button type="button" data-act="zn-les" data-les="' + esc(les) + '" data-sk="' + sk + '"' + (wide ? ' class="f"' : "") + ' aria-pressed="' + (S.les === les && S.sk === sk) + '"><b>' + t + '</b> <small>' + sub + '</small></button>';
   const main = ls.filter(x => !SK_RE.test(x) && !/ VB$/.test(x)), dev = ls.filter(x => / D[RLW]$/.test(x)), en = t => '<span lang="en">' + esc(t) + '</span>';
-  const arrow = (d, ic, t) => '<button type="button" data-act="zn-go" data-d="' + d + '"' + (us[i + d] ? "" : " disabled") + ' aria-label="' + t + '">' + ic + '</button>';
-  return '<div class="zn-pg">' + arrow(-1, RD_IC.back, L("Предыдущий юнит")) + '<p aria-live="polite"><small>' + L("Unit {n} из {m}").replace("{n}", un).replace("{m}", us.length) + '</small> <b lang="en">' + esc(znTopic(S.lv, un)) + '</b></p>' + arrow(1, RD_IC.next, L("Следующий юнит")) + '</div>' +
-    '<div class="zn-dots" aria-hidden="true">' + us.map(u => '<i' + (u === un ? ' class="on"' : "") + '></i>').join("") + '</div>' +
-    '<div class="zn-ch">' + chip("", "", L("Весь юнит"), words(unitCount(S.lv, un)), main.length % 2 === 0) + main.map((x, k) => chip(x, "", en(x + " " + (names[k] || "")), words(n[x]))).join("") + '</div>' +
+  return '<div class="zn-ch">' + chip("", "", L("Весь юнит"), words(unitCount(S.lv, un)), main.length % 2 === 0) + main.map((x, k) => chip(x, "", en(x + " " + (names[k] || "")), words(n[x]))).join("") + '</div>' +
     (dev.length || n.WB ? '<h4 class="zn-sk" lang="en">Develop your skills</h4><div class="zn-ch">' + dev.map((x, k) => { const m = SK_RE.exec(x), s = SKILL[m[2]][1]; return chip(x, "all", en(s.charAt(0).toUpperCase() + s.slice(1)), en(m[1]) + ' · ' + words(n[x]), !n.WB && dev.length % 2 && k === dev.length - 1); }).join("") +
       (n.WB ? chip("", "wb", en("Workbook"), words(n.WB), dev.length % 2 === 0) : "") + '</div>' : "") +
-    '<button type="button" class="btn btn-primary zn-next" data-act="zn-step" data-n="3">' + L("Дальше: выбрать упражнение") + '</button><button type="button" class="zn-all" data-act="zn-all">' + L("Все юниты {n}").replace("{n}", esc(LV[S.lv].n)) + ' · ' + words(WX[S.lv][1]) + '</button>';
+    '<button type="button" class="zn-all" data-act="zn-all">' + L("Все юниты {n}").replace("{n}", esc(LV[S.lv].n)) + ' · ' + words(WX[S.lv][1]) + '</button>';
 }
-function znExercises() {
-  const set = setItems(), cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 }, tot = set.length || 1, few = f => set.filter(it => vzFits(it, f)).length < 4;
+/** the two sheets of the card: "lv" = the level, "les" = the words of the unit. They stand in the profile's #dlg-me */
+const VC = { html: {} };
+function znSheet(k) {
+  if (k === "les" && !S.un) k = "lv";
+  VC.html["vc-" + k] = '<h3 class="fn-h"' + (k === "les" ? ' lang="en">Unit ' + S.un + ' · ' + esc(znTopic(S.lv, S.un)) : '>' + L("Выберите уровень")) + '</h3><div class="vc-sh">' + (k === "les" ? znLessons() : znLevels("")) + '</div>';
+  meOpen("vc-" + k, k === "les" ? ".vc-s" : ".rd-lvb");
+}
+/** the card: level, unit, its topic, which words, how many are done, and the button that mixes all exercises */
+function znCard(set) {
+  const us = znUnits(), i = us.indexOf(S.un), k = set.filter(it => rdKnown(it.e[0])).length, part = S.les ? lesLabel(S.les) : S.sk ? (S.sk === "wb" ? "Workbook" : SK_ALL) : "", n = words(set.length);
+  const arrow = (d, ic, t) => '<button type="button" data-act="zn-go" data-d="' + d + '"' + (us[i + d] ? "" : " disabled") + ' aria-label="' + t + '">' + ic + '</button>', lv = S.lv ? 'Roadmap ' + esc(LV[S.lv].n) : L("Все уровни");
+  return '<section class="rd-band vc-band"><div class="rd-bt"><button type="button" class="rd-lvb" data-act="zn-pick" data-k="lv" aria-haspopup="dialog" aria-label="' + lv + '. ' + L("Выбрать другой уровень") + '">' + (S.lv ? '<span lang="en"><i>Roadmap </i>' + esc(LV[S.lv].n) + '</span>' : '<span>' + lv + '</span>') + RD_IC.down + '</button>' +
+    '<h3>' + (S.un ? '<span lang="en">Unit ' + S.un + '</span>' : "") + '</h3>' + (S.lv ? '<div class="rd-arr">' + arrow(-1, RD_IC.back, L("Предыдущий юнит")) + arrow(1, RD_IC.next, L("Следующий юнит")) + '</div>' : "") + '</div>' +
+    '<p class="vc-n" aria-live="polite">' + (S.un ? '<span lang="en">' + esc(znTopic(S.lv, S.un)) + '</span>' : S.lv ? L("Все юниты {n}").replace("{n}", esc(LV[S.lv].n)) : L("Все уровни")) + '</p>' +
+    '<div class="vc-r">' + (S.un ? '<button type="button" class="vc-s" data-act="zn-pick" data-k="les" aria-haspopup="dialog"><span>' + (part ? '<span lang="en">' + esc(part) + '</span>' : L("Весь юнит")) + ' · ' + n + '</span>' + RD_IC.down + '</button>' : '<span>' + n + '</span>') +
+    '<b role="img" aria-label="' + L("Пройдено {a} из {b}").replace("{a}", nf(k)).replace("{b}", nf(set.length)) + '">' + nf(k) + ' / ' + nf(set.length) + ' ✓</b></div>' +
+    '<span class="mi-bar"><i data-fxw="' + fk("card") + '" style="width:' + (set.length ? Math.round(k * 100 / set.length) : 0) + '%"></i></span>' +
+    '<button type="button" class="rd-start" data-act="vz-go" data-m="mix"' + (set.length ? "" : " disabled") + '>' + L("Учить этот набор") + '</button></section>';
+}
+function znExercises(set) {
+  const cnt = { new: 0, learn: 0, rev: 0, fam: 0, mast: 0 }, tot = set.length || 1, few = f => set.filter(it => vzFits(it, f)).length < 4;
   set.forEach(it => { cnt[wStatus(it.e[0])]++; });
-  let h = '<div class="zn-ex">' + znTile({ act: 'data-act="vz-go" data-m="mix"', ic: "mix", t: L("Учить этот набор"), s: L("Все упражнения вперемешку"), c: "", w: 1, off: !set.length }) +
-    VZ_CARDS.map((c, i) => znTile({ act: 'data-act="vz-go" data-m="' + c[0] + '" title="' + esc(L(c[2])) + '"', ic: c[0], t: esc(L(c[1])), c: i, off: few(c[0] === "puzzle" ? "up" : VZ_MODES[c[0]].f) })).join("") +
+  let h = '<div class="zn-ex vc-ex">' + VZ_CARDS.map((c, i) => znTile({ act: 'data-act="vz-go" data-m="' + c[0] + '" title="' + esc(L(c[2])) + '"', ic: c[0], t: esc(L(c[1])), c: i, off: few(c[0] === "puzzle" ? "up" : VZ_MODES[c[0]].f) })).join("") +
     znTile({ act: 'data-act="tab" data-tab="flash"', ic: "flash", t: LANG === "uz" || LANG === "kaa" ? "Kartalar" : L("Карточки"), c: 0 }) + znTile({ act: 'data-act="tab" data-tab="quiz"', ic: "quiz", t: L("Тест"), c: 1 }) +
-    znTile({ act: 'data-act="vz-go" data-m="speed30"', ic: "speed", t: L("Скоростной раунд"), s: spBest(30) || spBest(60) ? L("Рекорд:") + ' ' + spBest(30) + ' · ' + spBest(60) : L("Как можно больше слов за 30 или 60 секунд"), c: 2, w: 1, off: few("tg") }) + '</div>';
+    znTile({ act: 'data-act="vz-go" data-m="speed30"', ic: "speed", t: L("Скоростной раунд"), s: spBest(30) || spBest(60) ? L("Рекорд:") + ' ' + spBest(30) + ' · ' + spBest(60) : "", c: 2, w: 1, off: few("tg") }) + '</div>';
   h += '<div class="zn-st"><div class="vz-stbar" role="img" aria-label="' + esc(VZ_ST.map(s => stName(s[0]) + ": " + cnt[s[0]]).join(", ")) + '">' + VZ_ST.map(s => cnt[s[0]] ? '<i class="st-' + s[0] + '" style="width:' + (cnt[s[0]] * 100 / tot) + '%"></i>' : "").join("") + '</div>' +
     '<ul class="vz-legend">' + VZ_ST.filter(s => cnt[s[0]]).map(s => '<li><span class="dot st-' + s[0] + '"></span>' + esc(stName(s[0])) + ' <b>' + cnt[s[0]] + '</b></li>').join("") + '</ul>' +
     (cnt.fam || cnt.mast ? '<p class="vz-note">' + L("«Освоено» — слово верно вспомнили в 4 разных дня подряд и хотя бы раз написали сами.") + '</p>' : "");
@@ -630,31 +644,17 @@ function znExercises() {
   if (st && st.pracCap) h += '<p class="vz-note">' + L("XP за практику сегодня:") + ' <b>' + Math.max(st.pracToday || 0, (lsGet(K_PX, {}).day === dkey() ? lsGet(K_PX, {}).xp : 0)) + '</b> / ' + st.pracCap + '</p>';
   return h + '</div>';
 }
+/** gap: a student without a level is asked for the course book first */
 function znHtml(gap) {
-  const now = znStep(gap);
-  const part = S.les ? lesLabel(S.les) : S.sk ? (S.sk === "wb" ? "Workbook" : SK_ALL) : "", n = words(gap ? 0 : setItems().length);
-  /* open = the step with its content; done = a line with the choice and "Change"; wait = only the name */
-  const step = (k, ask, sum, sub, body) => {
-    const st = k === now ? "now" : gap || k === 3 ? "wait" : "done", tap = st === "done" || (st === "wait" && !gap), tag = tap ? "button" : "div";
-    return '<section class="zn-s zn-' + st + '" id="zn-' + k + '"><' + tag + ' class="zn-sh"' + (tap ? ' type="button" data-act="zn-step" data-n="' + k + '"' : "") + '><i aria-hidden="true">' + (st === "done" ? "✓" : k) + '</i><span><b>' + (st === "done" ? sum : ask) + '</b>' + (st === "done" && sub ? ' <small>' + sub + '</small>' : "") + '</span>' + (st === "done" ? ' <em>' + L("Изменить") + '</em>' : "") + '</' + tag + '>' +
-      (st === "now" ? '<div class="zn-b">' + body() + '</div>' : "") + '</section>';
-  };
-  return step(1, L("Выберите уровень"), S.lv ? L("Уровень {n}").replace("{n}", esc(LV[S.lv].n)) : L("Все уровни"), S.lv ? "" : n, () => znLevels(gap)) +
-    (S.lv || gap ? step(2, L("Выберите юнит"), S.un ? '<span lang="en">Unit ' + S.un + ' · ' + esc(znTopic(S.lv, S.un)) + '</span>' : L("Все юниты {n}").replace("{n}", S.lv ? esc(LV[S.lv].n) : ""), (part ? '<span lang="en">' + esc(part) + '</span> · ' : S.un ? L("Весь юнит") + ' · ' : "") + n, znUnit) : "") +
-    step(3, L("Выберите упражнение"), "", "", znExercises);
+  if (gap) return '<section class="zn-s" id="zn-ask"><div class="zn-sh"><span><b>' + L("Выберите уровень") + '</b></span></div><div class="zn-b">' + znLevels(gap) + '</div></section>';
+  const set = setItems();
+  return znCard(set) + '<h3 class="vc-h">' + L("Или выберите упражнение") + '</h3>' + znExercises(set);
 }
-/** draws only the steps again; f = what keeps the focus */
+/** draws the card and the exercises again; f = what keeps the focus */
 function znDraw(f) {
   const el = $("#zn"); if (!el || S.tab !== "zone" || S.vz || !S.zp) return;
   el.innerHTML = znHtml(zoneGap());
   const b = f && el.querySelector(f + ":not(:disabled)"); if (b) b.focus({ preventScroll: true });
-}
-/** opens a step and brings it to the top of the screen */
-function znOpen(n) {
-  if (n === 2 && znUnits().indexOf(S.un) < 0) znSet(znFirst(), "", "");       // "all units" before: the steps show one
-  S.step = n; znDraw("#zn-" + n + " .zn-b button");
-  const el = $("#zn-" + znStep(zoneGap())); if (!el) return; el.querySelector(".zn-b").classList.add("opened");      // moves in only when it opens, not at every tap
-  const y = el.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .4) window.scrollBy(0, y - 12);
 }
 /** the student chose words. The unit of their own class is no choice of their own: practice goes on following the class */
 function znSet(un, les, sk) {
@@ -664,21 +664,20 @@ function znSet(un, les, sk) {
 }
 function znAct(a, b) {
   const d = b.dataset;
-  if (a === "zn-step") znOpen(+d.n);
+  if (a === "zn-pick") znSheet(d.k);
   else if (a === "zn-words") { S.zp = "w"; setTab("zone"); window.scrollTo(0, 0); }
-  else if (a === "zn-change") { S.zp = "w"; setTab("zone"); znOpen(S.lv ? 2 : 1); }
-  else if (a === "zn-lv") { const same = S.lv === d.lv && !zoneGap(); S.lv = d.lv; if (!same) znSet(S.lv ? znFirst() : 0, "", ""); znOpen(S.lv ? 2 : 3); }
+  else if (a === "zn-change") { S.zp = "w"; setTab("zone"); window.scrollTo(0, 0); if (!zoneGap()) znSheet("les"); }
+  else if (a === "zn-lv") { const same = S.lv === d.lv && !zoneGap(); S.lv = d.lv; if (!same) znSet(S.lv ? znFirst() : 0, "", ""); meClose(); znDraw(); }
   else if (a === "zn-go") { const us = znUnits(), u = us[us.indexOf(S.un) + +d.d]; if (!u) return; znSet(u, "", ""); znDraw('[data-act="zn-go"][data-d="' + d.d + '"]'); }
-  else if (a === "zn-les") { znSet(S.un, d.les, d.sk); znDraw('[data-act="zn-les"][data-les="' + d.les + '"][data-sk="' + d.sk + '"]'); }
-  else if (a === "zn-all") { znSet(0, "", ""); znOpen(3); }
+  else if (a === "zn-les") { znSet(S.un, d.les, d.sk); meClose(); znDraw(); }
+  else if (a === "zn-all") { znSet(0, "", ""); meClose(); znDraw(); }
 }
 /** the top of the page Vocabulary: its name and "smart review", which takes words from every level */
 let zoneTopHtml = "";
 function zoneTop() {
   const el = $("#zone-top"), show = S.tab === "zone" && !S.vz && !!S.zp, gap = show && zoneGap(), due = show && !gap ? reviewIds().length : 0;
   el.hidden = !show;
-  const h = !show ? "" : '<h2 class="zn-h gz-title">' + secName("voc") + '</h2>' + (gap ? "" : due ? '<section class="vz-hero"><div class="vz-hero-tx"><h2>🔁 ' + L("Умное повторение") + '</h2><p>' + L("Пора повторить: {n}").replace("{n}", "<b>" + words(due) + "</b>") + '</p></div>' +
-    '<button type="button" class="btn vz-hero-btn" data-act="vz-go" data-m="review">' + L("Начать") + '</button></section>'
+  const h = !show ? "" : '<h2 class="zn-h gz-title">' + secName("voc") + '</h2>' + (gap ? "" : due ? '<button type="button" class="vc-rv" data-act="vz-go" data-m="review"><i aria-hidden="true">🔁</i><span><b>' + L("Умное повторение") + '</b> <small>' + L("Пора повторить: {n}").replace("{n}", words(due)) + '</small></span> <em>' + L("Начать") + '</em></button>'
     : '<p class="vz-rest"><span aria-hidden="true">✓</span>' + L("Сейчас повторять нечего. Учите новые слова — они вернутся сюда, когда придёт время.") + '</p>');
   if (h === zoneTopHtml) return;                             // the page is drawn twice when it opens: the entrance must not start again
   if (FXV["zone.enter"]) el.classList.remove("fx-in");

@@ -298,7 +298,7 @@ function rdAct(a, b) {
   else if (a === "rd-pkx") closeDlg("#dlg-road");
   else if (a === "rd-level") {
     lsSet(K_ROAD, { uid: P.uid, lv: b.dataset.lv, un: rdUnits(b.dataset.lv)[0] });
-    RD.lv = ""; RD.un = 0; setDefault(S.tab); renderFilters(); renderView(); if (S.tab === "zone") znOpen(2);
+    RD.lv = ""; RD.un = 0; setDefault(S.tab); renderFilters(); renderView();
   }
   else if (a === "rd-share") rdShare();
   else if (a === "rd-words") {

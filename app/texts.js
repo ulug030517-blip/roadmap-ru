@@ -710,8 +710,7 @@ Object.assign(I18N.uz, {
   "Unit {n} из {m}": "Unit {n} / {m}",
   "Все юниты {n}": "{n}: barcha unitlar",
   "Дальше: выбрать упражнение": "Keyingisi: mashq tanlash",
-  "Все упражнения вперемешку": "Barcha mashqlar aralash",
-  "Как можно больше слов за 30 или 60 секунд": "30 yoki 60 soniyada iloji boricha ko'p so'z",
+  "Или выберите упражнение": "Yoki mashq tanlang",
   "Сколько времени?": "Qancha vaqt?"
 });
 Object.assign(I18N.kaa, {
@@ -726,8 +725,7 @@ Object.assign(I18N.kaa, {
   "Unit {n} из {m}": "Unit {n} / {m}",
   "Все юниты {n}": "{n}: barlıq unitler",
   "Дальше: выбрать упражнение": "Keyingisi: shınıǵıw tańlaw",
-  "Все упражнения вперемешку": "Barlıq shınıǵıwlar aralas",
-  "Как можно больше слов за 30 или 60 секунд": "30 yamasa 60 sekundta múmkin bolǵanınsha kóp sóz",
+  "Или выберите упражнение": "Yamasa shınıǵıw tańlań",
   "Сколько времени?": "Qansha waqıt?"
 });
 /* the study sections have English names in every language (the teacher's decision, 2026-12-28) */
