@@ -144,6 +144,9 @@ function mountShell() {
     ('<dialog id="dlg-theme" aria-labelledby="th-title"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" data-act="th-cancel">' + L("Отмена") + '</button><button type="button" class="btn btn-primary" data-act="th-apply">' + L("Применить") + '</button></div></dialog>') +
     ('<dialog id="dlg-road" aria-labelledby="rd-pt"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" data-act="rd-pkx">' + L("Закрыть") + '</button></div></dialog>') +
     ('<dialog id="dlg-ach" aria-label="' + L("Достижения") + '"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-primary" data-act="ach-close">' + L("Закрыть") + '</button></div></dialog>');
+  extra.insertAdjacentHTML("beforeend", '<dialog id="dlg-word" aria-labelledby="wd-w" tabindex="-1"><div class="wd-bar" aria-hidden="true"></div><div class="wd-body"></div><div class="wd-foot">' +
+    '<button type="button" class="btn btn-ghost" id="wd-prev" data-act="wd-go" data-n="-1" aria-label="' + L("Предыдущее слово") + '">←</button><button type="button" class="btn btn-ghost" data-act="wd-close">' + L("Закрыть") + '</button>' +
+    '<button type="button" class="btn btn-ghost" id="wd-next" data-act="wd-go" data-n="1" aria-label="' + L("Следующее слово") + '">→</button></div></dialog>');
   while (extra.firstChild) document.body.appendChild(extra.firstChild);
 }
 function setTab(t) {
@@ -236,6 +239,9 @@ function onAct(b) {
   else if (a === "les") { S.les = b.dataset.les || ""; resetSets(); }
   else if (a === "sk") { S.sk = b.dataset.sk || ""; S.les = ""; resetSets(); }
   else if (a === "sort") { S.sort = b.dataset.v; savePrefs(); renderDict(); }
+  else if (a === "wd-open") wdOpen(b.dataset.id);
+  else if (a === "wd-go") wdGo(b.dataset.n === "1" ? 1 : -1);
+  else if (a === "wd-close") wdClose();
   else if (a === "more") { S.shown += PAGE; renderDict(); }
   else if (a === "say") { const it = byId[b.dataset.id]; if (it) speak(it.e[4]); }
   else if (a === "fc-flip") fcFlip();
@@ -342,6 +348,7 @@ document.addEventListener("cancel", ev => {
 document.addEventListener("keydown", ev => {
   if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey) return;
   if ($("#cel")) { if (ev.key === "Escape" || ev.key === "Enter") { ev.preventDefault(); closeCel(); } return; }
+  if (wdDlg() && wdDlg().open) { if (ev.key === "ArrowRight") wdGo(1); else if (ev.key === "ArrowLeft") wdGo(-1); else if (ev.key === "Escape") { ev.preventDefault(); wdClose(); } return; }
   if (document.querySelector("dialog[open]")) { if (ev.key === "Enter" && $("#dlg-prof").open) { ev.preventDefault(); saveProfile(); } return; }
   if (RS.open) { if (ev.key === "Escape") { ev.preventDefault(); rsBack(); } return; }
   const t = ev.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);

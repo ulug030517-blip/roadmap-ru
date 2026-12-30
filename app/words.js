@@ -189,19 +189,103 @@ function srcLine(e) {
   const k = skillOf(e), c = k ? null : cuBy(e[3]); if (!k && !c) return "";
   return '<p class="src"><span aria-hidden="true">' + (k ? SKILL[k][0] : "🔎") + '</span><span class="sr">' + L("Источник слова") + ': </span><span lang="en">' + esc(k ? srcName(e[3]) : "Article: " + c.t) + '</span></p>';
 }
+/** one line of the list: the word, its translation, its sound. A tap opens the card with everything else. */
 function entryHtml(it) {
   const e = it.e, l = LV[e[1]] || ALL_LEVELS[0];
-  return '<li class="entry" style="--c:var(' + l.c + ')">' +
-    '<div class="hw-line"><h2 class="hw" lang="en">' + esc(e[4]) + '</h2>' +
-    (e[5] ? '<span class="pos">' + esc(e[5]) + '</span>' : "") +
-    (e[6] ? '<span class="ipa">' + esc(e[6]) + '</span>' : "") +
-    sayBtn(e[0], "say") +
-    '<span class="meta"><span class="lvtag">' + esc(l.n) + '</span><span>' + (e[3] ? esc(lesBase(e)) : "Unit " + e[2]) + '</span></span></div>' +
-    (e[7] ? '<p class="uz" lang="' + TR + '">' + esc(e[7]) + '</p>' : ('<p class="gap">' + L("перевод пока не добавлен") + '</p>')) +
+  return '<li class="entry"><button type="button" class="en-open" data-act="wd-open" data-id="' + esc(e[0]) + '" aria-haspopup="dialog">' +
+    '<b lang="en">' + esc(e[4]) + '</b>' + (S.lv ? "" : '<span class="lvtag" style="--c:var(' + l.c + ')">' + esc(l.n) + '</span>') +
+    (e[7] ? '<span class="uz" lang="' + TR + '">' + esc(e[7]) + '</span>' : '<span class="gap">' + L("перевод пока не добавлен") + '</span>') + '</button>' +
+    sayBtn(e[0], "say") + '</li>';
+}
+
+/* ---------- the word card: slides up over the list ----------
+   Swipe left / right or the arrows: the next and the previous word of the list. Pull down, «Закрыть», Back or a tap beside it: close. */
+const WD = { ids: [], i: -1, y: 0, drag: null, moved: false, out: false };
+const wdDlg = () => $("#dlg-word");
+function wdHtml(it) {
+  const e = it.e, l = LV[e[1]] || ALL_LEVELS[0];
+  return '<div class="wd-top"><h2 class="wd-w" id="wd-w" lang="en">' + esc(e[4]) + '</h2>' + sayBtn(e[0], "say") + '</div>' +
+    (e[5] || e[6] ? '<p class="wd-meta">' + (e[5] ? '<span class="pos">' + esc(e[5]) + '</span> ' : "") + (e[6] ? '<span class="ipa">' + esc(e[6]) + '</span>' : "") + '</p>' : "") +
+    (e[7] ? '<p class="uz" lang="' + TR + '">' + esc(e[7]) + '</p>' : '<p class="gap">' + L("перевод пока не добавлен") + '</p>') +
     (e[8] ? '<p class="def" lang="en">' + esc(e[8]) + '</p>' : "") +
     (e[9] ? '<p class="ex" lang="en">' + hl(e[9], e[4]) + '</p>' : "") +
-    srcLine(e) + '</li>';
+    '<p class="wd-from"><span class="lvtag" style="--c:var(' + l.c + ')">' + esc(l.n) + '</span><span>' + (e[3] ? esc(lesBase(e)) : "Unit " + e[2]) + '</span></p>' + srcLine(e);
 }
+function wdFill() {
+  const b = $(".wd-body"); b.innerHTML = wdHtml(byId[WD.ids[WD.i]]); b.scrollTop = 0;
+  $("#wd-prev").disabled = WD.i <= 0; $("#wd-next").disabled = WD.i >= WD.ids.length - 1;
+}
+function wdOpen(id) {
+  const d = wdDlg(); if (d.open || !byId[id]) return;
+  WD.ids = results().list.map(it => it.e[0]); WD.i = WD.ids.indexOf(id);
+  if (WD.i < 0) { WD.ids = [id]; WD.i = 0; }
+  WD.out = false; WD.drag = null; d.style.transform = ""; wdFill();
+  if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  d.focus({ preventScroll: true }); rsSwipes(false); navSync();
+}
+function wdGo(n) {
+  const k = WD.i + n; if (WD.out || !WD.ids[k]) return;
+  WD.i = k; wdFill();
+  const f = document.activeElement; if (!f || f.disabled || !wdDlg().contains(f)) wdDlg().focus({ preventScroll: true });
+  if (motionOK()) $(".wd-body").animate([{ opacity: 0, transform: "translateX(" + n * 28 + "px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "ease-out" });
+}
+/** down and away; Telegram's Back closes at once (closeDlg) */
+function wdClose() {
+  const d = wdDlg(); if (!d.open || WD.out) return;
+  if (!motionOK() || !d.animate) { closeDlg("#dlg-word"); return; }
+  WD.out = true;
+  const o = { duration: 200, easing: "ease-in", fill: "forwards" };
+  let veil = null; try { veil = d.animate([{ opacity: 1 }, { opacity: 0 }], Object.assign({ pseudoElement: "::backdrop" }, o)); } catch (e) {}
+  const a = d.animate([{ transform: d.style.transform || "none" }, { transform: "translateY(100%)" }], o);
+  setTimeout(() => { closeDlg("#dlg-word"); a.cancel(); if (veil) veil.cancel(); }, 200);      // a timer, not onfinish: it also comes when the page draws nothing
+}
+/** the list shows where the student was */
+function wdClosed() {
+  const d = wdDlg(); if (d.open) return;
+  const id = WD.ids[WD.i]; WD.out = false; WD.drag = null; d.style.transform = ""; rsSwipes(true); navSync();
+  if (S.tab !== "dict" || !id) return;
+  if (WD.i >= S.shown && results().list[WD.i]) { S.shown = Math.ceil((WD.i + 1) / PAGE) * PAGE; renderDict(); }
+  document.querySelectorAll("#v-dict .entry.on").forEach(x => x.classList.remove("on"));
+  const b = [].slice.call(document.querySelectorAll("#v-dict .en-open")).filter(x => x.dataset.id === id)[0];
+  if (b) { b.parentNode.classList.add("on"); b.scrollIntoView({ block: "nearest" }); b.focus({ preventScroll: true }); }
+}
+document.addEventListener("close", ev => { if (ev.target && ev.target.id === "dlg-word") wdClosed(); }, true);
+document.addEventListener("pointerdown", ev => {
+  const d = wdDlg(); WD.moved = false;
+  if (!d || !d.open || WD.out || WD.drag || ev.button || !d.contains(ev.target) || ev.target.closest("button")) return;
+  const r = d.getBoundingClientRect(); if (ev.clientY < r.top || ev.clientX < r.left || ev.clientX > r.right) return;      // beside the card
+  WD.drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, top: $(".wd-body").scrollTop, axis: "", ly: ev.clientY, lt: ev.timeStamp, v: 0 }; WD.y = 0;
+});
+document.addEventListener("pointermove", ev => {
+  const g = WD.drag; if (!g || ev.pointerId !== g.id) return;
+  const dx = ev.clientX - g.x, dy = ev.clientY - g.y, b = $(".wd-body");
+  if (!g.axis) {
+    if (Math.hypot(dx, dy) < 8) return;
+    WD.moved = true;
+    g.axis = Math.abs(dx) > Math.abs(dy) ? "x" : b.scrollHeight > b.clientHeight + 1 && g.top - dy > 0 ? "scroll" : "y";
+  }
+  if (g.axis === "scroll") b.scrollTop = g.top - dy;
+  if (g.axis === "y") {
+    const dt = ev.timeStamp - g.lt; if (dt > 0) { g.v = (ev.clientY - g.ly) / dt; g.ly = ev.clientY; g.lt = ev.timeStamp; }
+    WD.y = Math.max(0, dy); wdDlg().style.transform = "translateY(" + WD.y + "px)";
+  }
+});
+function wdEnd(ev, lost) {
+  const g = WD.drag; if (!g || ev.pointerId !== g.id) return;
+  WD.drag = null;
+  const d = wdDlg(), dx = ev.clientX - g.x, v = ev.timeStamp - g.lt > 80 ? 0 : g.v;
+  if (g.axis === "x" && !lost && Math.abs(dx) > 50) wdGo(dx < 0 ? 1 : -1);
+  if (g.axis !== "y") return;
+  if (!lost && v > -.3 && (WD.y > d.offsetHeight * .3 || (v > .5 && WD.y > 20))) { wdClose(); return; }
+  const from = d.style.transform; d.style.transform = "";
+  if (motionOK() && d.animate) d.animate([{ transform: from }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });
+}
+document.addEventListener("pointerup", ev => wdEnd(ev, false));
+document.addEventListener("pointercancel", ev => wdEnd(ev, true));
+document.addEventListener("click", ev => {      // a tap beside the card (the dark part belongs to the dialog)
+  const d = wdDlg(); if (!d || !d.open || ev.target !== d || WD.moved || !ev.detail) return;
+  const r = d.getBoundingClientRect(); if (ev.clientY < r.top || ev.clientX < r.left || ev.clientX > r.right) wdClose();
+});
 function renderDict() {
   const el = $("#v-dict"), r = results(), list = r.list;
   let h = S.from ? rdSetCard() : '<div class="resbar"><p>' + (r.q ? nf(list.length) + " " + plural(list.length, L("результат"), L("результата"), L("результатов")) : words(list.length)) + '</p>' +

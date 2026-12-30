@@ -482,6 +482,8 @@ window.ROADMAP_EN = {
   "Уроков пройдено: {a} из {b}": "Lessons done: {a} of {b}",
   "Выбрать другой уровень": "Choose another level",
   "Выбрать другой юнит": "Choose another unit",
+  "Предыдущее слово": "Previous word",
+  "Следующее слово": "Next word",
   "Предыдущий юнит": "Previous unit",
   "Следующий юнит": "Next unit",
   "К уроку группы: {l}": "Go to your group’s lesson: {l}",
