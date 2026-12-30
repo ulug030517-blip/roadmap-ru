@@ -232,12 +232,16 @@ function wdGo(n) {
 /** down and away; Telegram's Back closes at once (closeDlg) */
 function wdClose() {
   const d = wdDlg(); if (!d.open || WD.out) return;
-  if (!motionOK() || !d.animate) { closeDlg("#dlg-word"); return; }
-  WD.out = true;
+  WD.out = true; shOut("#dlg-word");
+}
+/** a sheet (the word card, the profile) slides down and closes */
+function shOut(sel) {
+  const d = $(sel);
+  if (!motionOK() || !d.animate) { closeDlg(sel); return; }
   const o = { duration: 200, easing: "ease-in", fill: "forwards" };
   let veil = null; try { veil = d.animate([{ opacity: 1 }, { opacity: 0 }], Object.assign({ pseudoElement: "::backdrop" }, o)); } catch (e) {}
   const a = d.animate([{ transform: d.style.transform || "none" }, { transform: "translateY(100%)" }], o);
-  setTimeout(() => { closeDlg("#dlg-word"); a.cancel(); if (veil) veil.cancel(); }, 200);      // a timer, not onfinish: it also comes when the page draws nothing
+  setTimeout(() => { closeDlg(sel); a.cancel(); if (veil) veil.cancel(); }, 200);      // a timer, not onfinish: it also comes when the page draws nothing
 }
 /** the list shows where the student was */
 function wdClosed() {

@@ -291,7 +291,6 @@ window.ROADMAP_EN = {
   "бриллиант": "diamond",
   "ещё {n} XP до уровня {l}": "{n} XP to level {l}",
   "ещё не начато": "not started yet",
-  "за всё время": "all time",
   "карт.": "cards",
   "лучшая серия, дней": "best streak, days",
   "место за неделю": "place this week",

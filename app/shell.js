@@ -146,11 +146,13 @@ function mountShell() {
     ('<dialog id="dlg-ach" aria-label="' + L("Достижения") + '"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-primary" data-act="ach-close">' + L("Закрыть") + '</button></div></dialog>');
   extra.insertAdjacentHTML("beforeend", '<dialog id="dlg-word" aria-labelledby="wd-w" tabindex="-1"><div class="wd-bar" aria-hidden="true"></div><div class="wd-body"></div><div class="wd-foot">' +
     '<button type="button" class="btn btn-ghost" id="wd-prev" data-act="wd-go" data-n="-1" aria-label="' + L("Предыдущее слово") + '">←</button><button type="button" class="btn btn-ghost" data-act="wd-close">' + L("Закрыть") + '</button>' +
-    '<button type="button" class="btn btn-ghost" id="wd-next" data-act="wd-go" data-n="1" aria-label="' + L("Следующее слово") + '">→</button></div></dialog>');
+    '<button type="button" class="btn btn-ghost" id="wd-next" data-act="wd-go" data-n="1" aria-label="' + L("Следующее слово") + '">→</button></div></dialog>' +
+    '<dialog id="dlg-me" tabindex="-1"><div class="wd-bar" aria-hidden="true"></div><div class="me-body"></div><div class="wd-foot"><button type="button" class="btn btn-ghost" data-act="me-shut">' + L("Закрыть") + '</button></div></dialog>');      // the last one: Back closes the first open window, and a badge opens over this sheet
   while (extra.firstChild) document.body.appendChild(extra.firstChild);
 }
 function setTab(t) {
   if (t === "tasks" && !API) t = "dict";
+  if (t !== "me" && ME.open) closeDlg("#dlg-me");      // a button in the profile's sheet led to another screen
   if ((t === "flash" || t === "quiz") && !S.hw && !S.boss && !(S.fc && S.fc.custom) && !(S.qz && S.qz.review) && zoneGap()) { t = "zone"; S.zp = "w"; }      // no level yet: the practice page asks for it
   if (t !== "gram" && GZS.s) gzLeave();   // leaving a grammar session: a practice is saved, an unfinished check is dropped
   if (t !== "zone" && S.vz) {             // leaving a practice session: a speed round ends, any session is saved
@@ -305,6 +307,8 @@ function onAct(b) {
   else if (a === "rk-period") { RK.period = ["week", "month", "all"].indexOf(b.dataset.v) >= 0 ? b.dataset.v : "week"; renderRank(); }
   else if (a === "rk-scope") { RK.scope = b.dataset.v === "group" ? "group" : "all"; renderRank(); }
   else if (a === "me") openMe();
+  else if (a === "me-open") meOpen(b.dataset.me);
+  else if (a === "me-shut") meClose();
   else if (a === "theme") openThemes();
   else if (a === "th-skin") thSet({ skin: b.dataset.v });
   else if (a === "th-mode") thSet({ mode: b.dataset.v });
@@ -327,7 +331,7 @@ function onAct(b) {
     S.boss = null; S.hw = null; fcNew(ids); setTab("flash"); window.scrollTo(0, 0);
   }
   else if (a === "boss-exit") bossExit();
-  else if (a === "ach") openAch(b.dataset.id);
+  else if (a === "ach") openAch(b.dataset.id, b.querySelector(".ach"));
   else if (a === "ach-close") closeDlg("#dlg-ach");
   else if (a === "cel-ok") closeCel();
   else if (a === "me-mistakes") {
@@ -451,6 +455,7 @@ function renderThemes() {
 }
 function openThemes() {
   const d = $("#dlg-theme"); if (!TH || !d) return;
+  if (ME.open) closeDlg("#dlg-me");            // the preview of a theme is seen on the whole app
   thDraft = Object.assign({}, TH.get());
   thMotion = CALM ? "calm" : "on";
   renderThemes();

@@ -413,9 +413,11 @@ function renderMe() {
     '<div class="mh-stats">' +
     '<div><b>🔥 <span data-fxn="' + fk("streak") + '" data-v="' + (st.now || 0) + '">' + (st.now || 0) + '</span></b><small>' + L("серия, дней") + '</small></div>' +
     '<div><b>' + (r.week ? "#" + r.week : "—") + '</b><small>' + L("место за неделю") + '</small></div>' +
-    '<div><b data-fxn="' + fk("week") + '" data-v="' + (d.week || 0) + '">' + nf(d.week || 0) + '</b><small>' + L("XP за неделю") + '</small></div>' +
-    '<div><b>' + (r.all ? "#" + r.all : "—") + '</b><small>' + L("за всё время") + '</small></div></div></section>';
-  h += reviewCard() + missionsCard() + bossCard();
+    '<div><b data-fxn="' + fk("week") + '" data-v="' + (d.week || 0) + '">' + nf(d.week || 0) + '</b><small>' + L("XP за неделю") + '</small></div></div></section>';
+  // the page itself is short: every section below is a tile or a row, its full text stands in a sheet (ME.html)
+  const top = h, tiles = {}, tileOf = (k, cls, inner) => '<button type="button" class="me-t' + cls + '" data-act="me-open" data-me="' + k + '" aria-haspopup="dialog">' + inner + '</button>', H = ME.html = {}, num = (n, sub) => '<span class="me-n">' + n + '</span><small>' + sub + '</small>';
+  H.mis = missionsCard(); H.boss = bossCard(); h = "";
+  { const lv = bossLevel(), un = unitsOf(lv); tiles.boss = tileOf("boss", "", '<span class="me-h">' + L("Боссы юнитов") + '</span>' + num(un.filter(u => bossBeaten(lv, u)).length + ' <i>/ ' + un.length + '</i>', esc(LV[lv] ? LV[lv].n : lv))); }
   // this week
   const max = Math.max(10, ...(d.last7 || []).map(x => x[1]));
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Последние 7 дней") + '</h3><span class="gc-tag">' + L("сегодня") + ' +' + ((d.today && d.today.xp) || 0) + ' XP</span></div><div class="wk">' +
@@ -425,6 +427,8 @@ function renderMe() {
     }).join("") + '</div>' +
     '<p class="gc-sub">' + L("Активность за 4 недели") + '</p><div class="heat" aria-label="' + L("Активность за 4 недели") + '">' + (d.act28 || []).map(a => '<i class="' + (a ? "on" : "") + '"></i>').join("") + '</div>' +
     '<p class="gc-foot">' + L("Дней с занятиями за 4 недели:") + ' <b>' + (d.act28 || []).filter(Boolean).length + '</b> / 28</p></section>';
+  H.week = h; h = "";
+  tiles.week = tileOf("week", "", '<span class="me-h">' + L("Последние 7 дней") + '</span><span class="me-bars" aria-hidden="true">' + (d.last7 || []).map(x => '<i style="height:' + Math.round(x[1] * 100 / max) + '%"></i>').join("") + '</span><small>' + nf((d.last7 || []).reduce((n, x) => n + x[1], 0)) + ' XP</small>');
   // achievements
   const got = d.ach || {}, ids = Object.keys(ACH_UI).filter(achShown), n = ids.filter(id => got[id]).length, m = d.metrics || {};
   const prog = id => { const rule = ACH_RULE[id]; return Math.min(rule[1], m[rule[0]] || 0) / rule[1]; };
@@ -444,6 +448,10 @@ function renderMe() {
   h += '<details class="allach"><summary>' + L("Все достижения") + ' (' + ids.length + ')</summary>';
   ACH_CAT.filter(c => ids.some(id => ACH_UI[id][0] === c[0])).forEach(c => { h += '<p class="gc-sub">' + esc(L(c[1])) + '</p><div class="achs">' + ids.filter(id => ACH_UI[id][0] === c[0]).map(achBtn).join("") + '</div>'; });
   h += '</details></section>';
+  H.ach = h; h = "";
+  { const n1 = next[0], ru = n1 && ACH_RULE[n1], show = mine.slice(0, 5).concat(next).slice(0, 5);      // a new student sees the three nearest badges, still grey
+    tiles.ach = tileOf("ach", " wide", '<span class="me-hr"><b>' + L("Достижения") + '</b><span class="gc-tag">' + n + ' / ' + ids.length + '</span></span><span class="me-b">' + show.map(id => achIcon(id, !!got[id])).join("") + '</span>' +
+      (n1 ? '<small>' + L("Ближайшие цели") + ': <b lang="en">' + esc(ACH_UI[n1][3]) + '</b> · ' + nf(Math.min(ru[1], m[ru[0]] || 0)) + ' / ' + nf(ru[1]) + '</small>' : "")); }
   // learning progress (real English, separate from XP)
   const s = d.stats || {}, wm = (d.words && d.words.m) || [], wl = (d.words && d.words.l) || [];
   const acc = a => a && a[1] ? Math.round(a[2] * 100 / a[1]) : null;
@@ -458,12 +466,16 @@ function renderMe() {
   }).join("") + '</div>';
   const tile = (title, a, extra) => '<div class="sk"><p>' + title + '</p><b>' + (acc(a) == null ? "—" : acc(a) + "%") + '</b><small>' + (a && a[0] ? L("точность") + " · " + a[0] + " " + extra : L("ещё не начато")) + '</small></div>';
   h += '<p class="gc-sub">' + L("Точность") + '</p><div class="sks">' + tile(L("Тесты слов"), s.quiz, L("тестов")) + tile(secName("gram"), s.gram, L("упражн.")) + tile(secName("func"), s.func, L("упражн.")) + '</div></section>';
+  H.eng = h; h = "";
+  tiles.eng = tileOf("eng", "", '<span class="me-h">' + L("Ваш английский") + '</span>' + num(nf(wm.length), L("слов выучено")));
   // personal bests
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Личные рекорды") + '</h3></div><div class="pbs">' +
     '<div><span>🔥</span><b data-fxn="' + fk("pb1") + '" data-v="' + (st.best || 0) + '">' + (st.best || 0) + '</b><small>' + L("лучшая серия, дней") + '</small></div>' +
     '<div><span>⚡</span><b data-fxn="' + fk("pb2") + '" data-v="' + (s.bestDay || 0) + '">' + nf(s.bestDay || 0) + '</b><small>' + L("XP за лучший день") + '</small></div>' +
     '<div><span>🎯</span><b data-fxn="' + fk("pb3") + '" data-v="' + (s.perfect || 0) + '">' + (s.perfect || 0) + '</b><small>' + L("тестов без ошибок") + '</small></div>' +
     '<div><span>⏱</span><b data-fxn="' + fk("pb4") + '" data-v="' + Math.round(s.min || 0) + '">' + nf(s.min || 0) + '</b><small>' + L("минут занятий") + '</small></div></div></section>';
+  H.best = h; h = "";
+  tiles.best = tileOf("best", "", '<span class="me-h">' + L("Личные рекорды") + '</span>' + num('🔥 ' + (st.best || 0), L("лучшая серия, дней")));
   // what to work on
   const skills = [["quiz", L("тесты слов")], ["gram", SEC.gram], ["func", SEC.func]].filter(x => s[x[0]] && s[x[0]][1] >= 10).sort((a, b) => acc(s[a[0]]) - acc(s[b[0]]));
   const wrong = (d.wrong || []).filter(w => w[0]);
@@ -478,6 +490,7 @@ function renderMe() {
       '<div class="btnrow"><button type="button" class="btn btn-primary btn-small" data-act="me-mistakes">' + L("Повторить эти слова на карточках") + '</button></div>';
   }
   h += '</section>';
+  H.work = h; h = "";
   // recent activity
   const TY = { quiz: L("Тест слов"), grammar: SEC.gram, gpractice: L("Практика грамматики"), function: SEC.func, cards: L("Карточки"), boss: L("Босс юнита"), practice: L("Практика слов"), reading: SEC.read };
   if ((d.recent || []).length) {
@@ -487,14 +500,68 @@ function renderMe() {
         (x[1] === "cards" ? x[5] + " " + L("карт.") : x[4] + "/" + x[5]) + '</span><span class="rec-x' + (x[6] ? "" : " zero") + '">+' + (x[6] || 0) + ' XP</span></li>';
     }).join("") + '</ul></section>';
   }
-  h += themeMeCard();
-  h += xpRules();
-  h += '<div class="btnrow center"><button type="button" class="btn btn-ghost btn-small" data-act="me-reload">' + L("Обновить") + '</button></div>';
-  el.innerHTML = h;
+  H.rec = h; H.look = themeMeCard(); H.xp = '<section class="gcard xprules"><div class="gc-head"><h3>' + L("Как получить XP") + '</h3></div>' + xpList() + '</section>';
+  const row = (k, name, tag) => H[k] ? '<button type="button" class="me-row" data-act="me-open" data-me="' + k + '" aria-haspopup="dialog">' + name + (tag ? ' <span class="gc-tag">' + tag + '</span>' : "") + '</button>' : "";
+  el.innerHTML = top + meToday() + '<section class="me-grid">' + tiles.ach + tiles.eng + tiles.week + tiles.boss + tiles.best + '</section>' +
+    '<section class="me-list">' + row("work", L("Над чем поработать"), wrong.length) + row("rec", L("Последняя активность")) + row("look", L("Оформление")) + row("xp", L("Как получить XP")) + '</section>' +
+    '<div class="btnrow center"><button type="button" class="btn btn-ghost btn-small" data-act="me-reload">' + L("Обновить") + '</button></div>';
+  if (ME.open) meFill();                       // drawn again under an open sheet
   fxEnter(el, "me.enter");
 }
-function xpRules() {
-  return '<details class="gcard xprules"><summary>' + L("Как получить XP") + '</summary><ul>' +
+/** the missions as three rings, the words to repeat as one button */
+function meToday() {
+  const d = GM.data, ms = Array.isArray(d.missions) ? d.missions : [];
+  if (!ms.length) return reviewCard();
+  const COL = ["--lapis", "--info", "--violet"], C = 2 * Math.PI * 33, w = d.words || {}, due = dueIds(), n = Math.max(due.length, (w.dueN || 0) - Object.keys(RV_DONE).length), done = ms.filter(m => m.done).length;
+  return '<section class="me-day"><button type="button" class="me-hr" data-act="me-open" data-me="mis" aria-haspopup="dialog"><b>' + L("Миссии дня") + '</b><span class="gc-tag' + (done === ms.length ? " ok" : "") + '">' + done + '/' + ms.length + '</span></button><div class="me-rings">' + ms.map((m, i) => {
+    const ui = MIS_UI[m.id] || ["•", m.id, ""], k = m.done ? 1 : Math.min(1, m.have / m.need), name = L(ui[1]).replace("{n}", m.need);
+    return '<button type="button" class="me-m' + (m.done ? " done" : "") + '" ' + (m.done ? 'data-act="me-open" data-me="mis"' : 'data-act="mis-go" data-v="' + ui[2] + '"') + ' aria-label="' + esc(name + ": " + Math.min(m.have, m.need) + " / " + m.need) + '" title="' + esc(name) + '">' +
+      '<span class="me-ring" style="--c:var(' + (m.done ? "--turq" : COL[i % 3]) + ')"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33"/>' + (k ? '<circle class="v" cx="38" cy="38" r="33" transform="rotate(-90 38 38)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - k)).toFixed(1) + '"/>' : "") + '</svg>' + (m.done ? "✓" : ui[0]) + '</span>' +
+      '<b>' + Math.min(m.have, m.need) + ' / ' + m.need + '</b><small>+' + m.xp + ' XP</small></button>';
+  }).join("") + '</div>' + (due.length ? '<button type="button" class="btn btn-primary" data-act="rv-go">' + L("Пора повторить: {n}").replace("{n}", words(n)) + '</button>' : (w.l || []).length || (w.m || []).length ? '<p class="gc-foot">' + L("Всё повторено! Новые слова для повторения появятся завтра.") + '</p>' : "") + '</section>';
+}
+
+/* ---------- the sheet of the profile: the full text of a tile ---------- */
+const ME = { html: {}, open: "", out: false, y: null, dy: 0 };
+function meFill() {
+  const b = $(".me-body"), y = b.scrollTop, all = b.querySelector(".allach"), was = all && all.open;
+  if (!ME.html[ME.open]) { closeDlg("#dlg-me"); return; }
+  b.innerHTML = ME.html[ME.open]; b.scrollTop = y;
+  if (was && b.querySelector(".allach")) b.querySelector(".allach").open = true;
+}
+function meOpen(k) {
+  const d = $("#dlg-me"); if (d.open || !ME.html[k]) return;
+  ME.open = k; ME.out = false; ME.y = null; d.style.transform = ""; $(".me-body").innerHTML = ""; meFill();
+  d.setAttribute("aria-label", ($(".me-body h3") || {}).textContent || L("Мой профиль"));
+  if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  $(".me-body").scrollTop = 0; d.focus({ preventScroll: true }); rsSwipes(false); navSync();
+}
+function meClose() {
+  const d = $("#dlg-me"); if (!d.open || ME.out) return;
+  ME.out = true; shOut("#dlg-me");
+}
+function meClosed() {
+  if ($("#dlg-me").open) return;
+  const b = $('#v-me [data-me="' + ME.open + '"]'); ME.open = ""; ME.out = false; $("#dlg-me").style.transform = ""; $(".me-body").innerHTML = ""; rsSwipes(true); navSync();
+  if (b && S.tab === "me") b.focus({ preventScroll: true });
+}
+document.addEventListener("close", ev => { if (ev.target && ev.target.id === "dlg-me") meClosed(); }, true);
+document.addEventListener("click", ev => {      // a tap beside the sheet
+  const d = ev.target; if (!d || d.id !== "dlg-me" || !ev.detail) return;
+  if (ev.clientY < d.getBoundingClientRect().top) meClose();
+});
+document.addEventListener("pointerdown", ev => { if (ME.open && !ME.out && !ev.button && ev.target.closest("#dlg-me .wd-bar,#dlg-me .gc-head")) { ME.y = ev.clientY; ME.dy = 0; ME.id = ev.pointerId; } });
+document.addEventListener("pointermove", ev => { if (ME.y === null || ev.pointerId !== ME.id) return; ME.dy = Math.max(0, ev.clientY - ME.y); $("#dlg-me").style.transform = "translateY(" + ME.dy + "px)"; });
+["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, ev => {
+  if (ME.y === null || ev.pointerId !== ME.id) return;
+  ME.y = null; const d = $("#dlg-me");
+  if (t === "pointerup" && ME.dy > Math.min(120, d.offsetHeight * .3)) { meClose(); return; }
+  const from = d.style.transform; d.style.transform = "";
+  if (ME.dy && motionOK() && d.animate) d.animate([{ transform: from }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });
+}));
+function xpRules() { return '<details class="gcard xprules"><summary>' + L("Как получить XP") + '</summary>' + xpList() + '</details>'; }
+function xpList() {
+  return '<ul>' +
     '<li>' + L("Рейтинг по XP. XP дают за правильные ответы, выученные слова, миссии дня и достижения. Повторять одно и то же без конца не выгодно — важен прогресс.") + '</li>' +
     '<li>' + L("1 XP — каждый правильный ответ в тесте слов (один и тот же тест засчитывается до 3 раз в день).") + '</li>' +
     '<li>' + L("+5 XP — тест без ошибок (от 10 вопросов).") + '</li>' +
@@ -507,9 +574,16 @@ function xpRules() {
     '<li>' + L("+15 XP — домашнее задание; +10 XP — каждая миссия дня, +15 XP — все три.") + '</li>' +
     '<li>' + L("1 XP за каждые 10 карточек (до 10 XP в день) и XP за достижения.") + '</li>' +
     '<li>' + L("Практика слов: 1 XP за слово, 2 XP — если вы написали или собрали его сами (каждое слово — раз в день, до 60 XP в день); +10 XP за умное повторение от 10 слов; +3 XP за каждое освоенное слово.") + '</li>' +
-    '<li>' + L("Игровой уровень показывает вашу активность. Уровень английского (A1, B1…) — это отдельно.") + '</li></ul></details>';
+    '<li>' + L("Игровой уровень показывает вашу активность. Уровень английского (A1, B1…) — это отдельно.") + '</li></ul>';
 }
-function openAch(id) {
+/** `from`: the badge that was tapped. It flies from its place to the middle and turns once. */
+function achFly(from) {
+  const t = $("#dlg-ach .ach.xl"); if (!from || !t || !t.animate || !motionOK()) return;
+  const r = from.getBoundingClientRect(), q = t.getBoundingClientRect(), x = r.left + r.width / 2 - q.left - q.width / 2, y = r.top + r.height / 2 - q.top - q.height / 2;
+  t.animate([{ transform: "perspective(600px) translate(" + x + "px," + y + "px) scale(" + r.width / q.width + ") rotateY(0)" }, { transform: "perspective(600px) translate(0,0) scale(1.12) rotateY(330deg)", offset: .75 }, { transform: "perspective(600px) translate(0,0) scale(1) rotateY(360deg)" }], { duration: 750, easing: "cubic-bezier(.2,.7,.3,1)" });
+  [...t.parentNode.children].filter(e => e !== t).forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 350 + i * 50, fill: "backwards" }));
+}
+function openAch(id, from) {
   const a = ACH_UI[id], rule = ACH_RULE[id]; if (!a || !rule) return;
   const d = GM.data || {}, got = (d.ach || {})[id], have = Math.min(rule[1], (d.metrics || {})[rule[0]] || 0);
   const dlg = $("#dlg-ach");
@@ -518,6 +592,7 @@ function openAch(id) {
     (got ? '<p class="task-state ok">✓ ' + L("Получено") + ' ' + esc(fmtDate(got)) + '</p>' :
       '<div class="xpbar"><i style="width:' + Math.max(3, Math.round(have * 100 / rule[1])) + '%"></i></div><p class="hint">' + L("Прогресс:") + ' ' + nf(have) + ' / ' + nf(rule[1]) + '</p>') + '</div>';
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  achFly(from);
 }
 
 /* ---------- rating (leaderboard) ---------- */
