@@ -523,8 +523,8 @@ function meToday() {
 
 /* ---------- the sheet of the profile: the full text of a tile ---------- */
 const ME = { html: {}, open: "", from: "", out: false, y: null, dy: 0 };
-/** the sheets of the profile, and those of the rating */
-const meText = k => ME.html[k] || RK.html[k];
+/** the sheets of the profile, of the rating and of the cards */
+const meText = k => ME.html[k] || RK.html[k] || FC.html[k];
 function meFill() {
   const b = $(".me-body"), y = b.scrollTop, all = b.querySelector(".allach"), was = all && all.open;
   if (!meText(ME.open)) { closeDlg("#dlg-me"); return; }

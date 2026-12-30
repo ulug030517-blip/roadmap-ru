@@ -407,11 +407,11 @@ function fxAnswer(ok, root) {
 /** the flashcard turns over with the 3D flip instead of jumping */
 function fcFlip() {
   const was = S.fc.flipped;
-  S.fc.flipped = !was; renderFlash();
+  S.fc.flipped = !was; const n = lsGet("rmr-fc-hint", 0); if (n < 3) lsSet("rmr-fc-hint", n + 1);
+  renderFlash();
   const c = $(".fc"); if (!c || !motionOK()) return;
   c.classList.toggle("flipped", was); void c.offsetWidth; c.classList.toggle("flipped", !was);
 }
-function fxCardIn() { const c = $(".fc-stage"); if (c && motionOK()) c.classList.add("fx-next"); }
 try { new MutationObserver(fxScan).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 
 /* ---------- homework ---------- */
@@ -542,10 +542,6 @@ function startTask(id) {
     setTab("quiz");
   }
   window.scrollTo(0, 0);
-}
-function hwBanner() {
-  if (!S.hw) return "";
-  return ('<div class="hwbar"><p>' + L("Задание:") + ' <b>') + esc(S.hw.title || setLabel(S.hw)) + ('</b></p><button type="button" class="btn btn-small btn-ghost" data-act="hw-exit">' + L("Выйти") + '</button></div>');
 }
 function finishTask(kind, pct) {
   const t = S.hw; if (!t) return false;

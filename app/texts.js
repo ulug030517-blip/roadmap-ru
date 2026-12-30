@@ -87,7 +87,7 @@ const I18N = {
     "Соедини половинки": "Yarmini top",
     "Измени фразу": "Gapni o'zgartir",
     "Верно или нет?": "To'g'rimi yoki yo'q?",
-    " (отвечено ": " (javob berildi: ", " Трудных: ": " Qiyin so'zlar: ", " из ": " / ",
+    " (отвечено ": " (javob berildi: ", " из ": " / ",
     "% правильных ответов": "% to'g'ri javob", "%. Попробуйте ещё раз!": "%. Yana urinib ko'ring!", "(осталось": "(qoldi",
     ". К каждому вопросу — 4 варианта ответа.": ". Har bir savolga 4 ta javob varianti.",
     "В вопросе:": "Savolda:", "В выбранном наборе": "Tanlangan to'plamda", "В этом наборе нет слов": "Bu to'plamda so'z yo'q",
@@ -96,7 +96,7 @@ const I18N = {
  "Вы просмотрели все": "Hammasini ko'rib chiqdingiz:",
     "Выберите английский вариант:": "Inglizcha variantni tanlang:", "Выберите другой уровень или юнит.": "Boshqa daraja yoki unitni tanlang.",
     "Выберите перевод на русский:": "O'zbekcha tarjimasini tanlang:", "Выберите свою группу из списка": "Ro'yxatdan guruhingizni tanlang",
-    "Выйти": "Chiqish", "Выучено:": "O'rganildi:", "Группа": "Guruh", "Давайте ещё потренируемся": "Keling, yana mashq qilamiz",
+    "Выйти": "Chiqish", "Группа": "Guruh", "Давайте ещё потренируемся": "Keling, yana mashq qilamiz",
     "Давайте познакомимся": "Keling, tanishib olamiz", "Для задания нужно не меньше": "Topshiriq uchun kamida", "Ещё раз": "Yana bir bor",
     "Завершить": "Tugatish",
     "Задание выполнено! Учитель увидит результат.": "Topshiriq bajarildi! O'qituvchi natijani ko'radi.", "Задание:": "Topshiriq:",
@@ -201,7 +201,7 @@ const I18N = {
     "Соедини половинки": "Yarımın tap",
     "Измени фразу": "Gápti ózgert",
     "Верно или нет?": "Durıs pa yamasa joq pa?",
-    " (отвечено ": " (juwap berildi: ", " Трудных: ": " Qıyın sózler: ", " из ": " / ",
+    " (отвечено ": " (juwap berildi: ", " из ": " / ",
     "% правильных ответов": "% durıs juwap", "%. Попробуйте ещё раз!": "%. Jáne bir ret urınıp kóriń!", "(осталось": "(qaldı",
     ". К каждому вопросу — 4 варианта ответа.": ". Hár bir sorawǵa 4 juwap variantı.",
     "В вопросе:": "Sorawda:", "В выбранном наборе": "Tańlanǵan toplamda", "В этом наборе нет слов": "Bul toplamda sóz joq",
@@ -210,7 +210,7 @@ const I18N = {
  "Вы просмотрели все": "Barlıǵın kórip shıqtıńız:",
     "Выберите английский вариант:": "Inglisshe variantın tańlań:", "Выберите другой уровень или юнит.": "Basqa dárejeni yamasa unitti tańlań.",
     "Выберите перевод на русский:": "Qaraqalpaqsha awdarmasın tańlań:", "Выберите свою группу из списка": "Dizimnen toparıńızdı tańlań",
-    "Выйти": "Shıǵıw", "Выучено:": "Úyrenildi:", "Группа": "Topar", "Давайте ещё потренируемся": "Keliń, jáne shınıǵayıq",
+    "Выйти": "Shıǵıw", "Группа": "Topar", "Давайте ещё потренируемся": "Keliń, jáne shınıǵayıq",
     "Давайте познакомимся": "Keliń, tanısıp alayıq", "Для задания нужно не меньше": "Tapsırma ushın keminde", "Ещё раз": "Jáne bir ret",
     "Завершить": "Tamamlaw",
     "Задание выполнено! Учитель увидит результат.": "Tapsırma orınlandı! Muǵallim nátiyjeni kóredi.", "Задание:": "Tapsırma:",
@@ -699,6 +699,7 @@ Object.assign(I18N.kaa, {
 });
 /* the three steps of the word practice (2026-12-29) */
 Object.assign(I18N.uz, {
+  "Настройки карточек": "Kartochka sozlamalari", "Знали сразу": "Darrov bildingiz", "Повторите ещё раз": "Yana bir takrorlang",
   "До {n} места: {x} XP": "{n}-o'ringacha: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP oldindasiz", "Осталось дней: {n}": "Qolgan kunlar: {n}",
   "Выберите уровень": "Darajani tanlang",
   "Выберите юнит": "Unitni tanlang",
@@ -712,6 +713,7 @@ Object.assign(I18N.uz, {
   "Сколько времени?": "Qancha vaqt?"
 });
 Object.assign(I18N.kaa, {
+  "Настройки карточек": "Kartochka sazlawları", "Знали сразу": "Birden bildińiz", "Повторите ещё раз": "Jáne bir tákirarlań",
   "До {n} места: {x} XP": "{n}-orınǵa shekem: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP aldasız", "Осталось дней: {n}": "Qalǵan kúnler: {n}",
   "Выберите уровень": "Dárejeni tańlań",
   "Выберите юнит": "Unitti tańlań",
@@ -745,6 +747,7 @@ const ICON = {
   search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
   x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   speak: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11.5 6v12L7 14.5H4z" fill="currentColor" stroke-width="1.4"/><path d="M15 9.5a3.6 3.6 0 0 1 0 5M17.6 7a7 7 0 0 1 0 10"/></svg>',
+  tune: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>',
   shuffle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h4v4M20 4 4 20M4 4l5 5M15 15l5 5M16 20h4v-4"/></svg>',
   tg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.6.1 1.8-.7l3.1-14.6c.2-.9-.7-1.6-1.6-1.2zM9.6 14.5l-.4 3.9-1.3-4.2 9.7-6.4z"/></svg>',
   phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg>',

@@ -61,7 +61,7 @@ function navSync() {
   tsSync();
   const b = $("#vz-back"); if (!b) return;
   const ex = exState(), gx = (S.tab === "gram" || S.tab === "func") && !!GS.open[grTab()], c = gx && GS.open[grTab()].cur;
-  const show = S.tab === "dict" ? !!S.from : S.tab === "zone" ? !S.vz && !!S.zp : S.tab === "flash" || S.tab === "quiz" ? !S.hw && !S.boss : S.tab === "func" ? !gx || (!!S.from && !!c && c.done) : S.tab === "gram" && !gx && !GZS.s;
+  const show = S.tab === "dict" ? !!S.from : S.tab === "zone" ? !S.vz && !!S.zp : S.tab === "quiz" ? !S.hw && !S.boss : S.tab === "func" ? !gx || (!!S.from && !!c && c.done) : S.tab === "gram" && !gx && !GZS.s;
   b.hidden = !show; b.textContent = "‹ " + rdRetTxt();
   if (!inTG) return;
   try {
@@ -192,16 +192,6 @@ function resetSets() {
 }
 
 /* ---------- events ---------- */
-function fcKnow() { const fc = S.fc; if (fc && fc.deck.length) { fc.deck.shift(); fc.known++; fc.flipped = false; haptic("light"); addPoints(1); renderFlash(); fxCardIn(); } }
-function fcAgain() {
-  const fc = S.fc;
-  if (fc && fc.deck.length) {
-    const id = fc.deck.shift();
-    fc.hard[id] = 1; fc.flipped = false;
-    fc.deck.splice(Math.min(fc.deck.length, 3 + Math.floor(Math.random() * 3)), 0, id);
-    renderFlash(); fxCardIn();
-  }
-}
 document.addEventListener("click", ev => onAct(ev.target.closest ? ev.target.closest("[data-act]") : null));
 function onAct(b) {
   if (!b || b.disabled) return;
@@ -246,13 +236,14 @@ function onAct(b) {
   else if (a === "wd-close") wdClose();
   else if (a === "more") { S.shown += PAGE; renderDict(); }
   else if (a === "say") { const it = byId[b.dataset.id]; if (it) speak(it.e[4]); }
-  else if (a === "fc-flip") fcFlip();
-  else if (a === "fc-know") fcKnow();
-  else if (a === "fc-again") fcAgain();
-  else if (a === "fc-shuffle") { shuffle(S.fc.deck); S.fc.flipped = false; renderFlash(); }
+  else if (a === "fc-flip") { if (FC.moved) FC.moved = false; else fcFlip(); }      // the end of a swipe is not a tap
+  else if (a === "fc-know") fcGo(true);
+  else if (a === "fc-again") fcGo(false);
+  else if (a === "fc-set") fcSettings();
+  else if (a === "fc-shuffle") { shuffle(S.fc.deck); S.fc.flipped = false; renderFlash(); meClose(); }
   else if (a === "fc-hard") { fcNew(Object.keys(S.fc.hard)); renderFlash(); }
   else if (a === "fc-restart") { S.fc = null; renderFlash(); }
-  else if (a === "fcdir") { S.fcDir = b.dataset.v; S.fc = null; savePrefs(); renderFlash(); }
+  else if (a === "fcdir") { S.fcDir = b.dataset.v; S.fc = null; savePrefs(); renderFlash(); meClose(); }
   else if (a === "qzdir") { S.qzDir = b.dataset.v; savePrefs(); renderQuiz(); }
   else if (a === "qzlen") { S.qzLen = parseInt(b.dataset.v, 10) || 0; savePrefs(); renderQuiz(); }
   else if (a === "qz-start") { qzStart(); renderQuiz(); keepTop(); }
@@ -384,12 +375,12 @@ document.addEventListener("keydown", ev => {
     else if (q && (q.done || q.intro) && ev.key === "Enter" && !(t && t.tagName === "BUTTON") && !S.vz.speed) { ev.preventDefault(); if (q.intro) { q.intro = false; renderZone(); } else vzNext(); }
     return;
   }
-  if (S.tab === "flash" && S.fc && S.fc.deck.length) {
+  if (S.tab === "flash" && S.fc && S.fc.deck.length && !ME.open) {
     if (ev.key === " " || ev.key === "Enter") {
       if (t && t.tagName === "BUTTON") return;
       ev.preventDefault(); fcFlip();
-    } else if (ev.key === "ArrowRight") { ev.preventDefault(); fcKnow(); }
-    else if (ev.key === "ArrowLeft") { ev.preventDefault(); fcAgain(); }
+    } else if (ev.key === "ArrowRight") { ev.preventDefault(); fcGo(true); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); fcGo(false); }
   } else if (S.tab === "quiz" && S.boss && S.boss.phase === "run") {
     const q = S.boss.qs[S.boss.i], map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
     const k = String(ev.key).toLowerCase();

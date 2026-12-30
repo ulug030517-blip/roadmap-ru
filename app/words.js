@@ -137,11 +137,11 @@ function lessonsOf(lv, un) {
 }
 function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un) n++; }); return n; }
 function renderFilters() {
-  const show = !S.from && (S.tab === "dict" || ((S.tab === "flash" || S.tab === "quiz") && !S.hw && !S.boss));   // Practice has its own steps (znHtml), a Boss fight is full-screen, a lesson's words and a homework need no filters
+  const show = !S.from && (S.tab === "dict" || (S.tab === "quiz" && !S.hw && !S.boss));   // Practice has its own steps (znHtml), the cards their settings (fcSettings), a Boss fight is full-screen, a lesson's words and a homework need no filters
   $("#filters").hidden = !show;
   zoneTop();
   if (!show) return;
-  const line = S.tab !== "dict", bar = $("#fl-bar");      // cards and the test: one line with the word set; "Change" leads back to the steps in Practice
+  const line = S.tab !== "dict", bar = $("#fl-bar");      // the test: one line with the word set; "Change" leads back to the steps in Practice
   $("#filters").classList.toggle("shut", line);
   bar.hidden = !line;
   if (line) { bar.innerHTML = '<span><small>' + L("Набор слов") + '</small><b>' + esc(setName()) + '</b></span><i>' + L("Изменить") + '</i>'; return; }
@@ -324,44 +324,101 @@ function fcFinished() {
     seconds: Math.round((Date.now() - fc.t0) / 1000), hw: S.hw ? S.hw.id : "", wrong: hard, review: fc.custom ? 1 : 0 });
   if (hwOk) { confetti(false); haptic("success"); toast(L("Задание выполнено! Учитель увидит результат."), 5000); renderTabs(); }
 }
+/** what the cards keep between two drawings. html: the sheet of the settings; the rest: the finger, and which counter jumps */
+const FC = { html: {}, x: null, id: 0, t: 0, dx: 0, moved: false, rise: false, pop: "" };
+const fcHard = () => Object.keys(S.fc.hard).filter(id => byId[id]);
+/** one line above the cards: back, the word set, the settings */
+function fcTop() {
+  return '<div class="fn-top"><button type="button" class="fn-ic" data-act="nav-back" aria-label="' + esc(S.hw ? L("Назад") : rdRetTxt()) + '">‹</button><p>' + (S.hw ? '<small>' + L("Задание:") + '</small> ' + esc(S.hw.title || setLabel(S.hw)) : esc(S.fc.custom ? L("Карточки") : setName())) + '</p>' +
+    '<button type="button" class="fn-ic" data-act="fc-set" data-me="fcs" aria-haspopup="dialog" aria-label="' + L("Настройки карточек") + '">' + ICON.tune + '</button></div>';
+}
+function fcSettings() {
+  const row = (t, b) => '<div class="fn-set"><p>' + t + '</p>' + b + '</div>', btn = (act, t) => '<button type="button" class="btn btn-small" data-act="' + act + '">' + t + '</button>';
+  FC.html.fcs = '<h3 class="fn-h">' + L("Настройки карточек") + '</h3>' + row(L("Сначала:"), seg("fcdir", [["en", "English"], ["ru", LG.n]], S.fcDir)) +
+    (S.fc && S.fc.deck.length > 1 ? row(L("Перемешать"), '<button type="button" class="btn btn-small" data-act="fc-shuffle" aria-label="' + L("Перемешать") + '">' + ICON.shuffle + '</button>') : "") +
+    (S.hw ? row(esc(S.hw.title || setLabel(S.hw)), btn("hw-exit", L("Выйти"))) : S.from ? "" : row(esc(setName()), btn("zn-change", L("Изменить"))));
+  meOpen("fcs");
+}
 function renderFlash() {
   const el = $("#v-flash");
   if (!S.fc) fcNew();
   const fc = S.fc;
   fc.deck = fc.deck.filter(id => byId[id]);
   if (!fc.total) {
-    el.innerHTML = hwBanner() + emptyBlock(L("В этом наборе нет слов"), L("Выберите другой уровень или юнит."));
+    el.innerHTML = fcTop() + emptyBlock(L("В этом наборе нет слов"), L("Выберите другой уровень или юнит."));
     return;
   }
-  const pct = Math.round(fc.known * 100 / fc.total);
-  let h = hwBanner() + ('<div class="study-head"><p class="study-count">' + L("Выучено:") + ' <b>') + fc.known + '</b> / ' + fc.total + '</p>' +
-    ('<div class="study-tools"><span class="seg-label">' + L("Сначала:") + '</span>') + seg("fcdir", [["en", "English"], ["ru", LG.n]], S.fcDir) +
-    ('<button type="button" class="btn btn-small" data-act="fc-shuffle" aria-label="' + L("Перемешать") + '">') + ICON.shuffle + '</button></div></div>' +
-    '<div class="pbar"><span style="width:' + pct + '%"></span></div>';
+  const hard = fcHard();
   if (!fc.deck.length) {
+    const now = !fc.logged, first = fc.total - hard.length, C = 2 * Math.PI * 76;
     fcFinished();
-    const hard = Object.keys(fc.hard).filter(id => byId[id]);
-    h += ('<div class="done"><h2>' + L("Молодец!") + '</h2><p>' + L("Вы просмотрели все") + ' ') + words(fc.total) + '.' + (hard.length ? L(" Трудных: ") + hard.length + "." : "") + '</p><div class="btnrow center">' +
-      (hard.length ? ('<button type="button" class="btn btn-primary" data-act="fc-hard">' + L("Повторить трудные слова") + '</button>') : "") +
-      ('<button type="button" class="btn btn-ghost" data-act="fc-restart">' + L("Начать сначала") + '</button></div></div>');
-    el.innerHTML = h; return;
+    el.innerHTML = fcTop() + '<div class="fn-end"><div class="fn-ring"><svg viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="76"/>' + (first ? '<circle class="v" cx="85" cy="85" r="76" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - first / fc.total)).toFixed(1) + '"/>' : "") + '</svg>' +
+      '<p><b>' + first + '/' + fc.total + '</b><small>' + L("Знали сразу") + '</small></p></div><h2>' + L("Молодец!") + '</h2><p class="fn-sub">' + L("Вы просмотрели все") + ' ' + words(fc.total) + '.</p>' +
+      (hard.length ? '<section class="fn-w"><h3>' + L("Повторите ещё раз") + '</h3>' + hard.slice(0, 5).map(id => '<div><b lang="en">' + esc(byId[id].e[4]) + '</b><span lang="' + TR + '">' + esc(byId[id].e[7]) + '</span></div>').join("") + '</section>' +
+        '<button type="button" class="btn btn-primary" data-act="fc-hard">' + L("Повторить трудные слова") + ' · ' + hard.length + '</button>' : "") +
+      '<button type="button" class="btn btn-ghost" data-act="fc-restart">' + L("Начать сначала") + '</button></div>';
+    if (now) setTimeout(() => { if (S.tab === "flash") fxBurst($(".fn-ring")); }, 250);
+    return;
   }
   const it = byId[fc.deck[0]], e = it.e, l = LV[e[1]] || ALL_LEVELS[0];
   const meta = [e[5], e[6]].filter(Boolean).map(esc).join("&nbsp;&nbsp;");
   const enFace = '<p class="fc-word" lang="en">' + esc(e[4]) + '</p>' + (meta ? '<p class="fc-meta">' + meta + '</p>' : "");
   const ruFace = '<p class="fc-uz" lang="' + TR + '">' + (e[7] ? esc(e[7]) : ('<span class="gap">' + L("перевод не добавлен") + '</span>')) + '</p>';
   const more = (e[8] ? '<p class="fc-def" lang="en">' + esc(e[8]) + '</p>' : "") + (e[9] ? '<p class="fc-ex" lang="en">' + hl(e[9], e[4]) + '</p>' : "");
-  const front = S.fcDir === "en" ? enFace : ruFace;
-  const back = (S.fcDir === "en" ? ruFace : enFace) + more;
-  h += '<div class="fc-stage"><div class="fc' + (fc.flipped ? " flipped" : "") + '" style="--c:var(' + l.c + (')" data-act="fc-flip" tabindex="0" role="button" aria-label="' + L("Перевернуть карточку") + '">') +
+  const front = (S.fcDir === "en" ? enFace : ruFace) + (lsGet("rmr-fc-hint", 0) < 3 ? '<p class="fc-hint">' + L("Нажмите на карточку, чтобы перевернуть её.") + '</p>' : "");
+  const back = (S.fcDir === "en" ? ruFace : enFace) + more, pop = k => FC.pop === k ? " fn-pop" : "";
+  el.innerHTML = fcTop() + '<div class="fn-n"><b class="no' + pop("no") + '" role="img" aria-label="' + L("Ещё раз") + ": " + hard.length + '">↺ ' + hard.length + '</b><div class="pbar"><span style="width:' + Math.round(fc.known * 100 / fc.total) + '%"></span></div>' +
+    '<b class="ok' + pop("ok") + '" role="img" aria-label="' + L("Знаю") + ": " + fc.known + " / " + fc.total + '">✓ ' + fc.known + '/' + fc.total + '</b></div>' +
+    '<div class="fn-st">' + (fc.deck.length > 2 ? '<i class="s2"></i>' : "") + (fc.deck.length > 1 ? '<i class="s1"></i>' : "") + '<div class="fn-d' + (FC.rise ? " fn-up" : "") + '"><span class="fn-s ok" aria-hidden="true">' + L("Знаю") + ' ✓</span><span class="fn-s no" aria-hidden="true">↺ ' + L("Ещё раз") + '</span>' +
+    '<div class="fc' + (fc.flipped ? " flipped" : "") + '" style="--c:var(' + l.c + ')" data-act="fc-flip" tabindex="0" role="button" aria-label="' + L("Перевернуть карточку") + '">' +
     '<div class="fc-face"' + (fc.flipped ? ' aria-hidden="true"' : "") + '>' + front + '</div>' +
-    '<div class="fc-face fc-back"' + (fc.flipped ? "" : ' aria-hidden="true"') + '>' + back + '</div></div></div>' +
-    ('<p class="fc-hint">' + L("Нажмите на карточку, чтобы перевернуть её.") + '</p>') +
-    ('<div class="fc-actions"><button type="button" class="btn btn-again" data-act="fc-again">' + L("Ещё раз") + '</button>') +
-    sayBtn(e[0], "btn btn-round") +
-    ('<button type="button" class="btn btn-know" data-act="fc-know">' + L("Знаю") + '</button></div>');
-  el.innerHTML = h;
+    '<div class="fc-face fc-back"' + (fc.flipped ? "" : ' aria-hidden="true"') + '>' + back + '</div></div>' + sayBtn(e[0], "btn btn-round") + '</div></div>' +
+    '<div class="fn-a"><button type="button" class="btn btn-again" data-act="fc-again"><span aria-hidden="true">← </span>' + L("Ещё раз") + '</button><button type="button" class="btn btn-know" data-act="fc-know">' + L("Знаю") + '<span aria-hidden="true"> →</span></button></div>';
+  FC.rise = false; FC.pop = "";
+  el.querySelectorAll(".fc-face").forEach(f => ["sm", "xs"].forEach(c => { if (f.scrollHeight > f.clientHeight + 1 || f.scrollWidth > f.clientWidth + 1) f.classList.add(c); }));      // long texts in smaller letters
 }
+/** The answer: true = I know it, false = again. The card flies to its side, the next one rises from the stack. */
+function fcGo(ok) {
+  const fc = S.fc, c = $(".fn-d"); if (!fc || !fc.deck.length) return;
+  const act = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.act : "";
+  if (c && motionOK() && c.animate) {
+    const r = c.parentElement.getBoundingClientRect(), box = document.createElement("div"), d = c.cloneNode(true), side = ok ? 1 : -1;
+    box.className = "fn-fly"; box.setAttribute("aria-hidden", "true"); box.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
+    d.style.transform = ""; d.classList.remove("fn-up"); d.querySelectorAll("[data-act]").forEach(x => { x.removeAttribute("data-act"); x.removeAttribute("tabindex"); });
+    d.querySelector(".fn-s.ok").style.opacity = ok ? 1 : 0; d.querySelector(".fn-s.no").style.opacity = ok ? 0 : 1;
+    box.appendChild(d); document.body.appendChild(box);
+    box.animate([{ transform: c.style.transform || "none", opacity: 1 }, { transform: "translate(" + side * 115 + "%,-30px) rotate(" + side * 16 + "deg)", opacity: .2 }], { duration: 300, easing: "cubic-bezier(.4,0,.8,.6)", fill: "forwards" });
+    setTimeout(() => box.remove(), 300);
+  }
+  const id = fc.deck.shift(); fc.flipped = false; FC.rise = true; FC.pop = ok ? "ok" : "no"; haptic("light");
+  if (ok) { fc.known++; addPoints(1); }
+  else { fc.hard[id] = 1; fc.deck.splice(Math.min(fc.deck.length, 3 + Math.floor(Math.random() * 3)), 0, id); }
+  renderFlash();
+  if (act === "fc-know" || act === "fc-again") { const b = $('.fn-a [data-act="' + act + '"]'); if (b) b.focus({ preventScroll: true }); }
+}
+function fcPaint(dx) {
+  const c = $(".fn-d"); if (!c) return;
+  c.style.transform = dx ? "translateX(" + dx + "px) rotate(" + dx / 18 + "deg)" : "";
+  c.querySelector(".fn-s.ok").style.opacity = Math.max(0, Math.min(1, dx / 90)); c.querySelector(".fn-s.no").style.opacity = Math.max(0, Math.min(1, -dx / 90));
+}
+document.addEventListener("pointerdown", ev => {
+  if (FC.x !== null) return;                    // a second finger
+  FC.moved = false;
+  if (S.tab === "flash" && !ev.button && ev.target.closest(".fn-st .fn-d") && !ev.target.closest(".btn-round")) { FC.x = ev.clientX; FC.id = ev.pointerId; FC.t = Date.now(); FC.dx = 0; }
+});
+document.addEventListener("pointermove", ev => {
+  if (FC.x === null || ev.pointerId !== FC.id) return;
+  FC.dx = ev.clientX - FC.x; if (Math.abs(FC.dx) > 8) FC.moved = true;
+  if (FC.moved) fcPaint(FC.dx);
+});
+["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, ev => {
+  if (FC.x === null || ev.pointerId !== FC.id) return;
+  FC.x = null; const dx = Math.abs(FC.dx), c = $(".fn-d"); if (!FC.moved || !c) return;
+  setTimeout(() => { if (FC.x === null) FC.moved = false; }, 60);      // only the click of this very swipe is swallowed
+  if (t === "pointerup" && (dx > 90 || (dx > 40 && dx / Math.max(1, Date.now() - FC.t) > .5))) { fcGo(FC.dx > 0); return; }      // far enough, or a quick flick
+  const from = c.style.transform; fcPaint(0);
+  if (motionOK() && c.animate) c.animate([{ transform: from }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.3,1.5,.5,1)" });
+}));
 
 /* ---------- render: quiz ---------- */
 const qzPool = () => setItems().filter(it => it.e[7]);
