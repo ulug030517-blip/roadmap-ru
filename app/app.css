@@ -1220,22 +1220,15 @@ button.contact{cursor:pointer}
 #v-tasks .gcard{margin-top:12px}
 .rd-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:var(--saffron-soft);color:var(--lapis)}
 .rd-ic svg{width:23px;height:23px}
-.rd-tag{font-size:12.5px;font-weight:700;color:var(--lapis)}
 .rd-chev{flex:none;color:var(--line-strong)}
 /* open homework, above everything else */
 .rd-hw{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
 .rd-hw li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
-.rd-hw .rd-ic{width:38px;height:38px;border-radius:12px}
-.rd-hw .rd-ic svg{width:21px;height:21px}
 .rd-hw div{flex:1;min-width:0}
 .rd-hw small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
 .rd-hw b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
 .rd-hw .late small:first-child{color:var(--danger);font-weight:700}
-.rd-hw .late .rd-ic{background:color-mix(in srgb,var(--danger) 12%,var(--surface));color:var(--danger)}
 .rd-hw .btn{flex:none}
-.rd-more{margin:-4px 0 12px}
-.rd-more>summary{padding:4px 2px 8px;font-size:14px;font-weight:700;color:var(--lapis);cursor:pointer}
-.rd-more .rd-hw{margin:0}
 .rd-old .tasks{margin-top:12px}
 /* limited-time challenge */
 .rd-ch{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--turq) 35%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--turq) 8%,var(--surface));color:var(--ink);text-align:left;cursor:pointer}
@@ -1248,24 +1241,61 @@ button.contact{cursor:pointer}
 .ch-dots i.on{background:var(--turq);border-color:var(--turq)}
 /* the unit band */
 /* the light hero colour glows only behind large text: small text on it would be too weak (about 3.5 : 1) */
-.rd-band{position:relative;margin:0;padding:14px 16px 15px;border-radius:22px;color:var(--on-hero);overflow:hidden;background:radial-gradient(90% 100% at 0 100%,var(--hero-1),transparent 62%),linear-gradient(120deg,var(--hero-2),var(--hero-3))}
+.rd-band{position:relative;margin:0;padding:12px 16px 16px;border-radius:24px;color:var(--on-hero);overflow:hidden;box-shadow:0 12px 26px color-mix(in srgb,var(--hero-2) 26%,transparent);background:radial-gradient(38% 90% at 0 100%,var(--hero-1),transparent 62%),linear-gradient(120deg,var(--hero-2),var(--hero-3))}
 .rd-band::after,.rd-hero::after{content:"";position:absolute;right:-46px;top:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
-.rd-bl{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;line-height:1.3}
-.rd-bl span:last-child{text-align:right;text-wrap:balance}
 /* the book level is a button of its own: students look for "B1", not for the unit */
-.rd-lvb{position:relative;display:inline-flex;flex:none;align-items:center;gap:2px;min-height:34px;margin:-2px 0 0 -2px;padding:0 7px 0 12px;border:0;border-radius:99px;background:var(--on-hero);color:var(--hero-2);font:inherit;font-size:14.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.rd-lvb{position:relative;display:inline-flex;flex:none;align-items:center;gap:2px;min-height:34px;margin:0;padding:0 7px 0 12px;border:0;border-radius:99px;background:var(--on-hero);color:var(--hero-2);font:inherit;font-size:14.5px;font-weight:700;white-space:nowrap;cursor:pointer}
 .rd-lvb::before{content:"";position:absolute;inset:-5px}      /* 44 px to tap */
 .rd-lvb svg{width:17px;height:17px}
 .rd-lvb:active{transform:scale(.97)}
-.rd-bt{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
-.rd-bt h2{margin:0;font:inherit;min-width:0}
-.rd-pick{display:flex;align-items:center;gap:5px;min-height:44px;margin:0 -8px;padding:0 8px;border:0;border-radius:12px;background:transparent;color:var(--on-hero);font-family:var(--font-dict);font-size:29px;font-weight:700;line-height:1.1;cursor:pointer}
+.rd-bt{position:relative;z-index:1;display:flex;align-items:center;gap:4px}
+.rd-bt h2{flex:1;margin:0;font:inherit;min-width:0}
+.rd-lvb i{font-style:normal}
+.rd-pick span{white-space:nowrap}
+.rd-pick{display:flex;align-items:center;gap:5px;min-height:44px;margin:0;padding:0 8px;border:0;border-radius:12px;background:transparent;color:var(--on-hero);font-family:inherit;font-size:17px;font-weight:700;line-height:1.1;cursor:pointer}
 .rd-lvb:focus-visible,.rd-pick:focus-visible,.rd-arr button:focus-visible{outline-color:var(--on-hero)}
 .rd-arr{display:flex;flex:none;align-items:center;gap:8px}
 .rd-arr button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:var(--on-hero);cursor:pointer}
 .rd-arr button:disabled{opacity:.35;cursor:default}
-.rd-bar{position:relative;z-index:1;display:block;height:7px;margin-top:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}
-.rd-bar i{display:block;height:100%;border-radius:4px;background:#FFD43B;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rd-do{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin:10px 0 14px}
+.rd-do p{flex:1;min-width:0;margin:0}
+.rd-do b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--font-dict);font-size:22px;line-height:1.15}
+.rd-tag{display:block;font-size:13.5px;font-weight:700}
+.rd-dr{position:relative;flex:none;display:grid;place-items:center;width:66px;height:66px;font-size:20px;font-weight:800}
+.rd-dr span{position:relative}
+.rd-dr svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.rd-dr circle{fill:none;stroke-width:6;stroke:rgba(255,255,255,.28)}
+.rd-dr .v{stroke:#FFD43B;stroke-linecap:round}
+.rd-start{position:relative;z-index:1;width:100%;min-height:52px;padding:8px 14px;border:0;border-radius:16px;background:var(--on-hero);color:var(--hero-2);font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.rd-start:active,button.td-x:active{transform:scale(.98)}
+.rd-start:focus-visible{outline:3px solid var(--on-hero);outline-offset:2px}
+/* homework: the most urgent task, the others behind it */
+.td-hw{position:relative;margin:0 0 14px}
+.td-many{margin-bottom:24px}
+.td-hw>i{position:absolute;inset:0;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);transform-origin:50% 100%}
+.td-hw .s1{transform:translateY(7px) scaleX(.955)}
+.td-hw .s2{transform:translateY(14px) scaleX(.91);opacity:.75}
+.td-hc{position:relative;display:flex;align-items:center;gap:10px;padding-right:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.td-hb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:62px;padding:9px 0 9px 14px;border:0;border-radius:18px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.td-hb>span{flex:1;min-width:0}
+.td-hb small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.td-hb b,.td-hb .nt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-hb b{font-size:15.5px;line-height:1.3}
+.td-hc.late small:first-child{color:var(--danger);font-weight:700}
+.td-hb em{flex:none;display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border-radius:14px;background:color-mix(in srgb,var(--lapis) 9%,var(--surface));color:var(--ink);font-style:normal;font-size:15px;font-weight:800}
+.td-hb svg{flex:none;color:var(--muted)}
+.td-hc>.btn{flex:none}
+/* review, missions, challenge */
+.td-xs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:12px 0 0}
+.td-x{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;margin:0;padding:9px 6px 10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:inherit;line-height:1.4}
+button.td-x{cursor:pointer}
+.td-x b{font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.td-x b i{font-style:normal}
+.td-x small{max-width:100%;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-x .mi-bar{width:74%;margin-top:4px}
+.td-x .mi-bar i{background:var(--turq)}
+#dlg-me .rd-hw li{border:1px solid var(--line);box-shadow:none}
+#dlg-me .rd-ch{margin:4px 0}
 .rd-mine{display:flex;width:max-content;max-width:100%;margin:10px auto 0}
 /* first visits: language on top */
 .rd-lang{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-size:14.5px}
@@ -1290,15 +1320,14 @@ button.contact{cursor:pointer}
 .rd-stop.done .rd-dot::before{display:none}
 .rd-stop.on .rd-dot{color:var(--lapis)}
 .rd-stop.done.on .rd-dot{color:var(--on-lapis)}
-.rd-stop.now{width:max-content;right:auto;left:var(--x);padding:0;transform:translate(-50%,-50%);z-index:2}
-.rd-stop.now .rd-dot{width:72px;height:72px;font-size:21px;color:var(--lapis);background:conic-gradient(var(--saffron) calc(var(--p,0) * 1%),color-mix(in srgb,var(--saffron) 38%,var(--surface)) 0)}
-.rd-stop.now .rd-dot::before{display:block;inset:5px}
-.rd-stop.now .rd-dot::after{content:"";position:absolute;inset:-13px;z-index:-1;border-radius:50%;background:color-mix(in srgb,var(--saffron) 18%,transparent)}
+.rd-stop.now{gap:24px;z-index:1}
+.rd-stop.now .rd-dot{color:var(--lapis)}
+.rd-stop.now .rd-lab>b{color:var(--ink)}
+.rd-stop.now .rd-dot::after{content:"";position:absolute;inset:-12px;z-index:-1;border-radius:50%;background:color-mix(in srgb,var(--saffron) 18%,transparent)}
 .rd-stop.now.done .rd-dot{background:var(--lapis);color:var(--on-lapis)}
-.rd-stop.now.done .rd-dot::before{display:none}
 .rd-lab{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .rd-lab>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--font-dict);font-size:16.5px;line-height:1.18;color:var(--ink);text-shadow:0 0 4px var(--paper),0 0 4px var(--paper),0 0 8px var(--paper)}
-.rd-stop:not(.done):not(.on) .rd-lab>b{color:var(--muted)}
+.rd-stop:not(.done):not(.on):not(.now) .rd-lab>b{color:var(--muted)}
 .rd-lab .gz-stars{margin-top:2px}
 .rd-stop.boss .rd-dot{width:62px;height:62px;border-radius:20px;background:#26305A;color:#FFD34E;box-shadow:0 0 0 5px var(--paper),0 8px 18px rgba(38,48,90,.3)}
 .rd-stop.boss .rd-dot::before{display:none}
@@ -1308,15 +1337,6 @@ button.contact{cursor:pointer}
 .rd-stop.boss.won .rd-dot{background:linear-gradient(145deg,#F6C744,#D9A520);color:#fff}
 .rd-stop.boss.won small{color:var(--turq);font-weight:700}
 .rd-lab small{font-size:12.5px}
-/* the card next to the current stop */
-.rd-call{position:absolute;z-index:1;padding:12px 14px 14px;border-radius:18px;background:var(--surface);box-shadow:0 2px 4px color-mix(in srgb,var(--ink) 6%,transparent),0 14px 34px color-mix(in srgb,var(--ink) 14%,transparent);border:1px solid var(--line)}
-.rd-call.l{left:calc(var(--x) + 62px);right:0}
-.rd-call.r{left:0;right:calc(100% - var(--x) + 62px)}
-.rd-call::before{content:"";position:absolute;top:44px;width:14px;height:14px;background:var(--surface);border:1px solid var(--line);transform:rotate(45deg)}
-.rd-call.l::before{left:-8px;border-top-color:transparent;border-right-color:transparent;border-radius:0 0 0 3px}
-.rd-call.r::before{right:-8px;border-bottom-color:transparent;border-left-color:transparent;border-radius:0 3px 0 0}
-.rd-call>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:1px 0 9px;font-family:var(--font-dict);font-size:18.5px;line-height:1.18}
-.rd-call .btn{width:100%;padding-left:8px;padding-right:8px}
 .rd-wb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
 /* which book? (no class level yet) */
 .rd-ask{text-align:center}
@@ -1380,15 +1400,12 @@ button.contact{cursor:pointer}
 .rs-pic i{position:absolute;left:-12px;top:-14px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--saffron);color:var(--on-saffron);box-shadow:0 0 0 3px var(--surface);font-size:16px;font-style:normal;font-weight:800;line-height:1}
 .rd-stop.rs.l{padding-left:calc(var(--x) - 54px)}
 .rd-stop.rs.r{padding-right:calc(100% - var(--x) - 54px)}
-.rd-stop.rs.now{padding:0}
 .rd-stop.rs:active .rs-pic{transform:rotate(2deg) scale(.95)}
 .rd-stop.rs:focus-visible .rs-pic{outline:3px solid var(--lapis);outline-offset:6px}
 .rd-stop.rs.done .rs-pic i{background:var(--lapis);color:var(--on-lapis)}
 .rd-stop.rs.done small{color:var(--turq);font-weight:700}
 .rd-road .rd-stop.rs .rd-lab>b{color:var(--ink)}
 .rd-stop.rs.now .rs-pic{box-shadow:0 0 0 4px var(--surface),0 0 0 13px color-mix(in srgb,var(--saffron) 20%,transparent),0 10px 24px color-mix(in srgb,var(--ink) 24%,transparent)}
-.rd-call.rs.l{left:calc(var(--x) + 74px)}
-.rd-call.rs.r{right:calc(100% - var(--x) + 74px)}
 /* the next story, large, on top of its list.
    --c1 = the colour of the picture; darkened to 62% white stands on every one of them with 5:1 (tests/story-test.html, part 6) */
 .rs-next{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px color-mix(in srgb,var(--c1) 34%,transparent)}
@@ -1460,25 +1477,23 @@ html.rs-lock,html.rs-lock body{overflow:hidden}
 .rs-x{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top,0px));display:grid;place-items:center;width:40px;height:40px;padding:0;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(6,18,46,.62);color:#fff;cursor:pointer}
 .rs-box.on .rs-x{display:none}
 @media (min-width:560px){.rs-box{background:var(--paper)}}
-@media (max-width:340px){.rd-call.l{left:calc(var(--x) + 50px)}.rd-call.r{right:calc(100% - var(--x) + 50px)}.hd-pill{padding:0 8px}.rd-call.rs.l{left:calc(var(--x) + 68px)}.rd-call.rs.r{right:calc(100% - var(--x) + 68px)}}
+@media (max-width:350px){.rd-lvb i{display:none}}
+@media (max-width:340px){.hd-pill{padding:0 8px}}
 @media (min-width:760px){.rd-cta{bottom:96px}}
 @media (prefers-reduced-motion:no-preference){
   .rd-stop.now .rd-dot::after{animation:rdpulse 2.6s ease-in-out infinite}
   .fx-in .rd-gone{animation:rddraw 1s .1s ease-out backwards}
   .fx-in .rd-stop{animation:rdpop .45s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--i,0) * .09s)}
-  .fx-in .rd-stop.now{animation-name:rdpopnow}
-  .fx-in .rd-call{animation:fxup .45s .35s ease-out backwards}
   .fx-in .rd-ring .v{animation:rdring 1s ease-out backwards}
   .ch-dots i.fx-just{animation:fxpulse .7s ease-out 2}
   .fx-in .rs-cov img{animation:rszoom 1.3s cubic-bezier(.2,.7,.3,1) backwards}
   .fx-in .rs-cov::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%);animation:rsshine .9s .45s ease-in-out}
   .fx-in .rs-go{animation:rsgo .5s .95s ease-out}
 }
-@media (prefers-reduced-motion:reduce){.hd-ring.v,.hd-st .fl,.hd-st .gbar span,.rd-bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.hd-ring.v,.hd-st .fl,.hd-st .gbar span,.mi-bar i{transition:none}}
 @keyframes rdpulse{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.07);opacity:1}}
 @keyframes rddraw{from{opacity:0}}
 @keyframes rdpop{from{opacity:0;transform:translateY(-50%) scale(.8)}}
-@keyframes rdpopnow{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
 @keyframes rdring{from{stroke-dashoffset:220}}
 @keyframes rszoom{from{transform:scale(1.14)}}
 @keyframes rsshine{to{transform:translateX(330%)}}

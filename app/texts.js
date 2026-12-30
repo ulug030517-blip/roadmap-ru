@@ -645,7 +645,7 @@ Object.assign(I18N.kaa, {
 });
 /* Road map, lesson pages, New Year challenge */
 Object.assign(I18N.uz, {
-  "Дорога": "Yo'l", "Домашнее задание": "Uy vazifasi", "Срок прошёл:": "Muddat o'tdi:", "Задание до {d}": "Topshiriq muddati: {d}", "Ещё заданий: {n}": "Yana topshiriqlar: {n}",
+  "Дорога": "Yo'l", "Домашнее задание": "Uy vazifasi", "Срок прошёл:": "Muddat o'tdi:", "Задание до {d}": "Topshiriq muddati: {d}",
   "Заданий пока нет. Когда учитель задаст домашнее задание, оно появится вверху этой страницы.": "Hozircha topshiriq yo'q. O'qituvchi uy vazifasi berganda, u shu sahifaning yuqorisida paydo bo'ladi.",
   "Выполненные задания": "Bajarilgan topshiriqlar", "Полезные фразы и упражнения": "Foydali iboralar va mashqlar", "К уроку {l}": "{l} darsiga", "К дороге": "Yo'lga",
   "По какому учебнику вы занимаетесь?": "Qaysi darslik bo'yicha o'qiyapsiz?",
@@ -663,7 +663,7 @@ Object.assign(I18N.uz, {
   "{n} правильных ответов за день": "Bir kunda {n} ta to'g'ri javob", "Слова из навыков": "Ko'nikma so'zlari"
 });
 Object.assign(I18N.kaa, {
-  "Дорога": "Jol", "Домашнее задание": "Úy tapsırması", "Срок прошёл:": "Múddet ótti:", "Задание до {d}": "Tapsırma múddeti: {d}", "Ещё заданий: {n}": "Jáne tapsırmalar: {n}",
+  "Дорога": "Jol", "Домашнее задание": "Úy tapsırması", "Срок прошёл:": "Múddet ótti:", "Задание до {d}": "Tapsırma múddeti: {d}",
   "Заданий пока нет. Когда учитель задаст домашнее задание, оно появится вверху этой страницы.": "Házirshe tapsırma joq. Muǵallim úy tapsırmasın bergende, ol usı bettiń joqarısında payda boladı.",
   "Выполненные задания": "Orınlanǵan tapsırmalar", "Полезные фразы и упражнения": "Paydalı sóz dizbekleri hám shınıǵıwlar", "К уроку {l}": "{l} sabaǵına",
   "К дороге": "Jolǵa", "По какому учебнику вы занимаетесь?": "Qaysı sabaqlıq boyınsha oqıp atırsız?",
@@ -699,6 +699,7 @@ Object.assign(I18N.kaa, {
 });
 /* the three steps of the word practice (2026-12-29) */
 Object.assign(I18N.uz, {
+  "Все задания": "Barcha vazifalar", "Миссии": "Missiyalar", "Марафон": "Marafon", "Повторено": "Takrorlandi",
   "Настройки карточек": "Kartochka sozlamalari", "Знали сразу": "Darrov bildingiz", "Повторите ещё раз": "Yana bir takrorlang",
   "До {n} места: {x} XP": "{n}-o'ringacha: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP oldindasiz", "Осталось дней: {n}": "Qolgan kunlar: {n}",
   "Выберите уровень": "Darajani tanlang",
@@ -713,6 +714,7 @@ Object.assign(I18N.uz, {
   "Сколько времени?": "Qancha vaqt?"
 });
 Object.assign(I18N.kaa, {
+  "Все задания": "Barlıq tapsırmalar", "Миссии": "Missiyalar", "Марафон": "Marafon", "Повторено": "Tákirarlandı",
   "Настройки карточек": "Kartochka sazlawları", "Знали сразу": "Birden bildińiz", "Повторите ещё раз": "Jáne bir tákirarlań",
   "До {n} места: {x} XP": "{n}-orınǵa shekem: {x} XP", "Вы впереди на {x} XP": "Siz {x} XP aldasız", "Осталось дней: {n}": "Qalǵan kúnler: {n}",
   "Выберите уровень": "Dárejeni tańlań",

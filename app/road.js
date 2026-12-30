@@ -135,9 +135,9 @@ function rdRet() {
 function rdHome() {
   const here = rdHere(), gap = RD.lv ? "" : rdGap();
   if (gap === "load") return '<p class="hint center">' + L("Загружаем прогресс…") + '</p>';
-  if (gap) return rdAsk();
+  if (gap) return rdAsk() + rdTiles();
   const lv = RD.lv || here.lv, un = RD.lv ? RD.un : here.un, wb = Object.keys(rdIdx(lv)[un] || {}).filter(c => /^WB /.test(c));
-  return rdBand(lv, un, here) + rdRoad(lv, un, here) +
+  return rdBand(lv, un, here) + rdTiles() + rdRoad(lv, un, here) +
     (wb.length ? '<div class="rd-wb">' + wb.map(c => '<button type="button" class="chip" data-act="rd-words" data-lv="' + esc(lv) + '" data-un="' + un + '" data-c="' + esc(c) + '"><span aria-hidden="true">' + SKILL[c.slice(3)][0] + '</span> <span lang="en">' + esc(srcName(c)) + '</span> · ' + words(rdIdx(lv)[un][c].length) + '</button>').join("") + '</div>' : "");
 }
 const rdLvBtns = (act, cur, list) => (list || LEVELS.filter(l => rdUnits(l.k).length)).map(l => '<button type="button" data-act="' + act + '" data-lv="' + esc(l.k) + '" style="--c:var(' + l.c + ')"' + (cur == null ? "" : ' aria-pressed="' + (cur === l.k) + '"') + '>' + esc(l.n) + '</button>').join("");
@@ -146,50 +146,72 @@ function rdAsk(practice) {
   return '<section class="gcard rd-ask"><h3>' + L("По какому учебнику вы занимаетесь?") + '</h3><p class="gc-note">' + L("Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.") + '</p><div class="rd-lvs">' + rdLvBtns("rd-level") + '</div>' +
     (practice ? '<button type="button" class="btn btn-ghost btn-small" data-act="lv" data-lv="">' + L("Все уровни сразу") + '</button>' : "") + '</section>';
 }
+/** the stops of a unit, and the one the student should open now: the class's lesson, else the first that isn't done (a story: not read yet); -1 = all done */
+function rdStops(lv, un, here) {
+  const les = rdLessons(lv, un), sy = les.length ? rsGet(lv, un) : null, mine = !!here && here.lv === lv && here.un === un, stops = les.map(o => { const p = rdProg(o); return { o: o, p: p, done: p.done }; });
+  if (sy) stops.splice(les.filter(o => o.l.slice(-1) <= (sy.d || "C")).length, 0, { s: sy, done: rsDone(sy) });      // the unit's story stands after lesson C (stories.js may name another one)
+  let now = mine && here.l ? stops.findIndex(x => x.o && x.o.l === here.l) : -1; const today = now >= 0;
+  if (!today) now = stops.findIndex(x => x.s ? !rsBest(x.s) : !x.done);
+  return { list: stops, now: now, today: today, mine: mine };
+}
+/** the orange card: the level, the unit and the one thing to do now */
 function rdBand(lv, un, here) {
-  const us = rdUnits(lv), i = us.indexOf(un), ps = rdLessons(lv, un).map(rdProg), done = ps.filter(p => p.done).length;
-  const arrow = (to, ic, txt) => '<button type="button" data-act="rd-go" data-lv="' + esc(lv) + '" data-un="' + (to || "") + '"' + (to ? "" : " disabled") + ' aria-label="' + txt + '">' + ic + '</button>';
-  return '<section class="rd-band"><div class="rd-bl"><button type="button" class="rd-lvb" data-act="rd-pick" aria-haspopup="dialog" aria-label="Roadmap ' + esc(LV[lv].n) + '. ' + L("Выбрать другой уровень") + '"><span lang="en">Roadmap ' + esc(LV[lv].n) + '</span>' + RD_IC.down + '</button><span>' + L("Уроков пройдено: {a} из {b}").replace("{a}", done).replace("{b}", ps.length) + '</span></div>' +
-    '<div class="rd-bt"><h2><button type="button" class="rd-pick" data-act="rd-pick" aria-haspopup="dialog" aria-label="Unit ' + un + '. ' + L("Выбрать другой юнит") + '"><span lang="en">Unit ' + un + '</span>' + RD_IC.down + '</button></h2>' +
-    '<div class="rd-arr">' + arrow(us[i - 1], RD_IC.back, L("Предыдущий юнит")) + arrow(us[i + 1], RD_IC.next, L("Следующий юнит")) + '</div></div>' +
-    '<span class="rd-bar"><i data-fxw="tasks.unit.' + lv + un + '" style="width:' + Math.round(ps.reduce((s, p) => s + p.pct, 0) / (ps.length || 1)) + '%"></i></span></section>' +
-    (here && (here.lv !== lv || here.un !== un) ? '<button type="button" class="btn btn-ghost btn-small rd-mine" data-act="rd-here">' + (here.l ? L("К уроку группы: {l}").replace("{l}", (here.lv !== lv ? LV[here.lv].n + " " : "") + here.l) : L("Вернуться в Unit {n}").replace("{n}", here.un)) + '</button>' : "");
+  const us = rdUnits(lv), i = us.indexOf(un), T = rdStops(lv, un, here), x = T.list[T.now], les = T.list.filter(s => s.o), nu = us[i + 1], to = ' data-lv="' + esc(lv) + '" data-un="';
+  const arrow = (u, ic, txt) => '<button type="button" data-act="rd-go"' + to + (u || "") + '"' + (u ? "" : " disabled") + ' aria-label="' + txt + '">' + ic + '</button>';
+  let tag, name, code, pct, act = "", btn = "";
+  if (x && x.o) {
+    pct = x.p.pct; code = x.o.l; name = rdTitle(x.o); tag = T.today ? L("Сегодня в классе") : pct || T.now ? L("Продолжите здесь") : L("Начните здесь");
+    act = ' data-act="rd-les" data-lv="' + esc(lv) + '" data-l="' + code + '"'; btn = x.done ? L("Повторить", "review") : pct ? L("Продолжить") : L("Начать");
+  } else if (x) { pct = 0; code = "📖"; name = x.s.t; tag = L("Продолжите здесь"); act = rsOpenAct(x.s); btn = rsMem().p[x.s.id] ? L("Продолжить") : L("Читать"); }
+  else {
+    const boss = bossSize(lv, un) >= BOSS.MIN && !bossBeaten(lv, un); pct = 100; tag = "✓ Unit " + un;
+    code = boss ? "👑" : "✓"; name = boss ? L("Босс юнита") : "Unit " + un;
+    if (boss) { act = ' data-act="boss"' + to + un + '"'; btn = bossTxt(un); } else if (nu) { act = ' data-act="rd-go"' + to + nu + '"'; btn = L("Дальше: Unit {n}").replace("{n}", nu); }
+  }
+  const C = 2 * Math.PI * 30, en = x ? ' lang="en"' : "";
+  return '<section class="rd-band"><div class="rd-bt"><button type="button" class="rd-lvb" data-act="rd-pick" aria-haspopup="dialog" aria-label="Roadmap ' + esc(LV[lv].n) + '. ' + L("Выбрать другой уровень") + '"><span lang="en"><i>Roadmap </i>' + esc(LV[lv].n) + '</span>' + RD_IC.down + '</button>' +
+    '<h2><button type="button" class="rd-pick" data-act="rd-pick" aria-haspopup="dialog" aria-label="Unit ' + un + '. ' + L("Уроков пройдено: {a} из {b}").replace("{a}", les.filter(s => s.done).length).replace("{b}", les.length) + '. ' + L("Выбрать другой юнит") + '"><span lang="en">Unit ' + un + '</span>' + RD_IC.down + '</button></h2>' +
+    '<div class="rd-arr">' + arrow(us[i - 1], RD_IC.back, L("Предыдущий юнит")) + arrow(nu, RD_IC.next, L("Следующий юнит")) + '</div></div>' +
+    '<div class="rd-do"><div class="rd-dr" role="img" aria-label="' + pct + '%"><svg viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="30"/>' + (pct ? '<circle class="v" cx="33" cy="33" r="30" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"/>' : "") + '</svg><span>' + code + '</span></div>' +
+    '<p><span class="rd-tag">' + tag + '</span><b' + en + '>' + esc(name) + '</b></p></div>' + (btn ? '<button type="button" class="rd-start"' + act + '>' + btn + '</button>' : "") + '</section>' +
+    (here && !T.mine ? '<button type="button" class="btn btn-ghost btn-small rd-mine" data-act="rd-here">' + (here.l ? L("К уроку группы: {l}").replace("{l}", (here.lv !== lv ? LV[here.lv].n + " " : "") + here.l) : L("Вернуться в Unit {n}").replace("{n}", here.un)) + '</button>' : "");
+}
+/** three small tiles: the word review, the missions, the challenge; their full texts stand in sheets */
+function rdTiles() {
+  const d = GM.data || {}, w = d.words || {}, ms = Array.isArray(d.missions) ? d.missions : [], c = d.ch, out = [];
+  const tile = (k, at, ic, num, t, pct) => '<button type="button" class="td-x" ' + at + ' data-fxs="tasks.' + k + '" data-v="' + pct + '"><b><i aria-hidden="true">' + ic + '</i> ' + num + '</b><small>' + t + '</small><span class="mi-bar"><i data-fxw="tasks.' + k + '" style="width:' + pct + '%"></i></span></button>';
+  const sheet = k => 'data-act="me-open" data-me="' + k + '" aria-haspopup="dialog"';
+  if ((w.l || []).length || (w.m || []).length) {
+    const ids = dueIds(), n = Math.max(ids.length, (w.dueN || 0) - Object.keys(RV_DONE).length);
+    out.push(ids.length ? '<button type="button" class="td-x" data-act="rv-go" aria-label="' + L("Пора повторить: {n}").replace("{n}", words(n)) + '"><b><i aria-hidden="true">🔁</i> ' + n + '</b><small>' + L("Повторить", "review") + '</small></button>'
+      : '<p class="td-x"><b><i aria-hidden="true">🔁</i> ✓</b><small>' + L("Повторено") + '</small></p>');
+  }
+  if (ms.length) out.push(tile("mis", sheet("tdmis"), "🎯", ms.filter(m => m.done).length + "/" + ms.length, L("Миссии"), Math.round(ms.reduce((s, m) => s + (m.done ? 1 : Math.min(1, m.have / m.need)), 0) * 100 / ms.length)));
+  if (chalCard()) { const n = Math.min(c.need, (c.days || []).length); out.push(tile("ch", sheet("tdch"), "🎄", n + "/" + c.need, L("Марафон"), Math.round(n * 100 / c.need))); }
+  return out.length ? '<div class="td-xs">' + out.join("") + '</div>' : "";
 }
 const RD_X = [64, 268, 74, 262];                       // stop centres, of 343 (the road stretches with the screen)
 function rdRoad(lv, un, here) {
-  const les = rdLessons(lv, un), ps = les.map(rdProg), sy = les.length ? rsGet(lv, un) : null, mine = !!here && here.lv === lv && here.un === un, us = rdUnits(lv), nextU = us[us.indexOf(un) + 1];
-  const stops = les.map((o, i) => ({ o: o, p: ps[i], done: ps[i].done }));
-  if (sy) stops.splice(les.filter(o => o.l.slice(-1) <= (sy.d || "C")).length, 0, { s: sy, done: rsDone(sy) });      // the unit's story stands after lesson C (stories.js may name another one)
-  const n = stops.length;
-  let now = mine && here.l ? stops.findIndex(x => x.o && x.o.l === here.l) : -1, y;
-  const today = now >= 0;
-  if (mine && now < 0) now = stops.findIndex(x => x.s ? !rsBest(x.s) : !x.done);      // no class lesson: the first one that isn't done (a story: not read yet)
-  const pts = []; y = now === 0 ? 62 : 44;
-  stops.forEach((x, i) => { if (x.s) y += i && i - 1 === now ? 14 : 4; pts.push([RD_X[i % 4], y]); y += (i === now ? 128 : 104) + (x.s ? 2 : 0); });
+  const T = rdStops(lv, un, here), stops = T.list, n = stops.length, us = rdUnits(lv), nextU = us[us.indexOf(un) + 1], pts = [];
+  let y = 42;
+  stops.forEach((x, i) => { pts.push([RD_X[i % 4], y]); y += 94; });
   const boss = bossSize(lv, un) >= BOSS.MIN, won = boss && bossBeaten(lv, un);
   if (boss) { pts.push([n % 2 ? 262 : 122, y]); y += 44; } else y -= 60;
   const road = pts.slice(1).map((b, i) => { const a = pts[i], d = Math.round((b[1] - a[1]) * .72); return "M" + a[0] + " " + a[1] + "C" + a[0] + " " + (a[1] + d) + " " + b[0] + " " + (b[1] - d) + " " + b[0] + " " + b[1]; });
   const at = i => '--x:' + (pts[i][0] * 100 / 343).toFixed(1) + '%;--i:' + i, side = i => pts[i][0] < 172 ? "l" : "r";
-  const call = (i, cls, tag, t, go, btn) => '<div class="rd-call' + cls + ' ' + side(i) + '" style="' + at(i) + ';top:' + (pts[i][1] - 54) + 'px"><span class="rd-tag">' + tag + '</span><b lang="en">' + esc(t) + '</b>' +
-    '<button type="button" class="btn btn-primary btn-small"' + go + '>' + btn + '</button></div>';
   let h = '<div class="rd-road" style="height:' + y + 'px"><svg viewBox="0 0 343 ' + y + '" preserveAspectRatio="none" aria-hidden="true"><path class="rd-base" d="' + road.join("") + '"/>' +
     road.map((d, i) => stops[i].done ? '<path class="rd-gone" d="' + d + '"/>' : "").join("") + '<path class="rd-mid" d="' + road.join("") + '"/></svg>';
   stops.forEach((x, i) => {
-    const cur = i === now;
-    if (x.s) {
-      h += rsStop(x.s, side(i), at(i) + ';top:' + pts[i][1] + 'px', cur);
-      if (cur) h += call(i, " rs", L("Продолжите здесь"), x.s.t, rsOpenAct(x.s), rsMem().p[x.s.id] ? L("Продолжить") : L("Читать"));
-      return;
-    }
-    const o = x.o, p = x.p, t = rdTitle(o), go = ' data-act="rd-les" data-lv="' + esc(lv) + '" data-l="' + o.l + '"';
-    h += '<button type="button" class="rd-stop ' + side(i) + (p.done ? " done" : p.pct ? " on" : "") + (cur ? " now" : "") + '"' + go + ' style="' + at(i) + ';top:' + pts[i][1] + 'px;--p:' + p.pct + '" aria-label="' + esc(L("Урок") + " " + o.l + ": " + t + ", " + p.pct + "%") + '">' +
-      '<span class="rd-dot" data-fxs="rd.' + lv + o.l + '" data-v="' + (p.done ? 1 : 0) + '" data-fxb="1"><b>' + o.l + '</b></span>' + (cur ? "" : '<span class="rd-lab"><b lang="en">' + esc(t) + '</b>' + rdSub(o, p) + '</span>') + '</button>';
-    if (cur) h += call(i, "", today ? L("Сегодня в классе") : p.pct || i ? L("Продолжите здесь") : L("Начните здесь"), t, go, p.done ? L("Повторить", "review") : p.pct ? L("Продолжить") : L("Начать"));
+    const pos = at(i) + ';top:' + pts[i][1] + 'px', cur = i === T.now;
+    if (x.s) { h += rsStop(x.s, side(i), pos, cur); return; }
+    const o = x.o, p = x.p, t = rdTitle(o);
+    h += '<button type="button" class="rd-stop ' + side(i) + (p.done ? " done" : p.pct ? " on" : "") + (cur ? " now" : "") + '" data-act="rd-les" data-lv="' + esc(lv) + '" data-l="' + o.l + '" style="' + pos + ';--p:' + p.pct + '" aria-label="' + esc(L("Урок") + " " + o.l + ": " + t + ", " + p.pct + "%") + '">' +
+      '<span class="rd-dot" data-fxs="rd.' + lv + o.l + '" data-v="' + (p.done ? 1 : 0) + '" data-fxb="1"><b>' + o.l + '</b></span><span class="rd-lab"><b lang="en">' + esc(t) + '</b>' + rdSub(o, p) + '</span></button>';
   });
   if (boss) h += '<button type="button" class="rd-stop boss ' + side(n) + (won ? " won" : "") + '" data-act="boss" data-lv="' + esc(lv) + '" data-un="' + un + '" style="' + at(n) + ';top:' + pts[n][1] + 'px"><span class="rd-dot" data-fxs="rd.boss.' + lv + un + '" data-v="' + (won ? 1 : 0) + '" data-fxb="1">' + RD_IC.crown + '</span>' +
     '<span class="rd-lab"><b>' + L("Босс юнита") + '</b><small>' + (won ? "✓ " + L("Побеждён") : L("+{n} XP за победу").replace("{n}", BOSS.XP)) + '</small></span></button>';
   h += '</div>';
-  if (n && nextU && ps.every(p => p.done)) h += '<div class="btnrow center rd-on"><button type="button" class="btn btn-ghost" data-act="rd-go" data-lv="' + esc(lv) + '" data-un="' + nextU + '">' + L("Дальше: Unit {n}").replace("{n}", nextU) + ' ›</button></div>';
+  if (n && nextU && stops.every(x => x.s || x.done)) h += '<div class="btnrow center rd-on"><button type="button" class="btn btn-ghost" data-act="rd-go" data-lv="' + esc(lv) + '" data-un="' + nextU + '">' + L("Дальше: Unit {n}").replace("{n}", nextU) + ' ›</button></div>';
   return h;
 }
 /** the second line under a stop's name */

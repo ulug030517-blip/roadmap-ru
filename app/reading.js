@@ -48,12 +48,12 @@ function rsWarm() {
 const rsOpenAct = x => ' data-act="rs-open" data-lv="' + esc(x.lv) + '" data-un="' + x.u + '"';
 
 /* ---- where a story can be opened ---- */
-/** the stop on the road; cur = the student is here now (the card beside it has the name) */
+/** the stop on the road; cur = the student is here now */
 function rsStop(x, side, pos, cur) {
   const dn = rsDone(x);
   return '<button type="button" class="rd-stop rs ' + side + (dn ? " done" : rsBest(x) ? " on" : "") + (cur ? " now" : "") + '"' + rsOpenAct(x) + ' style="' + pos + '" aria-label="' + esc(L("История") + ": " + x.t + ", " + rsLine(x)) + '">' +
     '<span class="rs-pic" data-fxs="rd.' + x.id + 'R" data-v="' + (dn ? 1 : 0) + '" data-fxb="1">' + rsImg(x, 108, 76) + '<i aria-hidden="true">' + (dn ? "✓" : "📖") + '</i></span>' +
-    (cur ? "" : '<span class="rd-lab"><b lang="en">' + esc(x.t) + '</b><small>' + L("История") + ' · ' + rsLine(x) + '</small></span>') + '</button>';
+    '<span class="rd-lab"><b lang="en">' + esc(x.t) + '</b><small>' + L("История") + ' · ' + rsLine(x) + '</small></span></button>';
 }
 /** the level of the list: the one chosen there, else the student's (A2+ has no stories) */
 function rsMine() {

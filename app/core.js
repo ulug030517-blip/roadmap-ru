@@ -481,33 +481,47 @@ function renderTasks() {
     return;
   }
   if (RD.les && !rdLesson(RD.les.lv, RD.les.l)) RD.les = null;
-  const h = RD.les ? rdPageHtml() : langFirst() + hwTop() + chalCard() + rdHome() + reviewCard() + missionsCard() + hwRest();
+  const h = RD.les ? rdPageHtml() : langFirst() + hwTop() + rdHome() + (hwOpen().length ? "" : hwRest());      // with open homework the finished ones stand in its sheet
+  if (!RD.les) tdSheets();
   if (h === RD.html) return;                                 // fresh data, same page: keep it as it is
-  const open = [".rd-more", ".rd-old"].filter(s => { const d = el.querySelector(s); return d && d.open; });
+  const old = el.querySelector(".rd-old"), open = old && old.open;
   if (FXV["tasks.enter"]) el.classList.remove("fx-in");      // the entrance plays once per visit
   el.innerHTML = RD.html = h;
-  open.forEach(s => { const d = el.querySelector(s); if (d) d.open = true; });
+  if (open && el.querySelector(".rd-old")) el.querySelector(".rd-old").open = true;
   fxEnter(el, "tasks.enter");
 }
 /** the first visits: the language switch on top, until a language is tapped (later it is in the profile, the theme gallery and the footer) */
 const langFirst = () => !lsGet(K_LANG, "") ? '<div class="rd-lang"><b>Язык · Til</b>' + langSw() + '</div>' :
   LANG === "en" && !lsGet(K_TR, "") ? '<div class="rd-lang"><b>' + TR_LABEL + '</b>' + trSw() + '</div>' : "";
 const taskNeed = t => L("Нужно ") + (t.type === "cards" ? L("пройти все карточки") : L("набрать не меньше ") + (t.minScore || 70) + "%");
-/** open homework as strips on top of the home page, the earliest deadline first */
+/** the sheets of the home page: all homework, the missions, the challenge */
+const TD = { html: {} };
+function tdSheets() {
+  const was = ME.open && TD.html[ME.open];
+  TD.html.tdhw = hwSheet(); TD.html.tdmis = missionsCard(); TD.html.tdch = chalCard();
+  if (was && TD.html[ME.open] !== was) meFill();             // fresh data under an open sheet
+}
+const hwOpen = () => HW.list.filter(t => !taskDone(t)).sort((a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")));
+const hwWhen = t => !t.due ? L("Домашнее задание") : dueState(t) === "late" ? L("Срок прошёл:") + " " + esc(fmtDate(t.due)) : L("Задание до {d}").replace("{d}", esc(fmtDate(t.due)));
+const hwBtn = t => '<button type="button" class="btn btn-primary btn-small" data-act="hw-start" data-id="' + esc(t.id) + '"' + (taskItems(t).length ? "" : " disabled") + '>' + L("Начать") + '</button>';
+/** open homework on top of the home page: the earliest deadline, the others as a stack behind it; a tap opens the list */
 function hwTop() {
-  const open = HW.list.filter(t => !taskDone(t)).sort((a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")));
+  const open = hwOpen(), t = open[0], n = open.length;
   let h = "";
   if (HW.err && !HW.loaded) h += '<div class="resbar"><p>' + esc(HW.err) + '</p><button type="button" class="btn btn-ghost btn-small" data-act="hw-reload">' + L("Повторить") + '</button></div>';
-  const strip = t => {
-    const late = dueState(t) === "late", best = taskBest(t), n = taskItems(t).length;
-    return '<li' + (late ? ' class="late"' : "") + '><span class="rd-ic" aria-hidden="true">' + RD_IC.hw + '</span><div><small>' +
-      (!t.due ? L("Домашнее задание") : late ? L("Срок прошёл:") + " " + esc(fmtDate(t.due)) : L("Задание до {d}").replace("{d}", esc(fmtDate(t.due)))) + '</small><b>' + esc(t.title || setLabel(t)) + '</b><small>' +
-      [t.title ? esc(setLabel(t)) : "", taskNeed(t), words(n), best != null && t.type !== "cards" ? L("Лучший результат:") + " " + best + "%" : ""].filter(Boolean).join(" · ") + '</small>' +
-      (t.note ? '<small>' + esc(t.note) + '</small>' : "") + '</div><button type="button" class="btn btn-primary btn-small" data-act="hw-start" data-id="' + esc(t.id) + '"' + (n ? "" : " disabled") + '>' + L("Начать") + '</button></li>';
-  };
-  if (open.length) h += '<ul class="rd-hw">' + open.slice(0, 2).map(strip).join("") + '</ul>';
-  if (open.length > 2) h += '<details class="rd-more"><summary>' + L("Ещё заданий: {n}").replace("{n}", open.length - 2) + '</summary><ul class="rd-hw">' + open.slice(2).map(strip).join("") + '</ul></details>';
+  if (t) h += '<div class="td-hw' + (n > 1 ? " td-many" : "") + '">' + (n > 2 ? '<i class="s2"></i>' : "") + (n > 1 ? '<i class="s1"></i>' : "") + '<div class="td-hc' + (dueState(t) === "late" ? " late" : "") + '">' +
+    '<button type="button" class="td-hb" data-act="me-open" data-me="tdhw" aria-haspopup="dialog"><span><small>' + hwWhen(t) + '</small><b>' + esc(t.title || setLabel(t)) + '</b>' + (t.note ? '<small class="nt">' + esc(t.note) + '</small>' : "") + '</span>' +
+    (n > 1 ? '<em aria-label="' + L("Все задания") + ": " + n + '">+' + (n - 1) + '</em>' : RD_IC.next) + '</button>' + hwBtn(t) + '</div></div>';
   return h;
+}
+function hwSheet() {
+  const open = hwOpen(); if (!open.length) return "";
+  return '<h3 class="fn-h">' + L("Все задания") + '</h3><ul class="rd-hw">' + open.map(t => {
+    const best = taskBest(t);
+    return '<li' + (dueState(t) === "late" ? ' class="late"' : "") + '><div><small>' + hwWhen(t) + '</small><b>' + esc(t.title || setLabel(t)) + '</b><small>' +
+      [t.title ? esc(setLabel(t)) : "", taskNeed(t), words(taskItems(t).length), best != null && t.type !== "cards" ? L("Лучший результат:") + " " + best + "%" : ""].filter(Boolean).join(" · ") + '</small>' +
+      (t.note ? '<small>' + esc(t.note) + '</small>' : "") + '</div>' + hwBtn(t) + '</li>';
+  }).join("") + '</ul>' + hwRest();
 }
 /** the end of the home page: finished homework, or a note that there is none */
 function hwRest() {
