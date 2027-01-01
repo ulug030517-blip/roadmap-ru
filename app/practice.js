@@ -273,7 +273,7 @@ function vzStart(mode, ids, set) {
   S.vz = { mode: mode, ids: ids || null, items: items, i: 0, t0: Date.now(), phase: "ready", res: {}, fmt: {}, before: before, retried: {}, logged: false,
     set: set ? set : ids ? { lv: "", un: "", les: "" } : mode === "review" ? { lv: "", un: "", les: "" } : { lv: S.lv, un: S.un || "", les: S.les, sk: S.les ? "" : S.sk } };
   S.hw = null; S.boss = null;
-  if (S.tab !== "zone") setTab("zone"); else { renderFilters(); renderZone(); }
+  if (S.tab !== "zone") setTab("zone"); else { zoneTop(); renderZone(); }
   window.scrollTo(0, 0);
   return true;
 }
@@ -368,7 +368,7 @@ function spStart(mode) {
   S.vz = { mode: mode, speed: true, sec: M.sec, end: 0, pool: shuffle(pool), pi: 0, items: [], i: -1, t0: Date.now(), phase: "ready",
     res: {}, fmt: {}, before: {}, retried: {}, logged: false, right: 0, answered: 0, set: { lv: S.lv, un: S.un || "", les: S.les, sk: S.les ? "" : S.sk } };
   S.hw = null; S.boss = null;
-  if (S.tab !== "zone") setTab("zone"); else { renderFilters(); renderZone(); }
+  if (S.tab !== "zone") setTab("zone"); else { zoneTop(); renderZone(); }
   return true;
 }
 /** the start button of a speed round: only now the clock runs */

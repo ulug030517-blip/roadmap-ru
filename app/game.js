@@ -271,10 +271,6 @@ function bossCard() {
     }).join("") + '</div><p class="gc-foot">' + L("Слова и грамматика юнита, 3 жизни. Первая победа над Боссом — +{n} XP.").replace("{n}", BOSS.XP) + '</p></section>';
   return h;
 }
-function bossQuizHint() {
-  if (!API || !S.un || !LV[S.lv] || bossSize(S.lv, S.un) < BOSS.MIN) return "";
-  return '<div class="btnrow center"><button type="button" class="btn btn-ghost" data-act="boss" data-lv="' + esc(S.lv) + '" data-un="' + S.un + '">⚔️ ' + bossTxt(S.un) + '</button></div>';
-}
 function bossOpen(lv, un) {
   un = parseInt(un, 10) || 0;
   if (!LV[lv] || !un || bossSize(lv, un) < BOSS.MIN) { toast(L("Для этого юнита пока мало вопросов.")); return; }

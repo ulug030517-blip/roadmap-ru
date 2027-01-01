@@ -86,8 +86,7 @@ const I18N = {
     "Верно или нет?": "To'g'rimi yoki yo'q?",
     " (отвечено ": " (javob berildi: ", " из ": " / ",
     "% правильных ответов": "% to'g'ri javob", "%. Попробуйте ещё раз!": "%. Yana urinib ko'ring!", "(осталось": "(qoldi",
-    ". К каждому вопросу — 4 варианта ответа.": ". Har bir savolga 4 ta javob varianti.",
-    "В вопросе:": "Savolda:", "В выбранном наборе": "Tanlangan to'plamda", "В этом наборе нет слов": "Bu to'plamda so'z yo'q",
+    "В этом наборе нет слов": "Bu to'plamda so'z yo'q",
     "В этом наборе нет слов с переводом": "Bu to'plamda tarjimali so'z yo'q", "Верно!": "To'g'ri!", "Верно:": "To'g'ri:",
     "Весь юнит": "Butun unit", "Вопросов:": "Savollar:", "Все": "Hammasi",
  "Вы просмотрели все": "Hammasini ko'rib chiqdingiz:",
@@ -197,8 +196,7 @@ const I18N = {
     "Верно или нет?": "Durıs pa yamasa joq pa?",
     " (отвечено ": " (juwap berildi: ", " из ": " / ",
     "% правильных ответов": "% durıs juwap", "%. Попробуйте ещё раз!": "%. Jáne bir ret urınıp kóriń!", "(осталось": "(qaldı",
-    ". К каждому вопросу — 4 варианта ответа.": ". Hár bir sorawǵa 4 juwap variantı.",
-    "В вопросе:": "Sorawda:", "В выбранном наборе": "Tańlanǵan toplamda", "В этом наборе нет слов": "Bul toplamda sóz joq",
+    "В этом наборе нет слов": "Bul toplamda sóz joq",
     "В этом наборе нет слов с переводом": "Bul toplamda awdarması bar sóz joq", "Верно!": "Durıs!", "Верно:": "Durıs:",
     "Весь юнит": "Pútkil unit", "Вопросов:": "Sorawlar:", "Все": "Barlıǵı",
  "Вы просмотрели все": "Barlıǵın kórip shıqtıńız:",
@@ -511,7 +509,7 @@ Object.assign(I18N.uz, {
   "мало слов в наборе": "to'plamda so'z kam", "Скоростной раунд": "Tezkor raund", "Рекорд:": "Rekord:", "XP за практику сегодня:": "Bugun amaliyotdan XP:",
   "Это не ошибка: вопрос вернётся позже.": "Bu xato emas: savol keyinroq qaytadi.",
   "Вопросов: {n}": "Savollar: {n}",
-  "Без таймера. Ответы вы увидите в конце.": "Taymersiz. Javoblarni oxirida ko'rasiz.",
+  "Без таймера": "Taymersiz", "Без таймера. Ответы вы увидите в конце.": "Taymersiz. Javoblarni oxirida ko'rasiz.",
   "Сколько слов вы успеете за {n} секунд?": "{n} soniyada nechta so'zga ulgurasiz?",
   "Очки": "Ochko",
   "Нажмите, чтобы остановить": "To'xtatish uchun bosing",
@@ -567,7 +565,7 @@ Object.assign(I18N.kaa, {
   "мало слов в наборе": "toplamda sóz az", "Скоростной раунд": "Tezlik raundı", "Рекорд:": "Rekord:", "XP за практику сегодня:": "Búgin ámeliyattan XP:",
   "Это не ошибка: вопрос вернётся позже.": "Bul qáte emes: soraw keyinirek qaytadı.",
   "Вопросов: {n}": "Sorawlar: {n}",
-  "Без таймера. Ответы вы увидите в конце.": "Taymersiz. Juwaplardı aqırında kóresiz.",
+  "Без таймера": "Taymersiz", "Без таймера. Ответы вы увидите в конце.": "Taymersiz. Juwaplardı aqırında kóresiz.",
   "Сколько слов вы успеете за {n} секунд?": "{n} sekundta neshe sózge úlgeresiz?",
   "Очки": "Ochko",
   "Нажмите, чтобы остановить": "Toqtatıw ushın basıń",
@@ -676,7 +674,7 @@ Object.assign(I18N.kaa, {
 });
 /* unit stories */
 Object.assign(I18N.uz, {
-  "Набор слов": "So'zlar to'plami", "Загружаем слова…": "So'zlar yuklanmoqda…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "So'zlarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.", "Читать": "O'qish", "История": "Hikoya", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
+  "Загружаем слова…": "So'zlar yuklanmoqda…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "So'zlarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.", "Читать": "O'qish", "История": "Hikoya", "Читать историю юнита": "Unit hikoyasini o'qish", "Следующая история: Unit {n}": "Keyingi hikoya: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitlar bo'yicha hikoyalar: avval A, B va C darslarining so'zlari, keyin o'qish.",
   "Следующая для вас": "Siz uchun keyingisi", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Fan haqida maqolalar. Ulardagi yangi so'zlar aqlli takrorlashda qaytadi.", "{m} мин · {n} новых слов": "{m} daqiqa · {n} ta yangi so'z",
   "Следующая статья": "Keyingi maqola", "Загружаем статью…": "Maqola yuklanmoqda…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqolani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
@@ -684,7 +682,7 @@ Object.assign(I18N.uz, {
   "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi yoki maqola: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
 });
 Object.assign(I18N.kaa, {
-  "Набор слов": "Sózler toplamı", "Загружаем слова…": "Sózler júklenip atır…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "Sózlerdi júklep bolmadı. Internetti tekserip, qayta urınıp kóriń.", "Читать": "Oqıw", "История": "Gúrriń", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
+  "Загружаем слова…": "Sózler júklenip atır…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "Sózlerdi júklep bolmadı. Internetti tekserip, qayta urınıp kóriń.", "Читать": "Oqıw", "История": "Gúrriń", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
   "Истории по юнитам: сначала слова уроков A, B и C, потом чтение.": "Unitler boyınsha gúrrińler: aldın A, B hám C sabaqlarınıń sózleri, keyin oqıw.",
   "Следующая для вас": "Siz ushın keyingisi", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Ilim haqqında maqalalar. Olardaǵı jańa sózler aqıllı tákirarlawda qaytadı.", "{m} мин · {n} новых слов": "{m} minut · {n} jańa sóz",
   "Следующая статья": "Keyingi maqala", "Загружаем статью…": "Maqala júklenbekte…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqalanı ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",

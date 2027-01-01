@@ -73,7 +73,7 @@ function navSync() {
 
 if (/[?&]debug\b/.test(location.search)) window.__rd = { S: S, RD: RD, GM: GM, gzHasPdf: gzHasPdf, HW: HW, LEVELS: LEVELS, W: W, L: L, I18N: I18N, TXT: TXT, TR: TR, words: words, profile: () => P, rdUnits: rdUnits, rdLessons: rdLessons, rdLesson: rdLesson, rdProg: rdProg, rdTitle: rdTitle, rdIdx: rdIdx, rdHere: rdHere, rdGap: rdGap, rdClass: rdClass, zoneFresh: zoneFresh,
   rdCode: rdCode, rdParse: rdParse, rdGo: rdGo, rdOpen: rdOpen, exState: exState, navBack: navBack, setTab: setTab, bossSize: bossSize, renderTasks: renderTasks, WS: () => WSL, ACH_UI: ACH_UI, ACH_RULE: ACH_RULE };
-function renderAll() { renderHead(); renderTabs(); renderFilters(); renderView(); renderFoot(); }
+function renderAll() { renderHead(); renderTabs(); zoneTop(); renderView(); renderFoot(); }
 
 /* ---------- profile dialog ---------- */
 function openProfile(force) {
@@ -129,7 +129,6 @@ function mountShell() {
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
     ('<button type="button" class="clear" id="q-clear" aria-label="' + L("Очистить поиск") + '" hidden>') + ICON.x + '</button></div></div>' +
-    ('<div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="zn-change"></button></div>') +
     '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="nav-back" hidden></button><div id="zone-top" hidden></div><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-read" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
     '<footer class="foot" id="foot"></footer>';
   const extra = document.createElement("div");
@@ -169,14 +168,14 @@ function setTab(t) {
   fxReset(t);                             // this tab's bars and numbers animate again on the new visit
   renderTabs();
   $("#searchbar").hidden = t !== "dict" || !!S.from;
-  renderFilters(); renderView(); tsSync();
+  zoneTop(); renderView(); tsSync();
   if (t === "tasks" && !HW.loading) loadTasks();
   if (t === "rank") loadRating();
   if (t === "tasks" || t === "me" || t === "zone" || t === "read") loadGame();
 }
 function keepTop() {
-  const f = S.tab === "dict" ? $("#v-dict") : $("#filters"), sb = $("#searchbar");
-  if (!f || f.hidden) return;
+  const f = S.tab === "dict" ? $("#v-dict") : null, sb = $("#searchbar");
+  if (!f) return;
   const top = f.getBoundingClientRect().top, bot = sb.hidden ? 0 : sb.getBoundingClientRect().bottom;
   if (top < bot) window.scrollBy(0, top - bot - 4);
 }
@@ -187,7 +186,7 @@ function setNew() {
   if (S.qz && S.qz.phase !== "setup") S.qz = null;
 }
 function resetSets() {
-  setNew(); savePrefs(); renderFilters(); renderView(); keepTop();
+  setNew(); savePrefs(); zoneTop(); renderView(); keepTop();
 }
 
 /* ---------- events ---------- */
@@ -247,7 +246,8 @@ function onAct(b) {
   else if (a === "fcdir") { S.fcDir = b.dataset.v; S.fc = null; savePrefs(); renderFlash(); meClose(); }
   else if (a === "qzdir") { S.qzDir = b.dataset.v; savePrefs(); renderQuiz(); }
   else if (a === "qzlen") { S.qzLen = parseInt(b.dataset.v, 10) || 0; savePrefs(); renderQuiz(); }
-  else if (a === "qz-start") { qzStart(); renderQuiz(); keepTop(); }
+  else if (a === "qz-start") { qzStart(); renderQuiz(); }
+  else if (a === "qz-turn") qzTurn();
   else if (a === "qz-pick") qzPick(parseInt(b.dataset.i, 10));
   else if (a === "qz-next") qzNext();
   else if (a === "qz-quit") { S.qz.phase = "done"; renderQuiz(); }
@@ -289,8 +289,8 @@ function onAct(b) {
   else if (a === "vz-pr") vzPair("r", b.dataset.id);
   else if (a === "vz-next") vzNext();
   else if (a === "vz-quit") vzQuit();
-  else if (a === "vz-again") { const v = S.vz || { mode: "mix" }; S.vz = null; if (!vzStart(v.mode, v.ids, v.ids ? v.set : null)) { if (S.from) rdRet(); else { renderFilters(); renderZone(); } } }
-  else if (a === "vz-missed") { const v = S.vz, ids = v ? Object.keys(v.res).filter(id => v.res[id] === 0) : []; S.vz = null; if (!vzStart("mix", ids, S.from && v ? v.set : null)) { if (S.from) rdRet(); else { renderFilters(); renderZone(); } } }
+  else if (a === "vz-again") { const v = S.vz || { mode: "mix" }; S.vz = null; if (!vzStart(v.mode, v.ids, v.ids ? v.set : null)) { if (S.from) rdRet(); else { zoneTop(); renderZone(); } } }
+  else if (a === "vz-missed") { const v = S.vz, ids = v ? Object.keys(v.res).filter(id => v.res[id] === 0) : []; S.vz = null; if (!vzStart("mix", ids, S.from && v ? v.set : null)) { if (S.from) rdRet(); else { zoneTop(); renderZone(); } } }
   else if (a === "vz-home") { setBack(); vzStop(); S.vz = null; S.qz = null; S.fc = null; setTab("zone"); window.scrollTo(0, 0); }
   else if (a === "hw-start") startTask(b.dataset.id);
   else if (a === "hw-reload") { HW.loaded = false; loadTasks(); }

@@ -193,7 +193,7 @@ function tsStart(el, o) {
 }
 function tsAct(a, b) {
   if (a === "ts-hold") tsHold();
-  else if (a === "ts-timer") { const k = b.dataset.k === "test" ? K_TCLOCK : K_TIMER, on = !lsGet(k, 0); lsSet(k, on ? 1 : 0); b.setAttribute("aria-checked", on); haptic("light"); }
+  else if (a === "ts-timer") { const k = b.dataset.k === "test" ? K_TCLOCK : K_TIMER, on = !lsGet(k, 0); lsSet(k, on ? 1 : 0); b.setAttribute("aria-checked", on); haptic("light"); if (b.closest(".qp")) renderQuiz(); }
   else if (a === "ts-sec") { const r = S.vz; if (r && r.speed && r.phase === "ready") { r.sec = +b.dataset.v; r.mode = "speed" + r.sec; renderZone(); const c = $('.ts-secs [aria-pressed="true"]'); if (c) c.focus(); } }
   else if (a === "ts-go") {
     const r = tsRun(); if (!r || r.phase !== "ready") return;

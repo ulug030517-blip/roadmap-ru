@@ -136,14 +136,6 @@ function lessonsOf(lv, un) {
   return Object.keys(l).sort((a, b) => (rank(a) - rank(b)) || (a.length - b.length) || (a < b ? -1 : 1));
 }
 function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un) n++; }); return n; }
-/** over the word test: one line with the word set; "Change" leads to the page Vocabulary. All other pages have their own way to choose the words */
-function renderFilters() {
-  const show = !S.from && S.tab === "quiz" && !S.hw && !S.boss;
-  $("#filters").hidden = !show;
-  zoneTop();
-  if (show) $("#fl-bar").innerHTML = '<span><small>' + L("Набор слов") + '</small><b>' + esc(setName()) + '</b></span><i>' + L("Изменить") + '</i>';
-}
-
 /* ---------- render: dictionary ---------- */
 function srcLine(e) {
   const k = skillOf(e), c = k ? null : cuBy(e[3]); if (!k && !c) return "";
@@ -291,7 +283,7 @@ function dictFresh() {
   const h = rdHere();
   if (S.tab !== "dict" || S.q || S.from || wdDlg().open || !h || !wHas(h.lv)) return;
   setDefault("dict");
-  if (S.lv !== dictLv) { S.shown = PAGE; renderFilters(); renderDict(); }
+  if (S.lv !== dictLv) { S.shown = PAGE; renderDict(); }
 }
 function renderDict() {
   const el = $("#v-dict"), r = results(), list = r.list;
@@ -519,6 +511,30 @@ function qzFinished() {
   if (quizAttempt([S.lv, S.un || "", S.les, dir, qz.review ? "r" : ""].join("|")) <= 3) xpPop(qz.score + (pct === 100 && total >= 10 ? 5 : 0));
   return { pct: pct, hwOk: hwOk };
 }
+/* ---- the page before the word test: two posters to swipe, the test and the Boss of the unit ---- */
+const QZ_LENS = [10, 20];
+/** how many questions the student chose; 0 = every word of the set */
+const qzLenOf = n => S.qzLen && S.qzLen < n ? S.qzLen : 0;
+function qzPage(el, n) {
+  const was = $(".qp", el), at = was ? was.scrollLeft : 0, f = document.activeElement, back = f && was && was.contains(f) ? '[data-act="' + f.dataset.act + '"]' + (f.dataset.act === "qzlen" ? '[data-v="' + f.dataset.v + '"]' : "") : "";
+  const en = S.qzDir === "en", clock = !!lsGet(K_TIMER, 0), lens = QZ_LENS.filter(x => x < n), way = en ? "English → " + LG.n : LG.n + " → English";
+  const boss = API && S.un && LV[S.lv] && bossSize(S.lv, S.un) >= BOSS.MIN, name = '<span>' + esc(setName()) + '</span>';
+  el.innerHTML = '<div class="qp' + (boss ? " two" : "") + '"><section class="qp-p">' + (S.from ? '<p class="qp-set">' + name + '</p>' : '<button type="button" class="qp-set" data-act="zn-change" aria-label="' + esc(setName()) + '. ' + L("Изменить") + '">' + name + RD_IC.down + '</button>') +
+    '<div class="qp-art" aria-hidden="true">' + [0, 1, 2, 3].map(tsKey).join("") + '</div><h2>' + L("Проверьте себя") + '</h2>' +
+    (lens.length ? '<div class="qp-n"><span>' + L("Вопросов:") + '</span>' + seg("qzlen", lens.map(x => [x, x]).concat([[0, L("Все") + " " + n]]), qzLenOf(n)) + '</div>' : '<p class="qp-n">' + L("Вопросов: {n}").replace("{n}", n) + '</p>') +
+    '<div class="qp-o"><button type="button" data-act="qzdir" data-v="' + (en ? "ru" : "en") + '">' + way + '<i aria-hidden="true">⇄</i></button>' +
+    '<button type="button" role="switch" aria-checked="' + clock + '" aria-label="' + L("Таймер") + '" data-act="ts-timer"><i aria-hidden="true">⏱</i>' + (clock ? TS_SEC.pick + " " + L("с") : L("Без таймера")) + '</button></div>' +
+    '<button type="button" class="qp-go" data-act="qz-start">' + L("Начать тест") + '</button></section>' +
+    (boss ? '<section class="qp-p boss"><div class="qp-face" aria-hidden="true">👾</div><h2>' + esc(bossName(S.un)) + '</h2><p class="qp-n"><span aria-hidden="true">❤️❤️❤️</span>' + (bossBeaten(S.lv, S.un) ? '<span>👑</span>' : '<span>🏆 +' + BOSS.XP + ' XP</span>') + '</p>' +
+      '<button type="button" class="qp-go" data-act="boss" data-lv="' + esc(S.lv) + '" data-un="' + S.un + '">' + L("В бой!") + '</button></section>' : "") + '</div>' +
+    (boss ? '<button type="button" class="qp-d" data-act="qz-turn" aria-label="' + esc(bossName(S.un)) + '"><i></i><i></i></button>' : "");
+  const c = $(".qp", el); c.scrollLeft = at; c.addEventListener("scroll", qzDots, { passive: true }); qzDots();
+  if (back) { const b = $(back, el); if (b) b.focus({ preventScroll: true }); }
+}
+/** which poster is in front: 0 = the test, 1 = the Boss */
+const qzSide = () => { const c = $(".qp"); return c && c.scrollLeft > (c.scrollWidth - c.clientWidth) / 2 ? 1 : 0; };
+function qzDots() { const k = qzSide(); document.querySelectorAll(".qp-d i").forEach((x, i) => x.classList.toggle("on", i === k)); }
+function qzTurn() { const c = $(".qp"); if (c) c.scrollTo({ left: qzSide() ? 0 : c.scrollWidth, behavior: motionOK() ? "smooth" : "auto" }); }
 function renderQuiz() {
   if (S.boss) { renderBoss(); return; }
   const el = $("#v-quiz"), qz = S.qz;
@@ -527,10 +543,7 @@ function renderQuiz() {
     const pool = qzPool();
     if (W.filter(it => it.e[7]).length < 4) { el.innerHTML = emptyBlock(L("Недостаточно слов для теста"), L("Нужно минимум 4 слова с переводом.")); return; }
     if (!pool.length) { el.innerHTML = emptyBlock(L("В этом наборе нет слов с переводом"), L("Выберите другой уровень или юнит.")); return; }
-    el.innerHTML = ('<div class="done"><h2>' + L("Проверьте себя") + '</h2><p>' + L("В выбранном наборе") + ' ') + words(pool.length) + (L(". К каждому вопросу — 4 варианта ответа.") + '</p>') +
-      ('<div class="setup"><div class="setup-row"><span class="seg-label">' + L("В вопросе:") + '</span>') + seg("qzdir", [["en", "English"], ["ru", LG.n]], S.qzDir) + '</div>' +
-      '</div>' + '<div class="ts-set">' + tsSwitch() + '</div>' +
-      ('<button type="button" class="btn btn-primary" data-act="qz-start">' + L("Начать тест") + '</button></div>') + bossQuizHint();
+    qzPage(el, pool.length);
     return;
   }
   if (qz.phase === "ready") { tsStart(el, { x: "nav-back", title: L("Тест"), timer: "word", text: '<p>' + L("Вопросов: {n}").replace("{n}", qz.qs.length) + '</p>' }); return; }

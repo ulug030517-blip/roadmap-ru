@@ -116,7 +116,7 @@ async function wHere() { const h = rdHere(); if (h) { try { await wLoad(h.lv); }
 async function wRest() {
   try { for (const l of LEVELS) await wLoad(l.k); } catch (e) { addEventListener("online", wRest, { once: true }); setTimeout(() => { if (!wAll()) wRest(); }, 60000); return; }
   if (S.vz || S.fc || S.qz || S.boss || GZS.s || RS.open) return;               // never redraw an exercise
-  if (S.tab === "me") renderMe(); else if (S.tab === "zone") { renderFilters(); renderZone(); } else if (S.tab === "tasks") { RD.html = ""; renderTasks(); } else if (S.tab === "dict" && S.q) renderDict();
+  if (S.tab === "me") renderMe(); else if (S.tab === "zone") { zoneTop(); renderZone(); } else if (S.tab === "tasks") { RD.html = ""; renderTasks(); } else if (S.tab === "dict" && S.q) renderDict();
 }
 /* Articles (docs/CURIOUS.md; their name was Curious until 2026-12-28, and the code and the sheet keep it: students' results hang on "Curious 1"): the science articles, the newest first, each with its new words (CUW). They come with curious.js, not with the levels, and are in no unit
    and in no word set. A student gets them by finishing the article (then they are in the smart review), and the search finds them. wEvery() = every word of the app */
@@ -153,6 +153,7 @@ function loadPrefs() {
   if (p.sort === "az" || p.sort === "book") S.sort = p.sort;
   if (p.fcDir === "ru" || p.fcDir === "en") S.fcDir = p.fcDir;
   if (p.qzDir === "ru" || p.qzDir === "en") S.qzDir = p.qzDir;
+  if (QZ_LENS.indexOf(p.qzLen) >= 0) S.qzLen = p.qzLen;
   if (p.lv && LV[p.lv]) { S.own = true; S.lv = p.lv; if (p.un) S.un = parseInt(p.un, 10) || 0; if (p.les) S.les = str(p.les, 12); }
   if (p.own) S.own = true;                    // "All" chosen on purpose
   if (p.sk === "all" || p.sk === "wb") S.sk = p.sk;
@@ -449,7 +450,7 @@ async function loadTasks() {
   if (S.tab === "tasks") renderTasks(); else zoneFresh();
 }
 /** the class's level or the profile has just arrived: the practice page and the dictionary follow */
-function zoneFresh() { dictFresh(); if (S.tab === "zone" && !S.vz) { setDefault("zone"); renderFilters(); renderZone(); } }
+function zoneFresh() { dictFresh(); if (S.tab === "zone" && !S.vz) { setDefault("zone"); zoneTop(); renderZone(); } }
 const taskDone = t => !!(t.done || DONE[t.id]);
 function taskBest(t) {
   const a = DONE[t.id] && DONE[t.id].pct, b = t.best;
