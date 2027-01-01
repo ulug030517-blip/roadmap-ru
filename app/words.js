@@ -136,52 +136,12 @@ function lessonsOf(lv, un) {
   return Object.keys(l).sort((a, b) => (rank(a) - rank(b)) || (a.length - b.length) || (a < b ? -1 : 1));
 }
 function unitCount(lv, un) { let n = 0; W.forEach(it => { if (it.e[1] === lv && it.e[2] === un) n++; }); return n; }
+/** over the word test: one line with the word set; "Change" leads to the page Vocabulary. All other pages have their own way to choose the words */
 function renderFilters() {
-  const show = !S.from && (S.tab === "dict" || (S.tab === "quiz" && !S.hw && !S.boss));   // Practice has its own steps (znHtml), the cards their settings (fcSettings), a Boss fight is full-screen, a lesson's words and a homework need no filters
+  const show = !S.from && S.tab === "quiz" && !S.hw && !S.boss;
   $("#filters").hidden = !show;
   zoneTop();
-  if (!show) return;
-  const line = S.tab !== "dict", bar = $("#fl-bar");      // the test: one line with the word set; "Change" leads back to the steps in Practice
-  $("#filters").classList.toggle("shut", line);
-  bar.hidden = !line;
-  if (line) { bar.innerHTML = '<span><small>' + L("Набор слов") + '</small><b>' + esc(setName()) + '</b></span><i>' + L("Изменить") + '</i>'; return; }
-  const route = $("#route"), keep = route.scrollLeft, counts = levelCounts();
-  let h = ('<p class="fl-label">' + L("Уровень") + '</p><div class="lv-row" role="group" aria-label="' + L("Уровни") + '">') +
-    '<button type="button" class="lvcard lv-all" data-act="lv" data-lv="" aria-pressed="' + (!S.lv) + ('"><b>' + L("Все") + '</b><small>') + nf(LEVELS.reduce((s, l) => s + WX[l.k][1], 0)) + '</small></button>';
-  LEVELS.forEach(l => {
-    const n = counts[l.k] || 0;
-    h += '<button type="button" class="lvcard" style="--c:var(' + l.c + ')" data-act="lv" data-lv="' + esc(l.k) + '" aria-pressed="' + (S.lv === l.k) + '" aria-label="' + esc(l.n) + ', ' + words(n) + '"><b>' + esc(l.n) + '</b><small>' + n + ' ' + plural(n, L("слово"), L("слова"), L("слов")) + '</small></button>';
-  });
-  route.innerHTML = h + '</div>';
-  route.scrollLeft = keep;
-  const un = $("#units"), les = $("#lessons"), l = LV[S.lv];
-  let uh = "";
-  if (S.lv) {
-    const us = unitsOf(S.lv);
-    if (us.length) uh = ('<div class="fl-head"><p class="fl-label">' + L("Юниты ·") + ' ') + esc(l ? l.n : S.lv) + '</p>' +
-      (S.un ? ('<button type="button" class="fl-link" data-act="un" data-un="0">' + L("Показать все") + '</button>') : ('<span class="fl-hint">' + L("все юниты") + '</span>')) + '</div>' +
-      '<div class="unit-grid" style="--c:var(' + (l ? l.c : "--lapis") + ')">' +
-      us.map(u => '<button type="button" class="unit" data-act="un" data-un="' + u + '" aria-pressed="' + (S.un === u) + '" aria-label="Unit ' + u + '"><small>Unit</small><b>' + u + '</b><i>' + unitCount(S.lv, u) + '</i></button>').join("") + '</div>';
-  }
-  un.innerHTML = uh; un.hidden = !uh;
-  skFix();
-  const skEl = $("#skills");
-  let sh = "";
-  if (skAny(S.lv, S.un)) {
-    const kb = (k, label) => '<button type="button" class="chip" data-act="sk" data-sk="' + k + '" aria-pressed="' + (k ? !!S.sk : !S.sk) + '">' + label + '</button>';
-    sh = '<p class="fl-label">' + L("Источник слов") + '</p><div class="les-row">' + kb("", L("Все слова")) + '<span lang="en">' + kb("all", esc(SK_ALL)) + '</span></div>';
-  }
-  skEl.innerHTML = sh; skEl.hidden = !sh;
-  let lh = "";
-  if (S.lv && S.un) {
-    const ls = lessonsOf(S.lv, S.un).filter(x => !!S.sk === SK_RE.test(x));   // book lessons, or (with the source switch) Develop/Workbook lessons
-    if (ls.length > 1) lh = ('<p class="fl-label">' + L("Уроки") + '</p><div class="les-row"><button type="button" class="chip" data-act="les" data-les="" aria-pressed="') + (!S.les && S.sk !== "wb") + ('">' + L("Весь юнит") + '</button>') +
-      ls.map(x => '<button type="button" class="chip" data-act="les" data-les="' + esc(x) + '" aria-pressed="' + (S.les === x) + '">' + esc(lesLabel(x)) + '</button>').join("") +
-      (S.sk && ls.some(x => /^WB /.test(x)) ? '<button type="button" class="chip" lang="en" data-act="sk" data-sk="wb" aria-pressed="' + (S.sk === "wb" && !S.les) + '">Workbook</button>' : "") + '</div>';
-  }
-  les.innerHTML = lh; les.hidden = !lh;
-  const sel = route.querySelector('[aria-pressed="true"]');
-  if (sel && sel.scrollIntoView && !keep) { try { sel.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
+  if (show) $("#fl-bar").innerHTML = '<span><small>' + L("Набор слов") + '</small><b>' + esc(setName()) + '</b></span><i>' + L("Изменить") + '</i>';
 }
 
 /* ---------- render: dictionary ---------- */
@@ -290,6 +250,41 @@ document.addEventListener("click", ev => {      // a tap beside the card (the da
   const d = wdDlg(); if (!d || !d.open || ev.target !== d || WD.moved || !ev.detail) return;
   const r = d.getBoundingClientRect(); if (ev.clientY < r.top || ev.clientX < r.left || ev.clientX > r.right) wdClose();
 });
+/* ---- the dictionary's word set: one line of buttons over the list, each opens a sheet (the profile's #dlg-me, texts in DC.html) ---- */
+const DC = { html: {} };
+/** the part of a unit or level that is chosen: a lesson, Develop & Workbook, or "" */
+const dcPart = () => S.les ? lesLabel(S.les) : S.sk === "wb" ? "Workbook" : S.sk ? SK_ALL : "";
+function dcLine() {
+  skFix();
+  const on = !!(S.un || S.sk), t = on ? '<span lang="en">' + esc([S.un && !/ D[RLW]$/.test(S.les) ? "Unit " + S.un : "", dcPart()].filter(Boolean).join(" · ")) + '</span>' : '<span>' + L("Все юниты") + '</span>';
+  const btn = (k, h, open) => '<button type="button" data-act="dc-sheet" data-k="' + k + '" aria-haspopup="dialog">' + h + (open ? RD_IC.down : "") + '</button>';
+  return '<div class="dc-line"><span class="dc-b">' + btn("lv", '<span' + (S.lv ? ' lang="en">' + (on ? "" : "Roadmap ") + esc(LV[S.lv].n) : '>' + L("Все уровни")) + '</span>', true) + '</span>' +
+    (S.lv ? '<span class="dc-b' + (on ? " on" : "") + '">' + btn("un", t, !on) + (on ? '<button type="button" class="x" data-act="dc-clear" aria-label="' + L("Показать все") + '">' + ICON.x + '</button>' : "") + '</span>' : "") + '</div>';
+}
+/** the texts of the sheets: "lv" = the level, "un" = unit, lessons, Develop & Workbook. The second one stays open: after the unit comes the lesson */
+function dcText(k) {
+  const press = on => ' aria-pressed="' + !!on + '"', box = h => '<div class="vc-sh dc-sh">' + h + '</div>';
+  if (k === "lv") {
+    const b = (lv, c, t, n) => '<button type="button" data-act="lv" data-lv="' + esc(lv) + '" style="--c:var(' + c + ')"' + press(S.lv === lv) + '><b>' + t + '</b><small>' + words(n) + '</small></button>';
+    DC.html.dclv = '<h3 class="fn-h">' + L("Выберите уровень") + '</h3>' + box('<div class="zn-lv">' + b("", "--ink", L("Все"), LEVELS.reduce((n, l) => n + WX[l.k][1], 0)) + LEVELS.map(l => b(l.k, l.c, esc(l.n), WX[l.k][1])).join("") + '</div>'); return;
+  }
+  const chip = (act, t, on) => '<button type="button" class="chip" ' + act + press(on) + '>' + t + '</button>', part = (t, h) => '<div><p class="fl-label">' + t + '</p><div class="les-row">' + h + '</div></div>', lv = LV[S.lv];
+  let h = '<div><div class="fl-head"><p class="fl-label">' + L("Юниты ·") + ' ' + esc(lv.n) + '</p>' + (S.un ? '<button type="button" class="fl-link" data-act="un" data-un="0">' + L("Показать все") + '</button>' : "") + '</div><div class="unit-grid" style="--c:var(' + lv.c + ')">' +
+    unitsOf(S.lv).map(u => '<button type="button" class="unit" data-act="un" data-un="' + u + '"' + press(S.un === u) + ' aria-label="Unit ' + u + '"><small>Unit</small><b>' + u + '</b><i>' + unitCount(S.lv, u) + '</i></button>').join("") + '</div></div>';
+  const ls = S.un ? lessonsOf(S.lv, S.un).filter(x => !!S.sk === SK_RE.test(x)) : [];      // book lessons, or (with the source switch) Develop/Workbook lessons
+  if (ls.length > 1) h += part(L("Уроки"), chip('data-act="les" data-les=""', L("Весь юнит"), !S.les && S.sk !== "wb") + ls.map(x => chip('data-act="les" data-les="' + esc(x) + '"', esc(lesLabel(x)), S.les === x)).join("") +
+    (S.sk && ls.some(x => /^WB /.test(x)) ? chip('lang="en" data-act="sk" data-sk="wb"', "Workbook", S.sk === "wb" && !S.les) : ""));
+  if (skAny(S.lv, S.un)) h += part(L("Источник слов"), chip('data-act="sk" data-sk=""', L("Все слова"), !S.sk) + chip('lang="en" data-act="sk" data-sk="all"', esc(SK_ALL), S.sk));
+  DC.html.dcun = '<h3 class="fn-h" aria-live="polite">' + [S.un ? "Unit " + S.un : L("Все юниты"), esc(dcPart()), words(setItems().length)].filter(Boolean).join(" · ") + '</h3>' + box(h);
+}
+function dcSheet(k) { dcText(k); meOpen("dc" + k, '[data-act="dc-sheet"][data-k="' + k + '"]'); }
+/** a choice in the open sheet: the sheet shows it, the finger's button keeps the focus */
+function dcFresh() {
+  if (ME.open !== "dcun" || !S.lv) return;
+  const a = document.activeElement, d = a && a.closest("#dlg-me") ? a.dataset : {}, k = ["un", "les", "sk"].filter(x => d.act === x)[0];
+  dcText("un"); meFill();
+  const b = k && $('#dlg-me [data-act="' + k + '"][data-' + k + '="' + d[k] + '"]'); if (b) b.focus({ preventScroll: true });
+}
 let dictLv = "";                                             // the level the list on the screen was drawn with
 /** the student's level became known while the dictionary was already open: the list follows. Never during a search or under an open card (they call this when they end) */
 function dictFresh() {
@@ -301,7 +296,7 @@ function dictFresh() {
 function renderDict() {
   const el = $("#v-dict"), r = results(), list = r.list;
   dictLv = S.lv;
-  let h = S.from ? rdSetCard() : '<div class="resbar"><p>' + (r.q ? nf(list.length) + " " + plural(list.length, L("результат"), L("результата"), L("результатов")) : words(list.length)) + '</p>' +
+  let h = S.from ? rdSetCard() : dcLine() + '<div class="resbar"><p>' + (r.q ? nf(list.length) + " " + plural(list.length, L("результат"), L("результата"), L("результатов")) : words(list.length)) + '</p>' +
     (r.q ? "" : seg("sort", [["book", L("Как в учебнике")], ["az", "A–Z"]], S.sort)) + '</div>';
   if (!list.length) {
     h += emptyBlock(L("Ничего не найдено"), L("Попробуйте написать иначе или выберите другой уровень."),
@@ -312,6 +307,7 @@ function renderDict() {
     if (list.length > S.shown) h += ('<button type="button" class="btn btn-ghost more" data-act="more">' + L("Показать ещё") + ' <span>' + L("(осталось") + ' ') + nf(list.length - S.shown) + ')</span></button>';
   }
   el.innerHTML = h;
+  dcFresh();
 }
 
 /* ---------- render: flashcards ---------- */

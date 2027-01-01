@@ -130,7 +130,6 @@ body.has-savebar .wrap{padding-bottom:132px}
 .stop[aria-pressed="true"] .lvname{text-decoration:underline;text-decoration-color:var(--saffron);text-decoration-thickness:3px;text-underline-offset:4px;color:var(--ink)}
 .lvname{margin-top:4px}
 
-.units{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;line-height:1;cursor:pointer}
 .chip:hover{border-color:var(--lapis)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -363,7 +362,6 @@ dialog::backdrop{background:rgba(10,16,32,.55)}
 .sb-save{border-color:transparent}
 .stats tfoot th,.stats tfoot td{font-weight:700;border-bottom:0}
 .hw-line .gap,.fc-uz .gap{font-family:var(--font-ui);font-size:inherit}
-#units:not([hidden])+#lessons:not([hidden]){margin-top:6px}
 .prow .btn{flex:none}
 
 /* footer: the school's logo and the app's name */
@@ -444,7 +442,6 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .fl-label{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .fl-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .fl-link{border:0;background:none;padding:0;margin:0 0 8px;color:var(--lapis);font-weight:700;font-size:13px;cursor:pointer}
-.fl-hint{font-size:12px;color:var(--muted);margin-bottom:8px}
 .route{margin:0 -12px;padding:0 12px 2px;overflow-x:auto;scrollbar-width:none}
 .lv-row{display:flex;gap:8px;width:max-content}
 .route>.fl-label{position:sticky;left:0;width:max-content}      /* stays put when the row scrolls to B1 */
@@ -456,11 +453,6 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .lvcard:active{transform:scale(.97)}
 .lvcard[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--on-lv);box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent)}
 .lvcard[aria-pressed="true"] small{color:color-mix(in srgb,var(--on-lv) 85%,transparent)}
-.lv-all::before{display:none}
-.lv-all{padding-left:12px}
-.lvcard.lv-all[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.lvcard.lv-all[aria-pressed="true"] small{color:var(--paper);opacity:.8}
-#units{display:block;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .unit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;aspect-ratio:1/1.02;padding:4px 2px;border:1.5px solid var(--line);border-radius:14px;
   background:color-mix(in srgb,var(--c) 7%,var(--surface));color:var(--ink);cursor:pointer;transition:transform .12s ease}
@@ -471,12 +463,8 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .unit[aria-pressed="true"]{background:var(--c);border-color:var(--c);box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent)}
 .unit[aria-pressed="true"] b,.unit[aria-pressed="true"] small,.unit[aria-pressed="true"] i{color:var(--on-lv)}
 @media (min-width:620px){.unit-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
-#lessons{display:block;margin-top:12px}
 .les-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
 .les-row .chip{flex:none}
-#units:not([hidden])+#lessons:not([hidden]){margin-top:12px}
-#skills{display:block;margin-top:12px}
-#skills:not([hidden])+#lessons:not([hidden]){margin-top:10px}
 
 /* word cards */
 .entries{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
@@ -949,14 +937,26 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 .vz-ic{display:grid;place-items:center;width:38px;height:38px;margin-bottom:4px;border-radius:12px;font-size:20px;background:var(--saffron-soft)}
 .vz-rest{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:var(--radius,18px);background:color-mix(in srgb,var(--turq) 10%,var(--surface));font-size:13.5px;line-height:1.4}
 .vz-rest span{flex:none;color:var(--turq);font-size:18px;font-weight:800}
+/* the dictionary: one line of buttons over the list, and their sheets */
+.dc-line{display:flex;gap:8px;margin:4px 0 0}
+.dc-b{display:inline-flex;align-items:center;flex:none;min-width:0;border-radius:99px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink)}
+.dc-b+.dc-b{flex:0 1 auto}
+.dc-b.on{background:var(--saffron-soft);box-shadow:inset 0 0 0 1.5px var(--lapis)}
+.dc-b button{display:inline-flex;align-items:center;gap:3px;min-width:0;min-height:44px;margin:0;padding:0 11px 0 16px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.dc-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc-b svg{flex:none;width:18px;height:18px;color:var(--lapis)}
+.dc-b.on button:first-child{padding:0 0 0 14px;font-size:14.5px}
+.dc-b .x{flex:none;justify-content:center;width:40px;padding:0 4px 0 0}
+.dc-b .x svg{width:16px;height:16px}
+.dc-sh>div+div{margin-top:18px}.dc-sh .les-row{flex-wrap:wrap;gap:7px;margin:0;padding:0;overflow:visible}
+.dc-sh .chip{min-height:40px;padding-inline:15px;font-size:15px}.dc-sh .fl-link{min-height:44px;margin:-14px -8px -6px 0;padding:0 8px;font-size:14px}
+@media (max-width:350px){.dc-sh .zn-lv{gap:7px}.dc-sh .zn-lv button{padding-inline:2px}.dc-sh .zn-lv b{font-size:17.5px}.dc-sh .zn-lv small{font-size:12px}}
 .fl-bar{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.fl-bar[hidden]{display:none}
 .fl-bar>span{flex:1;min-width:0}
 .fl-bar small,.fl-bar b{display:block}
 .fl-bar small{font-size:12.5px;color:var(--muted)}
 .fl-bar b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
 .fl-bar i{flex:none;padding:8px 14px;border-radius:99px;background:var(--saffron-soft);color:var(--lapis);font-size:14px;font-style:normal;font-weight:700}
-#filters.shut>.route,#filters.shut>.units{display:none}
 /* the word set and its progress look like one card */
 .vz-card{padding:22px 18px 18px}
 .vz-def{margin:0;font-size:19px;line-height:1.45;font-weight:600}

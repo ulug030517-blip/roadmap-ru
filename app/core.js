@@ -105,6 +105,7 @@ function wGate(a, b) {
   if (wAll()) return false;
   const lv = wNeed(a, b); if (!lv || wHas(lv)) return false;
   const tok = ++wTok;
+  if (a === "lv" || a === "zn-lv") meClose();      // the message stands under an open sheet
   toast(L("Загружаем слова…"), 8000);
   wLoad(lv).then(() => { if (tok !== wTok) return; $("#toast").hidden = true; onAct(b); }, () => { if (tok === wTok) toast(L("Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз."), 5000); });
   return true;

@@ -129,7 +129,7 @@ function mountShell() {
     '<div class="searchbar" id="searchbar"><div class="search" role="search">' + ICON.search +
     ('<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + L("Поиск: по-английски или по-русски") + '" aria-label="' + L("Поиск слова") + '">') +
     ('<button type="button" class="clear" id="q-clear" aria-label="' + L("Очистить поиск") + '" hidden>') + ICON.x + '</button></div></div>' +
-    ('<div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="zn-change" hidden></button><div class="route" id="route"></div><div class="units" id="units" role="group" aria-label="' + L("Юниты") + '"></div><div class="units" id="skills" role="group" aria-label="' + L("Слова из навыков") + '"></div><div class="units" id="lessons" role="group" aria-label="' + L("Уроки") + '"></div></div>') +
+    ('<div id="filters"><button type="button" class="fl-bar" id="fl-bar" data-act="zn-change"></button></div>') +
     '<main><button type="button" class="btn btn-ghost btn-small vz-back" id="vz-back" data-act="nav-back" hidden></button><div id="zone-top" hidden></div><section id="v-tasks" hidden></section><section id="v-dict" hidden></section><section id="v-gram" hidden></section><section id="v-func" hidden></section><section id="v-read" hidden></section><section id="v-zone" hidden></section><section id="v-flash" hidden></section><section id="v-quiz" hidden></section><section id="v-rank" hidden></section><section id="v-me" hidden></section></main>' +
     '<footer class="foot" id="foot"></footer>';
   const extra = document.createElement("div");
@@ -175,7 +175,7 @@ function setTab(t) {
   if (t === "tasks" || t === "me" || t === "zone" || t === "read") loadGame();
 }
 function keepTop() {
-  const f = $("#filters"), sb = $("#searchbar");
+  const f = S.tab === "dict" ? $("#v-dict") : $("#filters"), sb = $("#searchbar");
   if (!f || f.hidden) return;
   const top = f.getBoundingClientRect().top, bot = sb.hidden ? 0 : sb.getBoundingClientRect().bottom;
   if (top < bot) window.scrollBy(0, top - bot - 4);
@@ -225,7 +225,9 @@ function onAct(b) {
   else if (a.slice(0, 3) === "zn-") znAct(a, b);
   else if (a.slice(0, 3) === "rd-") rdAct(a, b);
   else if (a.slice(0, 3) === "rs-") rsAct(a, b);
-  else if (a === "lv") { S.lv = b.dataset.lv; S.un = 0; S.les = ""; resetSets(); }
+  else if (a === "lv") { S.lv = b.dataset.lv; S.un = 0; S.les = ""; meClose(); resetSets(); }
+  else if (a === "dc-sheet") dcSheet(b.dataset.k);
+  else if (a === "dc-clear") { S.un = 0; S.les = ""; S.sk = ""; resetSets(); const f = $('[data-act="dc-sheet"][data-k="un"]'); if (f) f.focus({ preventScroll: true }); }
   else if (a === "un") { const nu = parseInt(b.dataset.un, 10) || 0; S.un = nu === S.un ? 0 : nu; S.les = ""; resetSets(); }
   else if (a === "les") { S.les = b.dataset.les || ""; resetSets(); }
   else if (a === "sk") { S.sk = b.dataset.sk || ""; S.les = ""; resetSets(); }

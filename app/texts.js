@@ -119,7 +119,7 @@ const I18N = {
     "Сохранить": "Saqlash", "Срок:": "Muddat:",
     "Тест": "Test", "Уровень": "Daraja", "Уровни": "Darajalar", "Уроки": "Darslar", "Ученик": "O'quvchi",
     "Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.": "O'qituvchi qaysi topshiriqlarni bajarganingizni ko'radi. Haqiqiy ismingizni yozing.",
-    "Хороший результат!": "Yaxshi natija!", "Юниты": "Unitlar", "Юниты ·": "Unitlar ·", "все юниты": "barcha unitlar", "из": "/",
+    "Хороший результат!": "Yaxshi natija!", "Юниты": "Unitlar", "Юниты ·": "Unitlar ·", "из": "/",
     "набрать не меньше ": "natija kamida ", "например: A1 — вечер": "masalan: A1 — kechki", "перевод не добавлен": "tarjima qo'shilmagan",
     "перевод пока не добавлен": "tarjima hali qo'shilmagan", "пройти все карточки": "barcha kartochkalarni o'tish",
     "результат": "natija", "результата": "natija", "результатов": "natija", "слов": "so'z", "слова": "so'z", "слово": "so'z",
@@ -230,7 +230,7 @@ const I18N = {
     "Сохранить": "Saqlaw", "Срок:": "Múddet:",
     "Тест": "Test", "Уровень": "Dáreje", "Уровни": "Dárejeler", "Уроки": "Sabaqlar", "Ученик": "Oqıwshı",
     "Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.": "Muǵallim qaysı tapsırmalardı orınlaǵanıńızdı kóredi. Haqıyqıy atıńızdı jazıń.",
-    "Хороший результат!": "Jaqsı nátiyje!", "Юниты": "Unitler", "Юниты ·": "Unitler ·", "все юниты": "barlıq unitler", "из": "/",
+    "Хороший результат!": "Jaqsı nátiyje!", "Юниты": "Unitler", "Юниты ·": "Unitler ·", "из": "/",
     "набрать не меньше ": "nátiyje keminde ", "например: A1 — вечер": "mısalı: A1 — keshki", "перевод не добавлен": "awdarma qosılmaǵan",
     "перевод пока не добавлен": "awdarma ele qosılmaǵan", "пройти все карточки": "barlıq kartochkalardan ótiw",
     "результат": "nátiyje", "результата": "nátiyje", "результатов": "nátiyje", "слов": "sóz", "слова": "sóz", "слово": "sóz",
@@ -654,7 +654,7 @@ Object.assign(I18N.uz, {
   "Праздничные значки": "Bayram nishonlari", "С {a} по {b}: занимайтесь в любые {n} дней и получите значок.": "{a} – {b}: istalgan {n} kun shug'ullaning va nishon oling.",
   "Занимайтесь в любые {n} дней. Осталось дней: {d}": "Istalgan {n} kun shug'ullaning. Qolgan kunlar: {d}", "Готово! Значок уже в вашем профиле.": "Tayyor! Nishon profilingizda.",
   "Занимайтесь в любые 5 дней новогоднего марафона. Потом этот значок получить нельзя.": "Yangi yil marafoni davomida istalgan 5 kun shug'ullaning. Keyin bu nishonni olib bo'lmaydi.",
-  "{n} правильных ответов за день": "Bir kunda {n} ta to'g'ri javob", "Слова из навыков": "Ko'nikma so'zlari"
+  "{n} правильных ответов за день": "Bir kunda {n} ta to'g'ri javob"
 });
 Object.assign(I18N.kaa, {
   "Дорога": "Jol", "Домашнее задание": "Úy tapsırması", "Срок прошёл:": "Múddet ótti:", "Задание до {d}": "Tapsırma múddeti: {d}",
@@ -672,7 +672,7 @@ Object.assign(I18N.kaa, {
   "Праздничные значки": "Bayram belgileri", "С {a} по {b}: занимайтесь в любые {n} дней и получите значок.": "{a} – {b}: qálegen {n} kún shuǵıllanıń hám belgi alıń.",
   "Занимайтесь в любые {n} дней. Осталось дней: {d}": "Qálegen {n} kún shuǵıllanıń. Qalǵan kúnler: {d}", "Готово! Значок уже в вашем профиле.": "Tayın! Belgi profilińizde.",
   "Занимайтесь в любые 5 дней новогоднего марафона. Потом этот значок получить нельзя.": "Jańa jıl marafonı dawamında qálegen 5 kún shuǵıllanıń. Keyin bul belgini alıp bolmaydı.",
-  "{n} правильных ответов за день": "Bir kúnde {n} durıs juwap", "Слова из навыков": "Kónlikpe sózleri"
+  "{n} правильных ответов за день": "Bir kúnde {n} durıs juwap"
 });
 /* unit stories */
 Object.assign(I18N.uz, {
