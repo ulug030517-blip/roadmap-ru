@@ -205,7 +205,8 @@ function misGo(v) {
     v = "quiz";
   }
   if (v === "zone") S.zp = "w";                      // a mission is about words
-  setTab(v); window.scrollTo(0, 0);
+  setTab(v === "boss" ? "quiz" : v); window.scrollTo(0, 0);
+  const p = (v === "boss" || v === "quiz") && $("#v-quiz .qp"); if (p) p.scrollLeft = v === "boss" ? p.scrollWidth : 0;      // the poster of the Boss or of the test
 }
 
 /* ---- review queue: words that are due again (spaced repetition: Code.gs → SRS_DAYS, profileFor → words.due) ---- */
@@ -522,9 +523,10 @@ const ME = { html: {}, open: "", from: "", out: false, y: null, dy: 0 };
 /** the sheets of the profile, of the rating, of the cards, of the home page, of Practice and of the dictionary */
 const meText = k => ME.html[k] || RK.html[k] || FC.html[k] || TD.html[k] || VC.html[k] || DC.html[k];
 function meFill() {
-  const b = $(".me-body"), y = b.scrollTop, all = b.querySelector(".allach"), was = all && all.open;
+  const b = $(".me-body"), y = b.scrollTop, all = b.querySelector(".allach"), was = all && all.open, way = b.querySelector(".xr") && (b.querySelector(".xr [open]") || { dataset: {} }).dataset.k;
   if (!meText(ME.open)) { closeDlg("#dlg-me"); return; }
   b.innerHTML = meText(ME.open); b.scrollTop = y;
+  if (way !== null) b.querySelectorAll(".xr details").forEach(e => { e.open = e.dataset.k === way; });      // fresh data: the open row stays open
   if (was && b.querySelector(".allach")) b.querySelector(".allach").open = true;
 }
 /** `from`: what gets the focus back, when it is not the button of k */
@@ -558,23 +560,24 @@ document.addEventListener("pointermove", ev => { if (ME.y === null || ev.pointer
   const from = d.style.transform; d.style.transform = "";
   if (ME.dy && motionOK() && d.animate) d.animate([{ transform: from }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });
 }));
-const xpCard = () => '<section class="gcard xprules"><div class="gc-head"><h3>' + L("Как получить XP") + '</h3></div>' + xpList() + '</section>';
-function xpList() {
-  return '<ul>' +
-    '<li>' + L("Рейтинг по XP. XP дают за правильные ответы, выученные слова, миссии дня и достижения. Повторять одно и то же без конца не выгодно — важен прогресс.") + '</li>' +
-    '<li>' + L("1 XP — каждый правильный ответ в тесте слов (один и тот же тест засчитывается до 3 раз в день).") + '</li>' +
-    '<li>' + L("+5 XP — тест без ошибок (от 10 вопросов).") + '</li>' +
-    '<li>' + L("2 XP — каждый правильный ответ в упражнении по грамматике или функциям, но только если вы улучшили свой лучший результат.") + '</li>' +
-    '<li>' + L("+10 XP — упражнение впервые выполнено на 80%+.") + '</li>' +
-    '<li>' + L("История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.") + '</li>' +
-    '<li>' + L("+2 XP — за каждое выученное слово (верно в 3 разных дня).") + '</li>' +
-    '<li>' + L("+25 XP — тест по всему юниту на 80%+ (от 20 вопросов).") + '</li>' +
-    '<li>' + L("+50 XP — первая победа над Боссом юнита (не больше 2 ошибок).") + '</li>' +
-    '<li>' + L("+15 XP — домашнее задание; +10 XP — каждая миссия дня, +15 XP — все три.") + '</li>' +
-    '<li>' + L("1 XP за каждые 10 карточек (до 10 XP в день) и XP за достижения.") + '</li>' +
-    '<li>' + L("Практика слов: 1 XP за слово, 2 XP — если вы написали или собрали его сами (каждое слово — раз в день, до 60 XP в день); +10 XP за умное повторение от 10 слов; +3 XP за каждое освоенное слово.") + '</li>' +
-    '<li>' + L("Игровой уровень показывает вашу активность. Уровень английского (A1, B1…) — это отдельно.") + '</li></ul>';
-}
+/** "How to get XP", one sheet for the rating and the profile: eight ways, a tap opens the rules of one. The numbers are the rules of Code.gs (XP).
+    [key, colour of the tile, name, XP, for what, rules, where the button leads (misGo), icon] */
+const xpWays = () => [
+  ["boss", 0, L("Босс юнита"), 50, L("за юнит"), [L("За первую победу"), L("Не больше 2 ошибок")], "boss", '<path d="M4 18h16M4 15L3 7l5 4 4-7 4 7 5-4-1 8z"/>'],
+  ["test", 1, L("Тест слов"), 25, L("за юнит"), [L("Тест всего юнита на 80%, от 20 вопросов"), L("+1 за верный ответ, один тест до 3 раз в день"), L("+5 без ошибок, от 10 вопросов")], "quiz", ZN_IC.quiz],
+  ["hw", 0, L("Домашнее задание"), 15, L("за задание"), [L("Выполните задание учителя")], "tasks", '<path d="M4 11l8-7 8 7v9H4z"/><path d="M9 14l2.2 2.2L15.5 12"/>'],
+  ["read", 3, secName("read"), 10, L("за текст"), [L("Впервые 4 верных ответа из 5"), L("+2 за каждый новый верный ответ")], "read", '<path d="M12 7c-2-1.7-5-2.2-9-2v13c4-.2 7 .3 9 2 2-1.7 5-2.2 9-2V5c-4-.2-7 .3-9 2zM12 7v13"/>'],
+  ["mis", 2, L("Миссии дня"), 45, L("максимум в день"), [L("+10 за каждую миссию"), L("+15, если выполнены все три")], "tasks", '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>'],
+  ["prac", 1, L("Практика слов"), 60, L("максимум в день"), [L("+1 за слово, +2, если вы сами его написали или собрали"), L("Сверх этого: +10 за умное повторение от 10 слов, +2 за выученное слово, +3 за освоенное")], "zone", ZN_IC.gram],
+  ["gram", 3, secName("gram"), 30, L("максимум в день"), [L("+1 за верный ответ, +2 за исправленную ошибку"), L("Сверх этого: Lesson Check и Functions, +2 за каждый новый верный ответ и +10 за первые 80%")], "gram", '<path d="M3 18L7.5 6 12 18M4.8 13.5h5.4M15 9h6M15 13h6M15 17h4"/>'],
+  ["cards", 2, L("Карточки"), 10, L("максимум в день"), [L("+1 за каждые 10 карточек")], "flash", ZN_IC.flash]
+];
+const xpCard = () => '<section class="gcard xr"><div class="gc-head"><h3>' + L("Как получить XP") + '</h3></div>' +
+  xpWays().map((w, i) => '<details name="xr" data-k="' + w[0] + '"' + (i ? "" : " open") + '><summary><i style="--t:var(--ts-' + w[1] + ')" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + w[7] + '</svg></i><b>' + w[2] + '</b><strong>+' + w[3] + '<small>' + w[4] + '</small></strong></summary>' +
+    '<div class="xr-d"><ul>' + w[5].map(x => '<li>' + x + '</li>').join("") + '</ul><button type="button" class="btn btn-primary btn-small" data-act="mis-go" data-tab="' + (w[6] === "boss" ? "quiz" : w[6]) + '" data-v="' + w[6] + '">' + L("Начать") + '</button></div></details>').join("") +
+  '<p class="gc-note">' + L("Достижения тоже дают XP.") + ' ' + L("Игровой уровень показывает вашу активность. Уровень английского (A1, B1…) — это отдельно.") + '</p></section>';
+/** a row opened at the lower end of the sheet comes into sight */
+document.addEventListener("toggle", e => { if (e.target.open && e.target.closest(".xr")) e.target.scrollIntoView({ block: "nearest", behavior: motionOK() ? "smooth" : "auto" }); }, true);
 /** `from`: the badge that was tapped. It flies from its place to the middle and turns once. */
 function achFly(from) {
   const t = $("#dlg-ach .ach.xl"); if (!from || !t || !t.animate || !motionOK()) return;

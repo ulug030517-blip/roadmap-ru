@@ -302,15 +302,7 @@ Object.assign(I18N.kaa, {
 });
 /* gamification strings */
 Object.assign(I18N.uz, {
-  "+10 XP — упражнение впервые выполнено на 80%+.": "+10 XP — mashq birinchi marta 80%+ natija bilan bajarilsa.",
-  "+15 XP — домашнее задание; +10 XP — каждая миссия дня, +15 XP — все три.": "+15 XP — uy vazifasi; +10 XP — har bir kunlik missiya, +15 XP — uchalasi uchun.",
-  "+2 XP — за каждое выученное слово (верно в 3 разных дня).": "+2 XP — har bir o'rganilgan so'z uchun (3 xil kunda to'g'ri javob).",
-  "+25 XP — тест по всему юниту на 80%+ (от 20 вопросов).": "+25 XP — butun unit bo'yicha test 80%+ (kamida 20 ta savol).",
-  "+5 XP — тест без ошибок (от 10 вопросов).": "+5 XP — xatosiz test (kamida 10 ta savol).",
-  "1 XP за каждые 10 карточек (до 10 XP в день) и XP за достижения.": "Har 10 ta kartochka uchun 1 XP (kuniga 10 XP gacha) va yutuqlar uchun XP.",
-  "1 XP — каждый правильный ответ в тесте слов (один и тот же тест засчитывается до 3 раз в день).": "1 XP — so'z testidagi har bir to'g'ri javob (bitta test kuniga 3 martagacha hisoblanadi).",
   "1–3 место за неделю — медаль 🥇🥈🥉 и значок в профиле.": "Haftada 1–3-o'rin — medal 🥇🥈🥉 va profilda nishon.",
-  "2 XP — каждый правильный ответ в упражнении по грамматике или функциям, но только если вы улучшили свой лучший результат.": "2 XP — grammatika yoki funksiyalar mashqidagi har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz.",
   "XP за лучший день": "eng yaxshi kundagi XP", "XP за неделю": "haftalik XP",
   "Активность за 4 недели": "4 haftalik faollik", "Ближайшие цели": "Yaqin maqsadlar",
   "Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!": "Siz hali bu reytingda yo'qsiz — XP olish uchun test yoki mashq bajaring!",
@@ -348,7 +340,6 @@ Object.assign(I18N.uz, {
   "Получено": "Olingan", "Последние 7 дней": "Oxirgi 7 kun", "Последняя активность": "So'nggi faollik", "Постоянство": "Muntazamlik",
   "Прогресс:": "Natija:", "Продолжить": "Davom etish",
   "Пройдите несколько тестов и упражнений — здесь появятся советы.": "Bir nechta test va mashqlarni bajaring — bu yerda maslahatlar paydo bo'ladi.",
-  "Рейтинг по XP. XP дают за правильные ответы, выученные слова, миссии дня и достижения. Повторять одно и то же без конца не выгодно — важен прогресс.": "Reyting XP bo'yicha. XP to'g'ri javoblar, o'rganilgan so'zlar, kunlik missiyalar va yutuqlar uchun beriladi. Bir narsani qayta-qayta takrorlash foyda bermaydi — muhimi rivojlanish.",
   "Самая низкая точность: {s} ({p}%). Уделите этому больше времени.": "Eng past aniqlik: {s} ({p}%). Bunga ko'proq vaqt ajrating.",
   "Словарный запас": "So'z boyligi",
   "Слово выучено, когда вы правильно ответили на него в тесте в 3 разных дня без ошибок между ними.": "So'z o'rganilgan hisoblanadi, agar unga testda 3 xil kunda, oradagi xatolarsiz to'g'ri javob bersangiz.",
@@ -370,15 +361,7 @@ Object.assign(I18N.uz, {
   "юнитов сдано": "topshirilgan unit", "Уровень": "Daraja"
 });
 Object.assign(I18N.kaa, {
-  "+10 XP — упражнение впервые выполнено на 80%+.": "+10 XP — shınıǵıw birinshi ret 80%+ nátiyje menen orınlansa.",
-  "+15 XP — домашнее задание; +10 XP — каждая миссия дня, +15 XP — все три.": "+15 XP — úy tapsırması; +10 XP — hár bir kúnlik missiya, +15 XP — úshewi ushın.",
-  "+2 XP — за каждое выученное слово (верно в 3 разных дня).": "+2 XP — hár bir úyrenilgen sóz ushın (3 túrli kúni durıs juwap).",
-  "+25 XP — тест по всему юниту на 80%+ (от 20 вопросов).": "+25 XP — pútkil unit boyınsha test 80%+ (keminde 20 soraw).",
-  "+5 XP — тест без ошибок (от 10 вопросов).": "+5 XP — qátesiz test (keminde 10 soraw).",
-  "1 XP за каждые 10 карточек (до 10 XP в день) и XP за достижения.": "Hár 10 kartochka ushın 1 XP (kúnine 10 XP ǵa shekem) hám jetiskenlikler ushın XP.",
-  "1 XP — каждый правильный ответ в тесте слов (один и тот же тест засчитывается до 3 раз в день).": "1 XP — sóz testindegi hár bir durıs juwap (bir test kúnine 3 retke shekem esaplanadı).",
   "1–3 место за неделю — медаль 🥇🥈🥉 и значок в профиле.": "Háptede 1–3-orın — medal 🥇🥈🥉 hám profilde belgi.",
-  "2 XP — каждый правильный ответ в упражнении по грамматике или функциям, но только если вы улучшили свой лучший результат.": "2 XP — grammatika yamasa funkciyalar shınıǵıwındaǵı hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız.",
   "XP за лучший день": "eń jaqsı kúndegi XP", "XP за неделю": "háptelik XP",
   "Активность за 4 недели": "4 háptelik belsendilik", "Ближайшие цели": "Jaqın maqsetler",
   "Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!": "Siz ele bul reytingte joqsız — XP alıw ushın test yamasa shınıǵıw orınlań!",
@@ -416,7 +399,6 @@ Object.assign(I18N.kaa, {
   "Получено": "Alındı", "Последние 7 дней": "Sońǵı 7 kún", "Последняя активность": "Sońǵı belsendilik", "Постоянство": "Turaqlılıq",
   "Прогресс:": "Nátiyje:", "Продолжить": "Dawam etiw",
   "Пройдите несколько тестов и упражнений — здесь появятся советы.": "Bir neshe test hám shınıǵıw orınlań — bul jerde másláhátler payda boladı.",
-  "Рейтинг по XP. XP дают за правильные ответы, выученные слова, миссии дня и достижения. Повторять одно и то же без конца не выгодно — важен прогресс.": "Reyting XP boyınsha. XP durıs juwaplar, úyrenilgen sózler, kúnlik missiyalar hám jetiskenlikler ushın beriledi. Bir nárseni qayta-qayta tákirarlaw paydasız — rawajlanıw áhmiyetli.",
   "Самая низкая точность: {s} ({p}%). Уделите этому больше времени.": "Eń tómen anıqlıq: {s} ({p}%). Oǵan kóbirek waqıt ajıratıń.",
   "Словарный запас": "Sóz baylıǵı",
   "Слово выучено, когда вы правильно ответили на него в тесте в 3 разных дня без ошибок между ними.": "Sóz úyrenilgen esaplanadı, eger oǵan testte 3 túrli kúni, arasında qátesiz durıs juwap berseńiz.",
@@ -456,7 +438,7 @@ Object.assign(I18N.uz, {
   "Грамматика с ошибками": "Xato qilingan grammatika", "Сразиться ещё раз": "Yana jang qilish", "Жизни:": "Jonlar:", "Сдаться": "Taslim bo'lish",
   "Здоровье Босса": "Boss sog'lig'i", "Ошибка! Осталось жизней: {n}": "Xato! Qolgan jonlar: {n}", "Жизни закончились!": "Jonlar tugadi!",
   "Победа над Боссом юнита (каждый юнит считается один раз).": "Unit bossini yengish (har bir unit bir marta hisoblanadi).",
-  "+50 XP — первая победа над Боссом юнита (не больше 2 ошибок).": "+50 XP — unit bossini birinchi yengish (ko'pi bilan 2 ta xato)."
+
 });
 Object.assign(I18N.kaa, {
   "Повторение слов": "Sózlerdi tákirarlaw", "Пора повторить: {n}": "Tákirarlaw waqtı keldi: {n}",
@@ -476,7 +458,7 @@ Object.assign(I18N.kaa, {
   "Грамматика с ошибками": "Qáte islengen grammatika", "Сразиться ещё раз": "Jáne gúresiw", "Жизни:": "Janlar:", "Сдаться": "Berilip qalıw",
   "Здоровье Босса": "Bosstıń densawlıǵı", "Ошибка! Осталось жизней: {n}": "Qáte! Qalǵan janlar: {n}", "Жизни закончились!": "Janlar tawsıldı!",
   "Победа над Боссом юнита (каждый юнит считается один раз).": "Unit bossın jeńiw (hár bir unit bir ret esaplanadı).",
-  "+50 XP — первая победа над Боссом юнита (не больше 2 ошибок).": "+50 XP — unit bossın birinshi jeńiw (eń kóbi 2 qáte)."
+
 });
 /* Skills words (Develop lessons + Workbook) */
 Object.assign(I18N.uz, {
@@ -523,8 +505,6 @@ Object.assign(I18N.uz, {
   "Новый рекорд!": "Yangi rekord!", "Время вышло!": "Vaqt tugadi!", "Ещё раунд": "Yana bir raund", "К практике": "Amaliyotga",
   "Ваши слова": "Sizning so'zlaringiz", "Повторить ошибки": "Xatolarni takrorlash", "Сейчас повторять нечего.": "Hozir takrorlaydigan so'z yo'q.",
   "В этом наборе мало подходящих слов. Выберите другой уровень или юнит.": "Bu to'plamda mos so'zlar kam. Boshqa daraja yoki unitni tanlang.",
-  "Практика слов: 1 XP за слово, 2 XP — если вы написали или собрали его сами (каждое слово — раз в день, до 60 XP в день); +10 XP за умное повторение от 10 слов; +3 XP за каждое освоенное слово.":
-    "So'z amaliyoti: har bir so'z uchun 1 XP, o'zingiz yozgan yoki tuzgan bo'lsangiz 2 XP (har bir so'z kuniga bir marta, kuniga 60 XP gacha); kamida 10 ta so'zli aqlli takrorlash uchun +10 XP; har bir o'zlashtirilgan so'z uchun +3 XP.",
   "Слово освоено в Практике: верно в 4 разных дня подряд без ошибок и хотя бы раз написано или собрано самостоятельно.":
     "So'z Amaliyotda o'zlashtirildi: ketma-ket 4 xil kunda xatosiz to'g'ri javob berildi va kamida bir marta mustaqil yozildi yoki tuzildi.",
   "Оформление": "Bezak", "Режим": "Rejim", "Тема": "Mavzu", "Как в Telegram": "Telegramdagidek", "Как в системе": "Tizimdagidek",
@@ -575,8 +555,6 @@ Object.assign(I18N.kaa, {
   "Новый рекорд!": "Jańa rekord!", "Время вышло!": "Waqıt tawsıldı!", "Ещё раунд": "Jáne bir raund", "К практике": "Ámeliyatqa",
   "Ваши слова": "Sizdiń sózlerińiz", "Повторить ошибки": "Qátelerdi tákirarlaw", "Сейчас повторять нечего.": "Házir tákirarlaytuǵın sóz joq.",
   "В этом наборе мало подходящих слов. Выберите другой уровень или юнит.": "Bul toplamda sáykes sózler az. Basqa dáreje yamasa unitti tańlań.",
-  "Практика слов: 1 XP за слово, 2 XP — если вы написали или собрали его сами (каждое слово — раз в день, до 60 XP в день); +10 XP за умное повторение от 10 слов; +3 XP за каждое освоенное слово.":
-    "Sóz ámeliyatı: hár bir sóz ushın 1 XP, ózińiz jazsańız yamasa dúzseńiz 2 XP (hár bir sóz kúnine bir ret, kúnine 60 XP ǵa shekem); keminde 10 sózli aqıllı tákirarlaw ushın +10 XP; hár bir ózlestirilgen sóz ushın +3 XP.",
   "Слово освоено в Практике: верно в 4 разных дня подряд без ошибок и хотя бы раз написано или собрано самостоятельно.":
     "Sóz Ámeliyatta ózlestirildi: izbe-iz 4 túrli kúni qátesiz durıs juwap berildi hám keminde bir ret óz betinshe jazıldı yamasa dúzildi."
 });
@@ -671,7 +649,7 @@ Object.assign(I18N.uz, {
   "Следующая для вас": "Siz uchun keyingisi", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Fan haqida maqolalar. Ulardagi yangi so'zlar aqlli takrorlashda qaytadi.", "{m} мин · {n} новых слов": "{m} daqiqa · {n} ta yangi so'z",
   "Следующая статья": "Keyingi maqola", "Загружаем статью…": "Maqola yuklanmoqda…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqolani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
   "Загружаем историю…": "Hikoya yuklanmoqda…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Hikoyani ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
-  "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit hikoyasi yoki maqola: 2 XP — har bir to'g'ri javob, lekin faqat eng yaxshi natijangizni yaxshilasangiz; +10 XP — birinchi marta 5 tadan 4 ta to'g'ri javob."
+
 });
 Object.assign(I18N.kaa, {
   "Загружаем слова…": "Sózler júklenip atır…", "Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.": "Sózlerdi júklep bolmadı. Internetti tekserip, qayta urınıp kóriń.", "Читать": "Oqıw", "История": "Gúrriń", "Читать историю юнита": "Unit gúrrińin oqıw", "Следующая история: Unit {n}": "Keyingi gúrriń: Unit {n}",
@@ -679,10 +657,30 @@ Object.assign(I18N.kaa, {
   "Следующая для вас": "Siz ushın keyingisi", "Статьи о науке. Новые слова из них вернутся в умном повторении.": "Ilim haqqında maqalalar. Olardaǵı jańa sózler aqıllı tákirarlawda qaytadı.", "{m} мин · {n} новых слов": "{m} minut · {n} jańa sóz",
   "Следующая статья": "Keyingi maqala", "Загружаем статью…": "Maqala júklenbekte…", "Не удалось открыть статью. Проверьте интернет и попробуйте ещё раз.": "Maqalanı ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
   "Загружаем историю…": "Gúrriń júklenbekte…", "Не удалось открыть историю. Проверьте интернет и попробуйте ещё раз.": "Gúrrińdi ashıw múmkin bolmadı. Internetti tekserip, qaytadan urınıp kóriń.",
-  "История юнита или статья: 2 XP — каждый правильный ответ, но только если вы улучшили свой лучший результат; +10 XP — впервые 4 верных ответа из 5.": "Unit gúrrińi yamasa maqala: 2 XP — hár bir durıs juwap, biraq tek eń jaqsı nátiyjeńizdi jaqsılasańız; +10 XP — birinshi ret 5 ten 4 durıs juwap."
+
 });
 /* the three steps of the word practice (2026-12-29) */
 Object.assign(I18N.uz, {
+  "за юнит": "unit uchun",
+  "За первую победу": "Birinchi g'alaba uchun",
+  "Не больше 2 ошибок": "Ko'pi bilan 2 ta xato",
+  "Тест всего юнита на 80%, от 20 вопросов": "Butun unit testi 80%, kamida 20 savol",
+  "+1 за верный ответ, один тест до 3 раз в день": "To'g'ri javob uchun +1, bitta test kuniga 3 martagacha",
+  "+5 без ошибок, от 10 вопросов": "Xatosiz +5, kamida 10 savol",
+  "за задание": "vazifa uchun",
+  "Выполните задание учителя": "O'qituvchi vazifasini bajaring",
+  "за текст": "matn uchun",
+  "Впервые 4 верных ответа из 5": "Birinchi marta 5 tadan 4 ta to'g'ri javob",
+  "+2 за каждый новый верный ответ": "Har bir yangi to'g'ri javob uchun +2",
+  "максимум в день": "kuniga eng ko'pi",
+  "+10 за каждую миссию": "Har bir missiya uchun +10",
+  "+15, если выполнены все три": "Uchalasi bajarilsa, +15",
+  "+1 за слово, +2, если вы сами его написали или собрали": "So'z uchun +1, uni o'zingiz yozsangiz yoki tuzsangiz +2",
+  "Сверх этого: +10 за умное повторение от 10 слов, +2 за выученное слово, +3 за освоенное": "Bundan tashqari: kamida 10 so'zli aqlli takrorlash uchun +10, yodlangan so'z uchun +2, o'zlashtirilgan so'z uchun +3",
+  "+1 за верный ответ, +2 за исправленную ошибку": "To'g'ri javob uchun +1, tuzatilgan xato uchun +2",
+  "Сверх этого: Lesson Check и Functions, +2 за каждый новый верный ответ и +10 за первые 80%": "Bundan tashqari: Lesson Check va Functions, har bir yangi to'g'ri javob uchun +2 va birinchi 80% uchun +10",
+  "+1 за каждые 10 карточек": "Har 10 kartochka uchun +1",
+  "Достижения тоже дают XP.": "Yutuqlar ham XP beradi.",
   "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Yo'l va amaliyot shu darajada ochiladi. Uni istalgan vaqtda o'zgartirish mumkin.", "Привет, {n}!": "Salom, {n}!", "Добро пожаловать!": "Xush kelibsiz!", "Слова и грамматика вашего курса Roadmap": "Roadmap kursingizning so'zlari va grammatikasi", "Не знаете? Посмотрите на обложку учебника.": "Bilmaysizmi? Darslik muqovasiga qarang.",
   "Ещё к уроку": "Dars uchun yana", "Конспект": "Konspekt",
   "Все задания": "Barcha vazifalar", "Миссии": "Missiyalar", "Марафон": "Marafon", "Повторено": "Takrorlandi",
@@ -694,6 +692,26 @@ Object.assign(I18N.uz, {
   "Сколько времени?": "Qancha vaqt?"
 });
 Object.assign(I18N.kaa, {
+  "за юнит": "unit ushın",
+  "За первую победу": "Birinshi jeńis ushın",
+  "Не больше 2 ошибок": "Kóbi menen 2 qáte",
+  "Тест всего юнита на 80%, от 20 вопросов": "Pútin unit testi 80%, keminde 20 soraw",
+  "+1 за верный ответ, один тест до 3 раз в день": "Durıs juwap ushın +1, bir test kúnine 3 retke shekem",
+  "+5 без ошибок, от 10 вопросов": "Qátesiz +5, keminde 10 soraw",
+  "за задание": "tapsırma ushın",
+  "Выполните задание учителя": "Muǵallim tapsırmasın orınlań",
+  "за текст": "tekst ushın",
+  "Впервые 4 верных ответа из 5": "Birinshi ret 5 ten 4 durıs juwap",
+  "+2 за каждый новый верный ответ": "Hár bir jańa durıs juwap ushın +2",
+  "максимум в день": "kúnine eń kóbi",
+  "+10 за каждую миссию": "Hár bir missiya ushın +10",
+  "+15, если выполнены все три": "Úshewi de orınlansa, +15",
+  "+1 за слово, +2, если вы сами его написали или собрали": "Sóz ushın +1, onı ózińiz jazsańız yamasa dúzseńiz +2",
+  "Сверх этого: +10 за умное повторение от 10 слов, +2 за выученное слово, +3 за освоенное": "Bunnan tısqarı: keminde 10 sózli aqıllı tákirarlaw ushın +10, úyrenilgen sóz ushın +2, ózlestirilgen sóz ushın +3",
+  "+1 за верный ответ, +2 за исправленную ошибку": "Durıs juwap ushın +1, dúzetilgen qáte ushın +2",
+  "Сверх этого: Lesson Check и Functions, +2 за каждый новый верный ответ и +10 за первые 80%": "Bunnan tısqarı: Lesson Check hám Functions, hár bir jańa durıs juwap ushın +2 hám birinshi 80% ushın +10",
+  "+1 за каждые 10 карточек": "Hár 10 kartochka ushın +1",
+  "Достижения тоже дают XP.": "Jetiskenlikler de XP beredi.",
   "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Jol hám ámeliyat usı dárejede ashıladı. Onı qálegen waqıtta ózgertiwge boladı.", "Привет, {n}!": "Sálem, {n}!", "Добро пожаловать!": "Xosh keldińiz!", "Слова и грамматика вашего курса Roadmap": "Roadmap kursıńızdıń sózleri hám grammatikası", "Не знаете? Посмотрите на обложку учебника.": "Bilmeysiz be? Sabaqlıqtıń sırtına qarań.",
   "Ещё к уроку": "Sabaq ushın jáne", "Конспект": "Konspekt",
   "Все задания": "Barlıq tapsırmalar", "Миссии": "Missiyalar", "Марафон": "Marafon", "Повторено": "Tákirarlandı",

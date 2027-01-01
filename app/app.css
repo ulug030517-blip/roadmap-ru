@@ -772,7 +772,20 @@ button.me-hr{cursor:pointer}
 .rec-s{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .rec-x{min-width:58px;text-align:right;font-weight:800;color:var(--turq);font-size:14px}
 .rec-x.zero{color:var(--muted);font-weight:600}
-.xprules summary{cursor:pointer;font-weight:700;color:var(--lapis)}
+.xr details{margin-bottom:8px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
+.xr details[open]{border-color:var(--lapis);box-shadow:inset 0 0 0 1px var(--lapis)}
+.xr details summary{display:flex;align-items:center;gap:12px;padding:7px 14px 7px 8px;border-radius:17px;list-style:none;cursor:pointer}
+.xr details summary::-webkit-details-marker{display:none}
+.xr i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--t);color:#fff}
+.xr svg{width:24px;height:24px}
+.xr b{flex:1;min-width:0;font-size:16.5px;line-height:1.2}
+.xr strong{text-align:right;font-size:19px;line-height:1.1;color:var(--lapis)}
+.xr strong small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.xr-d{display:flex;align-items:flex-end;gap:10px;padding:0 12px 12px 62px}
+.xr-d ul{flex:1;min-width:0;margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.35}
+.xr-d li+li{margin-top:5px}
+.xr-d .btn{box-sizing:border-box;min-height:44px}
+@media (max-width:350px){.xr-d{flex-direction:column;align-items:stretch}.xr details summary{gap:10px;padding-right:11px}.xr b{font-size:16px}.xr strong small{max-width:72px;line-height:1.15}}
 .xprules ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--ink)}
 .xprules li{margin:5px 0}
 /* +XP pop and celebrations */
