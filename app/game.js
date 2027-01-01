@@ -658,7 +658,7 @@ function renderRank() {
     return;
   }
   const at = r => (r.me ? " me" : "") + '" data-act="rk-who" data-rn="' + rows.indexOf(r) + '" aria-haspopup="dialog"' + (r.me ? ' aria-current="true"' : "");
-  h += '<section class="rn-pod">' + (week ? '<p class="rn-left">' + L("Осталось дней: {n}").replace("{n}", rkLeft()) + '</p>' : "") + '<div class="rn-3">' + top.slice(0, 3).map((r, i) =>
+  h += '<section class="rn-pod">' + (RK.period === "all" ? "" : '<p class="rn-left">' + (week ? L("Осталось дней: {n}").replace("{n}", rkLeft()) : L("XP считаем с {d}").replace("{d}", fmtDate(rkDay().toISOString().slice(0, 8) + "01"))) + '</p>') + '<div class="rn-3">' + top.slice(0, 3).map((r, i) =>
     '<button type="button" class="rn-p p' + (i + 1) + at(r) + '><span class="rn-crown" aria-hidden="true">' + (r.rank === 1 ? "👑" : "") + '</span>' + rkFace(r.name) + '<span class="rn-nm"><b>' + name(r) + '</b>' + rkSigns(r.t) + '</span>' + rkMedals(r.t) +
     '<span class="rn-xp">' + nf(r.score) + ' XP</span><span class="rn-st">' + r.rank + '</span></button>').join("") + '</div></section>' + rkGoal(top, me);
   const row = r => '<li><button type="button" class="rn-r' + at(r) + '><span class="rn-k">' + r.rank + '</span>' + rkFace(r.name) + '<span class="rn-w"><span class="rn-n"><b>' + name(r) + '</b>' + rkSigns(r.t) + (r.me && RK.up && week && !grpView ? '<em>▲ ' + RK.up + '</em>' : "") + '</span>' + rkMedals(r.t) + '</span>' +

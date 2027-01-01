@@ -487,6 +487,7 @@ window.ROADMAP_EN = {
   "До {n} места: {x} XP": "To place {n}: {x} XP",
   "Вы впереди на {x} XP": "You are {x} XP ahead",
   "Осталось дней: {n}": "Days left: {n}",
+  "XP считаем с {d}": "Counting XP since {d}",
   "Настройки карточек": "Card settings",
   "Знали сразу": "Known at once",
   "Повторите ещё раз": "Look at these again",
