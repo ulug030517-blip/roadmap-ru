@@ -474,7 +474,8 @@ function renderTasks() {
   const el = $("#v-tasks");
   if (RS.open) return;                                       // a story lies over the page: rsShut draws it, and the student sees what is new
   if (!API) { el.innerHTML = ""; return; }
-  const wl = (RD.les || (RD.lv ? RD : rdHere()) || {}).lv;
+  const first = wlOn(), wl = (RD.les || (RD.lv ? RD : rdHere()) || {}).lv;
+  document.documentElement.classList.toggle("wl-on", first);
   if (wl && !wHas(wl)) {                                     // the words of this level are still on their way
     el.innerHTML = RD.html = '<p class="hint center">' + L("Загружаем слова…") + '</p>';
     wLoad(wl).then(() => { if (S.tab === "tasks") renderTasks(); }, () => {
@@ -483,7 +484,7 @@ function renderTasks() {
     return;
   }
   if (RD.les && !rdLesson(RD.les.lv, RD.les.l)) RD.les = null;
-  const h = RD.les ? rdPageHtml() : langFirst() + hwTop() + rdHome() + (hwOpen().length ? "" : hwRest());      // with open homework the finished ones stand in its sheet
+  const h = RD.les ? rdPageHtml() : first ? wlHtml() : langFirst() + hwTop() + rdHome() + (hwOpen().length ? "" : hwRest());      // with open homework the finished ones stand in its sheet
   if (!RD.les) tdSheets();
   if (h === RD.html) return;                                 // fresh data, same page: keep it as it is
   const old = el.querySelector(".rd-old"), open = old && old.open;

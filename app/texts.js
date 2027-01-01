@@ -635,7 +635,6 @@ Object.assign(I18N.uz, {
   "Заданий пока нет. Когда учитель задаст домашнее задание, оно появится вверху этой страницы.": "Hozircha topshiriq yo'q. O'qituvchi uy vazifasi berganda, u shu sahifaning yuqorisida paydo bo'ladi.",
   "Выполненные задания": "Bajarilgan topshiriqlar", "Полезные фразы и упражнения": "Foydali iboralar va mashqlar", "К уроку {l}": "{l} darsiga", "К дороге": "Yo'lga",
   "По какому учебнику вы занимаетесь?": "Qaysi darslik bo'yicha o'qiyapsiz?",
-  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Yo'l va amaliyot shu darajada ochiladi. Uni istalgan vaqtda o'zgartirish mumkin.", "Все уровни сразу": "Barcha darajalar birga",
   "Уроков пройдено: {a} из {b}": "O'tilgan darslar: {a} / {b}", "Выбрать другой уровень": "Boshqa darajani tanlash", "Выбрать другой юнит": "Boshqa unitni tanlash", "Предыдущее слово": "Oldingi so'z", "Следующее слово": "Keyingi so'z", "Предыдущий юнит": "Oldingi unit", "Следующий юнит": "Keyingi unit", "К уроку группы: {l}": "Guruh darsiga: {l}",
   "Вернуться в Unit {n}": "Unit {n} ga qaytish", "Урок": "Dars", "Сегодня в классе": "Bugun darsda", "Продолжите здесь": "Shu yerdan davom eting", "Начните здесь": "Shu yerdan boshlang", "Побеждён": "Yengilgan",
   "+{n} XP за победу": "G'alaba uchun +{n} XP", "Дальше: Unit {n}": "Keyingisi: Unit {n}", "Выберите уровень и юнит": "Daraja va unitni tanlang", 
@@ -653,7 +652,6 @@ Object.assign(I18N.kaa, {
   "Заданий пока нет. Когда учитель задаст домашнее задание, оно появится вверху этой страницы.": "Házirshe tapsırma joq. Muǵallim úy tapsırmasın bergende, ol usı bettiń joqarısında payda boladı.",
   "Выполненные задания": "Orınlanǵan tapsırmalar", "Полезные фразы и упражнения": "Paydalı sóz dizbekleri hám shınıǵıwlar", "К уроку {l}": "{l} sabaǵına",
   "К дороге": "Jolǵa", "По какому учебнику вы занимаетесь?": "Qaysı sabaqlıq boyınsha oqıp atırsız?",
-  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Jol hám ámeliyat usı dárejede ashıladı. Onı qálegen waqıtta ózgertiwge boladı.", "Все уровни сразу": "Barlıq dárejeler birge",
   "Уроков пройдено: {a} из {b}": "Ótilgen sabaqlar: {a} / {b}", "Выбрать другой уровень": "Basqa dárejeni tańlaw", "Выбрать другой юнит": "Basqa unitti tańlaw", "Предыдущее слово": "Aldınǵı sóz", "Следующее слово": "Keyingi sóz", "Предыдущий юнит": "Aldınǵı unit", "Следующий юнит": "Keyingi unit", "К уроку группы: {l}": "Topar sabaǵına: {l}",
   "Вернуться в Unit {n}": "Qaytıw: Unit {n}", "Урок": "Sabaq", "Сегодня в классе": "Búgin sabaqta", "Продолжите здесь": "Usı jerden dawam etiń", "Начните здесь": "Usı jerden baslań", "Побеждён": "Jeńilgen",
   "+{n} XP за победу": "Jeńis ushın +{n} XP", "Дальше: Unit {n}": "Keyingisi: Unit {n}", "Выберите уровень и юнит": "Dáreje hám unitti tańlań", 
@@ -685,6 +683,7 @@ Object.assign(I18N.kaa, {
 });
 /* the three steps of the word practice (2026-12-29) */
 Object.assign(I18N.uz, {
+  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Yo'l va amaliyot shu darajada ochiladi. Uni istalgan vaqtda o'zgartirish mumkin.", "Привет, {n}!": "Salom, {n}!", "Добро пожаловать!": "Xush kelibsiz!", "Слова и грамматика вашего курса Roadmap": "Roadmap kursingizning so'zlari va grammatikasi", "Не знаете? Посмотрите на обложку учебника.": "Bilmaysizmi? Darslik muqovasiga qarang.",
   "Ещё к уроку": "Dars uchun yana", "Конспект": "Konspekt",
   "Все задания": "Barcha vazifalar", "Миссии": "Missiyalar", "Марафон": "Marafon", "Повторено": "Takrorlandi",
   "Настройки карточек": "Kartochka sozlamalari", "Знали сразу": "Darrov bildingiz", "Повторите ещё раз": "Yana bir takrorlang",
@@ -695,6 +694,7 @@ Object.assign(I18N.uz, {
   "Сколько времени?": "Qancha vaqt?"
 });
 Object.assign(I18N.kaa, {
+  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "Jol hám ámeliyat usı dárejede ashıladı. Onı qálegen waqıtta ózgertiwge boladı.", "Привет, {n}!": "Sálem, {n}!", "Добро пожаловать!": "Xosh keldińiz!", "Слова и грамматика вашего курса Roadmap": "Roadmap kursıńızdıń sózleri hám grammatikası", "Не знаете? Посмотрите на обложку учебника.": "Bilmeysiz be? Sabaqlıqtıń sırtına qarań.",
   "Ещё к уроку": "Sabaq ushın jáne", "Конспект": "Konspekt",
   "Все задания": "Barlıq tapsırmalar", "Миссии": "Missiyalar", "Марафон": "Marafon", "Повторено": "Tákirarlandı",
   "Настройки карточек": "Kartochka sazlawları", "Знали сразу": "Birden bildińiz", "Повторите ещё раз": "Jáne bir tákirarlań",

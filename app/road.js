@@ -133,19 +133,33 @@ function rdRet() {
 
 /* ---- the road ---- */
 function rdHome() {
-  const here = rdHere(), gap = RD.lv ? "" : rdGap();
-  if (gap === "load") return '<p class="hint center">' + L("Загружаем прогресс…") + '</p>';
-  if (gap) return rdAsk() + rdTiles();
+  const here = rdHere();
+  if (!RD.lv && rdGap()) return '<p class="hint center">' + L("Загружаем прогресс…") + '</p>';
   const lv = RD.lv || here.lv, un = RD.lv ? RD.un : here.un, wb = Object.keys(rdIdx(lv)[un] || {}).filter(c => /^WB /.test(c));
   return rdBand(lv, un, here) + rdTiles() + rdRoad(lv, un, here) +
     (wb.length ? '<div class="rd-wb">' + wb.map(c => '<button type="button" class="chip" data-act="rd-words" data-lv="' + esc(lv) + '" data-un="' + un + '" data-c="' + esc(c) + '"><span aria-hidden="true">' + SKILL[c.slice(3)][0] + '</span> <span lang="en">' + esc(srcName(c)) + '</span> · ' + words(rdIdx(lv)[un][c].length) + '</button>').join("") + '</div>' : "");
 }
 const rdLvBtns = (act, cur, list) => (list || LEVELS.filter(l => rdUnits(l.k).length)).map(l => '<button type="button" data-act="' + act + '" data-lv="' + esc(l.k) + '" style="--c:var(' + l.c + ')"' + (cur == null ? "" : ' aria-pressed="' + (cur === l.k) + '"') + '>' + esc(l.n) + '</button>').join("");
-/** asked once, when neither the teacher's sheet nor the student's activity tells the level */
-function rdAsk(practice) {
-  return '<section class="gcard rd-ask"><h3>' + L("По какому учебнику вы занимаетесь?") + '</h3><p class="gc-note">' + L("Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.") + '</p><div class="rd-lvs">' + rdLvBtns("rd-level") + '</div>' +
-    (practice ? '<button type="button" class="btn btn-ghost btn-small" data-act="lv" data-lv="">' + L("Все уровни сразу") + '</button>' : "") + '</section>';
+/** the first screen of a new student: asked once, when neither the teacher's sheet nor the student's activity tells the level */
+const wlOn = () => !!API && S.tab === "tasks" && !RD.les && !RD.lv && rdGap() === "ask";
+function wlHtml() {
+  const ask = needProfile();                                  // a browser does not know the name, Telegram does
+  return '<section class="wl"><div class="wl-h"><div class="wl-in"><h2>' + (ask ? L("Добро пожаловать!") : L("Привет, {n}!").replace("{n}", esc(P.name))) + '</h2>' +
+    '<p>' + (ask ? L("Учитель будет видеть, какие задания вы выполнили. Напишите своё настоящее имя.") : L("Слова и грамматика вашего курса Roadmap")) + '</p>' +
+    (ask ? '<input id="wl-name" maxlength="60" autocomplete="name" enterkeyhint="done" placeholder="' + L("Ваше имя") + '" aria-label="' + L("Ваше имя") + '" aria-describedby="wl-msg" value="' + esc(P.name || "") + '"><p class="wl-msg" id="wl-msg" role="alert" hidden></p>' : "") +
+    langSw() + (LANG === "en" ? '<p>' + TR_LABEL + '</p>' + trSw() : "") + '</div></div>' +
+    '<div class="wl-q"><h3>' + L("По какому учебнику вы занимаетесь?") + '</h3><p>' + L("Не знаете? Посмотрите на обложку учебника.") + '</p></div><div class="wl-bs">' +
+    LEVELS.map(l => '<button type="button" class="wl-b" data-act="rd-level" data-lv="' + esc(l.k) + '" style="--c:var(' + l.c + ')"><small lang="en">Roadmap</small><span><b>' + esc(l.n) + '</b><small>' + words(WX[l.k][1]) + '</small></span></button>').join("") + '</div></section>';
 }
+/** a tap on a book: without a name it does not count yet */
+function wlName() {
+  const f = $("#wl-name"), m = $("#wl-msg"); if (!f || str(f.value, 60).length > 1) return true;
+  m.textContent = L("Напишите своё имя"); m.hidden = false; f.classList.add("bad"); window.scrollTo(0, 0); f.focus();
+  f.addEventListener("input", () => { f.classList.remove("bad"); m.hidden = true; }, { once: true });
+  return false;
+}
+/** another language loads the page again: what is typed stays */
+function wlKeep() { const f = $("#wl-name"); if (f) { P.name = str(f.value, 60); lsSet(K_PROF, P); } }
 /** the stops of a unit, and the one the student should open now: the class's lesson, else the first that isn't done (a story: not read yet); -1 = all done */
 function rdStops(lv, un, here) {
   const les = rdLessons(lv, un), sy = les.length ? rsGet(lv, un) : null, mine = !!here && here.lv === lv && here.un === un, stops = les.map(o => { const p = rdProg(o); return { o: o, p: p, done: p.done }; });
@@ -297,8 +311,11 @@ function rdAct(a, b) {
   else if (a === "rd-pklv") { RD.pk = b.dataset.lv; rdPick(false); }
   else if (a === "rd-pkx") closeDlg("#dlg-road");
   else if (a === "rd-level") {
+    const first = !!b.closest(".wl"), name = $("#wl-name");
     lsSet(K_ROAD, { uid: P.uid, lv: b.dataset.lv, un: rdUnits(b.dataset.lv)[0] });
-    RD.lv = ""; RD.un = 0; setDefault(S.tab); zoneTop(); renderView();
+    if (first) { if (!lsGet(K_LANG, "")) lsSet(K_LANG, LANG); if (LANG === "en" && !lsGet(K_TR, "")) lsSet(K_TR, TR); window.scrollTo(0, 0); }      // the languages stood on this screen: no second question on the road
+    RD.lv = ""; RD.un = 0; setDefault(S.tab);
+    if (first && name) saveName(str(name.value, 60)); else { zoneTop(); renderView(); }
   }
   else if (a === "rd-share") rdShare();
   else if (a === "rd-words") {

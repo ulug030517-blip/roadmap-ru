@@ -1340,8 +1340,34 @@ button.td-x{cursor:pointer}
 .rd-lab small{font-size:12.5px}
 .rd-wb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
 /* which book? (no class level yet) */
-.rd-ask{text-align:center}
-.rd-ask h3{margin:4px 0 4px;font-size:20px}
+html.wl-on #app>header,html.wl-on #tabs,html.wl-on #foot,html.wl-on #zone-top,html.wl-on #vz-back{display:none}
+html.wl-on .wrap{max-width:none;padding:0}
+html.wl-on main,html.wl-on #v-tasks{margin:0;padding:0}
+.wl{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--paper)}
+.wl h2{margin:0;font-size:26px;line-height:1.2;overflow-wrap:anywhere}
+.wl h3{margin:0;font-size:21px;line-height:1.25;text-wrap:balance}
+.wl p{margin:4px 0 0;font-size:15px;line-height:1.35}
+.wl-h{padding:calc(22px + env(safe-area-inset-top,0px)) 20px 20px;border-radius:0 0 30px 30px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2) 50%,var(--hero-3));color:var(--on-hero)}
+.wl-in,.wl-q,.wl-bs{width:100%;max-width:520px;margin:0 auto}
+.wl-in{max-width:480px}
+.wl .langsw{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:14px;padding:0;background:none}
+.wl .langsw button{min-width:0;min-height:44px;padding:4px 2px;border-radius:13px;background:color-mix(in srgb,var(--on-hero) 20%,transparent);color:var(--on-hero);font-size:14px}
+.wl .langsw button[aria-pressed="true"]{background:var(--surface);color:var(--lapis)}
+.wl .langsw+p{margin-top:12px}.wl p+.langsw{margin-top:8px}.wl h2+p+.langsw{margin-top:14px}
+#wl-name{width:100%;min-height:52px;margin-top:12px;padding:0 16px;border:3px solid transparent;border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px}
+#wl-name.bad{border-color:var(--danger)}
+.wl .wl-msg{padding:6px 12px;border-radius:10px;background:var(--surface);color:var(--danger);font-weight:700}
+.wl-q{padding:20px 20px 12px}
+.wl-q p{color:var(--muted)}
+.wl-bs{flex:1 1 auto;max-height:390px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:0 20px}
+.wl-b{position:relative;grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:12px 8px 12px 18px;border:0;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,rgba(0,0,0,.22) 0 5px,transparent 5px 8px,rgba(255,255,255,.18) 8px 9px,transparent 9px),var(--c);color:var(--on-lv);font-family:inherit;text-align:left;box-shadow:var(--shadow);overflow:hidden;cursor:pointer}
+.wl-b:nth-child(n+4){grid-column:span 3}
+.wl-b::after{content:"";position:absolute;right:-30%;bottom:-22%;width:95%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--on-lv) 14%,transparent)}
+.wl-b small{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.wl-b b{font-family:var(--font-dict);font-size:36px;line-height:1.1}
+.wl-b:active{transform:scale(.97)}
+@media (max-height:680px){.wl-h{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px}.wl-q{padding:12px 20px 10px}.wl-b{min-height:102px;padding-top:8px;padding-bottom:8px}.wl-b b{font-size:30px}}
+@media (max-width:350px){.wl h2{font-size:22px}.wl h3{font-size:19px}.wl-bs{gap:10px;padding:0 16px}.wl-b{padding-left:15px;padding-right:4px}}
 .rd-lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 4px}
 .rd-lvs button{min-height:56px;padding:4px;border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--c) 8%,var(--surface));color:var(--c);font-family:var(--font-dict);font-size:21px;font-weight:700;cursor:pointer}
 .rd-lvs button:active{transform:scale(.96)}
@@ -1351,7 +1377,6 @@ button.td-x{cursor:pointer}
 #dlg-road .rd-lvs{margin:0}
 #dlg-road .rd-lvs button{min-height:46px;font-size:18px}
 .rd-on{margin:12px 0 4px}
-.rd-ask .btn,.rd-ask .langsw{margin-top:12px}
 /* level + unit picker */
 .rd-us{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .rd-us button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:66px;padding:8px 4px 9px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer}

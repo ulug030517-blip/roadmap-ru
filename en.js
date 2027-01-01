@@ -458,8 +458,6 @@ window.ROADMAP_EN = {
   "К уроку {l}": "Back to lesson {l}",
   "К дороге": "Back to the road",
   "По какому учебнику вы занимаетесь?": "Which course book do you use?",
-  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "The road and the practice will open at this level. You can change it at any time.",
-  "Все уровни сразу": "All levels at once",
   "Уроков пройдено: {a} из {b}": "Lessons done: {a} of {b}",
   "Выбрать другой уровень": "Choose another level",
   "Выбрать другой юнит": "Choose another unit",
@@ -531,5 +529,10 @@ window.ROADMAP_EN = {
   "Все юниты {n}": "All units of {n}",
   "Или выберите упражнение": "Or choose an exercise",
   "Тесты": "Tests",
-  "Сколько времени?": "How long?"
+  "Сколько времени?": "How long?",
+  "Дорога и практика откроются на этом уровне. Его можно поменять в любой момент.": "The road and the practice will open at this level. You can change it at any time.",
+  "Привет, {n}!": "Hi, {n}!",
+  "Добро пожаловать!": "Welcome!",
+  "Слова и грамматика вашего курса Roadmap": "The words and grammar of your Roadmap course",
+  "Не знаете? Посмотрите на обложку учебника.": "Not sure? Look at the cover of your book."
 };

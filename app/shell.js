@@ -92,10 +92,13 @@ function profErr(sel, text) {
 function saveProfile() {
   const name = str($("#pf-name").value, 60);
   if (name.length < 2) { profErr("#pf-name", L("Напишите своё имя")); $("#pf-name").focus(); return; }
-  const changed = name !== P.name;
+  closeDlg("#dlg-prof");
+  saveName(name);
+}
+function saveName(name) {
+  const changed = name !== P.name || !P.ok;
   P.name = name; P.ok = true;
   lsSet(K_PROF, P);
-  closeDlg("#dlg-prof");
   if (changed) { HW.loaded = false; HW.list = []; }
   if (changed) lsSet(K_OPEN, "");
   dailyOpen();
@@ -165,6 +168,7 @@ function setTab(t) {
   if (t === "gram") gzSame();
   if (t === "tasks") RD.html = "";        // the road is drawn (and animated) again on every visit
   S.tab = t;
+  if (t !== "tasks") document.documentElement.classList.remove("wl-on");
   fxReset(t);                             // this tab's bars and numbers animate again on the new visit
   renderTabs();
   $("#searchbar").hidden = t !== "dict" || !!S.from;
@@ -194,16 +198,17 @@ document.addEventListener("click", ev => onAct(ev.target.closest ? ev.target.clo
 function onAct(b) {
   if (!b || b.disabled) return;
   const a = b.dataset.act;
+  if (a === "rd-level" && !wlName()) return;
   if (wGate(a, b)) return;
   if (/^(vz|qz|boss|gz)-quit$/.test(a) && exState() === 1) { navBack(); return; }      // the cross before the first answer: nothing to finish, just go back
   if (a === "say" && !TS.held && b.closest("#ts-bar")) tsHold();      // listening to the word stops the bar
   if (a === "lang") {
-    if (b.dataset.v !== LANG) { thKeep(); setLang(b.dataset.v); }
+    if (b.dataset.v !== LANG) { thKeep(); wlKeep(); setLang(b.dataset.v); }
     else if (!lsGet(K_LANG, "")) { lsSet(K_LANG, LANG); if (S.tab === "tasks") renderTasks(); }      // "this one is right": the first-visit switch goes away
     return;
   }
   if (a === "lang-tr") {
-    if (b.dataset.v !== TR) { thKeep(); setTr(b.dataset.v); }
+    if (b.dataset.v !== TR) { thKeep(); wlKeep(); setTr(b.dataset.v); }
     else if (!lsGet(K_TR, "")) { lsSet(K_TR, TR); if (S.tab === "tasks") renderTasks(); }
     return;
   }
@@ -534,7 +539,7 @@ async function boot() {
   bootDone();
   if (!API) return;
   askWrite();
-  if (needProfile()) openProfile(true);
+  if (needProfile()) { if (!wlOn()) openProfile(true); }                // the first screen asks for the name itself
   else { dailyOpen(); flush(); loadTasks(); loadGame(); }
 }
 if (window.RMR_GONE) {}                   // index.html says so and offers to load again
