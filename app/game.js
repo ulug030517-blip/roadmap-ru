@@ -549,12 +549,12 @@ document.addEventListener("click", ev => {      // a tap beside the sheet
   const d = ev.target; if (!d || d.id !== "dlg-me" || !ev.detail) return;
   if (ev.clientY < d.getBoundingClientRect().top) meClose();
 });
-document.addEventListener("pointerdown", ev => { if (ME.open && !ME.out && !ev.button && ev.target.closest("#dlg-me .wd-bar,#dlg-me .gc-head,#dlg-me .rn-who")) { ME.y = ev.clientY; ME.dy = 0; ME.id = ev.pointerId; } });
-document.addEventListener("pointermove", ev => { if (ME.y === null || ev.pointerId !== ME.id) return; ME.dy = Math.max(0, ev.clientY - ME.y); $("#dlg-me").style.transform = "translateY(" + ME.dy + "px)"; });
+document.addEventListener("pointerdown", ev => { const th = ev.target.closest("#dlg-theme .wd-bar"); if (!ev.button && (th || (ME.open && !ME.out && ev.target.closest("#dlg-me .wd-bar,#dlg-me .gc-head,#dlg-me .rn-who")))) { ME.d = th ? "#dlg-theme" : "#dlg-me"; ME.y = ev.clientY; ME.dy = 0; ME.id = ev.pointerId; } });
+document.addEventListener("pointermove", ev => { if (ME.y === null || ev.pointerId !== ME.id) return; ME.dy = Math.max(0, ev.clientY - ME.y); $(ME.d).style.transform = "translateY(" + ME.dy + "px)"; });
 ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, ev => {
   if (ME.y === null || ev.pointerId !== ME.id) return;
-  ME.y = null; const d = $("#dlg-me");
-  if (t === "pointerup" && ME.dy > Math.min(120, d.offsetHeight * .3)) { meClose(); return; }
+  ME.y = null; const d = $(ME.d);
+  if (t === "pointerup" && ME.dy > Math.min(120, d.offsetHeight * .3)) { if (ME.d === "#dlg-me") meClose(); else shOut(ME.d); return; }
   const from = d.style.transform; d.style.transform = "";
   if (ME.dy && motionOK() && d.animate) d.animate([{ transform: from }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });
 }));

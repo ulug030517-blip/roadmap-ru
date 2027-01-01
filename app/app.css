@@ -804,7 +804,7 @@ button.me-hr{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.aw::before,.aw-rays,.aw-icon,.aw-spark{animation:none}.aw-spark{display:none}}
 @media (prefers-reduced-motion:reduce){.xppop,.pop,.cel{animation:none}.xpbar i{transition:none}}
 /* ---- motion layer (fx* in the script): answers, combos, growing bars, unlocks, shines ----
-   html.calm = the student chose "Меньше" in Оформление: every animation ends at once (loading bar and speed timer keep working) */
+   html.calm = the student switched the animations off in Оформление: every animation ends at once (loading bar and speed timer keep working) */
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}
 html.calm .pbar.indet span{animation-duration:1.2s!important;animation-iteration-count:infinite!important}
 html.calm .vz-timebar span{transition-duration:.2s!important}
@@ -1166,16 +1166,37 @@ button.contact{cursor:pointer}
 .th-open{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);color:var(--muted);cursor:pointer}
 .th-open:hover{color:var(--lapis)}
 .th-open svg{width:18px;height:18px}
-#dlg-theme .dlg-actions{position:sticky;bottom:0;z-index:1;background:var(--surface)}
-#dlg-theme .dlg-title{margin-bottom:4px}
-#dlg-theme .th-lab{margin:14px 0 7px}
-.th-lab{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.th-modes{display:flex;width:100%}
-.th-modes button{flex:1;min-height:36px;padding:6px 4px}
+#dlg-theme{width:min(600px,100%);max-width:none;max-height:min(74vh,560px);margin:auto auto 0;border-radius:26px 26px 0 0;overflow:hidden;box-shadow:0 -8px 30px rgba(0,0,0,.22)}
+#dlg-theme[open]{display:flex;flex-direction:column}
+#dlg-theme::backdrop{background:none}
+#dlg-theme .wd-bar{touch-action:none}
+#dlg-theme .dlg-body{min-height:0;padding:0 18px;overflow-y:auto;overscroll-behavior:contain}
+#dlg-theme .dlg-actions{flex:none;flex-wrap:nowrap;padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px));border:0}
+#dlg-theme .dlg-actions .grow{display:none}
+#dlg-theme .dlg-actions .btn{flex:1;min-height:50px}
+.th-all{display:flex;gap:10px;margin:0 -18px 8px;padding:4px 18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.th-all::-webkit-scrollbar{display:none}
+.th-modes{display:flex;gap:8px;margin-bottom:8px}
+.th-modes button{display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:6px;min-width:min-content;min-height:48px;padding:4px 8px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.1;cursor:pointer}
+.th-modes button[aria-pressed="true"]{border-color:var(--lapis);background:color-mix(in srgb,var(--lapis) 10%,var(--surface))}
 .th-modes button:disabled{opacity:.5;cursor:not-allowed}
-.th-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:520px){.th-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.th-card{display:block;width:100%;padding:6px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.th-modes svg{flex:none;width:19px;height:19px}
+.th-set{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px}
+.th-set b{font-size:16px;line-height:1.2}
+.th-set .langsw{flex:none}
+.th-set .langsw button{min-height:40px}
+.th-sw{position:relative;flex:none;width:58px;height:44px;padding:0;border:0;border-radius:14px;background:none;cursor:pointer}
+.th-sw::before{content:"";position:absolute;inset:6px 2px;border-radius:99px;background:var(--line-strong)}
+.th-sw::after{content:"";position:absolute;top:9px;left:5px;width:26px;height:26px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.th-sw[aria-checked="true"]::before{background:var(--lapis)}
+.th-sw[aria-checked="true"]::after{left:27px;background:var(--on-lapis)}
+@media (prefers-reduced-motion:no-preference){#dlg-theme[open]{animation:wdup .3s cubic-bezier(.2,.8,.3,1)}}
+@media (min-width:600px){#dlg-theme{max-height:min(88vh,620px)}.th-all{flex-wrap:wrap;justify-content:center}}
+@media (max-height:500px){#dlg-theme{max-height:88vh}}
+@media (max-width:350px){.th-modes button{flex-direction:column;gap:2px;padding:4px 5px;font-size:12px}.th-set .langsw button{min-width:40px}}
+.th-card{display:block;flex:0 0 104px;padding:5px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:center;cursor:pointer}
+.th-card .th-prev{padding:6px}
+.th-card .th-pill{width:22px}
 .th-card:hover{border-color:var(--line-strong)}
 .th-card[aria-pressed="true"]{border-color:var(--lapis);box-shadow:0 0 0 3px color-mix(in srgb,var(--lapis) 22%,transparent)}
 .th-prev{display:block;padding:7px;border:1px solid var(--tp-line);border-radius:11px;background:var(--tp-paper)}
@@ -1188,10 +1209,8 @@ button.contact{cursor:pointer}
 .th-dot{display:block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--tp-acc2)}
 .th-bar{display:block;flex:1;height:5px;border-radius:3px;background:var(--tp-line);overflow:hidden}
 .th-bar i{display:block;width:62%;height:100%;background:var(--tp-ok)}
-.th-name{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 4px 2px;font-weight:700;font-size:14px;line-height:1.2}
-.th-chk{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--lapis);color:var(--on-lapis);font-size:12px;font-weight:800}
-.th-card:not([aria-pressed="true"]) .th-chk{visibility:hidden}
-.th-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.th-name{display:grid;place-items:center;min-height:38px;padding:6px 0 2px;font-weight:700;font-size:13px;line-height:1.2}
+.th-note{margin:0;font-size:13px;color:var(--muted)}
 .th-me{display:flex;align-items:center;gap:12px}
 .th-me .th-prev{flex:none;width:64px}
 .th-me p{flex:1;min-width:0;margin:0;font-weight:700;overflow-wrap:anywhere}

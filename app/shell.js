@@ -140,7 +140,7 @@ function mountShell() {
     '<p class="dlg-msg" id="pf-msg" role="status"></p></div>' +
     ('<div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" id="pf-cancel" data-act="pf-cancel">' + L("Отмена") + '</button>') +
     ('<button type="button" class="btn btn-primary" data-act="pf-save">' + L("Сохранить") + '</button></div></dialog>') +
-    ('<dialog id="dlg-theme" aria-labelledby="th-title"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" data-act="th-cancel">' + L("Отмена") + '</button><button type="button" class="btn btn-primary" data-act="th-apply">' + L("Применить") + '</button></div></dialog>') +
+    ('<dialog id="dlg-theme" aria-labelledby="th-title"><div class="wd-bar" aria-hidden="true"></div><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" data-act="th-cancel">' + L("Отмена") + '</button><button type="button" class="btn btn-primary" data-act="th-apply">' + L("Применить") + '</button></div></dialog>') +
     ('<dialog id="dlg-road" aria-labelledby="rd-pt"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-ghost" data-act="rd-pkx">' + L("Закрыть") + '</button></div></dialog>') +
     ('<dialog id="dlg-ach" aria-label="' + L("Достижения") + '"><div class="dlg-body"></div><div class="dlg-actions"><span class="grow"></span><button type="button" class="btn btn-primary" data-act="ach-close">' + L("Закрыть") + '</button></div></dialog>');
   extra.insertAdjacentHTML("beforeend", '<dialog id="dlg-word" aria-labelledby="wd-w" tabindex="-1"><div class="wd-bar" aria-hidden="true"></div><div class="wd-body"></div><div class="wd-foot">' +
@@ -198,12 +198,12 @@ function onAct(b) {
   if (/^(vz|qz|boss|gz)-quit$/.test(a) && exState() === 1) { navBack(); return; }      // the cross before the first answer: nothing to finish, just go back
   if (a === "say" && !TS.held && b.closest("#ts-bar")) tsHold();      // listening to the word stops the bar
   if (a === "lang") {
-    if (b.dataset.v !== LANG) setLang(b.dataset.v);
+    if (b.dataset.v !== LANG) { thKeep(); setLang(b.dataset.v); }
     else if (!lsGet(K_LANG, "")) { lsSet(K_LANG, LANG); if (S.tab === "tasks") renderTasks(); }      // "this one is right": the first-visit switch goes away
     return;
   }
   if (a === "lang-tr") {
-    if (b.dataset.v !== TR) setTr(b.dataset.v);
+    if (b.dataset.v !== TR) { thKeep(); setTr(b.dataset.v); }
     else if (!lsGet(K_TR, "")) { lsSet(K_TR, TR); if (S.tab === "tasks") renderTasks(); }
     return;
   }
@@ -305,8 +305,7 @@ function onAct(b) {
   else if (a === "theme") openThemes();
   else if (a === "th-skin") thSet({ skin: b.dataset.v });
   else if (a === "th-mode") thSet({ mode: b.dataset.v });
-  else if (a === "th-motion") { thMotion = b.dataset.v === "calm" ? "calm" : "on"; haptic("light"); renderThemes(); }
-  else if (a === "th-reset") thSet({ skin: TH.DEFAULT.skin, mode: TH.DEFAULT.mode });
+  else if (a === "th-motion") { thMotion = thMotion === "on" ? "calm" : "on"; haptic("light"); renderThemes(); }
   else if (a === "th-cancel") { if (thDraft) { thDraft = null; TH.cancel(); } closeDlg("#dlg-theme"); }
   else if (a === "th-apply") thApply();
   else if (a === "me-back") { setTab(GM.back && GM.back !== "me" ? GM.back : "tasks"); window.scrollTo(0, 0); }
@@ -427,33 +426,39 @@ function thPrev(skin, mode) {
   return '<span class="th-prev" aria-hidden="true" style="' + ["paper", "surface", "ink", "muted", "line", "acc", "acc2", "ok", "h1", "h2", "h3"].map(k => "--tp-" + k + ":" + p[k]).join(";") + '">' +
     '<span class="th-hero"></span><span class="th-sheet"><span class="th-l"></span><span class="th-l m"></span><span class="th-row"><span class="th-pill"></span><span class="th-bar"><i></i></span><span class="th-dot"></span></span></span></span>';
 }
+const TH_IC = [["light", '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'], ["dark", '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'], ["system", '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>']];
+/** a low sheet: the app above it stays in sight and shows the theme that is tried on */
 function renderThemes() {
   const d = $("#dlg-theme"); if (!d || !thDraft) return;
-  const f = document.activeElement && d.contains(document.activeElement) && document.activeElement.dataset.act ? '[data-act="' + document.activeElement.dataset.act + '"][data-v="' + document.activeElement.dataset.v + '"]' : "";
-  const tg = thDraft.skin === "telegram", ids = TH.ORDER.concat(TH.hasTelegram() || tg ? ["telegram"] : []);
-  const modes = [["system", inTG ? L("Как в Telegram") : L("Как в системе")], ["light", L("Светлая")], ["dark", L("Тёмная")]];
-  $("#dlg-theme .dlg-body").innerHTML = '<h2 class="dlg-title" id="th-title">' + L("Оформление и язык") + '</h2>' +
-    '<p class="th-lab">' + L("Язык") + '</p>' + langSw() + (LANG === "en" ? '<p class="th-lab">' + TR_LABEL + '</p>' + trSw() : "") +
-    '<p class="th-lab" id="th-ml">' + L("Режим") + '</p><div class="seg th-modes" role="group" aria-labelledby="th-ml">' + modes.map(m => '<button type="button" data-act="th-mode" data-v="' + m[0] + '" aria-pressed="' + (!tg && thDraft.mode === m[0]) + '"' + (tg ? " disabled" : "") + '>' + m[1] + '</button>').join("") + '</div>' +
-    '<p class="th-lab" id="th-tl">' + L("Тема") + '</p><div class="th-grid" role="group" aria-labelledby="th-tl">' + ids.map(id => {
-      const mode = TH.resolved({ skin: id, mode: thDraft.mode });
-      return '<button type="button" class="th-card" data-act="th-skin" data-v="' + id + '" aria-pressed="' + (thDraft.skin === id) + '">' + thPrev(id, mode) + '<span class="th-name"><span lang="en">' + esc(thName(id)) + '</span><span class="th-chk" aria-hidden="true">✓</span></span></button>';
-    }).join("") + '</div>' +
-    '<p class="th-lab" id="th-al">' + L("Анимации") + '</p><div class="seg th-modes" role="group" aria-labelledby="th-al">' +
-    [["on", L("Включены")], ["calm", L("Меньше")]].map(m => '<button type="button" data-act="th-motion" data-v="' + m[0] + '" aria-pressed="' + (thMotion === m[0]) + '">' + m[1] + '</button>').join("") + '</div>' +
-    '<p class="th-note">' + L("«Меньше» — для медленных телефонов или если анимации отвлекают.") + '</p>' +
-    '<p class="th-note">' + (tg ? L("Цвета и режим берутся из Telegram.") + " " : "") + L("Нажмите на тему, чтобы примерить её. Сохраняется кнопкой «Применить».") + (inTG ? " " + L("Выбор сохранится на всех ваших устройствах с Telegram.") : "") + '</p>' +
-    (thDraft.skin !== TH.DEFAULT.skin || thDraft.mode !== TH.DEFAULT.mode ? '<div class="btnrow"><button type="button" class="btn btn-ghost btn-small" data-act="th-reset">↺ ' + L("Вернуть стандартное оформление") + '</button></div>' : "");
-  if (f) { const el = d.querySelector(f); if (el) el.focus(); }
+  const a = document.activeElement, f = a && d.contains(a) && a.dataset.act ? '[data-act="' + a.dataset.act + '"]' + (a.dataset.v ? '[data-v="' + a.dataset.v + '"]' : "") : "";
+  const tg = thDraft.skin === "telegram", ids = TH.ORDER.concat(TH.hasTelegram() || tg ? ["telegram"] : []), was = d.querySelector(".th-all"), x = was ? was.scrollLeft : 0;
+  const name = { light: L("Светлая"), dark: L("Тёмная"), system: inTG ? L("Как в Telegram") : L("Как в системе") }, row = (t, c) => '<div class="th-set"><b>' + t + '</b>' + c + '</div>';
+  $("#dlg-theme .dlg-body").innerHTML = '<h2 class="sr" id="th-title">' + L("Оформление и язык") + '</h2>' +
+    '<div class="th-all" role="group" aria-label="' + L("Тема") + '">' + ids.map(id =>
+      '<button type="button" class="th-card" data-act="th-skin" data-v="' + id + '" aria-pressed="' + (thDraft.skin === id) + '">' + thPrev(id, TH.resolved({ skin: id, mode: thDraft.mode })) + '<span class="th-name" lang="en">' + esc(thName(id)) + '</span></button>').join("") + '</div>' +
+    '<div class="th-modes" role="group" aria-label="' + L("Режим") + '">' + TH_IC.map(m => '<button type="button" data-act="th-mode" data-v="' + m[0] + '" aria-pressed="' + (!tg && thDraft.mode === m[0]) + '"' + (tg ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m[1] + '</svg><span>' + name[m[0]] + '</span></button>').join("") + '</div>' +
+    (tg ? '<p class="th-note">' + L("Цвета и режим берутся из Telegram.") + '</p>' : "") +
+    row(L("Язык"), langSw()) + (LANG === "en" ? row(TR_LABEL, trSw()) : "") +
+    row(L("Анимации"), '<button type="button" class="th-sw" role="switch" data-act="th-motion" aria-checked="' + (thMotion === "on") + '" aria-label="' + L("Анимации") + '"></button>');
+  if (was) { d.querySelector(".th-all").scrollLeft = x; thMid(true); }
+  if (f) { const el = d.querySelector(f); if (el) el.focus({ preventScroll: true }); }
+}
+/** the chosen theme moves to the middle of the row */
+function thMid(slow) {
+  const r = $("#dlg-theme .th-all"), on = r && r.querySelector('[aria-pressed="true"]'); if (!on) return;
+  r.scrollTo({ left: on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth) / 2, behavior: slow && motionOK() ? "smooth" : "auto" });
 }
 function openThemes() {
-  const d = $("#dlg-theme"); if (!TH || !d) return;
+  const d = $("#dlg-theme"); if (!TH || !d || d.open) return;
   if (ME.open) closeDlg("#dlg-me");            // the preview of a theme is seen on the whole app
   thDraft = Object.assign({}, TH.get());
   thMotion = CALM ? "calm" : "on";
-  renderThemes();
+  d.style.transform = ""; $("#dlg-theme .dlg-body").innerHTML = ""; renderThemes();
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  thMid(); rsSwipes(false);
 }
+/** the language loads the page again: what was tried on is kept */
+function thKeep() { if (thDraft) { TH.save(thDraft); setCalm(thMotion === "calm"); } }
 function thSet(patch) {
   if (!thDraft) return;
   Object.assign(thDraft, patch);
@@ -519,7 +524,7 @@ async function boot() {
   rdStart();
   mountShell();
   if (TH) {
-    $("#dlg-theme").addEventListener("close", () => { if (thDraft) { thDraft = null; TH.cancel(); } });
+    $("#dlg-theme").addEventListener("close", ev => { if (ev.target.open) return; rsSwipes(true); if (thDraft) { thDraft = null; TH.cancel(); } });
     TH.onChange(() => { const w = rsWin(); if (w) w.look(rsLook()); if (thDraft) renderThemes(); else if (S.tab === "me" && GM.data) renderMe(); });
   } else { const tb = $(".th-open"); if (tb) tb.hidden = true; }
   $("#searchbar").hidden = S.tab !== "dict";

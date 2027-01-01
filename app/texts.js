@@ -142,8 +142,7 @@ const I18N = {
     "Алмаз": "Olmos",
     "Награда недели!": "Hafta mukofoti!", "{n} место за неделю": "Haftada {n}-o'rin", "Медаль останется в вашем профиле навсегда.": "Medal profilingizda abadiy qoladi.",
     "Новый титул!": "Yangi unvon!", "У вас больше всех недельных побед!": "Haftalik g'alabalaringiz hammadan ko'p!", "Вы в тройке лучших за всё время!": "Siz barcha vaqt reytingida eng yaxshi uchtalikdasiz!",
-    "{n} подряд!": "Ketma-ket {n} ta!", "Анимации": "Animatsiyalar", "Включены": "Yoqilgan", "Меньше": "Kamroq",
-    "«Меньше» — для медленных телефонов или если анимации отвлекают.": "«Kamroq» — sekin telefonlar uchun yoki animatsiyalar chalg'itsa.",
+    "{n} подряд!": "Ketma-ket {n} ta!", "Анимации": "Animatsiyalar",
     "Мои награды": "Mening mukofotlarim",
     "золото": "oltin",
     "серебро": "kumush",
@@ -252,8 +251,7 @@ const I18N = {
     "Алмаз": "Almaz",
     "Награда недели!": "Hápte sıylıǵı!", "{n} место за неделю": "Háptede {n}-orın", "Медаль останется в вашем профиле навсегда.": "Medal profilińizde máńgi qaladı.",
     "Новый титул!": "Jańa ataq!", "У вас больше всех недельных побед!": "Háptelik jeńislerińiz hámmeden kóp!", "Вы в тройке лучших за всё время!": "Siz barlıq waqıt reytingindegi eń jaqsı úshlikke kirdińiz!",
-    "{n} подряд!": "Izbe-iz {n}!", "Анимации": "Animaciyalar", "Включены": "Qosılǵan", "Меньше": "Azıraq",
-    "«Меньше» — для медленных телефонов или если анимации отвлекают.": "«Azıraq» — áste isleytuǵın telefonlar ushın yamasa animaciyalar itibardı bólse.",
+    "{n} подряд!": "Izbe-iz {n}!", "Анимации": "Animaciyalar",
     "Мои награды": "Meniń sıylıqlarım",
     "золото": "altın",
     "серебро": "gúmis",
@@ -530,19 +528,15 @@ Object.assign(I18N.uz, {
   "Слово освоено в Практике: верно в 4 разных дня подряд без ошибок и хотя бы раз написано или собрано самостоятельно.":
     "So'z Amaliyotda o'zlashtirildi: ketma-ket 4 xil kunda xatosiz to'g'ri javob berildi va kamida bir marta mustaqil yozildi yoki tuzildi.",
   "Оформление": "Bezak", "Режим": "Rejim", "Тема": "Mavzu", "Как в Telegram": "Telegramdagidek", "Как в системе": "Tizimdagidek",
-  "Светлая": "Yorug'", "Тёмная": "Qorong'i", "Вернуть стандартное оформление": "Standart bezakka qaytish", "Применить": "Qo'llash", "Изменить": "O'zgartirish",
+  "Светлая": "Yorug'", "Тёмная": "Qorong'i", "Применить": "Qo'llash", "Изменить": "O'zgartirish",
   "как в Telegram": "Telegramdagidek", "как в системе": "tizimdagidek", "светлая": "yorug'", "тёмная": "qorong'i",
   "Оформление сохранено": "Bezak saqlandi", "Цвета и режим берутся из Telegram.": "Ranglar va rejim Telegramdan olinadi.",
-  "Нажмите на тему, чтобы примерить её. Сохраняется кнопкой «Применить».": "Mavzuni sinab ko'rish uchun ustiga bosing. «Qo'llash» tugmasi bilan saqlanadi.",
-  "Выбор сохранится на всех ваших устройствах с Telegram.": "Tanlov Telegram o'rnatilgan barcha qurilmalaringizda saqlanadi."
 });
 Object.assign(I18N.kaa, {
   "Оформление": "Bezew", "Режим": "Rejim", "Тема": "Tema", "Как в Telegram": "Telegramdaǵıday", "Как в системе": "Sistemadaǵıday",
-  "Светлая": "Jaqtı", "Тёмная": "Qarańǵı", "Вернуть стандартное оформление": "Standart bezewge qaytıw", "Применить": "Qollanıw", "Изменить": "Ózgertiw",
+  "Светлая": "Jaqtı", "Тёмная": "Qarańǵı", "Применить": "Qollanıw", "Изменить": "Ózgertiw",
   "как в Telegram": "Telegramdaǵıday", "как в системе": "sistemadaǵıday", "светлая": "jaqtı", "тёмная": "qarańǵı",
   "Оформление сохранено": "Bezew saqlandı", "Цвета и режим берутся из Telegram.": "Reńler hám rejim Telegramnan alınadı.",
-  "Нажмите на тему, чтобы примерить её. Сохраняется кнопкой «Применить».": "Temanı kórip shıǵıw ushın onı basıń. «Qollanıw» túymesi menen saqlanadı.",
-  "Выбор сохранится на всех ваших устройствах с Telegram.": "Tańlaw Telegram ornatılǵan barlıq qurılmalarıńızda saqlanadı."
 });
 Object.assign(I18N.kaa, {
   "Практика": "Ámeliyat", "Практика слов": "Sóz ámeliyatı", "Новые": "Jańa", "Изучаю": "Úyrenilmekte", "На повтор": "Tákirarlaw kerek", "Знакомые": "Tanıs", "Освоено": "Ózlestirildi",

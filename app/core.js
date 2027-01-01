@@ -309,7 +309,7 @@ function confetti(big) {
 }
 
 /* ---------- motion: answer effects, combos, growing bars, counting numbers, unlock flashes ----------
-   Off when the student picks "Меньше" in Оформление (html.calm) or the phone asks for reduced motion.
+   Off when the student switches the animations off in Оформление (html.calm) or the phone asks for reduced motion.
    Markup hooks (picked up by an observer after every render):
      data-fxw="key" / data-fxh="key"  a bar grows (width / height) from its last value, or from 0 on a new visit
      data-fxn="key" data-v="123"      a number counts up the same way
