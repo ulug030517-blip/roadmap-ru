@@ -189,6 +189,8 @@ window.ROADMAP_EN = {
   "XP за неделю": "XP this week",
   "Активность за 4 недели": "Activity in the last 4 weeks",
   "Ближайшие цели": "Next goals",
+  "Значки: {a} из {b}": "Badges: {a} of {b}",
+  "В каждой медали — несколько значков. Нажмите на медаль, чтобы их увидеть.": "Each medal holds several badges. Tap a medal to see them.",
   "Ближе всего": "Closest",
   "Выучено слов": "Words learned",
   "Дни подряд": "Days in a row",

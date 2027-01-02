@@ -389,8 +389,8 @@ const achSer = () => [["streak", L("Дни подряд")], ["mastered", L("Вы
 const achOf = metric => Object.keys(ACH_UI).filter(id => ACH_RULE[id][0] === metric && achShown(id));
 /** the sheet "Achievements": the closest badge on the orange card, then one big medal for each series; the ring shows the way to its next badge */
 function achCard(near, n, all) {
-  const got = GM.data.ach || {}, m = GM.data.metrics || {}, SER = achSer(), R = 38, C = 2 * Math.PI * R;
-  let h = '<section class="gcard ac"><div class="gc-head"><h3>' + L("Достижения") + '</h3><span class="gc-tag">' + n + ' / ' + all + '</span></div>';
+  const got = GM.data.ach || {}, m = GM.data.metrics || {}, SER = achSer(), R = 38, C = 2 * Math.PI * R, cnt = (a, b) => L("Значки: {a} из {b}").replace("{a}", a).replace("{b}", b);
+  let h = '<section class="gcard ac"><div class="gc-head"><h3>' + L("Достижения") + '</h3><span class="gc-tag">' + cnt(n, all) + '</span></div><p class="ac-h">' + L("В каждой медали — несколько значков. Нажмите на медаль, чтобы их увидеть.") + '</p>';
   if (near) {
     const r = ACH_RULE[near], have = Math.min(r[1], m[r[0]] || 0);
     h += '<button type="button" class="ac-n" data-act="ach" data-id="' + near + '">' + achIcon(near, true) + '<span class="ac-t"><small>' + L("Ближе всего") + '</small><b lang="en">' + esc(ACH_UI[near][3]) + '</b><span class="mi-bar"><i data-fxw="' + fk("na." + near) + '" style="width:' + Math.max(4, Math.round(have * 100 / r[1])) + '%"></i></span>' +
@@ -399,8 +399,8 @@ function achCard(near, n, all) {
   return h + '<div class="ac-g">' + SER.map(x => {
     const ids = achOf(x[0]), mine = ids.filter(id => got[id]), next = ids.find(id => !got[id]), need = next && ACH_RULE[next][1], have = next ? Math.min(need, m[x[0]] || 0) : 0, k = next ? have / need : 1, show = mine[mine.length - 1] || ids[0];
     return !ids.length ? "" : '<button type="button" class="ac-m' + (next ? "" : " done") + '" data-act="ach" data-id="' + show + '" data-fxs="ach.' + x[0] + '" data-v="' + mine.length + '" data-fxb="1"><span class="ac-r"><svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="' + R + '"/>' +
-      (k ? '<circle class="v" cx="43" cy="43" r="' + R + '" transform="rotate(-90 43 43)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - k)).toFixed(1) + '"/>' : "") + '</svg>' + achIcon(show, !!got[show]) + '</span><b>' + x[1] + '</b>' +
-      '<span class="ac-s" aria-hidden="true">' + ids.map(id => '<i' + (got[id] ? ' class="t' + ACH_UI[id][1] + '"' : "") + '></i>').join("") + '</span><small>' + (next ? '<b>' + nf(have) + '</b> / ' + nf(need) : '✓ ' + L("всё собрано")) + '</small></button>';
+      (k ? '<circle class="v" cx="43" cy="43" r="' + R + '" transform="rotate(-90 43 43)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - k)).toFixed(1) + '"/>' : "") + '</svg>' + achIcon(show, !!got[show]) + '</span><b>' + x[1] + '</b><small>' + (next ? '<b>' + nf(have) + '</b> / ' + nf(need) : '✓ ' + L("всё собрано")) + '</small>' +
+      '<span class="ac-s" aria-hidden="true">' + ids.map(id => '<i' + (got[id] ? ' class="t' + ACH_UI[id][1] + '"' : "") + '></i>').join("") + '</span><small class="ac-c">' + cnt(mine.length, ids.length) + '</small></button>';
   }).join("") + '</div></section>';
 }
 function achIcon(id, got, cls) {

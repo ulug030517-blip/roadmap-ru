@@ -304,6 +304,7 @@ Object.assign(I18N.kaa, {
 Object.assign(I18N.uz, {
   "1–3 место за неделю — медаль 🥇🥈🥉 и значок в профиле.": "Haftada 1–3-o'rin — medal 🥇🥈🥉 va profilda nishon.",
   "XP за лучший день": "eng yaxshi kundagi XP", "XP за неделю": "haftalik XP",
+  "Значки: {a} из {b}": "Nishon: {a} / {b}", "В каждой медали — несколько значков. Нажмите на медаль, чтобы их увидеть.": "Har bir medalda bir nechta nishon bor. Ularni ko'rish uchun medalni bosing.",
   "Ближе всего": "Eng yaqini", "Выучено слов": "O'rganilgan so'zlar", "Дни подряд": "Ketma-ket kunlar", "Исправленные ошибки": "Tuzatilgan xatolar", "Медали недели": "Hafta medallari", "Освоено слов": "O'zlashtirilgan so'zlar", "Сдано юнитов": "Topshirilgan unitlar", "Темы на ★★★": "★★★ mavzular", "Тесты без ошибок": "Xatosiz testlar", "всё собрано": "hammasi yig'ildi",
   "Активность за 4 недели": "4 haftalik faollik", "Ближайшие цели": "Yaqin maqsadlar",
   "Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!": "Siz hali bu reytingda yo'qsiz — XP olish uchun test yoki mashq bajaring!",
@@ -363,6 +364,7 @@ Object.assign(I18N.uz, {
 Object.assign(I18N.kaa, {
   "1–3 место за неделю — медаль 🥇🥈🥉 и значок в профиле.": "Háptede 1–3-orın — medal 🥇🥈🥉 hám profilde belgi.",
   "XP за лучший день": "eń jaqsı kúndegi XP", "XP за неделю": "háptelik XP",
+  "Значки: {a} из {b}": "Belgiler: {a} / {b}", "В каждой медали — несколько значков. Нажмите на медаль, чтобы их увидеть.": "Hár bir medalda birneshe belgi bar. Olardı kóriw ushın medaldı basıń.",
   "Ближе всего": "Eń jaqını", "Выучено слов": "Úyrenilgen sózler", "Дни подряд": "Izbe-iz kúnler", "Исправленные ошибки": "Dúzetilgen qátelikler", "Медали недели": "Hápte medalları", "Освоено слов": "Ózlestirilgen sózler", "Сдано юнитов": "Tapsırılǵan unitler", "Темы на ★★★": "★★★ temalar", "Тесты без ошибок": "Qátesiz testler", "всё собрано": "hámmesi jıynaldı",
   "Активность за 4 недели": "4 háptelik belsendilik", "Ближайшие цели": "Jaqın maqsetler",
   "Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!": "Siz ele bul reytingte joqsız — XP alıw ushın test yamasa shınıǵıw orınlań!",
