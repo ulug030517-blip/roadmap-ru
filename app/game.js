@@ -383,6 +383,26 @@ function renderLvl() {
     avatarHtml(name) + (d ? lvBadge(d.level, "", "lv.hdr") : "") + '</span><span class="hd-who"><b>' + esc(name) + '</b><small>' + esc(P.group || SET.sub) + '</small></span>';
   b.setAttribute("aria-label", L("Мой профиль") + ": " + name + (d ? ", " + L("уровень") + " " + d.level + ", " + d.xp + " XP" : ""));
 }
+/** the badges in series, one metric each: [metric, name], in the order of the sheet */
+const achSer = () => [["streak", L("Дни подряд")], ["mastered", L("Выучено слов")], ["units", L("Сдано юнитов")], ["gram", secName("gram")], ["perfect", L("Тесты без ошибок")], ["bosses", L("Боссы юнитов")], ["missions", L("Миссии дня")], ["homework", L("Домашние задания")],
+  ["deep", L("Освоено слов")], ["func", secName("func")], ["gstar", L("Темы на ★★★")], ["gfix", L("Исправленные ошибки")], ["level", L("Игровой уровень")], ["prizes", L("Медали недели")], ["ny27", L("Новогодний марафон")]];
+const achOf = metric => Object.keys(ACH_UI).filter(id => ACH_RULE[id][0] === metric && achShown(id));
+/** the sheet "Achievements": the closest badge on the orange card, then one big medal for each series; the ring shows the way to its next badge */
+function achCard(near, n, all) {
+  const got = GM.data.ach || {}, m = GM.data.metrics || {}, SER = achSer(), R = 38, C = 2 * Math.PI * R;
+  let h = '<section class="gcard ac"><div class="gc-head"><h3>' + L("Достижения") + '</h3><span class="gc-tag">' + n + ' / ' + all + '</span></div>';
+  if (near) {
+    const r = ACH_RULE[near], have = Math.min(r[1], m[r[0]] || 0);
+    h += '<button type="button" class="ac-n" data-act="ach" data-id="' + near + '">' + achIcon(near, true) + '<span class="ac-t"><small>' + L("Ближе всего") + '</small><b lang="en">' + esc(ACH_UI[near][3]) + '</b><span class="mi-bar"><i data-fxw="' + fk("na." + near) + '" style="width:' + Math.max(4, Math.round(have * 100 / r[1])) + '%"></i></span>' +
+      '<small>' + (SER.find(x => x[0] === r[0]) || ["", ""])[1] + ': ' + nf(have) + ' / ' + nf(r[1]) + (r[2] ? ' · <span class="nw">+' + r[2] + ' XP</span>' : "") + '</small></span></button>';
+  }
+  return h + '<div class="ac-g">' + SER.map(x => {
+    const ids = achOf(x[0]), mine = ids.filter(id => got[id]), next = ids.find(id => !got[id]), need = next && ACH_RULE[next][1], have = next ? Math.min(need, m[x[0]] || 0) : 0, k = next ? have / need : 1, show = mine[mine.length - 1] || ids[0];
+    return !ids.length ? "" : '<button type="button" class="ac-m' + (next ? "" : " done") + '" data-act="ach" data-id="' + show + '" data-fxs="ach.' + x[0] + '" data-v="' + mine.length + '" data-fxb="1"><span class="ac-r"><svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="' + R + '"/>' +
+      (k ? '<circle class="v" cx="43" cy="43" r="' + R + '" transform="rotate(-90 43 43)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - k)).toFixed(1) + '"/>' : "") + '</svg>' + achIcon(show, !!got[show]) + '</span><b>' + x[1] + '</b>' +
+      '<span class="ac-s" aria-hidden="true">' + ids.map(id => '<i' + (got[id] ? ' class="t' + ACH_UI[id][1] + '"' : "") + '></i>').join("") + '</span><small>' + (next ? '<b>' + nf(have) + '</b> / ' + nf(need) : '✓ ' + L("всё собрано")) + '</small></button>';
+  }).join("") + '</div></section>';
+}
 function achIcon(id, got, cls) {
   const a = ACH_UI[id];
   return '<span class="ach t' + a[1] + (got ? "" : " locked") + (cls ? " " + cls : "") + '" aria-hidden="true"><span>' + a[2] + '</span></span>';
@@ -429,23 +449,10 @@ function renderMe() {
   // achievements
   const got = d.ach || {}, ids = Object.keys(ACH_UI).filter(achShown), n = ids.filter(id => got[id]).length, m = d.metrics || {};
   const prog = id => { const rule = ACH_RULE[id]; return Math.min(rule[1], m[rule[0]] || 0) / rule[1]; };
-  const achBtn = id => '<button type="button" class="achb' + (got[id] ? "" : " off") + '" data-act="ach" data-id="' + id + '" data-fxs="ach.' + id + '" data-v="' + (got[id] ? 1 : 0) + '" data-fxb="1">' + achIcon(id, !!got[id]) + '<span lang="en">' + esc(ACH_UI[id][3]) + '</span>' +
-    (got[id] ? "" : '<span class="mi-bar"><i data-fxw="' + fk("ach." + id) + '" style="width:' + Math.round(prog(id) * 100) + '%"></i></span>') + '</button>';
-  h += '<section class="gcard"><div class="gc-head"><h3>' + L("Достижения") + '</h3><span class="gc-tag">' + n + ' / ' + ids.length + '</span></div>';
   const mine = ids.filter(id => got[id]).sort((a, b) => String(got[b]).localeCompare(String(got[a])));
-  h += mine.length ? '<div class="achs">' + mine.map(achBtn).join("") + '</div>' : '<p class="gc-note">' + L("Пока нет достижений. Первые — совсем рядом!") + '</p>';
   // the 3 locked badges closest to being unlocked (competition badges are excluded: they depend on others)
   const next = ids.filter(id => !got[id] && ACH_UI[id][0] !== "comp").sort((a, b) => prog(b) - prog(a)).slice(0, 3);
-  if (next.length) {
-    h += '<p class="gc-sub">' + L("Ближайшие цели") + '</p><ul class="nexta">' + next.map(id => {
-      const rule = ACH_RULE[id], have = Math.min(rule[1], m[rule[0]] || 0);
-      return '<li><button type="button" data-act="ach" data-id="' + id + '">' + achIcon(id, false, "sm") + '<span class="na-t"><b lang="en">' + esc(ACH_UI[id][3]) + '</b><span class="mi-bar"><i data-fxw="' + fk("na." + id) + '" style="width:' + Math.max(3, Math.round(prog(id) * 100)) + '%"></i></span><small>' + nf(have) + ' / ' + nf(rule[1]) + (rule[2] ? ' · +' + rule[2] + ' XP' : "") + '</small></span></button></li>';
-    }).join("") + '</ul>';
-  }
-  h += '<details class="allach"><summary>' + L("Все достижения") + ' (' + ids.length + ')</summary>';
-  ACH_CAT.filter(c => ids.some(id => ACH_UI[id][0] === c[0])).forEach(c => { h += '<p class="gc-sub">' + esc(L(c[1])) + '</p><div class="achs">' + ids.filter(id => ACH_UI[id][0] === c[0]).map(achBtn).join("") + '</div>'; });
-  h += '</details></section>';
-  H.ach = h; h = "";
+  H.ach = achCard(next[0], n, ids.length);
   { const n1 = next[0], ru = n1 && ACH_RULE[n1], show = mine.slice(0, 5).concat(next).slice(0, 5);      // a new student sees the three nearest badges, still grey
     tiles.ach = tileOf("ach", " wide", '<span class="me-hr"><b>' + L("Достижения") + '</b><span class="gc-tag">' + n + ' / ' + ids.length + '</span></span><span class="me-b">' + show.map(id => achIcon(id, !!got[id])).join("") + '</span>' +
       (n1 ? '<small>' + L("Ближайшие цели") + ': <b lang="en">' + esc(ACH_UI[n1][3]) + '</b> · ' + nf(Math.min(ru[1], m[ru[0]] || 0)) + ' / ' + nf(ru[1]) + '</small>' : "")); }
@@ -523,19 +530,19 @@ const ME = { html: {}, open: "", from: "", out: false, y: null, dy: 0 };
 /** the sheets of the profile, of the rating, of the cards, of the home page, of Practice and of the dictionary */
 const meText = k => ME.html[k] || RK.html[k] || FC.html[k] || TD.html[k] || VC.html[k] || DC.html[k];
 function meFill() {
-  const b = $(".me-body"), y = b.scrollTop, all = b.querySelector(".allach"), was = all && all.open, way = b.querySelector(".xr") && (b.querySelector(".xr [open]") || { dataset: {} }).dataset.k;
+  const b = $(".me-body"), y = b.scrollTop, way = b.querySelector(".xr") && (b.querySelector(".xr [open]") || { dataset: {} }).dataset.k;
   if (!meText(ME.open)) { closeDlg("#dlg-me"); return; }
   b.innerHTML = meText(ME.open); b.scrollTop = y;
   if (way !== null) b.querySelectorAll(".xr details").forEach(e => { e.open = e.dataset.k === way; });      // fresh data: the open row stays open
-  if (was && b.querySelector(".allach")) b.querySelector(".allach").open = true;
 }
 /** `from`: what gets the focus back, when it is not the button of k */
 function meOpen(k, from) {
   const d = $("#dlg-me"); if (d.open || !meText(k)) return;
-  ME.open = k; ME.from = "#v-" + S.tab + " " + (from || '[data-me="' + k + '"]'); ME.out = false; ME.y = null; d.style.transform = ""; $(".me-body").innerHTML = ""; meFill();
+  ME.open = k; ME.from = "#v-" + S.tab + " " + (from || '[data-me="' + k + '"]'); ME.out = false; ME.y = null; d.style.transform = ""; $(".me-body").innerHTML = ""; $(".me-body").classList.remove("fx-in"); meFill();
   d.setAttribute("aria-label", ($(".me-body h3") || {}).textContent || L("Мой профиль"));
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   $(".me-body").scrollTop = 0; d.focus({ preventScroll: true }); rsSwipes(false); navSync();
+  if (k === "ach") fxEnter($(".me-body"), "me.ach");      // the rings are drawn, once per visit
 }
 function meClose() {
   const d = $("#dlg-me"); if (!d.open || ME.out) return;
@@ -588,11 +595,13 @@ function achFly(from) {
 function openAch(id, from) {
   const a = ACH_UI[id], rule = ACH_RULE[id]; if (!a || !rule) return;
   const d = GM.data || {}, got = (d.ach || {})[id], have = Math.min(rule[1], (d.metrics || {})[rule[0]] || 0);
-  const dlg = $("#dlg-ach");
+  const dlg = $("#dlg-ach"), ser = achOf(rule[0]), mine = d.ach || {}, was = dlg.open;
   dlg.querySelector(".dlg-body").innerHTML = '<div class="achd">' + achIcon(id, !!got, "xl") + '<h2 lang="en">' + esc(a[3]) + '</h2><p class="achd-cat">' + esc(L((ACH_CAT.filter(c => c[0] === a[0])[0] || [])[1] || "")) + ' · ' + esc(L(["", "бронза", "серебро", "золото", "бриллиант"][a[1]])) + '</p>' +
     '<p>' + esc(L(ACH_HOW[rule[0]])) + '</p><p class="achd-need">' + L("Цель:") + ' <b>' + nf(rule[1]) + '</b>' + (rule[2] ? ' · ' + L("награда") + ' <b>+' + rule[2] + ' XP</b>' : "") + '</p>' +
     (got ? '<p class="task-state ok">✓ ' + L("Получено") + ' ' + esc(fmtDate(got)) + '</p>' :
-      '<div class="xpbar"><i style="width:' + Math.max(3, Math.round(have * 100 / rule[1])) + '%"></i></div><p class="hint">' + L("Прогресс:") + ' ' + nf(have) + ' / ' + nf(rule[1]) + '</p>') + '</div>';
+      '<div class="xpbar"><i style="width:' + Math.max(3, Math.round(have * 100 / rule[1])) + '%"></i></div><p class="hint">' + L("Прогресс:") + ' ' + nf(have) + ' / ' + nf(rule[1]) + '</p>') +
+    (ser.length > 1 ? '<div class="ac-x">' + ser.map(x => '<button type="button" data-act="ach" data-id="' + x + '" aria-label="' + esc(ACH_UI[x][3]) + ', ' + nf(ACH_RULE[x][1]) + '"' + (x === id ? ' aria-current="true"' : "") + '>' + achIcon(x, !!mine[x], "sm") + nf(ACH_RULE[x][1]) + '</button>').join("") + '</div>' : "") + '</div>';
+  if (was) { const b = dlg.querySelector('[aria-current]'); if (b) b.focus({ preventScroll: true }); return; }      // another badge of the series, in the same window
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   achFly(from);
 }

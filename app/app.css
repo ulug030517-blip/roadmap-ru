@@ -707,6 +707,7 @@ button.me-hr{cursor:pointer}
   .fx-in .me-ring .v{animation:mering 1s .2s ease-out backwards}
 }
 @keyframes mering{from{stroke-dashoffset:207.3}}
+@keyframes acring{from{stroke-dashoffset:238.8}}
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end}
 .wk-d{display:flex;flex-direction:column;align-items:center;gap:4px}
 .wk-v{min-height:15px;font-size:11px;font-weight:700;color:var(--muted)}
@@ -718,20 +719,41 @@ button.me-hr{cursor:pointer}
 .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
 .heat i{aspect-ratio:1;border-radius:4px;background:var(--paper);border:1px solid var(--line)}
 .heat i.on{background:var(--turq);border-color:var(--turq)}
-.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
-.achs .ach{width:46px;height:46px}
-.achs .ach>span{font-size:21px}
-.nexta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.nexta button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.na-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
-.na-t small{font-size:12px;color:var(--muted)}
+/* the sheet "Achievements": the closest badge, then one medal for each series */
+.ac-n{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px 13px 13px;border:0;border-radius:20px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2) 50%,var(--hero-3));color:var(--on-hero);font:inherit;text-align:left;cursor:pointer}
+.ac-n .ach{width:72px;height:72px;box-shadow:none}
+.ac-n .ach>span{font-size:34px}
+.ac-t{flex:1;min-width:0}
+.ac-t small{display:block;font-size:13.5px;font-weight:600}
+.ac-t b{display:block;font-size:19px;line-height:1.2}
+.ac-t .mi-bar{height:9px;margin:7px 0 5px;background:rgba(255,255,255,.28)}
+.ac-t .mi-bar i{background:#FFD43B}
+.ac .nw{white-space:nowrap}
+.ac-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;margin:18px -6px 6px}
+@media (min-width:600px){.ac-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ac-m{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0;border:0;border-radius:16px;background:none;color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.ac-r{position:relative;display:grid;place-items:center;width:86px;height:86px}
+.ac-r svg{position:absolute;inset:0}
+.ac-r circle{fill:none;stroke:var(--line);stroke-width:5}
+.ac-r .v{stroke:var(--lapis);stroke-linecap:round}
+.ac-m.done .v{stroke:var(--turq)}
+.ac-r .ach{width:66px;height:66px;box-shadow:none}
+.ac-r .ach>span{font-size:31px}
+.ac-m>b{margin-top:5px;font-size:14px;line-height:1.2}
+.ac-m>small{margin-top:3px;font-size:13px;color:var(--muted)}
+.ac-m>small b{color:var(--ink)}
+.ac-s{display:flex;gap:4px;margin-top:auto;padding-top:6px}
+.ac-s i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.ac-s .t1{background:#B87A45}
+.ac-s .t2{background:#8E99A8}
+.ac-s .t3{background:#D9AC1C}
+.ac-s .t4{background:#4AA8DE}
+.ac-x{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.ac-x button{display:grid;justify-items:center;gap:2px;min-width:46px;padding:5px 2px;border:2px solid transparent;border-radius:14px;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ac-x [aria-current]{border-color:var(--lapis);color:var(--ink)}
+.ac-n:focus-visible,.ac-m:focus-visible,.ac-x button:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
 .ach.sm{width:38px;height:38px;padding:3px}
 .ach.sm>span{font-size:17px}
-.allach{margin-top:12px}
-.allach summary{cursor:pointer;font-weight:700;color:var(--lapis)}
-.achb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
-.achb.off{color:var(--muted)}
-.achb .mi-bar{width:70%}
 .ach{--r1:#E3A46B;--r2:#8C5A2B;display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,var(--r1),var(--r2),var(--r1),var(--r2),var(--r1));box-shadow:0 3px 10px color-mix(in srgb,var(--r2) 35%,transparent)}
 .ach>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--surface),color-mix(in srgb,var(--r1) 25%,var(--surface)));font-size:24px;line-height:1}
 .ach.t2{--r1:#EEF1F5;--r2:#8E99A8}
@@ -856,10 +878,9 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
   .ach.t3:not(.locked)::after{animation-duration:3.8s}
   .ach.t4:not(.locked)::after{animation-duration:3.1s}
   .ach.t4:not(.locked):not(.pop){animation:fxdiaglow 2.4s ease-in-out infinite}
-  .achs .achb:nth-child(4n+2) .ach::after{animation-delay:.9s}
-  .achs .achb:nth-child(4n+3) .ach::after{animation-delay:1.8s}
-  .achs .achb:nth-child(4n+4) .ach::after{animation-delay:2.7s}
-  .achb.fx-just .ach{animation:fxunlock 1s cubic-bezier(.2,1.4,.4,1)}
+  .ac-m:nth-child(3n+2) .ach::after{animation-delay:.9s}
+  .ac-m:nth-child(3n+3) .ach::after{animation-delay:1.8s}
+  .ac-m.fx-just .ach{animation:fxunlock 1s cubic-bezier(.2,1.4,.4,1)}
   .me-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);transform:translateX(-100%);animation:fxshine 7s ease-in-out 1.5s infinite;pointer-events:none}
   /* profile opening: cards rise one after another, the activity squares and badges pop in */
   .fx-in>section,.fx-in>.btnrow{animation:fxup .5s cubic-bezier(.2,.8,.3,1) both}
@@ -870,8 +891,8 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
   .fx-in .heat i:nth-child(14n+6),.fx-in .heat i:nth-child(14n+7){animation-delay:.44s}.fx-in .heat i:nth-child(14n+8),.fx-in .heat i:nth-child(14n+9){animation-delay:.5s}
   .fx-in .heat i:nth-child(14n+10),.fx-in .heat i:nth-child(14n+11){animation-delay:.56s}.fx-in .heat i:nth-child(14n+12),.fx-in .heat i:nth-child(14n+13){animation-delay:.62s}
   .fx-in .heat i:nth-child(14n){animation-delay:.68s}.fx-in .heat i:nth-child(14n+1){animation-delay:.26s}
-  .fx-in .achs .achb{animation:fxpop .45s cubic-bezier(.2,1.4,.4,1) .3s both}
-  .fx-in .achs .achb:nth-child(2){animation-delay:.36s}.fx-in .achs .achb:nth-child(3){animation-delay:.42s}.fx-in .achs .achb:nth-child(4){animation-delay:.48s}.fx-in .achs .achb:nth-child(n+5){animation-delay:.54s}
+  .fx-in .ac-m .ach{animation:fxpop .45s cubic-bezier(.2,1.4,.4,1) .15s both}
+  .fx-in .ac-r .v{animation:acring 1s .2s ease-out backwards}
 }
 @keyframes fxspark{0%{opacity:1;transform:translate(0,0) scale(.4)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
 @keyframes fxcombo{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}15%{opacity:1;transform:translate(-50%,0) scale(1.12)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px) scale(.96)}}
@@ -888,7 +909,7 @@ html.calm .vz-timebar span{transition-duration:.2s!important}
 @keyframes fxlvup{0%{transform:scale(.6) rotate(-20deg);filter:brightness(1.8)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:none;filter:none}}
 @keyframes fxdiaglow{0%,100%{box-shadow:0 3px 10px color-mix(in srgb,var(--r2) 35%,transparent)}50%{box-shadow:0 0 16px 3px color-mix(in srgb,var(--r1) 95%,transparent)}}
 @keyframes fxunlock{0%{transform:scale(.4);filter:brightness(2.2) saturate(0)}50%{transform:scale(1.25);filter:brightness(1.6)}100%{transform:none;filter:none}}
-@media (max-width:380px){.mh-stats small{font-size:9.5px}.lw b{font-size:24px}.achs{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}}
+@media (max-width:380px){.mh-stats small{font-size:9.5px}.lw b{font-size:24px}.lw div,.sk{padding-left:3px;padding-right:3px}}
 /* ---- phase 2: review queue + Unit Boss ---- */
 .rv{display:flex;align-items:center;gap:12px}
 .rv-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-size:22px;background:color-mix(in srgb,var(--turq) 16%,var(--surface))}
