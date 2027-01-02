@@ -525,7 +525,7 @@ function qzPage(el, n) {
     '<div class="qp-o"><button type="button" data-act="qzdir" data-v="' + (en ? "ru" : "en") + '">' + way + '<i aria-hidden="true">⇄</i></button>' +
     '<button type="button" role="switch" aria-checked="' + clock + '" aria-label="' + L("Таймер") + '" data-act="ts-timer"><i aria-hidden="true">⏱</i>' + (clock ? TS_SEC.pick + " " + L("с") : L("Без таймера")) + '</button></div>' +
     '<button type="button" class="qp-go" data-act="qz-start">' + L("Начать тест") + '</button></section>' +
-    (boss ? '<section class="qp-p boss"><div class="qp-face" aria-hidden="true">👾</div><h2>' + esc(bossName(S.un)) + '</h2><p class="qp-n"><span aria-hidden="true">❤️❤️❤️</span>' + (bossBeaten(S.lv, S.un) ? '<span>👑</span>' : '<span>🏆 +' + BOSS.XP + ' XP</span>') + '</p>' +
+    (boss ? '<section class="qp-p boss"><div class="qp-face" aria-hidden="true">' + bossFace(S.un) + '</div><h2>' + esc(bossName(S.un)) + '</h2><p class="qp-n"><span aria-hidden="true">❤️❤️❤️</span>' + (bossBeaten(S.lv, S.un) ? '<span>👑</span>' : '<span>🏆 +' + BOSS.XP + ' XP</span>') + '</p>' +
       '<button type="button" class="qp-go" data-act="boss" data-lv="' + esc(S.lv) + '" data-un="' + S.un + '">' + L("В бой!") + '</button></section>' : "") + '</div>' +
     (boss ? '<button type="button" class="qp-d" data-act="qz-turn" aria-label="' + esc(bossName(S.un)) + '"><i></i><i></i></button>' : "");
   const c = $(".qp", el); c.scrollLeft = at; c.addEventListener("scroll", qzDots, { passive: true }); qzDots();

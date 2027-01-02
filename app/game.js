@@ -251,6 +251,8 @@ function bossGx(lv, un) {
   return out;
 }
 function bossSize(lv, un) { const g = Math.min(BOSS.GX, bossGx(lv, un).length); return g + Math.min(BOSS.N - g, bossWords(lv, un).length); }
+const BOSS_FACE = ["👾", "🐙", "👻", "🤖", "🦂", "🧟", "🦈", "🦖", "👹", "🐉"];      // one monster for each unit, the same at every level
+const bossFace = un => BOSS_FACE[(Math.max(1, un) - 1) % BOSS_FACE.length];
 const bossName = un => LANG === "en" ? "Unit " + un + " Boss" : L("Босс юнита") + " " + un;
 const bossTxt = un => LANG === "en" ? "Fight the Unit " + un + " Boss" : L("Сразиться с Боссом юнита") + " " + un;
 const bossBeaten = (lv, un) => !!BOSS_WON[lv + "|" + un] || ((GM.data && GM.data.stats && GM.data.stats.bosses) || []).indexOf(lv + "|" + un) >= 0;
@@ -259,18 +261,26 @@ function bossLevel() {
   const here = rdHere(), lv = S.lv || (here ? here.lv : ""); // the student's own filter, else the level of the class
   return LV[lv] && unitsOf(lv).length ? lv : (LEVELS[0] || ALL_LEVELS[0]).k;
 }
+/** the sheet "Unit Bosses": whom to fight now on the big card (the unit of the class, else the first one not beaten yet), all the others under it */
+function bossWho(lv) {
+  const here = rdHere(), open = unitsOf(lv).filter(u => !bossBeaten(lv, u)), cls = here && here.lv === lv ? Number(here.un) : 0;
+  return open.indexOf(cls) >= 0 ? cls : open.find(u => bossSize(lv, u) >= BOSS.MIN) || open[0] || 0;
+}
 function bossCard() {
   if (!GM.data) return "";
-  const lv = bossLevel(), units = unitsOf(lv), lvs = LEVELS.filter(l => unitsOf(l.k).length);
-  const won = units.filter(u => bossBeaten(lv, u)).length;
-  let h = '<section class="gcard"><div class="gc-head"><h3>⚔️ ' + L("Боссы юнитов") + '</h3><span class="gc-tag' + (won && won === units.length ? " ok" : "") + '">' + won + ' / ' + units.length + '</span></div>' +
-    '<div class="bs-lvs" role="group" aria-label="' + L("Уровень") + '">' + lvs.map(l => '<button type="button" data-act="boss-lv" data-lv="' + esc(l.k) + '" style="--c:var(' + l.c + ')" aria-pressed="' + (l.k === lv) + '">' + esc(l.n) + '</button>').join("") + '</div>' +
+  const lv = bossLevel(), units = unitsOf(lv), won = units.filter(u => bossBeaten(lv, u)).length, un = bossWho(lv), size = un ? bossSize(lv, un) : 0;
+  const at = u => ' data-act="boss" data-lv="' + esc(lv) + '" data-un="' + u + '"';
+  return '<section class="gcard bs"><div class="gc-head"><h3>' + L("Боссы юнитов") + '</h3><span class="gc-tag' + (un ? "" : " ok") + '">' + L("Побеждено: {a} из {b}").replace("{a}", won).replace("{b}", units.length) + '</span></div>' +
+    '<div class="bs-lvs" role="group" aria-label="' + L("Уровень") + '">' + LEVELS.filter(l => unitsOf(l.k).length).map(l => '<button type="button" data-act="boss-lv" data-lv="' + esc(l.k) + '" style="--c:var(' + l.c + ')" aria-pressed="' + (l.k === lv) + '">' + esc(l.n) + '</button>').join("") + '</div>' +
+    (un ? '<div class="bs-now"><span class="bs-face" aria-hidden="true"><i>' + bossFace(un) + '</i></span><div><small>' + L("Следующий противник") + '</small><b>' + esc(bossName(un)) + '</b><p lang="en">' + esc(znTopic(lv, un)) + '</p></div>' +
+      '<p class="bs-p"><span><span aria-hidden="true">❤️ </span>' + L("3 жизни") + '</span>' + (size >= BOSS.MIN ? '<span>' + L("{n} вопросов").replace("{n}", size) + '</span>' : "") + '<span>' + L("+{n} XP за первую победу").replace("{n}", BOSS.XP) + '</span></p>' +
+      '<button type="button" class="bs-go"' + at(un) + '>' + L("В бой!") + '</button></div>'
+      : '<div class="bs-now"><span class="bs-face" aria-hidden="true"><i>👑</i></span><div><b>' + L("Все Боссы уровня побеждены!") + '</b><p>' + L("С любым можно сразиться ещё раз — для тренировки.") + '</p></div></div>') +
     '<div class="bs-grid">' + units.map(u => {
-      const w = bossBeaten(lv, u), ok = bossSize(lv, u) >= BOSS.MIN;
-      return '<button type="button" class="bs-u' + (w ? " won" : "") + '" data-act="boss" data-lv="' + esc(lv) + '" data-un="' + u + '"' + (ok ? "" : " disabled") +
-        ' aria-label="' + esc(bossName(u) + (w ? " — " + L("побеждён") : "")) + '"><span aria-hidden="true">' + (w ? "👑" : "👾") + '</span><small>Unit ' + u + '</small></button>';
-    }).join("") + '</div><p class="gc-foot">' + L("Слова и грамматика юнита, 3 жизни. Первая победа над Боссом — +{n} XP.").replace("{n}", BOSS.XP) + '</p></section>';
-  return h;
+      const w = bossBeaten(lv, u);
+      return '<button type="button" class="bs-u' + (w ? " won" : u === un ? " now" : "") + '"' + at(u) + (bossSize(lv, u) >= BOSS.MIN ? "" : " disabled") +
+        ' aria-label="' + esc(bossName(u) + (w ? " — " + L("побеждён") : "")) + '"><span aria-hidden="true">' + bossFace(u) + '</span>' + (w ? '<i aria-hidden="true">👑</i>' : "") + '<small>Unit ' + u + '</small></button>';
+    }).join("") + '</div></section>';
 }
 function bossOpen(lv, un) {
   un = parseInt(un, 10) || 0;
@@ -324,7 +334,7 @@ function renderBoss(hit) {
   const el = $("#v-quiz"), b = S.boss, l = LV[b.lv] || ALL_LEVELS[0];
   const title = bossName(b.un);
   if (b.phase === "intro") {
-    tsStart(el, { x: "boss-exit", sub: esc(l.n) + ' · Unit ' + b.un, face: "👾", title: esc(title), act: "boss-go", go: L("В бой!"),
+    tsStart(el, { x: "boss-exit", sub: esc(l.n) + ' · Unit ' + b.un, face: bossFace(b.un), title: esc(title), act: "boss-go", go: L("В бой!"),
       text: '<ul class="ts-rules"><li><span aria-hidden="true">📚</span><span>' + L("{n} вопросов: слова, грамматика и функции этого юнита.").replace("{n}", bossSize(b.lv, b.un)) + '</span></li>' +
       '<li><span aria-hidden="true">❤️</span><span>' + L("3 жизни. Каждая ошибка отнимает одну, третья ошибка — бой проигран.") + '</span></li>' +
       '<li><span aria-hidden="true">🏆</span><span>' + (b.first ? L("Первая победа: +{n} XP и корона на юните.").replace("{n}", BOSS.XP) : L("Вы уже победили этого Босса. Можно сразиться ещё раз — для тренировки.")) + '</span></li></ul>' });
@@ -347,7 +357,7 @@ function renderBoss(hit) {
   const q = b.qs[b.i], n = b.qs.length, done = q.pick >= 0;
   const hp = Math.round((n - b.score) * 100 / n);
   const ok = done && bossOk(q), ms = ok ? TS_STAY.ok : TS_STAY.bad, shake = hit ? "boss-shake" : "";
-  const extra = '<div class="boss-bar"><span aria-hidden="true">👾</span><span class="boss-hp" role="progressbar" aria-label="' + L("Здоровье Босса") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + hp + '"><i style="width:' + hp + '%"></i></span>' +
+  const extra = '<div class="boss-bar"><span aria-hidden="true">' + bossFace(b.un) + '</span><span class="boss-hp" role="progressbar" aria-label="' + L("Здоровье Босса") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + hp + '"><i style="width:' + hp + '%"></i></span>' +
     '<span class="boss-hearts" role="img" aria-label="' + L("Жизни:") + ' ' + b.hearts + '">' + Array.from({ length: BOSS.HEARTS }, (_, k) => '<span' + (k < b.hearts ? "" : ' class="lost"') + '>❤️</span>').join("") + '</span></div>';
   const head = ok ? L("Верно!") : b.hearts > 0 ? L("Ошибка! Осталось жизней: {n}").replace("{n}", b.hearts) : L("Жизни закончились!");
   let card, body, bar = "";
