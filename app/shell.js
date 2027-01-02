@@ -299,7 +299,7 @@ function onAct(b) {
   else if (a === "vz-home") { setBack(); vzStop(); S.vz = null; S.qz = null; S.fc = null; setTab("zone"); window.scrollTo(0, 0); }
   else if (a === "hw-start") startTask(b.dataset.id);
   else if (a === "hw-reload") { HW.loaded = false; loadTasks(); }
-  else if (a === "streak") streakToast();
+  else if (a === "streak" || a === "flame") flOpen();
   else if (a === "rk-reload") loadRating(true);
   else if (a === "rk-period") { RK.period = ["week", "month", "all"].indexOf(b.dataset.v) >= 0 ? b.dataset.v : "week"; renderRank(); }
   else if (a === "rk-scope") { RK.scope = b.dataset.v === "group" ? "group" : "all"; renderRank(); }

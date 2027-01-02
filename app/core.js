@@ -196,6 +196,7 @@ let Q = lsGet(K_QUEUE, []);
 if (!Array.isArray(Q)) Q = [];
 let flushing = false;
 function logEvent(ev) {
+  flFeed(ev);
   if (!API) return;
   ev.eid = rid(12);
   ev.ts = new Date().toISOString();
@@ -235,14 +236,78 @@ if (!DAYS || typeof DAYS !== "object" || Array.isArray(DAYS)) DAYS = {};
 function dkey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function dayBefore(k) { const p = k.split("-"); return dkey(new Date(+p[0], +p[1] - 1, +p[2] - 1)); }
 const todayPts = () => DAYS[dkey()] || 0;
-function streakInfo() {
-  let d = dkey(), n = 0;
-  const today = (DAYS[d] || 0) > 0;
-  if (!today) d = dayBefore(d);
-  while ((DAYS[d] || 0) > 0) { n++; d = dayBefore(d); }
-  let last = ""; Object.keys(DAYS).forEach(k => { if (DAYS[k] > 0 && k > last) last = k; });
-  return { n: n, today: today, last: last };
+/* The flame (days in a row), the same rules as in Code.gs → FLAME: a day counts with one finished exercise (before FLAME.from one right answer
+   was enough); once in `every` days a missed day can be saved with `save` finished exercises on the next day. */
+const K_EXD = "rmr-exdays-v1", FLAME = { from: "2027-01-04", save: 2, every: 7 };
+let EXD = lsGet(K_EXD, {});     // finished exercises of each day on this phone
+if (!EXD || typeof EXD !== "object" || Array.isArray(EXD)) EXD = {};
+function exDone(e) {
+  if (e.type === "cards") return e.total > 0;
+  if (!/^(quiz|grammar|gpractice|function|practice|reading|boss)$/.test(e.type) || !e.total || !e.correct) return false;
+  if (e.type === "boss" && e.answered - e.correct >= 3) return true;
+  return e.answered >= e.total && (!/^speed/.test(e.dir || "") || e.answered >= 5);
 }
+/** called for every saved result */
+function flFeed(e) {
+  if (!exDone(e)) return;
+  const was = flameNow(), k = dkey(); EXD[k] = (EXD[k] || 0) + 1;
+  Object.keys(EXD).sort().slice(0, -90).forEach(x => { delete EXD[x]; });
+  lsSet(K_EXD, EXD);
+  const now = flameNow();
+  if (was.save && !now.save) { confetti(false); toast("🔥 " + L("Огонёк спасён!") + " " + now.n + " " + daysWord(now.n), 4500); }
+  else if (k >= FLAME.from && !was.today && now.n >= 2) toast("🔥 " + now.n + " " + daysWord(now.n) + "! " + L("Так держать!"), 3500);
+  renderStreak();
+}
+/** the days in a row as this phone knows them */
+function streakInfo() {
+  const t = dkey(), fed = k => k >= FLAME.from ? EXD[k] > 0 : DAYS[k] > 0 || EXD[k] > 0, gap = (a, n) => { let k = t; while (n--) k = dayBefore(k); return a === k; };
+  let n = 0, last = "", sv = 0, at = "";
+  const can = day => day >= FLAME.from && n >= 2 && last === dayBefore(dayBefore(day)) && (!at || (Date.parse(day) - Date.parse(at)) / 864e5 >= FLAME.every);
+  Object.keys(Object.assign({}, DAYS, EXD)).filter(fed).sort().forEach(k => {
+    sv = can(k) ? n : 0; n = last === dayBefore(k) ? n + 1 : 1; last = k;
+    if (sv && EXD[k] >= FLAME.save) { n = sv + 1; sv = 0; at = k; }
+  });
+  const on = last === t, sn = on ? sv : can(t) ? n : 0;
+  return { n: on || gap(last, 1) ? n : 0, today: on, last: last, save: sn ? { n: sn, left: Math.max(1, FLAME.save - (EXD[t] || 0)) } : null };
+}
+/** … and together with what the server knows from the student's other devices */
+function flameNow() {
+  const me = streakInfo(), d = typeof GM !== "undefined" && GM.data, sv = d && d.streak, t = dkey(), day = sv && d.last7 && d.last7[6] ? d.last7[6][0] : "";
+  if (!sv || day !== t && day !== dayBefore(t)) return me;
+  const fresh = day === t, f = Math.max(EXD[t] || 0, fresh && sv.f || 0), on = me.today || fresh && !!sv.today;
+  if (fresh && sv.save && me.n <= 1) return f >= FLAME.save ? { n: sv.save.n + 1, today: true, last: me.last, save: null } : { n: f ? 1 : 0, today: f > 0, last: me.last, save: { n: sv.save.n, left: FLAME.save - f } };
+  const n = fresh ? sv.now + (on && !sv.today ? 1 : 0) : sv.today ? sv.now + (on ? 1 : 0) : 0;
+  return n >= me.n ? { n: n, today: on, last: me.last, save: n > 1 ? null : me.save } : me;
+}
+/** the last 7 days: was the flame fed? */
+function flameDays() {
+  const d = GM.data, out = []; let k = dkey();
+  for (let i = 6; i >= 0; i--) {
+    const at = d && d.last7 ? d.last7.findIndex(x => x[0] === k) : -1, sv = at < 0 ? 0 : d.streak && d.streak.days ? d.streak.days[at] : (d.act28 || [])[21 + at];
+    out.unshift({ k: k, on: !!sv || EXD[k] > 0 || k < FLAME.from && DAYS[k] > 0 }); k = dayBefore(k);
+  }
+  return out;
+}
+/** our own drawing: three layers, each flickers at its own speed; sparks fly only when today is done. cls: on / low (not yet today) / off (grey) */
+const flSvg = (cls, n) => '<span class="fl-f ' + cls + '"><svg viewBox="0 0 100 116" aria-hidden="true"><path class="f1" d="M52 3c6 17-7 27-17 40-4-3-6-8-6-13C16 42 6 56 6 73c0 24 20 40 44 40s44-16 44-40C94 46 74 34 52 3z"/><path class="f2" d="M52 32c3 12-6 19-13 29-3-2-5-6-5-10-8 8-13 15-13 25 0 17 13 29 29 29s29-12 29-29c0-18-14-25-27-44z"/><path class="f3" d="M50 64c2 7-3 10-7 15-4 4-7 8-7 13 0 8 6 13 14 13s14-5 14-13c0-10-9-15-14-28z"/></svg>' + (cls.indexOf("on") === 0 ? '<i></i><i></i><i></i>' : "") + '<b>' + nf(n) + '</b></span>';
+const flState = f => f.save || !f.n ? "off" : f.today ? "on" : "low", flNum = f => f.save ? f.save.n : f.n;
+const flSay = f => f.save ? (f.save.left > 1 ? L("Вчера вы пропустили день. Закончите сегодня 2 упражнения, и огонёк вернётся!") : L("Ещё одно упражнение, и огонёк вернётся!"))
+  : f.today ? L("Сегодня огонёк горит!") : f.n ? L("Закончите одно упражнение, и огонёк вырастет!") : L("Закончите одно упражнение, и огонёк загорится!");
+const flChain = () => '<span class="fl-c">' + flameDays().map((x, i) => '<span class="' + (x.on ? "on" : "") + (i === 6 ? " now" : "") + '"><i>' + (x.on ? "✓" : "") + '</i><small>' + L(WEEKDAYS[(new Date(x.k + "T12:00:00").getDay() + 6) % 7]) + '</small></span>').join("") + '</span>';
+/** the row on top of the home page; a tap opens the window */
+function flRow() {
+  const f = flameNow(), n = flNum(f);
+  return '<button type="button" class="fl-row" data-act="flame" data-me="flame" aria-haspopup="dialog" aria-label="' + esc(L("Ваш огонёк") + ": " + n + " " + daysWord(n) + ". " + flSay(f)) + '">' + flSvg(flState(f), n) + '<span class="fl-t"><strong>' + daysWord(n) + '</strong>' + flChain() + '</span></button>';
+}
+function flSheet() {
+  const f = flameNow(), n = flNum(f), p = Math.min(todayPts(), GOAL), best = Math.max(n, GM.data && GM.data.streak && GM.data.streak.best || 0);
+  return '<section class="gcard fl"><div class="gc-head"><h3>' + L("Ваш огонёк") + '</h3><span class="gc-tag">' + L("Рекорд: {n}").replace("{n}", nf(best)) + '</span></div>' +
+    '<div class="fl-card"><div class="fl-top">' + flSvg(flState(f), n) + '<div><strong>' + daysWord(n) + '</strong><p>' + flSay(f) + '</p></div></div>' + flChain() +
+    (f.today && !f.save ? "" : '<button type="button" class="fl-go" data-act="mis-go" data-v="zone">' + L("Позаниматься") + '</button>') + '</div>' +
+    '<p class="fl-goal">' + L("Цель на сегодня:") + ' <b>' + p + ' / ' + GOAL + '</b> ' + L("правильных ответов") + '</p>' +
+    '<p class="gc-foot">' + L("День засчитан, когда закончено хотя бы одно упражнение. Пропустили день? Раз в неделю огонёк можно спасти: на следующий день закончите 2 упражнения.") + '</p></section>';
+}
+function flOpen() { TD.html.flame = flSheet(); meOpen("flame"); }
 const daysWord = n => plural(n, L("день"), L("дня"), L("дней")) + " " + L("подряд");
 function addPoints(n) {
   const k = dkey(), before = DAYS[k] || 0;
@@ -250,31 +315,23 @@ function addPoints(n) {
   const keys = Object.keys(DAYS).sort();
   if (keys.length > 90) keys.slice(0, keys.length - 90).forEach(x => { delete DAYS[x]; });
   lsSet(K_DAYS, DAYS);
-  const st = streakInfo();
+  const st = flameNow();
   if (before < GOAL && DAYS[k] >= GOAL) {
     confetti(true); haptic("success");
     toast(L("Дневная цель выполнена! 🎉") + " 🔥 " + st.n + " " + daysWord(st.n), 4500);
-  } else if (before === 0 && st.n >= 2) {
+  } else if (before === 0 && st.n >= 2 && k < FLAME.from) {
     toast("🔥 " + st.n + " " + daysWord(st.n) + "! " + L("Так держать!"), 3500);
   }
   renderStreak();
 }
 function renderStreak() {
   const el = $("#h-total"); if (!el) return;
-  const st = streakInfo(), p = Math.min(todayPts(), GOAL);
-  // the server knows practice from every device; use it when it is ahead of this phone
-  const sv = typeof GM !== "undefined" && GM.data ? GM.data : null;
-  if (sv && sv.streak && sv.streak.now > st.n) { st.n = sv.streak.now; st.today = st.today || !!sv.streak.today; }
+  const st = flameNow(), p = Math.min(todayPts(), GOAL);
   el.classList.toggle("cold", !st.today);
   el.classList.toggle("goal-done", p >= GOAL);
   el.setAttribute("aria-label", L("Серия и цель на сегодня"));
   el.innerHTML = '<span class="hd-pill" data-fxs="goal" data-v="' + (p >= GOAL ? 1 : 0) + '"><span class="fl" aria-hidden="true">🔥</span>' + st.n + '</span>' +
     '<span class="hd-pill hd-goal">' + (p >= GOAL ? "✓ " : "") + p + '<i>/ ' + GOAL + '</i><span class="gbar"><span data-fxw="hdr.goal" style="width:' + Math.round(p * 100 / GOAL) + '%"></span></span></span>';
-}
-function streakToast() {
-  const st = streakInfo(), p = todayPts();
-  toast((st.n ? "🔥 " + st.n + " " + daysWord(st.n) + ". " : L("Начните серию сегодня!") + " ") +
-    L("Цель на сегодня:") + " " + Math.min(p, GOAL) + " / " + GOAL + " " + L("правильных ответов"), 5000);
 }
 function haptic(kind) {
   try {
@@ -484,7 +541,7 @@ function renderTasks() {
     return;
   }
   if (RD.les && !rdLesson(RD.les.lv, RD.les.l)) RD.les = null;
-  const h = RD.les ? rdPageHtml() : first ? wlHtml() : langFirst() + hwTop() + rdHome() + (hwOpen().length ? "" : hwRest());      // with open homework the finished ones stand in its sheet
+  const h = RD.les ? rdPageHtml() : first ? wlHtml() : langFirst() + flRow() + hwTop() + rdHome() + (hwOpen().length ? "" : hwRest());      // with open homework the finished ones stand in its sheet
   if (!RD.les) tdSheets();
   if (h === RD.html) return;                                 // fresh data, same page: keep it as it is
   const old = el.querySelector(".rd-old"), open = old && old.open;
@@ -501,7 +558,7 @@ const taskNeed = t => L("Нужно ") + (t.type === "cards" ? L("пройти �
 const TD = { html: {} };
 function tdSheets() {
   const was = ME.open && TD.html[ME.open];
-  TD.html.tdhw = hwSheet(); TD.html.tdmis = missionsCard(); TD.html.tdch = chalCard();
+  TD.html.tdhw = hwSheet(); TD.html.tdmis = missionsCard(); TD.html.tdch = chalCard(); TD.html.flame = flSheet();
   if (was && TD.html[ME.open] !== was) meFill();             // fresh data under an open sheet
 }
 const hwOpen = () => HW.list.filter(t => !taskDone(t)).sort((a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")));
