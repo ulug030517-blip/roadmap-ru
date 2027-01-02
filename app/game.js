@@ -383,6 +383,26 @@ function renderLvl() {
     avatarHtml(name) + (d ? lvBadge(d.level, "", "lv.hdr") : "") + '</span><span class="hd-who"><b>' + esc(name) + '</b><small>' + esc(P.group || SET.sub) + '</small></span>';
   b.setAttribute("aria-label", L("Мой профиль") + ": " + name + (d ? ", " + L("уровень") + " " + d.level + ", " + d.xp + " XP" : ""));
 }
+/** the sheet "Your English": learned words on the way to the next goal, the accuracy and the levels as rings. Real knowledge, no XP. */
+const EN_GOALS = [10, 50, 100, 200, 300, 500, 1000, 1500, 2000, 3000, 4000];
+function enRing(k, r, w, col, inner) {
+  const c = 2 * Math.PI * r, z = 2 * r + w, at = z / 2;
+  return '<span class="en-r" style="width:' + z + 'px;height:' + z + 'px;--c:var(' + col + ');--l:' + c.toFixed(1) + '"><svg viewBox="0 0 ' + z + ' ' + z + '" stroke-width="' + w + '" aria-hidden="true"><circle cx="' + at + '" cy="' + at + '" r="' + r + '"/>' +
+    (k ? '<circle class="v" cx="' + at + '" cy="' + at + '" r="' + r + '" transform="rotate(-90 ' + at + ' ' + at + ')" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - Math.min(1, Math.max(.03, k)))).toFixed(1) + '"/>' : "") + '</svg><b>' + inner + '</b></span>';
+}
+function engCard() {
+  const d = GM.data, s = d.stats || {}, wm = (d.words && d.words.m) || [], wl = (d.words && d.words.l) || [], n = wm.length, goal = EN_GOALS.find(x => x > n), A = Math.PI * 100, k = goal ? n / goal : 1, cnt = levelCounts(), ml = {};
+  wm.forEach(id => { const it = byId[id]; if (it && it.e[2]) ml[it.e[1]] = (ml[it.e[1]] || 0) + 1; });      // a Curious word is in no unit: it is no part of the course
+  const arc = 'd="M20 120A100 100 0 0 1 220 120"', skill = (v, name, a, col, unit) => { const p = a && a[1] ? Math.round(a[2] * 100 / a[1]) : null;
+    return '<button type="button" data-act="mis-go" data-v="' + v + '">' + enRing((p || 0) / 100, 36, 9, col, p == null ? "—" : p + "%") + '<strong>' + name + '</strong><small>' + (a && a[0] ? a[0] + " " + unit : L("ещё не начато")) + '</small></button>'; };
+  return '<section class="gcard en"><div class="gc-head"><h3>' + L("Ваш английский") + '</h3></div><p class="gc-note">' + L("Это ваши настоящие знания, а не игровые очки.") + '</p>' +
+    '<div class="en-g" style="--l:' + A.toFixed(1) + '"><svg viewBox="0 0 240 134" aria-hidden="true"><path ' + arc + '/>' + (n ? '<path class="v" ' + arc + ' stroke-dasharray="' + A.toFixed(1) + '" stroke-dashoffset="' + (A * (1 - Math.max(.02, k))).toFixed(1) + '"/>' : "") + '</svg>' +
+    '<div><b data-fxn="' + fk("wm") + '" data-v="' + n + '">' + nf(n) + '</b><span>' + L("слов выучено") + '</span></div>' + (goal ? '<p>' + L("Следующая цель: {n} слов").replace("{n}", nf(goal)) + '</p>' : "") +
+    '<p class="en-p"><span>' + L("слов в процессе") + ': ' + nf(wl.length) + '</span><span>' + L("юнитов сдано") + ': ' + (s.units || []).length + '</span></p></div>' +
+    '<h4>' + L("Точность") + '</h4><div class="en-3">' + skill("quiz", L("Тесты слов"), s.quiz, "--lapis", L("тестов")) + skill("gram", secName("gram"), s.gram, "--info", L("упражн.")) + skill("func", secName("func"), s.func, "--violet", L("упражн.")) + '</div>' +
+    '<h4>' + L("Курс по уровням (выучено слов)") + '</h4><div class="en-5">' + LEVELS.map(l => { const have = ml[l.k] || 0, all = cnt[l.k] || 1; return '<div>' + enRing(have / all, 22, 6, l.c, esc(l.n)) + '<small><b>' + nf(have) + '</b> / ' + nf(all) + '</small></div>'; }).join("") + '</div>' +
+    '<p class="gc-foot">' + L(ACH_HOW.mastered) + '</p></section>';
+}
 /** the badges in series, one metric each: [metric, name], in the order of the sheet */
 const achSer = () => [["streak", L("Дни подряд")], ["mastered", L("Выучено слов")], ["units", L("Сдано юнитов")], ["gram", secName("gram")], ["perfect", L("Тесты без ошибок")], ["bosses", L("Боссы юнитов")], ["missions", L("Миссии дня")], ["homework", L("Домашние задания")],
   ["deep", L("Освоено слов")], ["func", secName("func")], ["gstar", L("Темы на ★★★")], ["gfix", L("Исправленные ошибки")], ["level", L("Игровой уровень")], ["prizes", L("Медали недели")], ["ny27", L("Новогодний марафон")]];
@@ -457,20 +477,9 @@ function renderMe() {
     tiles.ach = tileOf("ach", " wide", '<span class="me-hr"><b>' + L("Достижения") + '</b><span class="gc-tag">' + n + ' / ' + ids.length + '</span></span><span class="me-b">' + show.map(id => achIcon(id, !!got[id])).join("") + '</span>' +
       (n1 ? '<small>' + L("Ближайшие цели") + ': <b lang="en">' + esc(ACH_UI[n1][3]) + '</b> · ' + nf(Math.min(ru[1], m[ru[0]] || 0)) + ' / ' + nf(ru[1]) + '</small>' : "")); }
   // learning progress (real English, separate from XP)
-  const s = d.stats || {}, wm = (d.words && d.words.m) || [], wl = (d.words && d.words.l) || [];
+  const s = d.stats || {}, wm = (d.words && d.words.m) || [];
   const acc = a => a && a[1] ? Math.round(a[2] * 100 / a[1]) : null;
-  h += '<section class="gcard learn"><div class="gc-head"><h3>' + L("Ваш английский") + '</h3></div><p class="gc-note">' + L("Это ваши настоящие знания, а не игровые очки.") + '</p>' +
-    '<div class="lw"><div><b data-fxn="' + fk("wm") + '" data-v="' + wm.length + '">' + nf(wm.length) + '</b><small>' + L("слов выучено") + '</small></div><div><b data-fxn="' + fk("wl") + '" data-v="' + wl.length + '">' + nf(wl.length) + '</b><small>' + L("слов в процессе") + '</small></div><div><b>' + ((s.units || []).length) + '</b><small>' + L("юнитов сдано") + '</small></div></div>' +
-    '<p class="gc-sub">' + L("Курс по уровням (выучено слов)") + '</p>';
-  const ml = {}; wm.forEach(id => { const it = byId[id]; if (it && it.e[2]) ml[it.e[1]] = (ml[it.e[1]] || 0) + 1; });      // a Curious word is in no unit: it is no part of the course
-  const cnt = levelCounts();
-  h += '<div class="crs">' + LEVELS.map(l => {
-    const have = ml[l.k] || 0, tot = cnt[l.k] || 1, pct = Math.round(have * 100 / tot);
-    return '<div class="crs-r"><span class="crs-l" style="--c:var(' + l.c + ')">' + esc(l.n) + '</span><span class="crs-b"><i data-fxw="' + fk("crs." + l.k) + '" style="width:' + Math.max(have ? 2 : 0, pct) + '%;background:var(' + l.c + ')"></i></span><small>' + have + ' / ' + tot + '</small></div>';
-  }).join("") + '</div>';
-  const tile = (title, a, extra) => '<div class="sk"><p>' + title + '</p><b>' + (acc(a) == null ? "—" : acc(a) + "%") + '</b><small>' + (a && a[0] ? L("точность") + " · " + a[0] + " " + extra : L("ещё не начато")) + '</small></div>';
-  h += '<p class="gc-sub">' + L("Точность") + '</p><div class="sks">' + tile(L("Тесты слов"), s.quiz, L("тестов")) + tile(secName("gram"), s.gram, L("упражн.")) + tile(secName("func"), s.func, L("упражн.")) + '</div></section>';
-  H.eng = h; h = "";
+  H.eng = engCard(); h = "";
   tiles.eng = tileOf("eng", "", '<span class="me-h">' + L("Ваш английский") + '</span>' + num(nf(wm.length), L("слов выучено")));
   // personal bests
   h += '<section class="gcard"><div class="gc-head"><h3>' + L("Личные рекорды") + '</h3></div><div class="pbs">' +
@@ -542,7 +551,7 @@ function meOpen(k, from) {
   d.setAttribute("aria-label", ($(".me-body h3") || {}).textContent || L("Мой профиль"));
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   $(".me-body").scrollTop = 0; d.focus({ preventScroll: true }); rsSwipes(false); navSync();
-  if (k === "ach") fxEnter($(".me-body"), "me.ach");      // the rings are drawn, once per visit
+  if (k === "ach" || k === "eng") fxEnter($(".me-body"), "me." + k);      // the rings are drawn, once per visit
 }
 function meClose() {
   const d = $("#dlg-me"); if (!d.open || ME.out) return;

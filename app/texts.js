@@ -305,6 +305,7 @@ Object.assign(I18N.uz, {
   "1–3 место за неделю — медаль 🥇🥈🥉 и значок в профиле.": "Haftada 1–3-o'rin — medal 🥇🥈🥉 va profilda nishon.",
   "XP за лучший день": "eng yaxshi kundagi XP", "XP за неделю": "haftalik XP",
   "Значки: {a} из {b}": "Nishon: {a} / {b}", "В каждой медали — несколько значков. Нажмите на медаль, чтобы их увидеть.": "Har bir medalda bir nechta nishon bor. Ularni ko'rish uchun medalni bosing.",
+  "Следующая цель: {n} слов": "Keyingi maqsad: {n} ta so'z",
   "Ближе всего": "Eng yaqini", "Выучено слов": "O'rganilgan so'zlar", "Дни подряд": "Ketma-ket kunlar", "Исправленные ошибки": "Tuzatilgan xatolar", "Медали недели": "Hafta medallari", "Освоено слов": "O'zlashtirilgan so'zlar", "Сдано юнитов": "Topshirilgan unitlar", "Темы на ★★★": "★★★ mavzular", "Тесты без ошибок": "Xatosiz testlar", "всё собрано": "hammasi yig'ildi",
   "Активность за 4 недели": "4 haftalik faollik", "Ближайшие цели": "Yaqin maqsadlar",
   "Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!": "Siz hali bu reytingda yo'qsiz — XP olish uchun test yoki mashq bajaring!",
@@ -358,13 +359,14 @@ Object.assign(I18N.uz, {
   "карт.": "kart.", "лучшая серия, дней": "eng yaxshi seriya, kun", "место за неделю": "haftalik o'rin",
   "минут занятий": "mashg'ulot daqiqasi", "награда": "mukofot", "сегодня": "bugun",
   "серия, дней": "seriya, kun", "слов в процессе": "o'rganilayotgan so'z", "слов выучено": "o'rganilgan so'z", "тестов": "test",
-  "тестов без ошибок": "xatosiz test", "тесты слов": "so'z testlari", "точность": "aniqlik", "упражн.": "mashq", "уровень": "daraja",
+  "тестов без ошибок": "xatosiz test", "тесты слов": "so'z testlari", "упражн.": "mashq", "уровень": "daraja",
   "юнитов сдано": "topshirilgan unit", "Уровень": "Daraja"
 });
 Object.assign(I18N.kaa, {
   "1–3 место за неделю — медаль 🥇🥈🥉 и значок в профиле.": "Háptede 1–3-orın — medal 🥇🥈🥉 hám profilde belgi.",
   "XP за лучший день": "eń jaqsı kúndegi XP", "XP за неделю": "háptelik XP",
   "Значки: {a} из {b}": "Belgiler: {a} / {b}", "В каждой медали — несколько значков. Нажмите на медаль, чтобы их увидеть.": "Hár bir medalda birneshe belgi bar. Olardı kóriw ushın medaldı basıń.",
+  "Следующая цель: {n} слов": "Keyingi maqset: {n} sóz",
   "Ближе всего": "Eń jaqını", "Выучено слов": "Úyrenilgen sózler", "Дни подряд": "Izbe-iz kúnler", "Исправленные ошибки": "Dúzetilgen qátelikler", "Медали недели": "Hápte medalları", "Освоено слов": "Ózlestirilgen sózler", "Сдано юнитов": "Tapsırılǵan unitler", "Темы на ★★★": "★★★ temalar", "Тесты без ошибок": "Qátesiz testler", "всё собрано": "hámmesi jıynaldı",
   "Активность за 4 недели": "4 háptelik belsendilik", "Ближайшие цели": "Jaqın maqsetler",
   "Вас пока нет в этом рейтинге — выполните тест или упражнение, чтобы получить XP!": "Siz ele bul reytingte joqsız — XP alıw ushın test yamasa shınıǵıw orınlań!",
@@ -418,7 +420,7 @@ Object.assign(I18N.kaa, {
   "карт.": "kart.", "лучшая серия, дней": "eń jaqsı seriya, kún", "место за неделю": "háptelik orın",
   "минут занятий": "shuǵıllanıw minutı", "награда": "sıylıq", "сегодня": "búgin",
   "серия, дней": "seriya, kún", "слов в процессе": "úyrenilip atırǵan sóz", "слов выучено": "úyrenilgen sóz", "тестов": "test",
-  "тестов без ошибок": "qátesiz test", "тесты слов": "sóz testleri", "точность": "anıqlıq", "упражн.": "shınıǵıw", "уровень": "dáreje",
+  "тестов без ошибок": "qátesiz test", "тесты слов": "sóz testleri", "упражн.": "shınıǵıw", "уровень": "dáreje",
   "юнитов сдано": "tapsırılǵan unit", "Уровень": "Dáreje"
 });
 /* phase 2: review queue + Unit Boss */
