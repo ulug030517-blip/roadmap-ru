@@ -250,12 +250,14 @@ function exDone(e) {
 /** called for every saved result */
 function flFeed(e) {
   if (!exDone(e)) return;
-  const was = flameNow(), k = dkey(); EXD[k] = (EXD[k] || 0) + 1;
+  const was = flameNow(), fr = (frData() || { list: [] }).list, open = fr.filter(x => frNow(x).st !== "both"), k = dkey(); EXD[k] = (EXD[k] || 0) + 1;
   Object.keys(EXD).sort().slice(0, -90).forEach(x => { delete EXD[x]; });
   lsSet(K_EXD, EXD);
   const now = flameNow();
   if (was.save && !now.save) { confetti(false); toast("🔥 " + L("Огонёк спасён!") + " " + now.n + " " + daysWord(now.n), 4500); }
   else if (k >= FLAME.from && !was.today && now.n >= 2) toast("🔥 " + now.n + " " + daysWord(now.n) + "! " + L("Так держать!"), 3500);
+  const both = open.filter(x => frNow(x).st === "both")[0];      // this exercise also lit a flame with a friend
+  if (both) { const y = frNow(both); toast("🔥 " + String(both.name).trim().split(/\s+/)[0] + " + " + L("Вы") + ": " + y.n + " " + daysWord(y.n) + "!", 4500); }
   renderStreak();
 }
 /** the days in a row as this phone knows them */
@@ -289,7 +291,7 @@ function flameDays() {
   return out;
 }
 /** our own drawing: three layers, each flickers at its own speed; sparks fly only when today is done. cls: on / low (not yet today) / off (grey) */
-const flSvg = (cls, n) => '<span class="fl-f ' + cls + '"><svg viewBox="0 0 100 116" aria-hidden="true"><path class="f1" d="M52 3c6 17-7 27-17 40-4-3-6-8-6-13C16 42 6 56 6 73c0 24 20 40 44 40s44-16 44-40C94 46 74 34 52 3z"/><path class="f2" d="M52 32c3 12-6 19-13 29-3-2-5-6-5-10-8 8-13 15-13 25 0 17 13 29 29 29s29-12 29-29c0-18-14-25-27-44z"/><path class="f3" d="M50 64c2 7-3 10-7 15-4 4-7 8-7 13 0 8 6 13 14 13s14-5 14-13c0-10-9-15-14-28z"/></svg>' + (cls.indexOf("on") === 0 ? '<i></i><i></i><i></i>' : "") + '<b>' + nf(n) + '</b></span>';
+const flSvg = (cls, n) => '<span class="fl-f ' + cls + '"><svg viewBox="0 0 100 116" aria-hidden="true"><path class="f1" d="M52 3c6 17-7 27-17 40-4-3-6-8-6-13C16 42 6 56 6 73c0 24 20 40 44 40s44-16 44-40C94 46 74 34 52 3z"/><path class="f2" d="M52 32c3 12-6 19-13 29-3-2-5-6-5-10-8 8-13 15-13 25 0 17 13 29 29 29s29-12 29-29c0-18-14-25-27-44z"/><path class="f3" d="M50 64c2 7-3 10-7 15-4 4-7 8-7 13 0 8 6 13 14 13s14-5 14-13c0-10-9-15-14-28z"/></svg>' + (cls.indexOf("on") === 0 ? '<i></i><i></i><i></i>' : "") + (n == null ? "" : '<b>' + nf(n) + '</b>') + '</span>';
 const flState = f => f.save || !f.n ? "off" : f.today ? "on" : "low", flNum = f => f.save ? f.save.n : f.n;
 const flSay = f => f.save ? (f.save.left > 1 ? L("Вчера вы пропустили день. Закончите сегодня 2 упражнения, и огонёк вернётся!") : L("Ещё одно упражнение, и огонёк вернётся!"))
   : f.today ? L("Сегодня огонёк горит!") : f.n ? L("Закончите одно упражнение, и огонёк вырастет!") : L("Закончите одно упражнение, и огонёк загорится!");
@@ -305,9 +307,9 @@ function flSheet() {
     '<div class="fl-card"><div class="fl-top">' + flSvg(flState(f), n) + '<div><strong>' + daysWord(n) + '</strong><p>' + flSay(f) + '</p></div></div>' + flChain() +
     (f.today && !f.save ? "" : '<button type="button" class="fl-go" data-act="mis-go" data-v="zone">' + L("Позаниматься") + '</button>') + '</div>' +
     '<p class="fl-goal">' + L("Цель на сегодня:") + ' <b>' + p + ' / ' + GOAL + '</b> ' + L("правильных ответов") + '</p>' +
-    '<p class="gc-foot">' + L("День засчитан, когда закончено хотя бы одно упражнение. Пропустили день? Раз в неделю огонёк можно спасти: на следующий день закончите 2 упражнения.") + '</p></section>';
+    frSheet() + '<p class="gc-foot">' + L("День засчитан, когда закончено хотя бы одно упражнение. Пропустили день? Раз в неделю огонёк можно спасти: на следующий день закончите 2 упражнения.") + '</p></section>';
 }
-function flOpen() { TD.html.flame = flSheet(); meOpen("flame"); }
+function flOpen() { FRS.del = FRS.msg = ""; TD.html.flame = flSheet(); meOpen("flame"); }
 const daysWord = n => plural(n, L("день"), L("дня"), L("дней")) + " " + L("подряд");
 function addPoints(n) {
   const k = dkey(), before = DAYS[k] || 0;
@@ -541,7 +543,7 @@ function renderTasks() {
     return;
   }
   if (RD.les && !rdLesson(RD.les.lv, RD.les.l)) RD.les = null;
-  const h = RD.les ? rdPageHtml() : first ? wlHtml() : langFirst() + flRow() + hwTop() + rdHome() + (hwOpen().length ? "" : hwRest());      // with open homework the finished ones stand in its sheet
+  const h = RD.les ? rdPageHtml() : first ? wlHtml() : langFirst() + flTop() + hwTop() + rdHome() + (hwOpen().length ? "" : hwRest());      // with open homework the finished ones stand in its sheet
   if (!RD.les) tdSheets();
   if (h === RD.html) return;                                 // fresh data, same page: keep it as it is
   const old = el.querySelector(".rd-old"), open = old && old.open;

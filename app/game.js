@@ -626,14 +626,14 @@ function openAch(id, from) {
 }
 
 /* ---------- rating (leaderboard) ---------- */
-const RK = { period: "week", scope: "all", loading: false, err: "", data: null, at: 0, html: {}, rows: [], fresh: false, up: 0, climb: false };
+const RK = { period: "week", scope: "all", loading: false, err: "", data: null, at: 0, html: {}, rows: [], who: null, full: false, fresh: false, up: 0, climb: false };
 async function loadRating(force) {
   if (!API || RK.loading) return;
   if (!force && RK.data && Date.now() - RK.at < 60000) return;      // setTab has just drawn it
   RK.loading = true; RK.err = "";
   if (S.tab === "rank") renderRank();
   try {
-    const res = await apiGet({ action: "rating", uid: P.uid });
+    const res = await apiGet(Object.assign({ action: "rating", uid: P.uid }, RK.full ? { all: 1 } : {}));
     if (!res || !res.ok) throw new Error("bad");
     RK.data = res; RK.at = Date.now(); RK.fresh = true;
   } catch (e) { RK.err = L("Не удалось загрузить рейтинг. Проверьте интернет и попробуйте ещё раз."); }
@@ -695,6 +695,7 @@ function renderRank() {
   const row = r => '<li><button type="button" class="rn-r' + at(r) + '><span class="rn-k">' + r.rank + '</span>' + rkFace(r.name) + '<span class="rn-w"><span class="rn-n"><b>' + name(r) + '</b>' + rkSigns(r.t) + (r.me && RK.up && week && !grpView ? '<em>▲ ' + RK.up + '</em>' : "") + '</span>' + rkMedals(r.t) + '</span>' +
     '<span class="rn-x">' + nf(r.score) + ' <small>XP</small></span></button></li>';
   if (rows.length > 3) h += '<ol class="rn-l">' + top.slice(3).map(row).join("") + (far ? '<li class="rn-gap" aria-hidden="true">· · ·</li>' + row(me) : "") + '</ol>';
+  if ((grpView ? P0.gn : P0.n) > top.length) h += '<button type="button" class="btn btn-ghost rn-all" data-act="rk-full"' + (RK.loading ? " disabled" : "") + '>' + (RK.loading && RK.full ? L("Загружаем рейтинг…") : L("Показать всех: {n}").replace("{n}", nf(grpView ? P0.gn : P0.n))) + '</button>';
   RK.html.rkm = '<section class="gcard xprules"><div class="gc-head"><h3>' + L("Медали и титулы") + '</h3></div><ul>' +
     '<li>' + L("Недельный рейтинг начинается заново каждый понедельник, но ваш XP не пропадает — он копится в рейтинге «Всё время» и в вашем уровне.") + '</li>' +
     '<li>🥇🥈🥉 ' + L("Медаль — за 1, 2 или 3 место в рейтинге недели. Медали остаются навсегда и открывают значки «Соревнование» в профиле.") + '</li>' +
@@ -723,10 +724,13 @@ function rkClimb() {
 /** a tap on a student: only what the rating shows to everybody, with the titles in words */
 function rkWho(i) {
   const r = (RK.rows || [])[i]; if (!r) return;
+  RK.who = r; FRS.msg = ""; RK.html.rkp = rkCard(r); meOpen("rkp", '[data-rn="' + i + '"]');
+}
+function rkFill() { RK.html.rkp = rkCard(RK.who); meFill(); }
+function rkCard(r) {
   const m = (r.t && r.t.m) || [0, 0, 0], t = r.t || {};
-  RK.html.rkp = '<div class="rn-who">' + rkFace(r.name) + '<div><h3>' + esc(r.name || L("Ученик")) + '</h3><p>' + esc(r.group || "") + '</p></div>' + (r.lv ? lvBadge(r.lv, "lg") : "") + '</div>' +
+  return '<div class="rn-who">' + rkFace(r.name) + '<div><h3>' + esc(r.name || L("Ученик")) + '</h3><p>' + esc(r.group || "") + '</p></div>' + (r.lv ? lvBadge(r.lv, "lg") : "") + '</div>' +
     '<div class="rn-md">' + RK_MD.map((x, k) => '<div' + (m[k] ? "" : ' class="no"') + '>' + x + '<b>' + m[k] + '</b></div>').join("") + '</div>' +
     (rkTitles(t).length ? '<div class="rk-titles">' + (t.d ? '<span class="rk-b rk-dia">💎 ' + L("Алмаз") + '</span>' : "") + (t.at ? '<span class="rk-b rk-at">' + L(RK_AT[t.at]) + '</span>' : "") + '</div>' : "") +
-    '<p class="rn-sum"><b>#' + r.rank + '</b> · ' + nf(r.score) + ' XP</p>' + (r.me ? '<button type="button" class="btn btn-primary" data-act="me">' + L("Мой прогресс") + '</button>' : "");
-  meOpen("rkp", '[data-rn="' + i + '"]');
+    '<p class="rn-sum"><b>#' + r.rank + '</b> · ' + nf(r.score) + ' XP</p>' + (r.me ? '<button type="button" class="btn btn-primary" data-act="me">' + L("Мой прогресс") + '</button>' : "") + frRank(r);
 }

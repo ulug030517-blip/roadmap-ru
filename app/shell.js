@@ -300,7 +300,12 @@ function onAct(b) {
   else if (a === "hw-start") startTask(b.dataset.id);
   else if (a === "hw-reload") { HW.loaded = false; loadTasks(); }
   else if (a === "streak" || a === "flame") flOpen();
+  else if (a === "fr-add") frAdd();
+  else if (a === "fr-see") frSee();
+  else if (a === "fr-more") { FRS.del = FRS.del === b.dataset.id ? "" : b.dataset.id; FRS.msg = ""; frDraw(); }
+  else if (a === "fr-do") { b.disabled = true; frDo(b.dataset.do, b.dataset.id); }
   else if (a === "rk-reload") loadRating(true);
+  else if (a === "rk-full") { RK.full = true; loadRating(true); }
   else if (a === "rk-period") { RK.period = ["week", "month", "all"].indexOf(b.dataset.v) >= 0 ? b.dataset.v : "week"; renderRank(); }
   else if (a === "rk-scope") { RK.scope = b.dataset.v === "group" ? "group" : "all"; renderRank(); }
   else if (a === "me") openMe();
